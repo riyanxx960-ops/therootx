@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Shubh Events — Wedding &amp; Event Planner, Decor &amp; Celebration Design</title>
+  <meta name="description" content="Shubh Events — weddings, sangeet, corporate events and intimate celebrations, planned with heart. Elegant event-planner website demo by Banwao." />
+  <meta name="theme-color" content="#5a1a25" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --maroon: #5a1a25;
+      --maroon-deep: #3d0f18;
+      --maroon-dark: #2a090f;
+      --wine: #7b2533;
+      --ivory: #faf3e8;
+      --ivory-2: #f3e7d3;
+      --gold: #d9b26a;
+      --gold-2: #efd49b;
+      --ink: #2a1418;
+      --rose: #e7a49a;
+      --mute: #7a6467;
+      --line: rgba(90, 26, 37, .16);
+      --line-gold: rgba(217, 178, 106, .4);
+      --f-head: "Marcellus", Georgia, serif;
+      --f-body: "Mulish", -apple-system, "Segoe UI", sans-serif;
+      --f-hand: "Caveat", cursive;
+    }
+    body { font-family: var(--f-body); background: var(--ivory); color: var(--ink); line-height: 1.65; }
+    a { text-decoration: none; }
+    .wrap { width: min(1220px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--gold); color: var(--maroon-dark); }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar { background: var(--maroon-dark); color: var(--gold-2); text-align: center; padding: 9px 16px; font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .topbar i { font-style: normal; opacity: .6; margin: 0 10px; }
+
+    /* ---------- NAV ---------- */
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(250, 243, 232, .93); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; color: var(--maroon); }
+    .logo-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--maroon); font-family: var(--f-head); font-size: 1.3rem; line-height: 1; }
+    .logo-copy { display: flex; flex-direction: column; line-height: 1; }
+    .logo-copy b { font-family: var(--f-head); font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; }
+    .logo-copy small { font-size: .56rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links > a:not(.btn-nav) { position: relative; padding: 5px 0; color: var(--ink); }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--gold); transform: scaleX(0); transform-origin: center; transition: transform .25s ease; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 12px 23px; border-radius: 999px; border: 1.5px solid var(--maroon); background: var(--maroon); color: var(--ivory); font-size: .74rem; letter-spacing: .14em; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .btn-nav:hover { background: transparent; color: var(--maroon); transform: translateY(-2px); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--maroon); font-size: 1.1rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; background: var(--maroon); color: var(--ivory); padding: clamp(40px, 5vw, 78px) 0 clamp(56px, 7vw, 100px); }
+    .hero::before { content: ""; position: absolute; inset: 0; opacity: .55; background-image: radial-gradient(rgba(217, 178, 106, .3) 1px, transparent 1.3px); background-size: 30px 30px; mask-image: radial-gradient(60% 70% at 18% 40%, #000, transparent); -webkit-mask-image: radial-gradient(60% 70% at 18% 40%, #000, transparent); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; right: -160px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(123, 37, 51, .9), transparent 66%); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .ornament { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 20px; font-size: .7rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-2); }
+    .ornament::before, .ornament::after { content: ""; width: 34px; height: 1px; background: var(--gold); }
+    .ornament svg { width: 15px; height: 15px; color: var(--gold); }
+    .hero h1 { margin: 0; font-family: var(--f-head); font-weight: 400; font-size: clamp(2.9rem, 5.9vw, 5.2rem); line-height: 1.04; letter-spacing: -.005em; }
+    .hero h1 em { display: block; font-family: var(--f-hand); font-style: normal; font-weight: 700; font-size: 1.14em; line-height: .9; color: var(--gold-2); margin-top: 8px; }
+    .hero-sub { margin: 24px 0 0; max-width: 48ch; font-size: 1.02rem; line-height: 1.8; color: rgba(250, 243, 232, .8); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 28px; border-radius: 999px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1; border: 1.5px solid transparent; transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: var(--maroon-dark); box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .6); }
+    .btn-gold:hover { background: var(--gold-2); transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(250, 243, 232, .4); color: var(--ivory); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-2); transform: translateY(-2px); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--line-gold); }
+    .hero-meta b { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.75rem; line-height: 1.1; color: var(--gold-2); }
+    .hero-meta span { display: block; margin-top: 3px; font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(250, 243, 232, .56); }
+
+    .hero-art { position: relative; padding: 14px 14px 22px 22px; }
+    .hero-art::before { content: ""; position: absolute; inset: 0 0 22px 0; border: 1.5px solid var(--gold); border-radius: 240px 240px 26px 26px; opacity: .65; }
+    .hero-frame { position: relative; overflow: hidden; border-radius: 230px 230px 22px 22px; box-shadow: 0 36px 60px -30px rgba(0, 0, 0, .7); }
+    .hero-frame img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; }
+    .hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 56%, rgba(42, 9, 15, .78)); pointer-events: none; }
+    .hero-cap { position: absolute; z-index: 3; left: 24px; right: 24px; bottom: 24px; text-align: center; }
+    .hero-cap b { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.35rem; letter-spacing: .03em; }
+    .hero-cap span { display: block; margin-top: 4px; font-size: .66rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-2); }
+    .h-badge { position: absolute; z-index: 4; left: -10px; bottom: 16%; display: flex; align-items: center; gap: 11px; padding: 13px 18px; border-radius: 16px; background: var(--ivory); color: var(--maroon); box-shadow: 0 22px 38px -18px rgba(0, 0, 0, .6); border: 1px solid var(--line-gold); }
+    .h-badge .hb-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--maroon); color: var(--gold-2); flex: 0 0 auto; }
+    .h-badge .hb-ico svg { width: 19px; height: 19px; }
+    .h-badge b { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.2rem; line-height: 1.1; }
+    .h-badge span { display: block; font-size: .68rem; color: var(--mute); font-weight: 600; letter-spacing: .04em; margin-top: 2px; }
+    .h-script { position: absolute; z-index: 4; right: -6px; top: 4%; font-family: var(--f-hand); font-weight: 700; font-size: 1.55rem; color: var(--gold-2); transform: rotate(6deg); }
+    .h-script svg { position: absolute; left: -34px; top: 24px; width: 32px; height: 26px; transform: rotate(-14deg); }
+
+    /* ---------- GOLD STRIP ---------- */
+    .strip { background: var(--gold); color: var(--maroon-dark); padding: 12px 0; overflow: hidden; }
+    .strip-track { display: flex; width: max-content; animation: slide 34s linear infinite; }
+    .strip-grp { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-family: var(--f-head); font-size: 1.18rem; letter-spacing: .06em; white-space: nowrap; }
+    .strip-grp i { font-style: normal; font-size: .7rem; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(72px, 9vw, 118px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: .68rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+    .eyebrow::before { content: "✦"; font-size: .78rem; }
+    .h2 { margin: 0; font-family: var(--f-head); font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.08; letter-spacing: -.005em; color: var(--maroon); }
+    .h2 em { font-family: var(--f-hand); font-style: normal; font-weight: 700; color: var(--wine); font-size: 1.1em; }
+    .lead { margin: 15px 0 0; max-width: 54ch; font-size: 1rem; line-height: 1.8; color: var(--mute); }
+    .sec-head { text-align: center; max-width: 760px; margin: 0 auto clamp(36px, 4.5vw, 56px); }
+    .sec-head .lead { margin-inline: auto; }
+    .sec-head .eyebrow::after { content: "✦"; font-size: .78rem; }
+    .flourish { display: flex; justify-content: center; margin-top: 16px; color: var(--gold); }
+    .flourish svg { width: 120px; height: 14px; }
+
+    /* ---------- SERVICES ---------- */
+    .services { background: var(--ivory); }
+    .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .svc { position: relative; display: flex; flex-direction: column; background: #fff; border: 1.5px solid var(--line); border-radius: 220px 220px 20px 20px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .svc:hover { transform: translateY(-6px); border-color: var(--line-gold); box-shadow: 0 30px 46px -30px rgba(90, 26, 37, .55); }
+    .svc-img { position: relative; overflow: hidden; }
+    .svc-img img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .svc:hover .svc-img img { transform: scale(1.06); }
+    .svc-num { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(42, 9, 15, .7); border: 1px solid var(--gold); color: var(--gold-2); font-family: var(--f-head); font-size: .92rem; }
+    .svc-body { padding: 22px 20px 24px; text-align: center; display: flex; flex-direction: column; flex: 1; }
+    .svc-body h3 { margin: 0 0 8px; font-family: var(--f-head); font-weight: 400; font-size: 1.45rem; line-height: 1.18; color: var(--maroon); }
+    .svc-body p { margin: 0 0 16px; font-size: .88rem; line-height: 1.68; color: var(--mute); flex: 1; }
+    .svc-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--wine); }
+    .svc-link span { transition: transform .2s ease; }
+    .svc-link:hover span { transform: translateX(4px); }
+
+    /* ---------- GALLERY ---------- */
+    .gallery { background: var(--ivory-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .gal-grid { display: grid; grid-template-columns: 1.2fr .8fr 1fr; grid-template-rows: 270px 270px; gap: 16px; }
+    .gal { position: relative; overflow: hidden; border-radius: 18px; }
+    .gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .gal:hover img { transform: scale(1.06); }
+    .gal.tall { grid-row: span 2; border-radius: 180px 180px 18px 18px; }
+    .gal.wide { grid-column: span 2; }
+    .gal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(42, 9, 15, .7)); pointer-events: none; }
+    .gal span { position: absolute; z-index: 2; left: 18px; bottom: 16px; right: 18px; font-family: var(--f-head); font-size: 1.08rem; letter-spacing: .03em; color: var(--ivory); }
+    .gal span small { display: block; font-family: var(--f-body); font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 3px; }
+
+    /* ---------- PROCESS ---------- */
+    .process { background: var(--ivory); }
+    .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: p; }
+    .proc { position: relative; padding: 30px 24px 28px; border-radius: 20px; background: #fff; border: 1.5px solid var(--line); }
+    .proc b { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 50%; background: var(--maroon); color: var(--gold-2); font-family: var(--f-head); font-weight: 400; font-size: 1.2rem; }
+    .proc:nth-child(even) b { background: var(--gold); color: var(--maroon-dark); }
+    .proc h3 { margin: 0 0 7px; font-family: var(--f-head); font-weight: 400; font-size: 1.36rem; line-height: 1.2; color: var(--maroon); }
+    .proc p { margin: 0; font-size: .88rem; line-height: 1.7; color: var(--mute); }
+
+    /* ---------- ENQUIRE ---------- */
+    .enquire { position: relative; overflow: hidden; background: var(--maroon-dark); color: var(--ivory); }
+    .enquire::before { content: ""; position: absolute; left: -140px; bottom: -180px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(123, 37, 51, .85), transparent 66%); pointer-events: none; }
+    .enq-grid { position: relative; z-index: 2; display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(30px, 5vw, 72px); align-items: center; }
+    .enquire .h2 { color: var(--ivory); }
+    .enquire .h2 em { color: var(--gold-2); }
+    .enquire .lead { color: rgba(250, 243, 232, .74); }
+    .enq-list { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 16px; }
+    .enq-list li { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; }
+    .enq-list .ei { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-gold); color: var(--gold-2); }
+    .enq-list .ei svg { width: 19px; height: 19px; }
+    .enq-list b { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.14rem; letter-spacing: .02em; color: var(--gold-2); }
+    .enq-list span { display: block; margin-top: 2px; font-size: .88rem; line-height: 1.6; color: rgba(250, 243, 232, .78); }
+    .form-card { padding: clamp(24px, 3vw, 38px); border-radius: 24px; background: var(--ivory); color: var(--ink); box-shadow: 0 40px 66px -32px rgba(0, 0, 0, .75); }
+    .form-card h3 { margin: 0 0 4px; font-family: var(--f-head); font-weight: 400; font-size: 1.95rem; line-height: 1.12; color: var(--maroon); }
+    .form-card > p { margin: 0 0 20px; font-size: .86rem; line-height: 1.6; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .66rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; font-size: .93rem; color: var(--ink); outline: none; font-family: var(--f-body); transition: border-color .2s ease, box-shadow .2s ease; }
+    .fld textarea { min-height: 78px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 178, 106, .25); }
+    .form-card .btn-gold { width: 100%; padding: 17px 26px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--maroon-dark); color: rgba(250, 243, 232, .76); padding: 56px 0 92px; border-top: 1px solid var(--line-gold); }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid rgba(217, 178, 106, .22); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand .logo { color: var(--ivory); }
+    .foot-brand .logo-mark { border-color: var(--gold); }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.75; color: rgba(250, 243, 232, .6); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .62rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-2); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(250, 243, 232, .74); }
+    .foot-col a:hover { color: var(--gold-2); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .76rem; color: rgba(250, 243, 232, .42); }
+
+    @media (max-width: 1060px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-art { max-width: 480px; width: 100%; margin: 0 auto; order: -1; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .proc-grid { grid-template-columns: repeat(2, 1fr); }
+      .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 240px 240px; }
+      .gal.tall { grid-row: span 2; }
+      .gal.wide { grid-column: auto; }
+      .gal:last-child { grid-column: span 2; }
+      .enq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 10px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 18px; border-radius: 20px; background: var(--ivory); border: 1.5px solid var(--line-gold); box-shadow: 0 28px 44px -22px rgba(42, 9, 15, .5); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; z-index: 70; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 13px 2px; border-bottom: 1px solid var(--line); font-size: .76rem; }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .btn-nav { margin-top: 14px; justify-content: center; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero h1 { font-size: clamp(2.5rem, 12vw, 3.3rem); }
+      .hero-art { padding: 12px 12px 18px 16px; }
+      .h-badge { left: 0; bottom: 12%; padding: 10px 13px; }
+      .h-badge b { font-size: 1.02rem; }
+      .h-script { display: none; }
+      .svc-grid { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; }
+      .proc-grid { grid-template-columns: 1fr; }
+      .gal-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+      .gal { height: 250px; }
+      .gal.tall { grid-row: auto; border-radius: 140px 140px 18px 18px; }
+      .gal:last-child { grid-column: auto; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">Weddings · Sangeet · Corporate · Milestones<i>✦</i>2026–27 dates open ho rahi hain</div>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="Shubh Events home">
+        <span class="logo-mark" aria-hidden="true">शु</span>
+        <span class="logo-copy"><b>Shubh Events</b><small>Weddings &amp; Celebrations</small></span>
+      </a>
+      <nav class="nav-links" id="eNav" data-menu aria-label="Main navigation">
+        <a href="#services">What we plan</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#process">Our process</a>
+        <a href="#enquire" class="btn-nav">Plan my event ↗</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="eNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="eNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="ornament">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7L12 2z"/></svg>
+            Event planners · Patna &amp; pan-India
+          </p>
+          <h1>Har shubh mauke ko, <em>yaadgaar banaate hain.</em></h1>
+          <p class="hero-sub">Shaadi ho, sangeet, birthday ya office ka annual day — Shubh Events decor, guest experience aur aapke budget, teeno ko ek saath sochta hai. Aap sirf mehmaan ban ke aao, baaki hum sambhaal lenge.</p>
+          <div class="hero-ctas">
+            <a href="#enquire" class="btn btn-gold">Plan my event →</a>
+            <a href="#gallery" class="btn btn-outline">See our work</a>
+          </div>
+          <div class="hero-meta">
+            <div><b>500+</b><span>Events planned</span></div>
+            <div><b>10+</b><span>Sheher, ek hi team</span></div>
+            <div><b>4.9 ★</b><span>Average rating (demo)</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <span class="h-script">aapki kahani,
+            <svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 4C22 6 11 13 6 26"/><path d="M15 25l-9 3-1-10"/></svg>
+            hamara kaam!
+          </span>
+          <div class="hero-frame">
+            <img src="assets/img/event-main.jpg" alt="Elegantly decorated wedding reception table with floral centerpieces and glassware" width="900" height="600" />
+            <div class="hero-cap">
+              <b>Meera weds Arjun</b>
+              <span>Wedding · Patna, 2026</span>
+            </div>
+          </div>
+          <div class="h-badge">
+            <span class="hb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-3.9-6.5-9.5A6.5 6.5 0 0112 5a6.5 6.5 0 016.5 6.5C18.5 17.1 12 21 12 21z"/></svg></span>
+            <div><b>End-to-end planning</b><span>Decor · Vendors · Guest experience</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRIP -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <div class="strip-grp"><span>Shaadi</span><i>✦</i><span>Sangeet</span><i>✦</i><span>Haldi &amp; Mehndi</span><i>✦</i><span>Reception</span><i>✦</i><span>Birthday</span><i>✦</i><span>Anniversary</span><i>✦</i><span>Corporate gala</span><i>✦</i></div>
+        <div class="strip-grp"><span>Shaadi</span><i>✦</i><span>Sangeet</span><i>✦</i><span>Haldi &amp; Mehndi</span><i>✦</i><span>Reception</span><i>✦</i><span>Birthday</span><i>✦</i><span>Anniversary</span><i>✦</i><span>Corporate gala</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="sec services" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">What we plan</p>
+          <h2 class="h2">Chhote ya bade — <em>har shubh mauke</em> ke liye.</h2>
+          <p class="lead">Ek hi family, ek hi team, aur ek hi quality — chahe 40 logon ka intimate dinner ho ya 800 logon ki shaadi. Aap jo chahte ho, hum waise hi banate hain.</p>
+        </div>
+
+        <div class="svc-grid">
+          <article class="svc">
+            <div class="svc-img">
+              <img src="assets/img/event-bouquet.jpg" alt="Bride and groom holding a bouquet in warm golden light" loading="lazy" width="900" height="600" />
+              <span class="svc-num">01</span>
+            </div>
+            <div class="svc-body">
+              <h3>Weddings</h3>
+              <p>Mandap se lekar vidaai tak — theme decor, muhurat timings, guest stay aur food, sab kuch aapke hisaab se plan.</p>
+              <a href="#enquire" class="svc-link">Plan a wedding <span>→</span></a>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="svc-img">
+              <img src="assets/img/event-flowers.jpg" alt="Colourful floral centerpieces arranged along a celebration table" loading="lazy" width="900" height="601" />
+              <span class="svc-num">02</span>
+            </div>
+            <div class="svc-body">
+              <h3>Sangeet &amp; Haldi</h3>
+              <p>Colourful drapes, dhol, choreography wale sangeet nights aur subah ka phoolon wala haldi — full masti, zero stress.</p>
+              <a href="#enquire" class="svc-link">Plan a sangeet <span>→</span></a>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="svc-img">
+              <img src="assets/img/event-main.jpg" alt="Intimate dining table styled with soft florals, candles and glassware" loading="lazy" width="900" height="600" />
+              <span class="svc-num">03</span>
+            </div>
+            <div class="svc-body">
+              <h3>Birthdays &amp; intimate dinners</h3>
+              <p>Chhote se shuru karke milestone tak — themed decor, custom cake, close friends aur ek perfect evening.</p>
+              <a href="#enquire" class="svc-link">Plan a celebration <span>→</span></a>
+            </div>
+          </article>
+          <article class="svc">
+            <div class="svc-img">
+              <img src="assets/img/event-tent.jpg" alt="Outdoor event canopy with dining tables and floral accents set for guests" loading="lazy" width="900" height="601" />
+              <span class="svc-num">04</span>
+            </div>
+            <div class="svc-body">
+              <h3>Corporate events</h3>
+              <p>Annual days, product launches aur award nights — stage, lighting, the flow of the evening, aur on-ground team.</p>
+              <a href="#enquire" class="svc-link">Plan a corporate event <span>→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="sec gallery" id="gallery">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Our work</p>
+          <h2 class="h2">Kuch pal, <em>jo humne sajaye.</em></h2>
+          <p class="lead">Asli events se kuch jhalak — phoolon se saji tables se lekar open-air canopy tak. (Sample photos, Unsplash se.)</p>
+          <div class="flourish" aria-hidden="true"><svg viewBox="0 0 120 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 7h42M76 7h42"/><path d="M60 1l4.5 6L60 13l-4.5-6L60 1z"/><circle cx="49" cy="7" r="1.6" fill="currentColor"/><circle cx="71" cy="7" r="1.6" fill="currentColor"/></svg></div>
+        </div>
+
+        <div class="gal-grid">
+          <figure class="gal tall" style="margin:0">
+            <img src="assets/img/event-main.jpg" alt="Wedding reception table decorated with florals and glassware" loading="lazy" width="900" height="600" />
+            <span><small>Reception · Patna</small>Meera weds Arjun</span>
+          </figure>
+          <figure class="gal" style="margin:0">
+            <img src="assets/img/event-flowers.jpg" alt="Colorful flowers and candles arranged along a celebration table" loading="lazy" width="900" height="601" />
+            <span><small>Table styling</small>Spring sangeet</span>
+          </figure>
+          <figure class="gal" style="margin:0">
+            <img src="assets/img/event-bouquet.jpg" alt="Bride and groom holding a bouquet in golden evening light" loading="lazy" width="900" height="600" />
+            <span><small>Golden hour</small>Priya &amp; Kabir's engagement</span>
+          </figure>
+          <figure class="gal wide" style="margin:0">
+            <img src="assets/img/event-tent.jpg" alt="Outdoor canopy with blue-and-white checks, fairy lights and dining tables" loading="lazy" width="900" height="601" />
+            <span><small>Outdoor soirée · Danapur</small>Aarohi &amp; Dev</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="sec process" id="process">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Our process</p>
+          <h2 class="h2">Planning se lekar <em>vidai tak,</em> hum saath.</h2>
+          <p class="lead">Pehli meeting se lekar event ki aakhri raat tak, ek hi point of contact aapke saath rehta hai — isliye koi confusion, koi last-minute surprise nahi.</p>
+        </div>
+
+        <div class="proc-grid">
+          <article class="proc">
+            <b>01</b>
+            <h3>Pehli baat-cheet</h3>
+            <p>Aapka vision, dates, guest count aur budget samajhte hain. Chahe koi idea pakka ho ya sirf ek mood board — dono chalega.</p>
+          </article>
+          <article class="proc">
+            <b>02</b>
+            <h3>Concept &amp; clear quote</h3>
+            <p>Theme, layout, menu aur vendors ka poora plan — ek hi sheet par, har cheez ke saath, koi hidden cost nahi.</p>
+          </article>
+          <article class="proc">
+            <b>03</b>
+            <h3>Vendors &amp; timeline lock</h3>
+            <p>Saare vendors ko hum manage karte hain aur ek minute-by-minute timeline banate hain — aapke parivaar ke liye bhi.</p>
+          </article>
+          <article class="proc">
+            <b>04</b>
+            <h3>Event day, aap sirf enjoy karo</h3>
+            <p>Hamari on-ground team setup se teardown tak sab sambhaal leti hai. Aap mehmaan ke saath baitho, photos khinchwao, khush raho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENQUIRE -->
+    <section class="sec enquire" id="enquire">
+      <div class="wrap enq-grid">
+        <div>
+          <p class="eyebrow" style="color:var(--gold-2)">Plan my event</p>
+          <h2 class="h2">Aapka shubh mauka, <em>hamari zimmedari.</em></h2>
+          <p class="lead">Form bhar do — 24 ghante ke andar hum WhatsApp karke ek free consultation slot denge. Dates confirm karne se pehle advance nahi, aur jo quote milega wo transparent hoga.</p>
+          <ul class="enq-list">
+            <li>
+              <span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c1 .3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></span>
+              <div><b>Call / WhatsApp</b><span>+91 98765 43210 (fictional demo number)</span></div>
+            </li>
+            <li>
+              <span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <div><b>Studio (demo)</b><span>Shubh Events, 2nd Floor, Fraser Road, Patna — 800001</span></div>
+            </li>
+            <li>
+              <span class="ei" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+              <div><b>Destinations (demo)</b><span>Patna, Gaya, Muzaffarpur · destination events pan-India</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form-card" data-demo-form data-success="Enquiry mil gayi! Asli website par ye details seedha Shubh Events ke WhatsApp par pahunch jayengi.">
+          <h3>Tell us about your event</h3>
+          <p>Jitna detail doge, utna sahi plan banega. (Demo hai — koi data save nahi hota.)</p>
+          <div class="frow">
+            <div class="fld">
+              <label for="e-name">Naam</label>
+              <input id="e-name" name="name" type="text" placeholder="Jaise: Sneha &amp; Karan" required />
+            </div>
+            <div class="fld">
+              <label for="e-phone">WhatsApp number</label>
+              <input id="e-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="e-type">Event ka type</label>
+              <select id="e-type" name="eventType" required>
+                <option value="">Select karo</option>
+                <option>Wedding (multi-day)</option>
+                <option>Engagement / Reception</option>
+                <option>Sangeet / Haldi / Mehndi</option>
+                <option>Birthday / Anniversary</option>
+                <option>Corporate event</option>
+                <option>Kuch aur</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="e-guests">Guest count</label>
+              <select id="e-guests" name="guests" required>
+                <option value="">Select karo</option>
+                <option>50 se kam</option>
+                <option>50 – 150</option>
+                <option>150 – 400</option>
+                <option>400 – 800</option>
+                <option>800+</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="e-date">Tentative date(s)</label>
+              <input id="e-date" name="date" type="text" placeholder="Jaise: 18–20 Feb 2027" required />
+            </div>
+            <div class="fld">
+              <label for="e-city">City / venue</label>
+              <input id="e-city" name="city" type="text" placeholder="Jaise: Patna, hotel final nahi" />
+            </div>
+            <div class="fld full">
+              <label for="e-budget">Budget (optional)</label>
+              <select id="e-budget" name="budget">
+                <option value="">Select karo</option>
+                <option>Under ₹1 lakh</option>
+                <option>₹1 – 3 lakh</option>
+                <option>₹3 – 6 lakh</option>
+                <option>₹6 – 12 lakh</option>
+                <option>12 lakh+</option>
+                <option>Abhi decide nahi kiya</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="e-note">Apna vision batayein (optional)</label>
+              <textarea id="e-note" name="note" placeholder="Pastel flowers chahiye, shaadi ghar par hai, live music band zaroori hai…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-gold">Request a callback →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true">शु</span>
+            <span class="logo-copy"><b>Shubh Events</b><small>Weddings &amp; Celebrations</small></span>
+          </a>
+          <p>Hum events nahi sajate, yaadein banate hain — har phool, har light aur har guest ke liye ek chhoti si soch ke saath.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#services">What we plan</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#process">Our process</a>
+            <a href="#enquire">Plan my event</a>
+          </div>
+          <div class="foot-col">
+            <h5>We plan</h5>
+            <span>Weddings &amp; receptions</span>
+            <span>Sangeet, haldi &amp; mehndi</span>
+            <span>Birthdays &amp; anniversaries</span>
+            <span>Corporate events</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@shubhevents.in</span>
+            <span>Fraser Road, Patna</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> Shubh Events — sample demo website. Fictional business, sample content &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+</body>
+</html>

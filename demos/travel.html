@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wanderly — Handcrafted Holidays, Weekend Trips &amp; Group Tours</title>
+  <meta name="description" content="Wanderly — handcrafted holidays across India. Beaches, hills, heritage and honeymoons, planned by real travellers. Travel website demo by Banwao." />
+  <meta name="theme-color" content="#0d6e6e" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --teal: #0d6e6e;
+      --teal-deep: #094f4f;
+      --teal-dark: #063a3a;
+      --sand: #fbf3e4;
+      --paper: #fffaf0;
+      --sun: #ffc94d;
+      --orange: #ff7a3d;
+      --pink: #ffb3a0;
+      --ink: #12302f;
+      --mute: #5c7371;
+      --line: rgba(13, 110, 110, .16);
+      --f-disp: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+      --f-body: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+      --f-hand: "Caveat", cursive;
+    }
+    body { font-family: var(--f-body); background: var(--sand); color: var(--ink); line-height: 1.62; }
+    a { text-decoration: none; }
+    .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--orange); color: #fff; }
+
+    /* ---------- NAV ---------- */
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(251, 243, 228, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 800; font-size: 1.65rem; letter-spacing: -.03em; color: var(--teal-dark); line-height: 1; }
+    .logo-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: var(--sun); }
+    .logo-mark svg { width: 21px; height: 21px; }
+    .logo i { font-style: normal; color: var(--orange); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .9rem; font-weight: 600; }
+    .nav-links > a:not(.btn-nav) { color: var(--ink); position: relative; padding: 4px 0; }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 8px; border-radius: 6px; background: var(--sun); z-index: -1; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: var(--teal); color: #fff; font-size: .86rem; font-weight: 700; line-height: 1; box-shadow: 0 5px 0 var(--teal-dark); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn-nav:hover { background: var(--teal-deep); transform: translateY(-2px); box-shadow: 0 7px 0 var(--teal-dark); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; color: var(--ink); font-size: 1.15rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; padding: clamp(34px, 4.6vw, 68px) 0 clamp(54px, 7vw, 92px); }
+    .hero::before { content: ""; position: absolute; top: -120px; right: -140px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 201, 77, .5), transparent 68%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; left: -140px; bottom: -200px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(13, 110, 110, .16), transparent 68%); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(28px, 4.5vw, 62px); align-items: center; }
+    .pill-note { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px 7px 9px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-size: .76rem; font-weight: 700; color: var(--teal-deep); margin-bottom: 20px; }
+    .pill-note b { display: inline-grid; place-items: center; padding: 4px 9px; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; }
+    .hero h1 { margin: 0; font-family: var(--f-disp); font-weight: 800; font-size: clamp(2.9rem, 6.2vw, 5.4rem); line-height: 1; letter-spacing: -.04em; }
+    .hero h1 .hl { position: relative; display: inline-block; color: var(--teal); white-space: nowrap; }
+    .hero h1 .hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: .18em; border-radius: 99px; background: var(--sun); z-index: -1; transform: rotate(-1.2deg); }
+    .hero-sub { margin: 20px 0 0; max-width: 48ch; font-size: 1.03rem; line-height: 1.76; color: var(--mute); }
+    .hero-sub b { color: var(--ink); font-weight: 700; }
+    .trip-search { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin-top: 28px; padding: 7px; border-radius: 22px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .ts-field { flex: 1 1 140px; display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 15px; min-width: 0; }
+    .ts-field + .ts-field { border-left: 1.5px dashed var(--line); }
+    .ts-field label { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+    .ts-field:first-child { flex: 1.25 1 156px; }
+    .ts-field select, .ts-field input { width: 100%; padding: 2px 0; border: 0; background: transparent; font-size: .84rem; font-weight: 700; color: var(--ink); outline: none; font-family: var(--f-body); appearance: none; -webkit-appearance: none; cursor: pointer; white-space: nowrap; text-overflow: ellipsis; }
+    .ts-field input { cursor: text; }
+    .ts-go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 24px; margin-left: auto; border: 0; border-radius: 15px; background: var(--orange); color: #fff; font-size: .88rem; font-weight: 800; line-height: 1; min-height: 54px; box-shadow: 0 4px 0 #c9541c; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; cursor: pointer; }
+    .ts-go:hover { background: #ff6a26; transform: translateY(-2px); box-shadow: 0 6px 0 #c9541c; }
+    .hero-trust { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 26px; }
+    .avatars { display: flex; }
+    .avatars img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--sand); margin-left: -10px; }
+    .avatars img:first-child { margin-left: 0; }
+    .hero-trust p { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--mute); }
+    .hero-trust b { display: block; color: var(--ink); font-weight: 700; font-size: .9rem; }
+
+    .hero-art { position: relative; padding: 12px 6px 30px 34px; }
+    .ha-main { position: relative; overflow: hidden; border-radius: 30px 30px 30px 150px; border: 4px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); background: #fff; }
+    .ha-main img { width: 100%; aspect-ratio: 4 / 4.3; object-fit: cover; display: block; }
+    .ha-small { position: absolute; left: -6px; bottom: 0; width: 42%; aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(-5deg); background: #fff; }
+    .ha-tag { position: absolute; top: 2%; right: -4px; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--sun); border: 1.5px solid var(--ink); font-size: .76rem; font-weight: 800; color: var(--ink); transform: rotate(4deg); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+    .ha-card { position: absolute; right: -8px; bottom: 18%; z-index: 4; display: flex; align-items: center; gap: 11px; padding: 12px 16px; border-radius: 18px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); animation: floaty 4.6s ease-in-out infinite; }
+    .ha-card .hc-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #d9f0ec; color: var(--teal); flex: 0 0 auto; }
+    .ha-card .hc-ico svg { width: 20px; height: 20px; }
+    .ha-card b { display: block; font-family: var(--f-disp); font-size: 1.06rem; font-weight: 800; line-height: 1.1; color: var(--ink); }
+    .ha-card span { display: block; font-size: .7rem; color: var(--mute); font-weight: 600; }
+    .ha-hand { position: absolute; left: 6%; top: 9%; z-index: 4; font-family: var(--f-hand); font-size: 1.5rem; font-weight: 700; color: var(--teal); transform: rotate(-8deg); }
+    .ha-hand svg { position: absolute; right: -26px; top: 26px; width: 34px; height: 28px; }
+    @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+
+    /* ---------- TICKER ---------- */
+    .ticker { overflow: hidden; background: var(--teal); color: #fff; padding: 14px 0; }
+    .ticker-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+    .ticker-grp { display: flex; align-items: center; gap: 30px; padding-right: 30px; font-family: var(--f-disp); font-weight: 700; font-size: 1.28rem; letter-spacing: -.01em; white-space: nowrap; }
+    .ticker-grp i { font-style: normal; color: var(--sun); font-size: .8rem; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(70px, 8.5vw, 114px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+    .eyebrow::before { content: "✦"; font-size: .8rem; color: var(--orange); }
+    .h2 { margin: 0; font-family: var(--f-disp); font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.04; letter-spacing: -.035em; }
+    .h2 em { font-style: normal; color: var(--teal); }
+    .lead { margin: 15px 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.76; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 48px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 50px); }
+
+    /* ---------- DESTINATIONS ---------- */
+    .dests { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .dest { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 24px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
+    .dest:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+    .dest-img { position: relative; overflow: hidden; }
+    .dest-img img { width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .dest:hover .dest-img img { transform: scale(1.06); }
+    .dest-tag { position: absolute; top: 12px; left: 12px; padding: 6px 11px; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--ink); }
+    .dest-tag.teal { background: var(--teal); color: #fff; border-color: var(--teal-dark); }
+    .dest-body { display: flex; flex-direction: column; flex: 1; padding: 17px 18px 18px; }
+    .dest-body h3 { margin: 0 0 3px; font-family: var(--f-disp); font-weight: 800; font-size: 1.4rem; letter-spacing: -.02em; line-height: 1.15; }
+    .dest-body > p { margin: 0 0 14px; font-size: .84rem; line-height: 1.55; color: var(--mute); flex: 1; }
+    .dest-meta { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-top: 13px; border-top: 1.5px dashed var(--line); }
+    .dest-meta small { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    .dest-meta b { display: block; font-family: var(--f-disp); font-weight: 800; font-size: 1.24rem; color: var(--teal); line-height: 1.15; }
+    .dest-meta b span { font-family: var(--f-body); font-weight: 600; font-size: .68rem; color: var(--mute); }
+    .dest-go { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 1rem; flex: 0 0 auto; transition: background .2s ease, transform .2s ease; border: 0; cursor: pointer; }
+    .dest-go:hover { background: var(--orange); transform: rotate(-12deg); }
+
+    /* ---------- WHY ---------- */
+    .why { background: var(--sand); }
+    .why-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 5vw, 76px); align-items: center; }
+    .why-art { position: relative; }
+    .why-art .wa { position: relative; overflow: hidden; border-radius: 30px; border: 4px solid var(--ink); box-shadow: 9px 9px 0 var(--teal); }
+    .why-art .wa img { width: 100%; aspect-ratio: 4 / 4.3; object-fit: cover; display: block; }
+    .why-sticker { position: absolute; right: -18px; bottom: -24px; display: grid; place-items: center; width: 132px; height: 132px; border-radius: 50%; background: var(--orange); color: #fff; border: 2px solid var(--ink); text-align: center; font-family: var(--f-disp); font-weight: 800; font-size: 1.08rem; line-height: 1; letter-spacing: -.01em; transform: rotate(8deg); box-shadow: 4px 4px 0 var(--ink); padding: 12px; }
+    .why-sticker span { display: block; font-family: var(--f-body); font-size: .56rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
+    .why-points { display: grid; gap: 14px; margin: 28px 0 0; }
+    .why-point { display: grid; grid-template-columns: 50px 1fr; gap: 15px; align-items: start; padding: 17px 18px; border-radius: 20px; background: #fff; border: 1.5px solid var(--line); }
+    .wp-ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: #d9f0ec; color: var(--teal); }
+    .wp-ico svg { width: 24px; height: 24px; }
+    .why-point:nth-child(2) .wp-ico { background: #ffe9c2; color: #a85a00; }
+    .why-point:nth-child(3) .wp-ico { background: #ffe0d6; color: #c2410c; }
+    .why-point b { display: block; font-family: var(--f-disp); font-weight: 800; font-size: 1.18rem; letter-spacing: -.015em; line-height: 1.25; color: var(--ink); margin-bottom: 2px; }
+    .why-point span { display: block; font-size: .88rem; line-height: 1.62; color: var(--mute); }
+    .why-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 26px; border-radius: 999px; font-size: .9rem; font-weight: 800; line-height: 1; border: 1.5px solid var(--ink); transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease; cursor: pointer; }
+    .btn-teal { background: var(--teal); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+    .btn-teal:hover { background: var(--teal-deep); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .why-cta small { font-family: var(--f-hand); font-size: 1.32rem; font-weight: 700; color: var(--teal-deep); transform: rotate(-2deg); }
+
+    /* ---------- PLAN / INCLUDED ---------- */
+    .included { background: var(--teal-dark); color: #fff; }
+    .included .eyebrow { color: var(--sun); }
+    .included .h2 { color: #fff; }
+    .included .h2 em { color: var(--sun); }
+    .included .lead { color: rgba(255, 255, 255, .74); }
+    .inc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .inc-step { position: relative; padding: 28px 26px 26px; border-radius: 24px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); }
+    .inc-num { display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 50%; background: var(--sun); color: var(--ink); font-family: var(--f-disp); font-weight: 800; font-size: 1.2rem; }
+    .inc-step h3 { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.18; }
+    .inc-step p { margin: 0; font-size: .9rem; line-height: 1.68; color: rgba(255, 255, 255, .74); }
+    .inc-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 18px 22px; border-radius: 20px; background: rgba(255, 201, 77, .12); border: 1px dashed rgba(255, 201, 77, .5); }
+    .inc-note p { margin: 0; font-size: .9rem; line-height: 1.6; color: rgba(255, 255, 255, .84); }
+    .inc-note b { color: var(--sun); }
+
+    /* ---------- ENQUIRE ---------- */
+    .enquire { background: var(--sand); }
+    .enq-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(30px, 5vw, 72px); align-items: start; }
+    .enq-info { position: sticky; top: 96px; }
+    .enq-contacts { display: grid; gap: 12px; margin-top: 28px; }
+    .enq-contact { display: flex; align-items: flex-start; gap: 13px; padding: 15px 17px; border-radius: 18px; background: #fff; border: 1.5px solid var(--line); }
+    .enq-contact i { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; background: #d9f0ec; color: var(--teal); font-style: normal; }
+    .enq-contact svg { width: 19px; height: 19px; }
+    .enq-contact b { display: block; font-size: .92rem; font-weight: 800; color: var(--ink); }
+    .enq-contact span { display: block; font-size: .82rem; color: var(--mute); line-height: 1.5; }
+    .form-card { padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+    .form-card h3 { margin: 0 0 4px; font-family: var(--f-disp); font-weight: 800; font-size: 1.95rem; letter-spacing: -.025em; line-height: 1.12; }
+    .form-card > p { margin: 0 0 20px; font-size: .88rem; line-height: 1.6; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--paper); font-size: .93rem; color: var(--ink); outline: none; font-family: var(--f-body); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fld textarea { min-height: 80px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(13, 110, 110, .16); }
+    .form-card .btn-teal { width: 100%; padding: 17px 26px; }
+    .form-card .btn-teal:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--ink); }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--teal-dark); color: rgba(255, 255, 255, .8); padding: 58px 0 92px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand .logo { color: #fff; }
+    .foot-brand .logo i { color: var(--sun); }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.72; color: rgba(255, 255, 255, .64); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .64rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--sun); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(255, 255, 255, .76); }
+    .foot-col a:hover { color: var(--sun); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .75rem; color: rgba(255, 255, 255, .46); }
+
+    @media (max-width: 1060px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero-art { max-width: 500px; width: 100%; margin: 0 auto; order: -1; padding-left: 28px; }
+      .dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; gap: 58px; }
+      .why-art { max-width: 500px; }
+      .inc-grid { grid-template-columns: 1fr; }
+      .enq-grid { grid-template-columns: 1fr; }
+      .enq-info { position: static; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 10px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 20px; background: #fff; border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; z-index: 70; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .btn-nav { margin-top: 14px; justify-content: center; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero h1 { font-size: clamp(2.45rem, 12vw, 3.4rem); }
+      .trip-search { border-radius: 20px; }
+      .ts-field { flex: 1 1 100%; }
+      .ts-field + .ts-field { border-left: 0; border-top: 1.5px dashed var(--line); }
+      .ts-go { width: 100%; margin-top: 6px; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .ha-main { border-radius: 26px 26px 26px 110px; }
+      .ha-small { width: 38%; }
+      .ha-tag { right: 0; font-size: .68rem; padding: 8px 12px; }
+      .ha-card { right: 0; bottom: 14%; padding: 9px 12px; }
+      .ha-hand { display: none; }
+      .why-sticker { width: 108px; height: 108px; font-size: .92rem; right: -4px; bottom: -18px; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="Wanderly home">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
+        wanderly<i>.</i>
+      </a>
+      <nav class="nav-links" id="wNav" data-menu aria-label="Main navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#why">Why Wanderly</a>
+        <a href="#included">How it works</a>
+        <a href="#enquire" class="btn-nav">Plan my trip ↗</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="wNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="wNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill-note"><b>Monsoon picks</b> 4–6 din ke trips, ab live</span>
+          <h1>Chalo, kahin <span class="hl">door chalein?</span></h1>
+          <p class="hero-sub">Wanderly ke saath plan karo apna agla <b>beach weekend, pahadon wali trip ya poori family holiday.</b> Har itinerary ek asli traveller ki tarah — aaram se, bina jaldbaazi ke.</p>
+
+          <form class="trip-search" id="tripSearch" novalidate>
+            <div class="ts-field">
+              <label for="ts-where">Kahan jaana hai?</label>
+              <select id="ts-where">
+                <option value="all">Kahin bhi ✦</option>
+                <option value="goa">Goa</option>
+                <option value="kerala">Kerala</option>
+                <option value="agra">Agra &amp; heritage</option>
+                <option value="himachal">Himachal hills</option>
+              </select>
+            </div>
+            <div class="ts-field">
+              <label for="ts-days">Kitne din?</label>
+              <select id="ts-days">
+                <option>3–4 din (weekend)</option>
+                <option>5–6 din</option>
+                <option>7+ din (poori holiday)</option>
+              </select>
+            </div>
+            <div class="ts-field">
+              <label for="ts-month">Kab?</label>
+              <input id="ts-month" type="text" placeholder="Jaise: Jan, Diwali" />
+            </div>
+            <button type="submit" class="ts-go">Find trips →</button>
+          </form>
+
+          <div class="hero-trust">
+            <div class="avatars" aria-hidden="true">
+              <img src="assets/img/travel-beach.jpg" alt="" width="900" height="598" />
+              <img src="assets/img/travel-goa.jpg" alt="" width="900" height="675" />
+              <img src="assets/img/travel-kerala.jpg" alt="" width="900" height="601" />
+            </div>
+            <p><b>4.8 ★ · 700+ trips planned</b> Families, couples aur college groups ne hum par bharosa kiya (demo data)</p>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <span class="ha-hand">best trip yet!
+            <svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c15 1 26 9 31 23"/><path d="M25 24l10 5 4-10"/></svg>
+          </span>
+          <div class="ha-main">
+            <img src="assets/img/travel-goa.jpg" alt="Palm-lined beach in Goa with turquoise water" width="900" height="675" />
+          </div>
+          <img class="ha-small" src="assets/img/travel-beach.jpg" alt="Sun-kissed beach with waves and warm sand" width="900" height="598" />
+          <span class="ha-tag">✦ 4N / 5D · Goa from ₹12,999</span>
+          <div class="ha-card">
+            <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/></svg></span>
+            <div><b>38+ handpicked stays</b><span>Homestays · resorts · houseboats</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-grp"><span>Beaches</span><i>✦</i><span>Hills</span><i>✦</i><span>Heritage</span><i>✦</i><span>Honeymoons</span><i>✦</i><span>Friends trips</span><i>✦</i><span>Family holidays</span><i>✦</i><span>Workations</span><i>✦</i></div>
+        <div class="ticker-grp"><span>Beaches</span><i>✦</i><span>Hills</span><i>✦</i><span>Heritage</span><i>✦</i><span>Honeymoons</span><i>✦</i><span>Friends trips</span><i>✦</i><span>Family holidays</span><i>✦</i><span>Workations</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- DESTINATIONS -->
+    <section class="sec dests" id="destinations">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Popular this season</p>
+            <h2 class="h2">Kahan ka mann <em>kar raha hai?</em></h2>
+          </div>
+          <p class="lead">Har destination ka apna mini-plan ready hai — bas apne din aur log bata do, hum start-to-end itinerary bana denge. Prices per person, twin sharing par (demo).</p>
+        </div>
+
+        <div class="dest-grid" id="destGrid">
+          <article class="dest" data-dest="goa">
+            <div class="dest-img">
+              <img src="assets/img/travel-goa.jpg" alt="Palm trees and sea waves in Goa" loading="lazy" width="900" height="675" />
+              <span class="dest-tag">Beach mood</span>
+            </div>
+            <div class="dest-body">
+              <h3>Goa</h3>
+              <p>North ke cafes, South ke quiet beaches aur ek sunset cruise — sab kuch aaram se.</p>
+              <div class="dest-meta">
+                <div><small>4N / 5D · from</small><b>₹12,999 <span>/ person</span></b></div>
+                <button type="button" class="dest-go" data-plan="Goa" aria-label="Plan a trip to Goa">→</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-dest="kerala">
+            <div class="dest-img">
+              <img src="assets/img/travel-kerala.jpg" alt="Backwaters and palm trees in Kerala" loading="lazy" width="900" height="601" />
+              <span class="dest-tag teal">Honeymoon pick</span>
+            </div>
+            <div class="dest-body">
+              <h3>Kerala</h3>
+              <p>Munnar ki chai ki pahadiyaan, Alleppey ka houseboat aur Ayurvedic thoda sa relaxation.</p>
+              <div class="dest-meta">
+                <div><small>5N / 6D · from</small><b>₹18,499 <span>/ person</span></b></div>
+                <button type="button" class="dest-go" data-plan="Kerala" aria-label="Plan a trip to Kerala">→</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-dest="agra">
+            <div class="dest-img">
+              <img src="assets/img/travel-taj.jpg" alt="Taj Mahal glowing in golden light" loading="lazy" width="900" height="600" />
+              <span class="dest-tag">Heritage trail</span>
+            </div>
+            <div class="dest-body">
+              <h3>Agra &amp; Jaipur</h3>
+              <p>Taj Mahal sunrise, Jaipur ke kile aur galiyon ka khana — ek perfect 5-din ka cultural loop.</p>
+              <div class="dest-meta">
+                <div><small>4N / 5D · from</small><b>₹14,299 <span>/ person</span></b></div>
+                <button type="button" class="dest-go" data-plan="Agra &amp; Jaipur" aria-label="Plan a trip to Agra and Jaipur">→</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dest" data-dest="himachal">
+            <div class="dest-img">
+              <img src="assets/img/travel-mountain.jpg" alt="Snowy Himalayan peaks and a valley in Himachal" loading="lazy" width="900" height="598" />
+              <span class="dest-tag">Hill escape</span>
+            </div>
+            <div class="dest-body">
+              <h3>Himachal</h3>
+              <p>Kasol ke cafes, Manali ke snow points aur Jibhi ka hidden peace — no rush, sirf views.</p>
+              <div class="dest-meta">
+                <div><small>5N / 6D · from</small><b>₹15,999 <span>/ person</span></b></div>
+                <button type="button" class="dest-go" data-plan="Himachal" aria-label="Plan a trip to Himachal">→</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="sec why" id="why">
+      <div class="wrap why-grid">
+        <div class="why-art">
+          <div class="wa"><img src="assets/img/travel-beach.jpg" alt="A calm beach with waves rolling onto warm sand" loading="lazy" width="900" height="598" /></div>
+          <div class="why-sticker">No hidden<br />charges!<span>pinky promise</span></div>
+        </div>
+        <div>
+          <p class="eyebrow">Why Wanderly</p>
+          <h2 class="h2">Travel planning, <em>par apnapan ke saath.</em></h2>
+          <p class="lead">Hum koi booking factory nahi hain. Hum pehle aapki baat sunte hain — kitne log, kitna budget, kis tarah ka trip — phir ek itinerary banate hain jo sach me aapke jaisa lage.</p>
+
+          <div class="why-points">
+            <div class="why-point">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <div><b>Handpicked stays, not random hotels</b><span>Har hotel ya homestay hum khud check karte hain — cleanliness, location aur host ki baat-cheet, teeno.</span></div>
+            </div>
+            <div class="why-point">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg></span>
+              <div><b>Local secrets, not just Google spots</b><span>Hamare local guides wo jagah dikhate hain jahan tourist crowd nahi hota — asli chai, asli views, asli baat.</span></div>
+            </div>
+            <div class="why-point">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+              <div><b>On-trip support, WhatsApp par</b><span>Flight late ho ya mausam badle — ek message karo, hum turant plan B bana dete hain. Aap akele nahi ho.</span></div>
+            </div>
+          </div>
+
+          <div class="why-cta">
+            <a href="#enquire" class="btn btn-teal">Get a free itinerary →</a>
+            <small>pehla plan bilkul free hai!</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="sec included" id="included">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 class="h2">Trip plan karna, <em>sirf 3 steps.</em></h2>
+          </div>
+          <p class="lead">No long calls, no confusing quotes. Bas thodi si baat aur baaki hum sambhaal lenge.</p>
+        </div>
+
+        <div class="inc-grid">
+          <article class="inc-step">
+            <span class="inc-num">1</span>
+            <h3>Batao kya chahiye</h3>
+            <p>Destination, dates, kitne log aur budget — form bhar do ya WhatsApp par hello kaho. 24 ghante me ek detailed itinerary + transparent quote milega.</p>
+          </article>
+          <article class="inc-step">
+            <span class="inc-num">2</span>
+            <h3>Badlo, jab tak perfect na lage</h3>
+            <p>Hotel change karna ho, ek din extra chahiye ho ya budget kam — hum 2–3 revisions tak free me plan adjust karte hain.</p>
+          </article>
+          <article class="inc-step">
+            <span class="inc-num">3</span>
+            <h3>Bas karo, aur niklo</h3>
+            <p>Confirm hone ke baad saari bookings, vouchers, driver numbers aur day-wise plan aapke WhatsApp par — bas bag pack karo.</p>
+          </article>
+        </div>
+
+        <div class="inc-note">
+          <p><b>Har package me kya included hota hai?</b> Stay, listed meals, local transfers, sightseeing aur on-trip WhatsApp support. Flights/trains alag se, ya hum aapke liye add kar sakte hain.</p>
+          <a href="#enquire" class="btn btn-teal" style="background:var(--sun); color:var(--ink); box-shadow:4px 4px 0 #000;">Ask for a quote →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENQUIRE -->
+    <section class="sec enquire" id="enquire">
+      <div class="wrap enq-grid">
+        <div class="enq-info">
+          <p class="eyebrow">Plan my trip</p>
+          <h2 class="h2">Apna agla <em>mehmaan,</em> humse plan karo.</h2>
+          <p class="lead">Form bhar do — 24 ghante ke andar (Mon–Sat) ek travel planner WhatsApp karega ya call karega. Koi advance tab tak nahi, jab tak aap plan se khush na ho.</p>
+          <div class="enq-contacts">
+            <div class="enq-contact">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c1 .3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></i>
+              <div><b>WhatsApp / Call</b><span>+91 98765 43210 (fictional demo number)</span></div>
+            </div>
+            <div class="enq-contact">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></i>
+              <div><b>Email</b><span>hello@wanderly.in</span></div>
+            </div>
+            <div class="enq-contact">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>
+              <div><b>Planning desk hours</b><span>Mon–Sat · 10:00 am – 7:00 pm (IST)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" data-demo-form data-success="Trip request mil gayi! Asli website par ye details seedha Wanderly ke WhatsApp par pahunch jayengi.">
+          <h3>Tell us about your trip</h3>
+          <p>Jitna detail doge, utna accha plan banega. (Demo hai — koi data save nahi hota.)</p>
+          <div class="frow">
+            <div class="fld">
+              <label for="w-name">Naam</label>
+              <input id="w-name" name="name" type="text" placeholder="Jaise: Priya &amp; Rohan" required />
+            </div>
+            <div class="fld">
+              <label for="w-phone">WhatsApp number</label>
+              <input id="w-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="w-dest">Destination</label>
+              <select id="w-dest" name="destination" required>
+                <option value="">Select karo</option>
+                <option>Goa</option>
+                <option>Kerala</option>
+                <option>Agra &amp; Jaipur</option>
+                <option>Himachal</option>
+                <option>Kuch aur — suggest karo</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="w-days">Kitne din?</label>
+              <select id="w-days" name="days" required>
+                <option value="">Select karo</option>
+                <option>3–4 din (weekend)</option>
+                <option>5–6 din</option>
+                <option>7–9 din</option>
+                <option>10+ din</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="w-month">Kab jaana chahte ho?</label>
+              <input id="w-month" name="month" type="text" placeholder="Jaise: Jan 2027 / Diwali" required />
+            </div>
+            <div class="fld">
+              <label for="w-travelers">Kitne log?</label>
+              <select id="w-travelers" name="travelers" required>
+                <option value="">Select karo</option>
+                <option>2 log (couple)</option>
+                <option>3–4 log (friends / family)</option>
+                <option>5–8 log (family group)</option>
+                <option>8+ log (college / office group)</option>
+                <option>Solo trip</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="w-trip">Trip ki mood</label>
+              <select id="w-trip" name="vibe" required>
+                <option value="">Select karo</option>
+                <option>Beach &amp; chill</option>
+                <option>Hills &amp; adventure</option>
+                <option>Heritage &amp; food</option>
+                <option>Honeymoon / romantic</option>
+                <option>Family-friendly &amp; comfortable</option>
+                <option>Budget backpacking</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="w-budget">Budget (per person, optional)</label>
+              <input id="w-budget" name="budget" type="text" placeholder="Jaise: ₹12k–15k, excluding flights" />
+            </div>
+            <div class="fld full">
+              <label for="w-note">Aur kuch batana hai? (optional)</label>
+              <textarea id="w-note" name="note" placeholder="Bachche saath hain, senior citizen hain, jain khana chahiye…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal">Request free itinerary →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg></span>
+            wanderly<i>.</i>
+          </a>
+          <p>Handcrafted holidays, weekend getaways aur group tours — sab kuch ek insaan ki tarah plan hota hai, ek app ki tarah nahi.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#destinations">Destinations</a>
+            <a href="#why">Why Wanderly</a>
+            <a href="#included">How it works</a>
+            <a href="#enquire">Plan my trip</a>
+          </div>
+          <div class="foot-col">
+            <h5>Trips</h5>
+            <span>Goa · 4N/5D</span>
+            <span>Kerala · 5N/6D</span>
+            <span>Agra &amp; Jaipur · 4N/5D</span>
+            <span>Himachal · 5N/6D</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@wanderly.in</span>
+            <span>Mon–Sat · 10am – 7pm</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> Wanderly — sample demo website. Fictional business, sample prices &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var MAP = { goa: "Goa", kerala: "Kerala", agra: "Agra & Jaipur", himachal: "Himachal" };
+      var form = document.getElementById("tripSearch");
+      var destSelect = document.getElementById("w-dest");
+      var destGrid = document.getElementById("destGrid");
+
+      function goToEnquiry(destName, monthText) {
+        // pick matching option in enquiry form (handle the "Agra & Jaipur" special case)
+        if (destSelect) {
+          Array.prototype.forEach.call(destSelect.options, function (opt) {
+            if (opt.textContent.trim() === destName) destSelect.value = opt.value || opt.textContent;
+          });
+        }
+        if (monthText) {
+          var m = document.getElementById("w-month");
+          if (m) m.value = monthText;
+        }
+        document.getElementById("enquire").scrollIntoView({ behavior: "smooth" });
+        setTimeout(function () {
+          var first = document.getElementById("w-name");
+          if (first) first.focus({ preventScroll: true });
+        }, 700);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var where = document.getElementById("ts-where").value;
+        var month = document.getElementById("ts-month").value.trim();
+        if (where === "all") {
+          document.getElementById("destinations").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        goToEnquiry(MAP[where] || where, month);
+      });
+
+      destGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-plan]");
+        if (!btn) return;
+        var card = btn.closest(".dest");
+        var name = card ? card.querySelector("h3").textContent.trim() : btn.getAttribute("data-plan");
+        goToEnquiry(name, "");
+      });
+    })();
+  </script>
+</body>
+</html>

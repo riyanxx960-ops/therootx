@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Login ya Register — Banwao Studio</title>
+  <meta name="description" content="Banwao Studio par free account banao, apna demo chuno aur website project brief bhejo. Login ke liye email ya WhatsApp number use karein." />
+  <meta name="theme-color" content="#15140f" />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body class="auth-page">
+
+  <header class="auth-top">
+    <a href="index.html" class="brand" aria-label="Banwao — home">banwao<span class="brand-dot">.</span></a>
+    <a href="index.html" class="auth-back">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Website par wapas
+    </a>
+  </header>
+
+  <main class="auth-shell">
+    <!-- ============ ART SIDE ============ -->
+    <aside class="auth-art" aria-label="Banwao Studio">
+      <div class="auth-art-orbit" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="authOrbitPath" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+          <text><textPath href="#authOrbitPath" startOffset="0">WEBSITES THAT SELL ✦ BANWAO STUDIO ✦ </textPath></text>
+        </svg>
+        <span>✦</span>
+      </div>
+
+      <div>
+        <p class="auth-art-eyebrow"><i></i> Banwao Studio · Client portal</p>
+        <h1 class="auth-art-title">Aapka idea.<br /><em>Hamara</em> code.<br />Aapki website.</h1>
+        <p class="auth-art-lede">Demo chuno, brief bhejo, aur 7–10 din me apni website live dekho. Account bilkul free hai — payment sirf project confirm hone par.</p>
+
+        <ol class="auth-art-steps">
+          <li><b>1</b> Free account banao — 30 second</li>
+          <li><b>2</b> Demo chuno &amp; project brief bhejo</li>
+          <li><b>3</b> Website live, handover aapke naam</li>
+        </ol>
+      </div>
+
+      <div class="auth-art-foot">
+        <div class="auth-art-price">
+          <span>Websites from</span>
+          <b>₹10,000</b>
+        </div>
+        <span class="auth-art-sticker">★ 12 ready demos</span>
+      </div>
+    </aside>
+
+    <!-- ============ FORM SIDE ============ -->
+    <section class="auth-panel" aria-label="Account form">
+      <div class="auth-panel-inner">
+        <div class="auth-tabs" role="tablist" aria-label="Login ya signup">
+          <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false" aria-controls="loginForm" data-mode="login">Log in</button>
+          <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="signupForm" data-mode="signup">Create account</button>
+        </div>
+
+        <!-- Already logged in notice -->
+        <div class="form-banner" id="loggedBanner" hidden>
+          <span aria-hidden="true">👋</span>
+          <span id="loggedBannerText">Aap pehle se logged in hain.</span>
+          <a href="dashboard.html" style="font-weight:700;margin-left:auto;white-space:nowrap" id="loggedContinue">Continue →</a>
+        </div>
+
+        <!-- Next destination hint -->
+        <div class="next-chip" id="nextChip" hidden>
+          <span aria-hidden="true">→</span>
+          <span id="nextChipText">Login ke baad aapka dashboard khulega.</span>
+        </div>
+
+        <!-- Form-level error -->
+        <div class="form-banner is-error" id="formBanner" hidden role="alert">
+          <span aria-hidden="true">!</span>
+          <span id="formBannerText"></span>
+        </div>
+
+        <!-- ============ LOGIN ============ -->
+        <form id="loginForm" novalidate hidden>
+          <h2 class="auth-heading">Wapas swagat hai!</h2>
+          <p class="auth-sub">Apne account me login karke project brief bhejo ya apni website ka status dekho.</p>
+
+          <div class="field" id="fieldLoginId">
+            <label for="loginId">Email ya WhatsApp number</label>
+            <input class="input" type="text" id="loginId" name="identifier" autocomplete="username" placeholder="aap@example.com ya 98765 43210" />
+            <p class="field-error" id="errLoginId"></p>
+          </div>
+
+          <div class="field" id="fieldLoginPass">
+            <label for="loginPass">Password <button type="button" class="link-quiet" id="forgotBtn" style="font-size:0.74rem">Bhool gaye?</button></label>
+            <div class="input-wrap">
+              <input class="input" type="password" id="loginPass" name="password" autocomplete="current-password" placeholder="Apna password" />
+              <button type="button" class="input-icon-btn" data-toggle-pass="loginPass" aria-label="Password dikhao" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-error" id="errLoginPass"></p>
+          </div>
+
+          <button type="submit" class="btn btn-ink auth-submit">Log in &amp; dashboard kholo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <p class="auth-switch">Nayi account chahiye? <button type="button" data-mode-link="signup">Free me register karo</button></p>
+        </form>
+
+        <!-- ============ SIGNUP ============ -->
+        <form id="signupForm" novalidate hidden>
+          <h2 class="auth-heading">Account banao — free!</h2>
+          <p class="auth-sub">Register ke baad hi aap demo request / project brief bhej sakte ho. <strong>Payment abhi nahi</strong> — pehle baat, phir kaam.</p>
+
+          <div class="field" id="fieldName">
+            <label for="suName">Poora naam</label>
+            <input class="input" type="text" id="suName" name="name" autocomplete="name" placeholder="Jaise: Rohit Sharma" />
+            <p class="field-error" id="errName"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="fieldPhone">
+              <label for="suPhone">WhatsApp number</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">+91</span>
+                <input class="input" type="tel" id="suPhone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210" />
+              </div>
+              <p class="field-error" id="errPhone"></p>
+            </div>
+            <div class="field" id="fieldEmail">
+              <label for="suEmail">Email</label>
+              <input class="input" type="email" id="suEmail" name="email" autocomplete="email" placeholder="aap@example.com" />
+              <p class="field-error" id="errEmail"></p>
+            </div>
+          </div>
+
+          <div class="field" id="fieldPass">
+            <label for="suPass">Password <span>kam se kam 6 characters</span></label>
+            <div class="input-wrap">
+              <input class="input" type="password" id="suPass" name="password" autocomplete="new-password" placeholder="Ek strong password socho" />
+              <button type="button" class="input-icon-btn" data-toggle-pass="suPass" aria-label="Password dikhao" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="password-meter" id="passMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><span>Password strength</span></div>
+            <p class="field-error" id="errPass"></p>
+          </div>
+
+          <div class="field" id="fieldConfirm">
+            <label for="suConfirm">Password dobara</label>
+            <input class="input" type="password" id="suConfirm" name="confirm" autocomplete="new-password" placeholder="Wahi password phir se likho" />
+            <p class="field-error" id="errConfirm"></p>
+          </div>
+
+          <label class="check-row" for="suTerms">
+            <input type="checkbox" id="suTerms" name="terms" />
+            <span>Main <a href="index.html#faq" target="_blank" rel="noopener">terms &amp; privacy</a> se agree karta/karti hoon — Banwao mera brief aur WhatsApp number sirf is project ki baat ke liye use karega.</span>
+          </label>
+          <p class="field-error" id="errTerms" style="margin:-10px 0 14px"></p>
+
+          <button type="submit" class="btn btn-ink auth-submit">Free account banao
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <p class="auth-switch">Pehle se account hai? <button type="button" data-mode-link="login">Log in karo</button></p>
+        </form>
+
+        <p class="auth-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          <span>Ye ek static website demo portal hai — aapka data isi browser me save hota hai aur brief WhatsApp par bhi jaata hai.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <p class="auth-foot">© <span id="authYear">2026</span> Banwao · Websites that sell. · <a href="index.html" style="color:inherit">Home</a></p>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/sha256.min.js"></script>
+  <script src="store.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

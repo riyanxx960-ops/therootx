@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BrightMinds — Concept-First Coaching for Class 6–12, JEE &amp; NEET Foundation</title>
+  <meta name="description" content="BrightMinds — small-batch coaching in Patna for Class 6–12 (CBSE/ICSE) and JEE/NEET foundation. Concept-first teaching, weekly parent updates and daily doubt clinics. Coaching website demo by Banwao." />
+  <meta name="theme-color" content="#1f4fd8" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --cream: #f7f4ec;
+      --paper: #fffdf8;
+      --blue: #1f4fd8;
+      --blue-deep: #163ba8;
+      --blue-dark: #0f2a78;
+      --ink: #101a3a;
+      --yellow: #ffd23f;
+      --yellow-2: #ffe27a;
+      --coral: #ff6b4a;
+      --mint: #dff3ea;
+      --mute: #5b647c;
+      --line: rgba(16, 26, 58, .13);
+      --f-disp: "Outfit", -apple-system, "Segoe UI", sans-serif;
+      --f-serif: "Lora", Georgia, serif;
+    }
+    body { font-family: var(--f-disp); background: var(--cream); color: var(--ink); line-height: 1.62; font-size: 16px; }
+    a { text-decoration: none; }
+    .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--yellow); color: var(--ink); }
+
+    /* ---------- TOP STRIP ---------- */
+    .strip { background: var(--yellow); color: var(--ink); text-align: center; padding: 9px 16px; font-size: .76rem; font-weight: 700; letter-spacing: .04em; border-bottom: 1.5px solid var(--ink); }
+    .strip b { font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .strip i { font-style: normal; margin: 0 8px; opacity: .6; }
+
+    /* ---------- NAV ---------- */
+    .nav { position: sticky; top: 0; z-index: 70; background: rgba(247, 244, 236, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1.5px solid transparent; transition: border-color .2s ease; }
+    .nav.is-stuck { border-color: var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 800; font-size: 1.36rem; letter-spacing: -.025em; color: var(--ink); line-height: 1; }
+    .logo-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--blue); color: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .logo i { font-style: normal; color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .9rem; font-weight: 600; }
+    .nav-links > a:not(.btn-nav) { color: var(--ink); position: relative; padding: 4px 0; }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px; background: var(--yellow); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 26px; border-radius: 999px; border: 1.5px solid var(--ink); font-family: var(--f-disp); font-size: .92rem; font-weight: 700; line-height: 1; transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; cursor: pointer; }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+    .btn-blue:hover { background: var(--blue-deep); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn-yellow { background: var(--yellow); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-yellow:hover { background: var(--yellow-2); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn-line { background: transparent; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .btn-line:hover { background: var(--ink); color: var(--cream); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--blue); }
+    .btn-sm { padding: 12px 20px; font-size: .84rem; }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 13px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-size: 1.1rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; padding: clamp(36px, 5vw, 74px) 0 clamp(56px, 7vw, 96px); }
+    .hero::before { content: ""; position: absolute; top: -160px; right: -100px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(31, 79, 216, .14), transparent 68%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; left: -140px; bottom: -200px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 63, .38), transparent 68%); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(34px, 5vw, 76px); align-items: center; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; padding: 7px 15px; border-radius: 999px; background: #fff; border: 1.5px solid var(--ink); font-size: .78rem; font-weight: 700; color: var(--ink); }
+    .hero-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); font-style: normal; }
+    .hero h1 { margin: 0; font-family: var(--f-disp); font-weight: 800; font-size: clamp(2.7rem, 5.5vw, 4.9rem); line-height: 1.02; letter-spacing: -.035em; }
+    .hero h1 .mark { position: relative; display: inline-block; font-family: var(--f-serif); font-style: italic; font-weight: 600; color: var(--blue); letter-spacing: -.02em; z-index: 1; white-space: nowrap; }
+    .hero h1 .mark::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: 6%; height: 34%; background: var(--yellow); border-radius: 6px; z-index: -1; transform: rotate(-1.2deg); }
+    .hero-sub { margin: 24px 0 0; max-width: 49ch; font-size: 1.04rem; line-height: 1.76; color: var(--mute); }
+    .hero-sub b { color: var(--ink); font-weight: 700; }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+    .link-arrow { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: .94rem; color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 3px; transition: color .2s ease, border-color .2s ease, gap .2s ease; }
+    .link-arrow:hover { color: var(--blue); border-color: var(--blue); gap: 11px; }
+    .hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 32px; font-size: .84rem; font-weight: 600; color: var(--ink); }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-trust .star { color: #e8a400; letter-spacing: .04em; }
+    .hero-trust small { font-weight: 500; color: var(--mute); }
+
+    .hero-art { position: relative; padding: 18px 14px 26px 14px; }
+    .ha-frame { position: relative; overflow: hidden; border-radius: 34px; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--blue); background: #cfd7ea; }
+    .ha-frame img { width: 100%; aspect-ratio: 4 / 3.3; object-fit: cover; display: block; }
+    .ha-small { position: absolute; left: -14px; bottom: -12px; width: 35%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; border: 5px solid var(--paper); box-shadow: 0 20px 34px -16px rgba(16, 26, 58, .5); transform: rotate(-5deg); }
+    .ha-card { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 11px 15px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .ha-card b { display: block; font-size: .86rem; font-weight: 700; line-height: 1.2; }
+    .ha-card span { display: block; font-size: .7rem; color: var(--mute); font-weight: 500; margin-top: 1px; }
+    .ha-card .hc-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: #e5ebff; color: var(--blue); flex: 0 0 auto; }
+    .ha-card .hc-ico svg { width: 19px; height: 19px; }
+    .ha-card .hc-dot { width: 10px; height: 10px; border-radius: 50%; background: #1f9d55; flex: 0 0 auto; box-shadow: 0 0 0 4px rgba(31, 157, 85, .18); margin: 0 6px 0 4px; }
+    .ha-a { top: -2px; left: -10px; }
+    .ha-b { right: -10px; bottom: 16%; }
+    .ha-badge { position: absolute; z-index: 5; top: -16px; right: 6px; display: grid; place-items: center; width: 102px; height: 102px; padding: 10px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); text-align: center; font-family: var(--f-disp); font-weight: 800; font-size: 2.1rem; line-height: .9; color: var(--ink); transform: rotate(8deg); box-shadow: 4px 4px 0 var(--ink); }
+    .ha-badge small { display: block; font-size: .56rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; margin-top: 3px; }
+
+    /* ---------- STATS ---------- */
+    .stats { background: var(--blue); color: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 32px 26px; border-right: 1.5px solid rgba(255, 255, 255, .18); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; font-family: var(--f-disp); font-weight: 800; font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1; letter-spacing: -.03em; color: var(--yellow); }
+    .stat span { display: block; margin-top: 8px; font-size: .82rem; font-weight: 500; color: rgba(255, 255, 255, .82); line-height: 1.45; }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(72px, 8.5vw, 118px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 13px; border-radius: 999px; background: #e5ebff; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+    .eyebrow::before { content: "✦"; font-size: .74rem; }
+    .h2 { margin: 0; font-family: var(--f-disp); font-weight: 800; font-size: clamp(2.05rem, 4.2vw, 3.5rem); line-height: 1.06; letter-spacing: -.03em; }
+    .h2 em { font-family: var(--f-serif); font-style: italic; font-weight: 600; color: var(--blue); letter-spacing: -.015em; }
+    .lead { margin: 16px 0 0; max-width: 54ch; font-size: 1rem; line-height: 1.76; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 50px; flex-wrap: wrap; margin-bottom: clamp(34px, 4.5vw, 54px); }
+    .sec-head > div { max-width: 740px; }
+
+    /* ---------- PROGRAMS ---------- */
+    .programs { background: var(--cream); }
+    .prog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .prog { position: relative; display: flex; flex-direction: column; padding: 28px 28px 30px; border-radius: 28px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s ease; }
+    .prog:hover { transform: translate(-4px, -4px); box-shadow: 9px 9px 0 var(--ink); }
+    .prog-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
+    .prog-ico { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; background: #e5ebff; color: var(--blue); flex: 0 0 auto; }
+    .prog-ico svg { width: 26px; height: 26px; }
+    .prog:nth-child(2) .prog-ico { background: #ffe9c2; color: #a85a00; }
+    .prog:nth-child(3) .prog-ico { background: #ffe0d8; color: #c2410c; }
+    .prog:nth-child(4) .prog-ico { background: #def3e8; color: #0f7a4d; }
+    .prog-tag { padding: 6px 13px; border-radius: 999px; background: var(--cream); border: 1.5px solid var(--ink); font-size: .7rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+    .prog h3 { margin: 0 0 4px; font-family: var(--f-disp); font-weight: 800; font-size: clamp(1.45rem, 2.2vw, 1.82rem); line-height: 1.15; letter-spacing: -.025em; }
+    .prog-class { display: block; margin-bottom: 10px; font-family: var(--f-serif); font-style: italic; font-size: 1.02rem; color: var(--blue); }
+    .prog > p { margin: 0 0 18px; font-size: .93rem; line-height: 1.68; color: var(--mute); }
+    .prog-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; }
+    .prog-list li { display: flex; align-items: flex-start; gap: 9px; font-size: .88rem; font-weight: 500; line-height: 1.5; color: var(--ink); }
+    .prog-list li::before { content: "✓"; display: grid; place-items: center; flex: 0 0 auto; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%; background: #def3e8; color: #0f7a4d; font-size: .62rem; font-weight: 800; }
+    .prog-meta { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 22px; padding-top: 18px; border-top: 1.5px dashed var(--line); }
+    .prog-meta span { padding: 5px 11px; border-radius: 8px; background: var(--cream); font-size: .74rem; font-weight: 600; color: var(--mute); }
+    .prog-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; padding: 14px 22px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--cream); font-family: var(--f-disp); font-size: .88rem; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .prog-btn:hover { background: var(--blue); color: #fff; transform: translateY(-2px); }
+
+    .prog.is-featured { background: var(--blue); color: #fff; }
+    .prog.is-featured .prog-ico { background: rgba(255, 255, 255, .16); color: var(--yellow); }
+    .prog.is-featured .prog-tag { background: var(--yellow); color: var(--ink); border-color: var(--ink); }
+    .prog.is-featured .prog-class { color: var(--yellow-2); }
+    .prog.is-featured > p { color: rgba(255, 255, 255, .82); }
+    .prog.is-featured .prog-list li { color: #fff; }
+    .prog.is-featured .prog-list li::before { background: rgba(255, 210, 63, .22); color: var(--yellow); }
+    .prog.is-featured .prog-meta { border-color: rgba(255, 255, 255, .28); }
+    .prog.is-featured .prog-meta span { background: rgba(255, 255, 255, .14); color: #fff; }
+    .prog.is-featured .prog-btn { background: var(--yellow); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+    .prog.is-featured .prog-btn:hover { background: #fff; }
+
+    /* ---------- WHY ---------- */
+    .why { background: var(--paper); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .why-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(34px, 5.5vw, 84px); align-items: center; }
+    .why-art { position: relative; padding: 0 0 46px 0; }
+    .why-main { overflow: hidden; border-radius: 32px; border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--yellow); background: #cfd7ea; }
+    .why-main img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; display: block; }
+    .why-sub { position: absolute; right: -12px; bottom: 0; width: 46%; overflow: hidden; border-radius: 22px; border: 5px solid var(--paper); box-shadow: 0 22px 36px -18px rgba(16, 26, 58, .55); transform: rotate(4deg); }
+    .why-sub img { width: 100%; aspect-ratio: 4 / 3.1; object-fit: cover; display: block; }
+    .why-note { position: absolute; left: -10px; top: 24px; z-index: 3; padding: 10px 16px; border-radius: 14px; background: var(--coral); color: #fff; border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: var(--f-serif); font-style: italic; font-weight: 600; font-size: 1.02rem; transform: rotate(-4deg); }
+    .why-points { display: grid; gap: 16px; margin-top: 30px; }
+    .wp { display: grid; grid-template-columns: 50px 1fr; gap: 16px; align-items: start; }
+    .wp-ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: #e5ebff; color: var(--blue); }
+    .wp:nth-child(2) .wp-ico { background: #fff1c9; color: #9a6a00; }
+    .wp:nth-child(3) .wp-ico { background: #ffe4dc; color: #c2410c; }
+    .wp:nth-child(4) .wp-ico { background: #def3e8; color: #0f7a4d; }
+    .wp-ico svg { width: 24px; height: 24px; }
+    .wp b { display: block; font-weight: 700; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 2px; }
+    .wp span { display: block; font-size: .92rem; line-height: 1.66; color: var(--mute); }
+
+    /* ---------- FACULTY + DAY ---------- */
+    .faculty { background: var(--cream); }
+    .fac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .fac { display: flex; flex-direction: column; padding: 26px 24px 26px; border-radius: 26px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .fac-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .fac-av { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid var(--ink); font-weight: 800; font-size: 1.1rem; flex: 0 0 auto; color: var(--ink); }
+    .fac-av.a { background: var(--yellow); }
+    .fac-av.b { background: #b9ccff; }
+    .fac-av.c { background: #ffc5b5; }
+    .fac h3 { margin: 0 0 2px; font-weight: 800; font-size: 1.14rem; letter-spacing: -.015em; line-height: 1.2; }
+    .fac small { display: block; font-size: .78rem; font-weight: 500; color: var(--mute); }
+    .fac p { margin: 0 0 18px; font-size: .92rem; line-height: 1.66; color: var(--mute); flex: 1; }
+    .fac-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fac-tags span { padding: 5px 11px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: .72rem; font-weight: 600; color: var(--ink); }
+    .fac-note { margin: 22px 0 0; font-size: .78rem; color: var(--mute); }
+
+    .day { margin-top: clamp(48px, 6vw, 74px); padding: clamp(26px, 3.5vw, 42px); border-radius: 30px; background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+    .day::after { content: ""; position: absolute; right: -90px; top: -110px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(255, 210, 63, .28); pointer-events: none; }
+    .day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap; margin-bottom: 28px; position: relative; z-index: 2; }
+    .day-head h3 { margin: 0; font-weight: 800; font-size: clamp(1.4rem, 2.5vw, 2rem); letter-spacing: -.025em; line-height: 1.15; }
+    .day-head h3 em { font-family: var(--f-serif); font-style: italic; font-weight: 600; color: var(--yellow); }
+    .day-head p { margin: 0; max-width: 38ch; font-size: .9rem; line-height: 1.6; color: rgba(255, 255, 255, .68); }
+    .day-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .day-step { padding: 20px 18px 22px; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+    .day-step b { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 14px; border-radius: 10px; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: .86rem; }
+    .day-step:nth-child(even) b { background: #8ea8ff; }
+    .day-step h4 { margin: 0 0 5px; font-size: .98rem; font-weight: 700; line-height: 1.3; }
+    .day-step p { margin: 0; font-size: .82rem; line-height: 1.6; color: rgba(255, 255, 255, .68); }
+
+    /* ---------- RESULTS ---------- */
+    .results { background: var(--yellow); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); padding: clamp(60px, 7vw, 92px) 0; }
+    .results .eyebrow { background: var(--ink); color: var(--yellow); }
+    .results .h2 em { color: var(--blue-deep); }
+    .results .lead { color: rgba(16, 26, 58, .74); }
+    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .res { display: flex; flex-direction: column; padding: 24px 24px 24px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+    .res-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .res-av { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #e5ebff; border: 1.5px solid var(--ink); color: var(--blue); font-weight: 800; font-size: 1rem; }
+    .res:nth-child(2) .res-av { background: #ffe4dc; color: #c2410c; }
+    .res:nth-child(3) .res-av { background: #def3e8; color: #0f7a4d; }
+    .res-score { font-weight: 800; font-size: 1.7rem; line-height: 1; letter-spacing: -.03em; color: var(--blue); }
+    .res:nth-child(2) .res-score { color: #c2410c; }
+    .res:nth-child(3) .res-score { color: #0f7a4d; }
+    .res h3 { margin: 0 0 2px; font-size: 1.12rem; font-weight: 800; }
+    .res small { display: block; font-size: .8rem; font-weight: 500; color: var(--mute); margin-bottom: 12px; }
+    .res p { margin: 0; font-family: var(--f-serif); font-style: italic; font-size: .98rem; line-height: 1.6; color: var(--ink); }
+    .res-note { margin: 22px 0 0; font-size: .78rem; font-weight: 600; color: rgba(16, 26, 58, .62); }
+
+    /* ---------- BOOK ---------- */
+    .book { background: var(--blue-dark); color: #fff; position: relative; overflow: hidden; }
+    .book::before { content: ""; position: absolute; left: -160px; top: -180px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(31, 79, 216, .9), transparent 68%); pointer-events: none; }
+    .book::after { content: ""; position: absolute; right: -100px; bottom: -200px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 210, 63, .16), transparent 68%); pointer-events: none; }
+    .book-grid { position: relative; z-index: 2; display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(32px, 5vw, 76px); align-items: center; }
+    .book .eyebrow { background: rgba(255, 210, 63, .18); color: var(--yellow); }
+    .book .h2 em { color: var(--yellow); }
+    .book .lead { color: rgba(255, 255, 255, .78); }
+    .book-lines { display: grid; gap: 11px; margin-top: 28px; }
+    .b-line { display: flex; align-items: center; gap: 13px; padding: 13px 15px; border-radius: 16px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); }
+    .b-line i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 210, 63, .16); color: var(--yellow); flex: 0 0 auto; font-style: normal; }
+    .b-line i svg { width: 19px; height: 19px; }
+    .b-line b { display: block; font-size: .92rem; font-weight: 700; line-height: 1.3; }
+    .b-line span { display: block; font-size: .76rem; color: rgba(255, 255, 255, .64); }
+    .book-steps { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .book-steps li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgba(255, 210, 63, .12); border: 1px dashed rgba(255, 210, 63, .5); font-size: .76rem; font-weight: 600; color: var(--yellow-2); }
+    .book-steps li b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: .62rem; font-weight: 800; }
+
+    .form-card { padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--yellow); }
+    .form-card h3 { margin: 0 0 4px; font-weight: 800; font-size: 1.72rem; letter-spacing: -.025em; line-height: 1.15; }
+    .form-card > p { margin: 0 0 22px; font-size: .88rem; line-height: 1.6; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border-radius: 13px; border: 1.5px solid var(--line); background: #fff; font-size: .94rem; color: var(--ink); outline: none; font-family: var(--f-disp); transition: border-color .2s ease, box-shadow .2s ease; }
+    .fld textarea { min-height: 78px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(31, 79, 216, .16); }
+    .form-card .btn { width: 100%; padding: 17px 26px; }
+    .form-note { margin: 12px 0 0; font-size: .76rem; color: var(--mute); text-align: center; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--ink); color: rgba(255, 255, 255, .74); padding: 58px 0 92px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand .logo { color: #fff; }
+    .foot-brand .logo i { color: var(--yellow); }
+    .foot-brand .logo-mark { box-shadow: 3px 3px 0 rgba(255, 210, 63, .85); }
+    .foot-brand p { margin: 15px 0 0; font-size: .9rem; line-height: 1.72; color: rgba(255, 255, 255, .6); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .64rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--yellow); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(255, 255, 255, .72); }
+    .foot-col a:hover { color: var(--yellow); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .75rem; color: rgba(255, 255, 255, .44); }
+
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+      .hero-art { max-width: 540px; width: 100%; margin-inline: auto; }
+      .why-grid { grid-template-columns: 1fr; gap: 56px; }
+      .why-art { max-width: 480px; }
+      .fac-grid { grid-template-columns: 1fr; }
+      .fac { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+      .fac-head { margin-bottom: 0; flex: 1 1 220px; }
+      .fac p { flex: 1 1 100%; margin-top: 16px; }
+      .day-grid { grid-template-columns: 1fr 1fr; }
+      .res-grid { grid-template-columns: 1fr; }
+      .book-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1.5px solid rgba(255, 255, 255, .18); }
+      .stat:nth-child(3) { padding-left: 0; }
+      .stat { padding-left: 22px; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 10px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 22px; background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; z-index: 75; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .nav-links .btn-nav { margin-top: 14px; justify-content: center; }
+      .prog-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .strip { font-size: .68rem; padding: 8px 12px; }
+      .hero h1 { font-size: clamp(2.45rem, 12.4vw, 3.3rem); }
+      .hero-art { padding: 14px 6px 22px 6px; }
+      .ha-frame { border-radius: 26px; box-shadow: 6px 6px 0 var(--blue); }
+      .ha-small { width: 36%; left: -6px; bottom: -10px; border-width: 4px; border-radius: 16px; }
+      .ha-a { left: -2px; top: -8px; padding: 8px 11px; }
+      .ha-b { right: -2px; bottom: 8%; padding: 8px 11px; }
+      .ha-card b { font-size: .76rem; }
+      .ha-card span { font-size: .62rem; }
+      .ha-card .hc-ico { width: 30px; height: 30px; }
+      .ha-badge { width: 82px; height: 82px; font-size: 1.6rem; top: -14px; right: 0; }
+      .ha-badge small { font-size: .48rem; }
+      .stat { padding: 22px 12px 22px 16px; }
+      .stat b { font-size: 2rem; }
+      .stat span { font-size: .74rem; }
+      .why-note { left: 0; top: 14px; font-size: .86rem; padding: 8px 12px; }
+      .why-sub { right: -2px; width: 48%; }
+      .fac { padding: 22px 20px; }
+      .day-grid { grid-template-columns: 1fr; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .form-card { box-shadow: 6px 6px 0 var(--yellow); }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="strip"><b>Admissions open</b> · 2026–27 batches<i>✦</i>Limited seats per batch — book a free demo class</div>
+
+  <header class="nav" id="siteNav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="BrightMinds home">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/><path d="M9.8 19h4.4M10.5 21.5h3"/></svg></span>
+        bright<i>minds</i>
+      </a>
+      <nav class="nav-links" id="bmNav" data-menu aria-label="Main navigation">
+        <a href="#programs">Programs</a>
+        <a href="#why">Why us</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#results">Results</a>
+        <a href="#book" class="btn btn-blue btn-nav btn-sm">Book free demo class</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="bmNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="bmNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-pill"><i aria-hidden="true"></i> Class 6–12 · CBSE / ICSE · JEE &amp; NEET foundation</p>
+          <h1>Marks se aage, <span class="mark">samajh</span> ban ke aao.</h1>
+          <p class="hero-sub">BrightMinds ek <b>chhoti-batch coaching</b> hai jahan concept pehle aata hai, ratna baad me. Har bachche ko dhyan, har hafte parent ko update, aur har sawaal ka jawab — bina jhijhak.</p>
+          <div class="hero-ctas">
+            <a href="#book" class="btn btn-blue">Book free demo class →</a>
+            <a href="#programs" class="link-arrow">Programs dekho <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-trust">
+            <span><span class="star" aria-hidden="true">★★★★★</span> 4.8/5 parent rating <small>(demo)</small></span>
+            <span>1,200+ students mentored <small>(demo)</small></span>
+            <span>Aaj tak 14+ batches, 15 students max</span>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="ha-frame">
+            <img src="assets/img/coach-class.jpg" alt="Students collaborating around laptops and notebooks at a study table" width="900" height="600" />
+          </div>
+          <img class="ha-small" src="assets/img/coach-books.jpg" alt="Stack of textbooks and notebooks for school preparation" width="900" height="635" />
+          <div class="ha-card ha-a">
+            <span class="hc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.8.6 1.2 1.4 1.2 2.1h4.6c0-.7.4-1.5 1.2-2.1A6 6 0 0012 3z"/></svg></span>
+            <div><b>Concept-first teaching</b><span>Ratta nahi, samajh</span></div>
+          </div>
+          <div class="ha-card ha-b">
+            <span class="hc-dot" aria-hidden="true"></span>
+            <div><b>Doubt clinic · 5:00 PM</b><span>Aaj ke sawaal, aaj hi hal</span></div>
+          </div>
+          <div class="ha-badge" aria-hidden="true">15<small>students max / batch</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="BrightMinds in numbers">
+      <div class="wrap stats-grid">
+        <div class="stat"><b>1,200+</b><span>Students mentored (demo)</span></div>
+        <div class="stat"><b>15+</b><span>Experienced &amp; subject-expert faculty</span></div>
+        <div class="stat"><b>96%</b><span>Parents would recommend us (demo)</span></div>
+        <div class="stat"><b>8+</b><span>Saal of teaching experience</span></div>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="sec programs" id="programs">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Programs</p>
+            <h2 class="h2">Har class ke liye ek <em>clear raasta.</em></h2>
+            <p class="lead">Chahe bachcha Class 7 me ho ya Class 12 me — batch uski speed aur goal ke hisaab se banta hai. Har program me chhoti batch, weekly tests aur regular parent updates included hain.</p>
+          </div>
+        </div>
+
+        <div class="prog-grid">
+          <article class="prog">
+            <div class="prog-top">
+              <span class="prog-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/><path d="M9 8h7M9 11.5h5"/></svg></span>
+              <span class="prog-tag">Strong base</span>
+            </div>
+            <h3>Foundation</h3>
+            <span class="prog-class">Class 6 – 8 · All subjects</span>
+            <p>Yahi wo saal hain jab padhne ki aadat aur curiosity banti hai. Hum Maths aur Science ko real-life examples se samjhate hain, aur har concept ko activity ke saath pakka karte hain.</p>
+            <ul class="prog-list">
+              <li>All subjects — Maths, Science, SST, English, Hindi</li>
+              <li>Concept-first classes + weekly practice sheets</li>
+              <li>Fun Friday: quizzes, puzzles &amp; mini projects</li>
+            </ul>
+            <div class="prog-meta"><span>Max 15 students</span><span>3 days / week</span><span>90 min classes</span></div>
+            <button type="button" class="prog-btn" data-program="Foundation (Class 6–8)">Book free demo class →</button>
+          </article>
+
+          <article class="prog is-featured">
+            <div class="prog-top">
+              <span class="prog-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L21 9.6l-4.5 4.3 1.1 6.1L12 17.1 6.4 20l1.1-6.1L3 9.6l6.4-1L12 3z"/></svg></span>
+              <span class="prog-tag">Most enrolled</span>
+            </div>
+            <h3>Secondary</h3>
+            <span class="prog-class">Class 9 – 10 · CBSE / ICSE / State Board</span>
+            <p>Board ki taiyari jaldi shuru hoti hai. Yahan hum har chapter ko depth se karte hain, board-style answer likhna sikhate hain, aur sample papers ke saath confidence banate hain.</p>
+            <ul class="prog-list">
+              <li>Maths, Science, SST, English (CBSE / ICSE / State)</li>
+              <li>Weekly chapter tests + monthly full-syllabus mock</li>
+              <li>Board answer-writing practice &amp; time management</li>
+            </ul>
+            <div class="prog-meta"><span>Max 15 students</span><span>4 days / week</span><span>Doubt clinic daily</span></div>
+            <button type="button" class="prog-btn" data-program="Secondary (Class 9–10)">Book free demo class →</button>
+          </article>
+
+          <article class="prog">
+            <div class="prog-top">
+              <span class="prog-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M3 20h18M9 20v-6h6v6"/></svg></span>
+              <span class="prog-tag">Board + beyond</span>
+            </div>
+            <h3>Senior Secondary</h3>
+            <span class="prog-class">Class 11 – 12 · PCM / PCB / Commerce</span>
+            <p>Board aur competitive exams ki taiyari saath-saath. Teachers pehle basics pakke karte hain, phir previous-year questions se problem-solving ki speed aur accuracy banate hain.</p>
+            <ul class="prog-list">
+              <li>Streams: PCM, PCB, Commerce (Accounts + Eco + BST)</li>
+              <li>NCERT line-by-line + previous-year question practice</li>
+              <li>Weekly tests with detailed answer discussion</li>
+            </ul>
+            <div class="prog-meta"><span>Max 15 students</span><span>5 days / week</span><span>Evening batches</span></div>
+            <button type="button" class="prog-btn" data-program="Senior Secondary (Class 11–12)">Book free demo class →</button>
+          </article>
+
+          <article class="prog">
+            <div class="prog-top">
+              <span class="prog-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span>
+              <span class="prog-tag">Aage ki taiyari</span>
+            </div>
+            <h3>Competitive Foundation</h3>
+            <span class="prog-class">Class 9 – 12 · JEE / NEET / Olympiad</span>
+            <p>Un bachchon ke liye jo school se thoda aage sochna chahte hain. Concept ke baad seedha problem-solving — JEE/NEET-style questions, Olympiad puzzles aur speed-building drills.</p>
+            <ul class="prog-list">
+              <li>JEE / NEET foundation for Class 9–12</li>
+              <li>NSO, IMO, NSEJS &amp; Olympiad-level problem labs</li>
+              <li>Separate doubt sessions with subject experts</li>
+            </ul>
+            <div class="prog-meta"><span>Max 12 students</span><span>Weekend + weekday option</span><span>Extra practice sets</span></div>
+            <button type="button" class="prog-btn" data-program="Competitive Foundation (JEE / NEET / Olympiad)">Book free demo class →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="sec why" id="why">
+      <div class="wrap why-grid">
+        <div class="why-art">
+          <span class="why-note">yahan sawaal poochhna allowed hai!</span>
+          <div class="why-main">
+            <img src="assets/img/coach-classroom.jpg" alt="Teacher leading a lesson with students seated at desks in a bright classroom" loading="lazy" width="900" height="560" />
+          </div>
+          <div class="why-sub">
+            <img src="assets/img/coach-library.jpg" alt="Student with a backpack walking through the library aisle between tall bookshelves" loading="lazy" width="900" height="600" />
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Why BrightMinds</p>
+          <h2 class="h2">Coaching jaisa discipline, <em>ghar jaisa dhyan.</em></h2>
+          <p class="lead">Bade batches me bachcha bas ek roll number ban ke reh jaata hai. Yahan hum jaan-boojh kar chhoti batches rakhte hain — taaki har bachche ki speed, confusion aur khushi, teeno pata rahein.</p>
+
+          <div class="why-points">
+            <div class="wp">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a4 4 0 00-4-4H7a4 4 0 00-4 4V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 11l1.6 1.6L21.5 9.5"/></svg></span>
+              <div><b>Chhoti batches — max 15 students</b><span>Teacher ko har bachche ka naam, level aur kamzori yaad rehti hai. Sawaal poochhne me sharm nahi aati.</span></div>
+            </div>
+            <div class="wp">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.8.6 1.2 1.4 1.2 2.1h4.6c0-.7.4-1.5 1.2-2.1A6 6 0 0012 3z"/></svg></span>
+              <div><b>Concept pehle, ratna baad me</b><span>Har formula ke peeche ka “kyun” samjhate hain. Jab concept clear hota hai, exam me naye sawaal bhi aasaan lagte hain.</span></div>
+            </div>
+            <div class="wp">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2v10z"/><path d="M8 8.5h8M8 12h5"/></svg></span>
+              <div><b>Har hafte parent update</b><span>Attendance, test score aur ek chhoti si honest note — WhatsApp par har Friday. Aapko hamesha pata rahega ki bachcha kahan hai.</span></div>
+            </div>
+            <div class="wp">
+              <span class="wp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 114.2 1.8c-.8.7-1.8 1.2-1.8 2.4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></span>
+              <div><b>Doubt clearing, har din</b><span>Class ke baad 20-minute doubt clinic, aur shaam ko WhatsApp doubt group — sawaal raat bhar pending nahi rehta.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACULTY -->
+    <section class="sec faculty" id="faculty">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Faculty</p>
+            <h2 class="h2">Teachers jo <em>samjhaate</em> hain, sirf padhaate nahi.</h2>
+            <p class="lead">Hamari faculty ne top institutes se padhai ki hai aur school + competitive exam dono ka experience rakhti hai. (Sample faculty profiles — demo ke liye.)</p>
+          </div>
+        </div>
+
+        <div class="fac-grid">
+          <article class="fac">
+            <div class="fac-head">
+              <span class="fac-av a" aria-hidden="true">RS</span>
+              <div><h3>Ritu Sharma</h3><small>Physics · M.Sc. · 11 saal ka experience</small></div>
+            </div>
+            <p>“Physics me formula yaad karne se pehle, uske peeche ki kahani samajhte hain. Ek baar logic clear ho gaya, to numericals khud aasaan lagne lagte hain.”</p>
+            <div class="fac-tags"><span>Class 9–12</span><span>JEE Foundation</span><span>Concept maps</span></div>
+          </article>
+
+          <article class="fac">
+            <div class="fac-head">
+              <span class="fac-av b" aria-hidden="true">AV</span>
+              <div><h3>Amit Verma</h3><small>Mathematics · B.Tech · 9 saal ka experience</small></div>
+            </div>
+            <p>“Maths me speed aur accuracy, dono ban sakti hain — bas sahi tareeke se practice chahiye. Main har chapter ke 3–4 shortcut patterns sikhata hoon jo exam me seedha kaam aate hain.”</p>
+            <div class="fac-tags"><span>Class 8–12</span><span>IMO / Olympiad</span><span>Board answer practice</span></div>
+          </article>
+
+          <article class="fac">
+            <div class="fac-head">
+              <span class="fac-av c" aria-hidden="true">SI</span>
+              <div><h3>Sneha Iyer</h3><small>Biology &amp; Chemistry · M.Sc. · 8 saal ka experience</small></div>
+            </div>
+            <p>“Biology diagrams aur real-life examples se yaad hoti hai. Chemistry ke reactions ko logic se samjho, to ratne ki zaroorat aadhi reh jaati hai.”</p>
+            <div class="fac-tags"><span>Class 9–12</span><span>NEET Foundation</span><span>Diagram labs</span></div>
+          </article>
+        </div>
+        <p class="fac-note">Note: Upar ke naam, degrees aur quotes fictional sample hain — sirf demo website ke liye.</p>
+
+        <!-- DAY FLOW -->
+        <div class="day">
+          <div class="day-head">
+            <h3>Ek class, <em>chaar kadam.</em></h3>
+            <p>Har 90-minute class ka ek clear flow hota hai — na boring lecture, na bematlab homework.</p>
+          </div>
+          <div class="day-grid">
+            <div class="day-step">
+              <b>1</b>
+              <h4>10-min recall quiz</h4>
+              <p>Pichhli class ke concepts pe quick quiz — jo bhool gaya, wo turant revise.</p>
+            </div>
+            <div class="day-step">
+              <b>2</b>
+              <h4>Concept class</h4>
+              <p>Naya topic examples, visuals aur “kyun” ke saath — beech me sawaal allowed.</p>
+            </div>
+            <div class="day-step">
+              <b>3</b>
+              <h4>Guided practice</h4>
+              <p>Class me hi 4–5 questions saath-saath solve, taaki method pakka ho.</p>
+            </div>
+            <div class="day-step">
+              <b>4</b>
+              <h4>Doubt clinic</h4>
+              <p>Aakhri 20 minute sirf aapke sawaalon ke liye — koi doubt pending nahi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="results" id="results">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Sample results</p>
+            <h2 class="h2">Mehnat inki, <em>khushi sabki.</em></h2>
+            <p class="lead">Kuch students ki kahaniyan jo lagaataar mehnat se apne goals ke kareeb pahunche. (Ye fictional sample results hain — demo ke liye.)</p>
+          </div>
+        </div>
+
+        <div class="res-grid">
+          <article class="res">
+            <div class="res-top">
+              <span class="res-av" aria-hidden="true">AK</span>
+              <span class="res-score">96.4%</span>
+            </div>
+            <h3>Ananya Kumari</h3>
+            <small>Class 10 · CBSE · 2026 batch</small>
+            <p>“Maths me 100 aaye! Sabse badi cheez — pehle jo sawaal dekh kar ghabrahat hoti thi, ab wahi sawaal maza dete hain.”</p>
+          </article>
+
+          <article class="res">
+            <div class="res-top">
+              <span class="res-av" aria-hidden="true">RS</span>
+              <span class="res-score">94.8%</span>
+            </div>
+            <h3>Rohan Singh</h3>
+            <small>Class 12 · PCM · JEE Mains 98 percentile</small>
+            <p>“Physics ke numericals pehle sabse mushkil lagte the. Ritu ma’am ne basics aise samjhaye ki phir alag se kuch yaad hi nahi karna pada.”</p>
+          </article>
+
+          <article class="res">
+            <div class="res-top">
+              <span class="res-av" aria-hidden="true">IM</span>
+              <span class="res-score">95.2%</span>
+            </div>
+            <h3>Ishita Mishra</h3>
+            <small>Class 12 · PCB · NEET Foundation</small>
+            <p>“Biology me diagrams aur Chemistry me logic — dono yahan aasaan lagne lage. Daily doubt clinic ne bahut help kiya.”</p>
+          </article>
+        </div>
+        <p class="res-note">* Demo results: naam, marks aur quotes fictional hain. Asli website par apne asli students ke results aur permission ke saath hi ye section lagayein.</p>
+      </div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="sec book" id="book">
+      <div class="wrap book-grid">
+        <div>
+          <p class="eyebrow">Free demo class</p>
+          <h2 class="h2">Pehle ek class try karo — <em>phir decide karna.</em></h2>
+          <p class="lead">Form bhar do aur hum aapke bachche ke liye ek free demo class ka slot confirm karenge. Koi fees nahi, koi pressure nahi — sirf ek class jisme aap dekh sakte ho ki tareeka aapke bachche ke liye sahi hai ya nahi. (Demo hai — koi data save nahi hota.)</p>
+          <div class="book-lines">
+            <div class="b-line">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c1 .3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></i>
+              <div><b>Call / WhatsApp</b><span>+91 98765 43210 (fictional demo number) · Mon–Sat, 10am – 7pm</span></div>
+            </div>
+            <div class="b-line">
+              <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></i>
+              <div><b>BrightMinds Study Centre (demo)</b><span>2nd Floor, Boring Road, Patna — 800001</span></div>
+            </div>
+          </div>
+          <ul class="book-steps">
+            <li><b>1</b> Form bharo</li>
+            <li><b>2</b> Hum call karke slot confirm karein</li>
+            <li><b>3</b> Free demo class attend karo</li>
+          </ul>
+        </div>
+
+        <form class="form-card" data-demo-form data-success="Demo request mil gayi! Asli website par ye details seedha BrightMinds ke WhatsApp par pahunch jayengi aur team slot confirm karegi.">
+          <h3>Book a free demo class</h3>
+          <p>Sirf 1 minute ka form. (Demo form — data kahin save nahi hota.)</p>
+          <div class="frow">
+            <div class="fld">
+              <label for="bm-student">Student ka naam</label>
+              <input id="bm-student" name="studentName" type="text" placeholder="Jaise: Aarav Kumar" required />
+            </div>
+            <div class="fld">
+              <label for="bm-parent">Parent ka naam</label>
+              <input id="bm-parent" name="parentName" type="text" placeholder="Jaise: Sunita Kumar" required />
+            </div>
+            <div class="fld">
+              <label for="bm-phone">Parent ka WhatsApp number</label>
+              <input id="bm-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="bm-class">Class</label>
+              <select id="bm-class" name="class" required>
+                <option value="">Select karo</option>
+                <option value="Class 6–8">Class 6–8</option>
+                <option value="Class 9–10">Class 9–10</option>
+                <option value="Class 11–12">Class 11–12</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="bm-board">Board</label>
+              <select id="bm-board" name="board" required>
+                <option value="">Select karo</option>
+                <option>CBSE</option>
+                <option>ICSE</option>
+                <option>State Board</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="bm-program">Program of interest</label>
+              <select id="bm-program" name="program" required>
+                <option value="">Select karo</option>
+                <option>Foundation (Class 6–8)</option>
+                <option>Secondary (Class 9–10)</option>
+                <option>Senior Secondary (Class 11–12)</option>
+                <option>Competitive Foundation (JEE / NEET / Olympiad)</option>
+                <option>Pata nahi — suggest karo</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="bm-note">Kuch aur batana hai? (optional)</label>
+              <textarea id="bm-note" name="note" placeholder="Jaise: Maths me thodi dikkat hai, weekend batch chahiye, shaam ka slot…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-blue">Free demo slot book karo →</button>
+          <p class="form-note">Aapki details sirf demo feedback ke liye use hoti hain — kahin save nahi hotin.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/><path d="M9.8 19h4.4M10.5 21.5h3"/></svg></span>
+            bright<i>minds</i>
+          </a>
+          <p>Chhoti batches, clear concepts aur caring teachers — Class 6–12 aur JEE/NEET foundation ke liye Patna ka ek friendly study centre.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#programs">Programs</a>
+            <a href="#why">Why BrightMinds</a>
+            <a href="#faculty">Faculty</a>
+            <a href="#results">Sample results</a>
+            <a href="#book">Book free demo class</a>
+          </div>
+          <div class="foot-col">
+            <h5>Programs</h5>
+            <span>Foundation (Class 6–8)</span>
+            <span>Secondary (Class 9–10)</span>
+            <span>Senior Secondary (Class 11–12)</span>
+            <span>Competitive Foundation</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@brightminds.in</span>
+            <span>Boring Road, Patna — 800001</span>
+            <span>Mon–Sat · 10am – 7pm</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> BrightMinds — sample demo website. Fictional coaching centre, results &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var nav = document.getElementById("siteNav");
+      function onScroll() {
+        if (window.scrollY > 12) nav.classList.add("is-stuck");
+        else nav.classList.remove("is-stuck");
+      }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // Program card buttons prefill the demo booking form
+      var CLASS_MAP = {
+        "Foundation (Class 6–8)": "Class 6–8",
+        "Secondary (Class 9–10)": "Class 9–10",
+        "Senior Secondary (Class 11–12)": "Class 11–12",
+        "Competitive Foundation (JEE / NEET / Olympiad)": "Class 9–10"
+      };
+      var progSelect = document.getElementById("bm-program");
+      var classSelect = document.getElementById("bm-class");
+      var bookSection = document.getElementById("book");
+
+      Array.prototype.forEach.call(document.querySelectorAll("[data-program]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var prog = btn.getAttribute("data-program");
+          if (progSelect) {
+            for (var i = 0; i < progSelect.options.length; i++) {
+              if (progSelect.options[i].textContent.trim() === prog) {
+                progSelect.value = progSelect.options[i].value || progSelect.options[i].textContent;
+                break;
+              }
+            }
+          }
+          if (classSelect && CLASS_MAP[prog]) classSelect.value = CLASS_MAP[prog];
+          bookSection.scrollIntoView({ behavior: "smooth" });
+          setTimeout(function () {
+            var first = document.getElementById("bm-student");
+            if (first) first.focus({ preventScroll: true });
+          }, 650);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

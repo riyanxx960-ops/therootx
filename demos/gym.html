@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IronPulse Gym — Strength, HIIT, CrossFit &amp; Personal Training</title>
+  <meta name="description" content="IronPulse Gym — 24/7 strength floor, HIIT, CrossFit and personal coaching. High-energy gym website demo by Banwao." />
+  <meta name="theme-color" content="#0b0c0b" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --bg: #0b0c0b;
+      --panel: #131513;
+      --panel-2: #1a1d1a;
+      --lime: #d9ff3f;
+      --orange: #ff5c2b;
+      --white: #f6f7f2;
+      --mute: rgba(246, 247, 242, .58);
+      --line: rgba(246, 247, 242, .12);
+      --f-disp: "Bebas Neue", Impact, sans-serif;
+      --f-body: "Outfit", -apple-system, "Segoe UI", sans-serif;
+    }
+    body { background: var(--bg); color: var(--white); font-family: var(--f-body); line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; }
+    .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--lime); color: #0b0c0b; }
+
+    /* ---------- NAV ---------- */
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(11, 12, 11, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-size: 1.9rem; letter-spacing: .04em; line-height: 1; color: var(--white); }
+    .logo-bolt { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--lime); color: #0b0c0b; transform: skewX(-8deg); }
+    .logo-bolt svg { width: 20px; height: 20px; }
+    .logo i { font-style: normal; color: var(--lime); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .nav-links > a:not(.nav-cta) { color: rgba(246, 247, 242, .76); position: relative; padding: 4px 0; }
+    .nav-links > a:not(.nav-cta)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .nav-links > a:not(.nav-cta):hover { color: var(--white); }
+    .nav-links > a:not(.nav-cta):hover::after { transform: scaleX(1); }
+    .nav-cta { padding: 12px 22px; border-radius: 8px; background: var(--lime); color: #0b0c0b; font-weight: 800; line-height: 1; transform: skewX(-8deg); transition: transform .2s ease, box-shadow .2s ease; }
+    .nav-cta:hover { transform: skewX(-8deg) translateY(-2px); box-shadow: 4px 4px 0 var(--orange); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--white); font-size: 1.15rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 74px) 0 clamp(54px, 7vw, 96px); }
+    .hero-bg-text { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-family: var(--f-disp); font-size: clamp(12rem, 34vw, 34rem); line-height: .8; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1px rgba(246, 247, 242, .06); pointer-events: none; user-select: none; white-space: nowrap; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(26px, 4vw, 56px); align-items: center; }
+    .tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 6px; border-radius: 6px; background: rgba(217, 255, 63, .1); border: 1px solid rgba(217, 255, 63, .35); color: var(--lime); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 22px; }
+    .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(217, 255, 63, .22); }
+    .hero h1 { margin: 0; font-family: var(--f-disp); font-weight: 400; font-size: clamp(4.2rem, 9.2vw, 8.6rem); line-height: .84; letter-spacing: .012em; text-transform: uppercase; }
+    .hero h1 .out { color: transparent; -webkit-text-stroke: 2px var(--lime); }
+    .hero h1 .lime { color: var(--lime); }
+    .hero-sub { margin: 24px 0 0; max-width: 48ch; font-size: 1.04rem; line-height: 1.7; color: var(--mute); font-weight: 400; }
+    .hero-sub b { color: var(--white); font-weight: 600; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 16px 28px; border-radius: 10px; font-family: var(--f-disp); font-size: 1.32rem; letter-spacing: .07em; line-height: 1; border: 1.5px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease; cursor: pointer; text-transform: uppercase; }
+    .btn-lime { background: var(--lime); color: #0b0c0b; box-shadow: 5px 5px 0 rgba(255, 92, 43, .9); }
+    .btn-lime:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--orange); }
+    .btn-line { border-color: rgba(246, 247, 242, .3); color: var(--white); }
+    .btn-line:hover { border-color: var(--lime); color: var(--lime); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 0; margin-top: 42px; border-top: 1px solid var(--line); padding-top: 24px; flex-wrap: wrap; }
+    .hero-stats div { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--line); }
+    .hero-stats div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .hero-stats b { display: block; font-family: var(--f-disp); font-weight: 400; font-size: 2.5rem; line-height: .95; color: var(--lime); letter-spacing: .04em; }
+    .hero-stats span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-top: 5px; }
+
+    .hero-art { position: relative; }
+    .hero-frame { position: relative; border-radius: 26px; overflow: hidden; border: 1.5px solid rgba(217, 255, 63, .3); box-shadow: 12px 12px 0 rgba(217, 255, 63, .14); }
+    .hero-frame img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; filter: saturate(.92) contrast(1.06); }
+    .hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 46%, rgba(11, 12, 11, .88)); pointer-events: none; }
+    .hero-frame-cap { position: absolute; z-index: 3; left: 22px; right: 22px; bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
+    .hero-frame-cap b { font-family: var(--f-disp); font-weight: 400; font-size: 2rem; letter-spacing: .05em; line-height: .95; color: var(--white); }
+    .hero-frame-cap span { display: inline-block; padding: 6px 11px; border-radius: 6px; background: var(--orange); color: #0b0c0b; font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .sticker { position: absolute; z-index: 5; display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: var(--lime); color: #0b0c0b; text-align: center; font-family: var(--f-disp); font-size: 1.28rem; line-height: .95; letter-spacing: .05em; transform: rotate(10deg); box-shadow: 0 0 0 6px var(--bg); }
+    .sticker-a { top: -16px; left: -20px; }
+    .sticker-a span { display: block; font-family: var(--f-body); font-size: .58rem; font-weight: 800; letter-spacing: .16em; }
+    .float-pill { position: absolute; z-index: 5; right: -14px; bottom: 16%; display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border-radius: 999px; background: #f6f7f2; color: #0b0c0b; font-size: .76rem; font-weight: 800; letter-spacing: .06em; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .7); white-space: nowrap; }
+    .float-pill i { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .22); }
+
+    /* ---------- TICKER ---------- */
+    .ticker-wrap { overflow: hidden; padding: 14px 0 12px; margin-top: 2px; }
+    .ticker { overflow: hidden; background: var(--lime); color: #0b0c0b; padding: 13px 0; border-top: 2px solid #0b0c0b; border-bottom: 2px solid #0b0c0b; transform: rotate(-1deg) scale(1.03); }
+    .ticker-track { display: flex; width: max-content; animation: tick 28s linear infinite; }
+    .ticker-grp { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-family: var(--f-disp); font-size: clamp(1.3rem, 2.2vw, 1.9rem); letter-spacing: .07em; white-space: nowrap; line-height: 1; }
+    .ticker-grp i { font-style: normal; font-family: var(--f-body); font-weight: 900; font-size: .9rem; }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(74px, 9vw, 122px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); }
+    .eyebrow::before { content: ""; width: 26px; height: 3px; background: var(--lime); border-radius: 2px; }
+    .h2 { margin: 0; font-family: var(--f-disp); font-weight: 400; font-size: clamp(3rem, 6.2vw, 5.4rem); line-height: .9; letter-spacing: .02em; text-transform: uppercase; }
+    .h2 em { font-style: normal; color: var(--lime); }
+    .h2 .out { color: transparent; -webkit-text-stroke: 1.5px var(--white); }
+    .lead { margin: 16px 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.75; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px 48px; flex-wrap: wrap; margin-bottom: clamp(34px, 4.5vw, 54px); }
+
+    /* ---------- PROGRAMS ---------- */
+    .programs { background: var(--bg); }
+    .prog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .prog-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .prog-card:hover { transform: translateY(-6px); border-color: rgba(217, 255, 63, .5); background: var(--panel-2); }
+    .prog-img { position: relative; overflow: hidden; }
+    .prog-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); filter: saturate(.9); }
+    .prog-card:hover .prog-img img { transform: scale(1.06); }
+    .prog-num { position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 7px; background: rgba(11, 12, 11, .82); color: var(--lime); font-family: var(--f-disp); font-size: 1.15rem; letter-spacing: .08em; line-height: 1; }
+    .prog-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .prog-body h3 { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 400; font-size: 1.85rem; letter-spacing: .04em; line-height: 1; text-transform: uppercase; }
+    .prog-body p { margin: 0 0 16px; font-size: .88rem; line-height: 1.62; color: var(--mute); flex: 1; }
+    .prog-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .prog-meta span { color: var(--mute); }
+    .prog-meta b { color: var(--lime); }
+
+    /* ---------- SPLIT BAND ---------- */
+    .split { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .split-col { padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 54px); }
+    .split-col:first-child { padding-left: 0; }
+    .split-col:last-child { border-left: 1px solid var(--line); }
+    .split-col h3 { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 400; font-size: clamp(2.2rem, 3.8vw, 3.2rem); line-height: .95; letter-spacing: .03em; text-transform: uppercase; }
+    .split-col > p { margin: 0 0 22px; font-size: .95rem; line-height: 1.7; color: var(--mute); max-width: 46ch; }
+    .time-table { list-style: none; margin: 0; padding: 0; }
+    .time-table li { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .time-table li b { font-family: var(--f-disp); font-weight: 400; font-size: 1.22rem; letter-spacing: .06em; color: var(--lime); }
+    .time-table li span { color: var(--mute); font-size: .78rem; letter-spacing: .04em; }
+    .perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .perks li { display: flex; align-items: flex-start; gap: 10px; padding: 14px 15px; border-radius: 14px; background: rgba(246, 247, 242, .04); border: 1px solid var(--line); font-size: .88rem; font-weight: 500; line-height: 1.45; }
+    .perks li::before { content: "✓"; display: grid; place-items: center; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; background: var(--lime); color: #0b0c0b; font-size: .72rem; font-weight: 900; margin-top: 1px; }
+
+    /* ---------- MEMBERSHIP ---------- */
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .plan { position: relative; display: flex; flex-direction: column; padding: 30px 28px 32px; border-radius: 24px; background: var(--panel); border: 1px solid var(--line); transition: transform .25s ease, border-color .25s ease; }
+    .plan:hover { transform: translateY(-5px); border-color: rgba(217, 255, 63, .45); }
+    .plan.is-pop { background: var(--lime); color: #0b0c0b; border-color: var(--lime); box-shadow: 10px 10px 0 var(--orange); }
+    .plan-flag { position: absolute; top: -13px; left: 28px; padding: 6px 13px; border-radius: 7px; background: var(--orange); color: #0b0c0b; font-size: .64rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .plan-name { font-family: var(--f-disp); font-weight: 400; font-size: 2.1rem; letter-spacing: .05em; line-height: 1; text-transform: uppercase; margin: 0 0 4px; }
+    .plan-for { font-size: .84rem; color: var(--mute); margin: 0 0 20px; }
+    .plan.is-pop .plan-for { color: rgba(11, 12, 11, .68); }
+    .plan-price { display: flex; align-items: baseline; gap: 6px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .plan.is-pop .plan-price { border-color: rgba(11, 12, 11, .18); }
+    .plan-price b { font-family: var(--f-disp); font-weight: 400; font-size: 3.6rem; line-height: .9; letter-spacing: .02em; }
+    .plan-price span { font-size: .8rem; font-weight: 600; color: var(--mute); }
+    .plan.is-pop .plan-price span { color: rgba(11, 12, 11, .65); }
+    .plan-list { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 11px; flex: 1; }
+    .plan-list li { position: relative; padding-left: 24px; font-size: .9rem; line-height: 1.5; color: rgba(246, 247, 242, .84); }
+    .plan-list li::before { content: "→"; position: absolute; left: 0; top: 0; color: var(--lime); font-weight: 800; }
+    .plan.is-pop .plan-list li { color: rgba(11, 12, 11, .82); font-weight: 500; }
+    .plan.is-pop .plan-list li::before { color: #0b0c0b; }
+    .plan .btn { width: 100%; }
+    .plan.is-pop .btn-lime { background: #0b0c0b; color: var(--lime); box-shadow: none; }
+    .plan.is-pop .btn-lime:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 rgba(11, 12, 11, .35); }
+    .plans-note { margin: 22px 0 0; font-size: .82rem; color: var(--mute); text-align: center; }
+
+    /* ---------- JOIN ---------- */
+    .join { background: var(--panel); border-top: 1px solid var(--line); }
+    .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
+    .join-art { position: relative; }
+    .join-art img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; border-radius: 26px; border: 1px solid var(--line); filter: saturate(.9); }
+    .join-art::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border-radius: 26px; border: 1.5px solid rgba(217, 255, 63, .4); z-index: -1; }
+    .join-stamp { position: absolute; right: -12px; top: 22px; padding: 14px 18px; border-radius: 16px; background: var(--orange); color: #0b0c0b; font-family: var(--f-disp); font-size: 1.5rem; line-height: .95; letter-spacing: .04em; text-align: center; transform: rotate(5deg); box-shadow: 0 16px 28px -12px rgba(0, 0, 0, .65); }
+    .join-stamp span { display: block; font-family: var(--f-body); font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-top: 3px; }
+    .join-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .join-info div { padding: 16px 18px; border-radius: 14px; background: rgba(246, 247, 242, .04); border: 1px solid var(--line); }
+    .join-info small { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); margin-bottom: 5px; }
+    .join-info b { display: block; font-size: .94rem; font-weight: 600; line-height: 1.5; }
+    .form-card { padding: clamp(24px, 3vw, 36px); border-radius: 26px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .9); }
+    .form-card h3 { margin: 0 0 6px; font-family: var(--f-disp); font-weight: 400; font-size: 2.4rem; letter-spacing: .04em; line-height: .95; text-transform: uppercase; }
+    .form-card h3 em { font-style: normal; color: var(--lime); }
+    .form-card > p { margin: 0 0 22px; font-size: .88rem; color: var(--mute); line-height: 1.6; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .64rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--white); font-size: .94rem; outline: none; transition: border-color .2s ease, box-shadow .2s ease; color-scheme: dark; }
+    .fld textarea { min-height: 74px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(217, 255, 63, .16); }
+    .form-card .btn { width: 100%; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--bg); padding: 58px 0 92px; border-top: 1px solid var(--line); }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.7; color: var(--mute); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .64rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(246, 247, 242, .76); }
+    .foot-col a:hover { color: var(--lime); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .76rem; color: rgba(246, 247, 242, .44); }
+
+    @media (max-width: 1060px) {
+      .prog-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+      .hero-art { max-width: 520px; width: 100%; margin: 0 auto; }
+      .plans-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+      .plan.is-pop { order: -1; }
+      .split-grid { grid-template-columns: 1fr; gap: 0; }
+      .split-col { padding-left: 0; padding-right: 0; }
+      .split-col:last-child { border-left: 0; border-top: 1px solid var(--line); }
+      .join-grid { grid-template-columns: 1fr; gap: 46px; }
+      .join-art { max-width: 480px; margin: 0 auto; width: calc(100% - 20px); }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 28px 44px -18px rgba(0, 0, 0, .8); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.nav-cta) { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav-links > a:not(.nav-cta)::after { display: none; }
+      .nav-cta { margin-top: 14px; text-align: center; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .prog-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(3.7rem, 18vw, 5.4rem); }
+      .hero-stats div { padding-right: 18px; margin-right: 18px; }
+      .hero-stats b { font-size: 2rem; }
+      .sticker { width: 92px; height: 92px; font-size: 1.02rem; left: -6px; top: -12px; }
+      .float-pill { right: 0; bottom: 20%; }
+      .perks { grid-template-columns: 1fr; }
+      .time-table li { grid-template-columns: 86px 1fr; }
+      .time-table li span { display: none; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .join-info { grid-template-columns: 1fr; }
+      .join-stamp { right: 6px; top: 14px; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="IronPulse Gym home">
+        <span class="logo-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>
+        IronPulse<i>.</i>
+      </a>
+      <nav class="nav-links" id="gNav" data-menu aria-label="Main navigation">
+        <a href="#programs">Programs</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#plans">Membership</a>
+        <a href="#join" class="nav-cta">Free trial</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="gNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="gNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg-text" aria-hidden="true">IRONPULSE</div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="tag">Patna ka energy gym · Open 5am – 11pm</p>
+          <h1>Train hard.<br /><span class="out">Get</span> <span class="lime">stronger.</span></h1>
+          <p class="hero-sub">IronPulse sirf machines ka kamra nahi — <b>ek community hai.</b> Certified coaches, science-backed programs aur ek aisa environment jahan har din aap apne kal ke version ko haraate ho.</p>
+          <div class="hero-ctas">
+            <a href="#join" class="btn btn-lime">Start free trial →</a>
+            <a href="#programs" class="btn btn-line">Explore programs</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>1,200+</b><span>Active members</span></div>
+            <div><b>12</b><span>Expert coaches</span></div>
+            <div><b>18h</b><span>Open daily</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="sticker sticker-a">NO EXCUSES<span>Sirf kaam</span></div>
+          <div class="hero-frame">
+            <img src="assets/img/gym-hero.jpg" alt="Athlete training with battle ropes inside IronPulse gym" width="900" height="600" />
+            <div class="hero-frame-cap">
+              <b>BUILT<br />DIFFERENT.</b>
+              <span>Strength floor</span>
+            </div>
+          </div>
+          <span class="float-pill"><i aria-hidden="true"></i> Aaj ke slots khule hain</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker">
+        <div class="ticker-track">
+          <div class="ticker-grp"><span>Strength</span><i>✦</i><span>HIIT</span><i>✦</i><span>CrossFit</span><i>✦</i><span>Boxing</span><i>✦</i><span>Yoga</span><i>✦</i><span>Zumba</span><i>✦</i><span>Personal training</span><i>✦</i></div>
+          <div class="ticker-grp"><span>Strength</span><i>✦</i><span>HIIT</span><i>✦</i><span>CrossFit</span><i>✦</i><span>Boxing</span><i>✦</i><span>Yoga</span><i>✦</i><span>Zumba</span><i>✦</i><span>Personal training</span><i>✦</i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAMS -->
+    <section class="sec programs" id="programs">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Programs</p>
+            <h2 class="h2">Apna game <span class="out">choose</span> karo.</h2>
+          </div>
+          <p class="lead">Har level ke liye kuch hai — pehli baar gym aaye ho ya competition prep kar rahe ho. Sab programs certified coaches ke under chalte hain.</p>
+        </div>
+
+        <div class="prog-grid">
+          <article class="prog-card">
+            <div class="prog-img"><span class="prog-num">01</span><img src="assets/img/gym-weights.jpg" alt="Dumbbell rack on the strength floor" loading="lazy" width="900" height="600" /></div>
+            <div class="prog-body">
+              <h3>Strength &amp; powerlifting</h3>
+              <p>Compound lifts, progressive overload aur proper form — squat, deadlift, press me expert guidance ke saath.</p>
+              <div class="prog-meta"><span>60–75 min</span><b>Beginner → Pro</b></div>
+            </div>
+          </article>
+          <article class="prog-card">
+            <div class="prog-img"><span class="prog-num">02</span><img src="assets/img/gym-workout.jpg" alt="Member doing functional workout with kettlebells" loading="lazy" width="900" height="600" /></div>
+            <div class="prog-body">
+              <h3>HIIT &amp; functional</h3>
+              <p>Short, intense sessions — bodyweight, kettlebells, rowing aur sprints jo stamina aur fat-burn dono badhayein.</p>
+              <div class="prog-meta"><span>45 min</span><b>All levels</b></div>
+            </div>
+          </article>
+          <article class="prog-card">
+            <div class="prog-img"><span class="prog-num">03</span><img src="assets/img/gym-train.jpg" alt="Coach guiding a member through a movement" loading="lazy" width="900" height="600" /></div>
+            <div class="prog-body">
+              <h3>1-on-1 personal training</h3>
+              <p>Sirf aapke liye plan: body assessment, custom workout split, nutrition guidance aur weekly progress check-in.</p>
+              <div class="prog-meta"><span>60 min</span><b>By appointment</b></div>
+            </div>
+          </article>
+          <article class="prog-card">
+            <div class="prog-img"><span class="prog-num">04</span><img src="assets/img/gym-interior.jpg" alt="Spacious, well-lit training floor at IronPulse" loading="lazy" width="900" height="600" /></div>
+            <div class="prog-body">
+              <h3>Group classes</h3>
+              <p>Zumba, yoga, core camp aur boxing — music loud, energy high, aur class ke baad dosti pakki.</p>
+              <div class="prog-meta"><span>45–60 min</span><b>Daily batch</b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT BAND -->
+    <section class="split" id="schedule">
+      <div class="wrap split-grid">
+        <div class="split-col">
+          <p class="eyebrow">Aaj ka schedule</p>
+          <h3>Group class <span style="color:var(--lime)">timings</span></h3>
+          <p>Roz subah aur shaam ki batches. Session se 15 minute pehle aana, first-timers ko coach warm-up karayega.</p>
+          <ul class="time-table">
+            <li><b>6:00 AM</b><span>HIIT Blast</span><span>Mon · Wed · Fri</span></li>
+            <li><b>7:30 AM</b><span>Yoga Flow</span><span>Tue · Thu · Sat</span></li>
+            <li><b>6:30 PM</b><span>CrossFit WOD</span><span>Mon – Sat</span></li>
+            <li><b>7:30 PM</b><span>Boxing Basics</span><span>Mon · Wed · Fri</span></li>
+            <li><b>8:15 PM</b><span>Zumba Night</span><span>Tue · Thu · Sat</span></li>
+          </ul>
+        </div>
+        <div class="split-col">
+          <p class="eyebrow">Membership perks</p>
+          <h3>Sab kuch ek <span style="color:var(--lime)">chhat</span> ke neeche</h3>
+          <p>Gym floor, classes, locker, sauna — jo plan me included hai, wo clearly likha hai. Koi hidden charges nahi.</p>
+          <ul class="perks">
+            <li>Air-conditioned strength &amp; cardio floor</li>
+            <li>Free body composition check</li>
+            <li>Locker + towel service</li>
+            <li>Sauna &amp; recovery corner</li>
+            <li>Diet chart consultation</li>
+            <li>Guest pass (Pro &amp; Elite)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="sec" id="plans">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Membership</p>
+            <h2 class="h2">Simple pricing. <em>No drama.</em></h2>
+          </div>
+          <p class="lead">Monthly ya quarterly — jo comfortable ho. Pehla session trial ke liye bilkul free hai, bina card, bina pressure.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-for">Pehli baar gym join kar rahe ho?</p>
+            <div class="plan-price"><b>₹999</b><span>/ month</span></div>
+            <ul class="plan-list">
+              <li>Full gym floor access</li>
+              <li>2 group classes per week</li>
+              <li>Locker + towel service</li>
+              <li>Monthly body check-in</li>
+            </ul>
+            <a href="#join" class="btn btn-line">Choose Starter</a>
+          </article>
+
+          <article class="plan is-pop">
+            <span class="plan-flag">Most popular</span>
+            <h3 class="plan-name">Pro</h3>
+            <p class="plan-for">Serious ho, par flexibility bhi chahiye.</p>
+            <div class="plan-price"><b>₹1,799</b><span>/ month</span></div>
+            <ul class="plan-list">
+              <li>Sab kuch Starter me se</li>
+              <li>Unlimited group classes</li>
+              <li>1 PT session every month</li>
+              <li>Personalised workout plan</li>
+              <li>Sauna &amp; recovery corner</li>
+              <li>1 guest pass per month</li>
+            </ul>
+            <a href="#join" class="btn btn-lime">Choose Pro →</a>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan-name">Elite</h3>
+            <p class="plan-for">Maximum results, full coach support.</p>
+            <div class="plan-price"><b>₹2,999</b><span>/ month</span></div>
+            <ul class="plan-list">
+              <li>Sab kuch Pro me se</li>
+              <li>4 personal training sessions</li>
+              <li>Custom diet chart + follow-up</li>
+              <li>Priority class booking</li>
+              <li>Monthly InBody report</li>
+              <li>2 guest passes per month</li>
+            </ul>
+            <a href="#join" class="btn btn-line">Choose Elite</a>
+          </article>
+        </div>
+        <p class="plans-note">Demo pricing hai — admissions se pehle quarterly, half-yearly aur annual offers bhi milte hain. Prices GST ke saath.</p>
+      </div>
+    </section>
+
+    <!-- JOIN -->
+    <section class="sec join" id="join">
+      <div class="wrap join-grid">
+        <div>
+          <div class="join-art">
+            <img src="assets/img/gym-workout.jpg" alt="IronPulse member mid-workout during a functional session" loading="lazy" width="900" height="600" />
+            <div class="join-stamp">1st SESSION<br />FREE<span>Book your trial</span></div>
+          </div>
+          <div class="join-info">
+            <div><small>Location (demo)</small><b>2nd Floor, Pulse Plaza,<br />Boring Road, Patna — 800001</b></div>
+            <div><small>Open hours</small><b>Mon–Sat · 5am – 11pm<br />Sunday · 6am – 12pm</b></div>
+            <div><small>WhatsApp / Call</small><b>+91 98765 43210<br />(fictional demo number)</b></div>
+            <div><small>Membership</small><b>No joining fee · Demo terms<br />Freeze ya cancel anytime</b></div>
+          </div>
+        </div>
+
+        <form class="form-card" data-demo-form data-success="Trial request mil gayi! Asli website par ye details seedha gym ke WhatsApp par pahunch jayengi.">
+          <h3>Claim your <em>free trial</em></h3>
+          <p>Form bharo, coach 30 minute me call karke slot confirm karega. (Demo hai — koi data save nahi hota.)</p>
+          <div class="frow">
+            <div class="fld">
+              <label for="g-name">Naam</label>
+              <input id="g-name" name="name" type="text" placeholder="Jaise: Karan Yadav" required />
+            </div>
+            <div class="fld">
+              <label for="g-phone">WhatsApp number</label>
+              <input id="g-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="g-goal">Goal kya hai?</label>
+              <select id="g-goal" name="goal" required>
+                <option value="">Select karo</option>
+                <option>Fat loss</option>
+                <option>Muscle gain / strength</option>
+                <option>General fitness &amp; stamina</option>
+                <option>Personal training</option>
+                <option>Group classes (Zumba / Yoga / Boxing)</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="g-exp">Experience</label>
+              <select id="g-exp" name="experience" required>
+                <option value="">Select karo</option>
+                <option>Bilkul naya hoon</option>
+                <option>Kuch mahine ka experience</option>
+                <option>1+ saal se gym kar raha hoon</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="g-plan">Interested plan</label>
+              <select id="g-plan" name="plan" required>
+                <option value="">Select karo</option>
+                <option>Starter — ₹999/month</option>
+                <option>Pro — ₹1,799/month</option>
+                <option>Elite — ₹2,999/month</option>
+                <option>Pehle trial, phir sochenge</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="g-time">Preferred slot</label>
+              <select id="g-time" name="time" required>
+                <option value="">Select karo</option>
+                <option>Subah (5am – 9am)</option>
+                <option>Dopahar (12pm – 4pm)</option>
+                <option>Shaam (5pm – 9pm)</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="g-note">Kuch aur? (optional)</label>
+              <textarea id="g-note" name="note" placeholder="Ghutne me purani chot hai, night shift karta hoon…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-lime">Book free trial →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo"><span class="logo-bolt" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>IronPulse<i>.</i></a>
+          <p>Ek gym jahan discipline, science aur community milte hain. Aao, apna pehla session free me try karo — baaki hum sambhaal lenge.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#programs">Programs</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#plans">Membership</a>
+            <a href="#join">Free trial</a>
+          </div>
+          <div class="foot-col">
+            <h5>Timings</h5>
+            <span>Mon–Sat · 5am – 11pm</span>
+            <span>Sunday · 6am – 12pm</span>
+            <span>Group classes daily</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@ironpulse.in</span>
+            <span>Boring Road, Patna</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> IronPulse Gym — sample demo website. Fictional business, sample content &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+</body>
+</html>

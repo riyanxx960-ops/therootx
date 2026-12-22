@@ -1,0 +1,86 @@
+/* Banwao demo base — shared reset + floating "get this website" badge */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body { margin: 0; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+::selection { background: #ffe27a; color: #15140f; }
+
+:focus-visible { outline: 3px solid #2f6bff; outline-offset: 2px; border-radius: 6px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Floating Banwao demo bar */
+.bw-badge {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 24px);
+  padding: 11px 16px;
+  border: 1.5px solid #15140f;
+  border-radius: 999px;
+  background: #15140f;
+  color: #fbf8f1;
+  box-shadow: 4px 4px 0 #d9f24b;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.22s ease, background 0.2s ease;
+}
+
+.bw-badge:hover {
+  transform: translate(-2px, -2px);
+  background: #000;
+  box-shadow: 6px 6px 0 #d9f24b;
+}
+
+.bw-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9f24b;
+  flex: 0 0 auto;
+  animation: bwPulse 2s ease-out infinite;
+}
+
+.bw-badge b { font-weight: 700; color: #d9f24b; }
+
+@keyframes bwPulse {
+  0% { box-shadow: 0 0 0 0 rgba(217, 242, 75, 0.6); }
+  100% { box-shadow: 0 0 0 9px rgba(217, 242, 75, 0); }
+}
+
+.form-done { animation: bwDone 0.3s ease both; }
+
+@keyframes bwDone {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .bw-badge { right: 10px; bottom: 10px; padding: 9px 12px; font-size: 0.7rem; }
+  .bw-badge > span:not(.bw-badge-dot) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

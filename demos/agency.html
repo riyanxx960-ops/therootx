@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pixelory — Web Design &amp; Development Studio for Growing Brands</title>
+  <meta name="description" content="Pixelory — a design + development studio building fast, beautiful, conversion-focused websites for D2C brands, startups and local businesses. Agency website demo by Banwao." />
+  <meta name="theme-color" content="#8f6bff" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --bg: #0b0914;
+      --bg-2: #110d20;
+      --surface: #17122b;
+      --surface-2: #1e1838;
+      --purple: #8f6bff;
+      --purple-2: #b9a3ff;
+      --pink: #ff8fc7;
+      --lime: #d9f24b;
+      --text: #f4f1ff;
+      --mute: #a79fc4;
+      --line: rgba(244, 241, 255, .12);
+      --line-2: rgba(244, 241, 255, .07);
+      --f-disp: "Unbounded", "Sora", -apple-system, sans-serif;
+      --f-body: "Sora", -apple-system, "Segoe UI", sans-serif;
+    }
+    body { font-family: var(--f-body); background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15.5px; }
+    a { text-decoration: none; }
+    .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--lime); color: #0b0914; }
+    .grad { background: linear-gradient(100deg, var(--purple-2) 0%, var(--purple) 42%, var(--pink) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* ---------- NAV ---------- */
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 80; padding: 14px 0; transition: background .25s ease, border-color .25s ease, padding .25s ease; border-bottom: 1px solid transparent; }
+    .nav.is-stuck { padding: 9px 0; background: rgba(11, 9, 20, .82); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-color: var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-disp); font-weight: 700; font-size: 1.18rem; letter-spacing: -.02em; color: var(--text); }
+    .logo-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(140deg, var(--purple), #5b3fe0); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14) inset; color: var(--lime); }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo i { font-style: normal; color: var(--purple-2); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: .86rem; font-weight: 500; }
+    .nav-links > a:not(.btn-nav) { color: var(--mute); transition: color .2s ease; position: relative; }
+    .nav-links > a:not(.btn-nav):hover { color: var(--text); }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 16px 28px; border-radius: 999px; border: 1.5px solid transparent; font-size: .88rem; font-weight: 600; line-height: 1; transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; cursor: pointer; font-family: var(--f-body); }
+    .btn-lime { background: var(--lime); color: #0b0914; }
+    .btn-lime:hover { background: #e8ff6a; transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(217, 242, 75, .55); }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-purple:hover { background: #a184ff; transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(143, 107, 255, .7); }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(244, 241, 255, .03); }
+    .btn-ghost:hover { border-color: var(--purple-2); background: rgba(143, 107, 255, .12); transform: translateY(-2px); }
+    .btn-sm { padding: 12px 21px; font-size: .82rem; }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); font-size: 1.1rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; padding: clamp(132px, 14vw, 180px) 0 clamp(60px, 7vw, 100px); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(244, 241, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(244, 241, 255, .045) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; pointer-events: none; }
+    .orb-a { width: 520px; height: 520px; top: -180px; left: -140px; background: #6d3ff5; }
+    .orb-b { width: 420px; height: 420px; bottom: -160px; right: -100px; background: #3a7bff; opacity: .32; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(34px, 5vw, 74px); align-items: center; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 24px; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line); background: rgba(244, 241, 255, .04); font-size: .76rem; font-weight: 500; color: var(--purple-2); }
+    .hero-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(217, 242, 75, .18); animation: blip 2s ease-out infinite; font-style: normal; }
+    @keyframes blip { 0% { box-shadow: 0 0 0 0 rgba(217, 242, 75, .5); } 100% { box-shadow: 0 0 0 10px rgba(217, 242, 75, 0); } }
+    .hero h1 { margin: 0; font-family: var(--f-disp); font-weight: 700; font-size: clamp(2.35rem, 4.9vw, 4.35rem); line-height: 1.1; letter-spacing: -.035em; }
+    .hero-sub { margin: 24px 0 0; max-width: 48ch; font-size: 1.02rem; line-height: 1.78; color: var(--mute); }
+    .hero-sub b { color: var(--text); font-weight: 600; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero-micro { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 20px; font-size: .78rem; color: var(--mute); }
+    .hero-micro span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-micro b { color: var(--lime); font-weight: 600; }
+    .hero-stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 18px clamp(22px, 3vw, 44px); margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .hero-stats b { display: block; font-family: var(--f-disp); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1; letter-spacing: -.02em; color: var(--text); }
+    .hero-stats b i { font-style: normal; color: var(--purple-2); }
+    .hero-stats span { display: block; margin-top: 6px; font-size: .7rem; color: var(--mute); line-height: 1.4; }
+
+    .hero-art { position: relative; padding: 8px 0; }
+    .browser { position: relative; z-index: 2; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid rgba(244, 241, 255, .18); box-shadow: 0 44px 80px -34px rgba(0, 0, 0, .85), 0 0 0 8px rgba(143, 107, 255, .08); transform: perspective(1400px) rotateY(-7deg) rotateX(2deg); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .hero-art:hover .browser { transform: perspective(1400px) rotateY(-2deg) rotateX(0); }
+    .browser-bar { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: #1c1633; border-bottom: 1px solid var(--line); }
+    .dots { display: flex; gap: 6px; flex: 0 0 auto; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff6b6b; }
+    .dots i:nth-child(2) { background: #ffd166; }
+    .dots i:nth-child(3) { background: #6bd98a; }
+    .url { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 5px 12px; border-radius: 8px; background: rgba(11, 9, 20, .6); font-size: .68rem; color: var(--mute); letter-spacing: .02em; max-width: 240px; margin-inline: auto; }
+    .url svg { width: 11px; height: 11px; color: var(--lime); }
+    .browser-body { position: relative; }
+    .browser-body img { width: 100%; aspect-ratio: 16 / 10.6; object-fit: cover; display: block; }
+    .browser-body::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(143, 107, 255, .22), transparent 45%, rgba(11, 9, 20, .55)); pointer-events: none; }
+    .float-card { position: absolute; z-index: 5; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border-radius: 16px; background: rgba(23, 18, 43, .92); border: 1px solid rgba(244, 241, 255, .16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .8); animation: bob 5s ease-in-out infinite; }
+    .float-card .fc-ico { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--lime); color: #0b0914; flex: 0 0 auto; }
+    .float-card .fc-ico.p { background: rgba(143, 107, 255, .25); color: var(--purple-2); }
+    .float-card .fc-ico svg { width: 19px; height: 19px; }
+    .float-card b { display: block; font-family: var(--f-disp); font-weight: 600; font-size: 1rem; line-height: 1.15; letter-spacing: -.01em; }
+    .float-card span { display: block; font-size: .68rem; color: var(--mute); margin-top: 2px; }
+    .fc-a { top: -18px; right: -10px; }
+    .fc-b { bottom: -22px; left: -14px; animation-delay: -2.4s; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    /* ---------- MARQUEE ---------- */
+    .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); padding: 20px 0; }
+    .mq-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+    .mq-grp { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-family: var(--f-disp); font-weight: 600; font-size: clamp(.95rem, 1.6vw, 1.25rem); letter-spacing: -.01em; white-space: nowrap; }
+    .mq-grp .out { color: transparent; -webkit-text-stroke: 1px var(--purple-2); }
+    .mq-grp i { font-style: normal; color: var(--lime); font-size: .72rem; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(76px, 9vw, 126px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 16px; font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); }
+    .eyebrow::before { content: ""; width: 26px; height: 1.5px; background: var(--lime); }
+    .h2 { margin: 0; font-family: var(--f-disp); font-weight: 600; font-size: clamp(1.75rem, 3.3vw, 2.85rem); line-height: 1.16; letter-spacing: -.03em; }
+    .lead { margin: 18px 0 0; max-width: 56ch; font-size: 1rem; line-height: 1.78; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 50px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 58px); }
+    .sec-head > div { max-width: 720px; }
+
+    /* ---------- SERVICES ---------- */
+    .services { background: var(--bg); }
+    .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 270px; padding: 28px 28px 30px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); transition: transform .28s cubic-bezier(.2, .7, .2, 1), border-color .28s ease; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(185, 163, 255, .45); }
+    .card.span2 { grid-column: span 2; }
+    .card-ico { display: grid; place-items: center; width: 50px; height: 50px; margin-bottom: 24px; border-radius: 15px; background: rgba(143, 107, 255, .16); border: 1px solid rgba(143, 107, 255, .3); color: var(--purple-2); }
+    .card-ico svg { width: 24px; height: 24px; }
+    .card h3 { margin: 0 0 9px; font-family: var(--f-disp); font-weight: 600; font-size: clamp(1.12rem, 1.7vw, 1.42rem); line-height: 1.24; letter-spacing: -.02em; }
+    .card p { margin: 0; font-size: .92rem; line-height: 1.7; color: var(--mute); max-width: 50ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chips span { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); font-size: .72rem; font-weight: 500; color: var(--text); background: rgba(244, 241, 255, .03); }
+    .card-feature { grid-column: span 2; background: linear-gradient(135deg, #6d48f5 0%, #8f6bff 46%, #3c2a9a 100%); border-color: rgba(255, 255, 255, .2); }
+    .card-feature::before { content: ""; position: absolute; right: -90px; top: -110px; width: 330px; height: 330px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); pointer-events: none; }
+    .card-feature::after { content: ""; position: absolute; right: -30px; top: -50px; width: 190px; height: 190px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .26); pointer-events: none; }
+    .card-feature .card-ico { background: rgba(11, 9, 20, .28); border-color: rgba(255, 255, 255, .2); color: var(--lime); }
+    .card-feature p { color: rgba(244, 241, 255, .84); }
+    .card-feature .chips span { background: rgba(11, 9, 20, .22); border-color: rgba(255, 255, 255, .2); }
+    .card-lime { background: var(--lime); border-color: var(--lime); color: #0b0914; }
+    .card-lime .card-ico { background: rgba(11, 9, 20, .1); border-color: rgba(11, 9, 20, .16); color: #0b0914; }
+    .card-lime p { color: rgba(11, 9, 20, .72); }
+    .card-lime:hover { border-color: #0b0914; }
+    .bento-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin-top: 18px; padding: 26px 30px; border-radius: 24px; border: 1px dashed rgba(185, 163, 255, .4); background: rgba(143, 107, 255, .07); }
+    .bento-cta p { margin: 0; font-size: .98rem; color: var(--text); line-height: 1.55; }
+    .bento-cta p span { color: var(--mute); display: block; font-size: .84rem; margin-top: 2px; }
+
+    /* ---------- WORK ---------- */
+    .work { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .case { position: relative; overflow: hidden; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); transition: transform .28s cubic-bezier(.2, .7, .2, 1), border-color .28s ease; }
+    .case:hover { transform: translateY(-5px); border-color: rgba(185, 163, 255, .45); }
+    .case-media { position: relative; overflow: hidden; }
+    .case-media img { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .7, .2, 1); filter: saturate(.92); }
+    .case:hover .case-media img { transform: scale(1.055); filter: saturate(1.05); }
+    .case-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 9, 20, .08) 0%, rgba(11, 9, 20, .62) 100%); pointer-events: none; }
+    .case-tag { position: absolute; top: 16px; left: 16px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: rgba(11, 9, 20, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(244, 241, 255, .18); font-size: .68rem; font-weight: 600; letter-spacing: .04em; color: var(--purple-2); }
+    .case-metric { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 14px; border-radius: 13px; background: var(--lime); color: #0b0914; font-family: var(--f-disp); font-weight: 700; font-size: 1.05rem; line-height: 1; letter-spacing: -.01em; }
+    .case-metric span { font-family: var(--f-body); font-weight: 600; font-size: .68rem; opacity: .78; letter-spacing: 0; }
+    .case-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 22px 24px 24px; }
+    .case-body h3 { margin: 0 0 6px; font-family: var(--f-disp); font-weight: 600; font-size: 1.24rem; line-height: 1.25; letter-spacing: -.02em; }
+    .case-body p { margin: 0; font-size: .88rem; line-height: 1.65; color: var(--mute); max-width: 46ch; }
+    .case-arrow { display: inline-grid; place-items: center; flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); color: var(--text); font-size: 1rem; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .25s ease; }
+    .case:hover .case-arrow { background: var(--lime); border-color: var(--lime); color: #0b0914; transform: rotate(-45deg); }
+    .work-note { margin: 24px 0 0; font-size: .78rem; color: rgba(167, 159, 196, .66); }
+
+    /* ---------- PROCESS ---------- */
+    .process { background: var(--bg); }
+    .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step { position: relative; padding: 28px 24px 30px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+    .step::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--purple), var(--pink)); opacity: .8; }
+    .step-num { display: inline-block; margin-bottom: 30px; font-family: var(--f-disp); font-weight: 700; font-size: 2.3rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--purple-2); }
+    .step h3 { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 600; font-size: 1.06rem; line-height: 1.3; letter-spacing: -.015em; }
+    .step p { margin: 0; font-size: .88rem; line-height: 1.7; color: var(--mute); }
+    .step small { display: inline-block; margin-top: 18px; padding: 5px 11px; border-radius: 999px; background: rgba(217, 242, 75, .1); color: var(--lime); font-size: .68rem; font-weight: 600; letter-spacing: .04em; }
+
+    /* ---------- WHY ---------- */
+    .why { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .why-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(34px, 5vw, 76px); align-items: center; }
+    .checks { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 13px; }
+    .checks li { display: flex; align-items: flex-start; gap: 12px; font-size: .95rem; line-height: 1.6; color: var(--text); }
+    .checks i { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: rgba(217, 242, 75, .14); color: var(--lime); font-style: normal; font-size: .72rem; font-weight: 700; }
+    .checks span { display: block; font-size: .84rem; color: var(--mute); margin-top: 1px; }
+    .quote-card { position: relative; padding: 34px 32px 32px; border-radius: 28px; background: linear-gradient(150deg, #221a44 0%, #17122b 70%); border: 1px solid rgba(185, 163, 255, .25); box-shadow: 0 36px 60px -34px rgba(0, 0, 0, .8); }
+    .quote-card::before { content: "“"; position: absolute; top: 6px; right: 26px; font-family: Georgia, serif; font-size: 7rem; line-height: 1; color: rgba(143, 107, 255, .35); pointer-events: none; }
+    .stars { display: flex; gap: 4px; margin-bottom: 16px; color: var(--lime); font-size: .86rem; letter-spacing: .08em; }
+    .quote-card blockquote { margin: 0; font-size: 1.1rem; line-height: 1.72; color: var(--text); font-weight: 400; }
+    .quote-who { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .quote-who .qw-av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(140deg, var(--purple), var(--pink)); color: #0b0914; font-family: var(--f-disp); font-weight: 700; font-size: .9rem; flex: 0 0 auto; }
+    .quote-who b { display: block; font-size: .92rem; font-weight: 600; line-height: 1.3; }
+    .quote-who span { display: block; font-size: .76rem; color: var(--mute); }
+    .mini-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .mini { padding: 20px 20px 22px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+    .mini b { display: block; font-family: var(--f-disp); font-weight: 600; font-size: 1.32rem; line-height: 1.1; letter-spacing: -.02em; color: var(--purple-2); }
+    .mini span { display: block; margin-top: 6px; font-size: .78rem; color: var(--mute); line-height: 1.5; }
+
+    /* ---------- CONTACT ---------- */
+    .contact { background: var(--bg); }
+    .cta-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: .96fr 1.04fr; gap: clamp(30px, 5vw, 70px); align-items: center; padding: clamp(28px, 4.5vw, 62px); border-radius: 38px; background: linear-gradient(135deg, #5a39e0 0%, #8f6bff 52%, #4a2ab8 100%); border: 1px solid rgba(255, 255, 255, .22); box-shadow: 0 46px 80px -40px rgba(90, 57, 224, .8); }
+    .cta-panel::before { content: ""; position: absolute; left: -110px; top: -130px; width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); pointer-events: none; }
+    .cta-panel::after { content: ""; position: absolute; right: 34%; bottom: -160px; width: 300px; height: 300px; border-radius: 50%; background: rgba(217, 242, 75, .16); filter: blur(10px); pointer-events: none; }
+    .cta-copy { position: relative; z-index: 2; }
+    .cta-copy .eyebrow { color: var(--lime); }
+    .cta-copy .eyebrow::before { background: var(--lime); }
+    .cta-copy .h2 { color: #fff; }
+    .cta-copy .h2 em { font-style: normal; color: var(--lime); }
+    .cta-copy .lead { color: rgba(255, 255, 255, .82); }
+    .cta-lines { display: grid; gap: 10px; margin-top: 28px; }
+    .cta-lines a, .cta-lines div { display: flex; align-items: center; gap: 12px; padding: 12px 15px; border-radius: 15px; background: rgba(11, 9, 20, .2); border: 1px solid rgba(255, 255, 255, .16); color: #fff; font-size: .9rem; font-weight: 500; transition: background .2s ease, transform .2s ease; }
+    .cta-lines a:hover { background: rgba(11, 9, 20, .36); transform: translateX(4px); }
+    .cta-lines i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, .14); flex: 0 0 auto; font-style: normal; }
+    .cta-lines svg { width: 18px; height: 18px; }
+    .cta-lines small { display: block; font-size: .7rem; font-weight: 400; color: rgba(255, 255, 255, .66); }
+
+    .form-card { position: relative; z-index: 2; padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #0f0b1e; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .75); }
+    .form-card h3 { margin: 0 0 4px; font-family: var(--f-disp); font-weight: 600; font-size: 1.42rem; line-height: 1.25; letter-spacing: -.02em; color: var(--text); }
+    .form-card > p { margin: 0 0 22px; font-size: .86rem; line-height: 1.62; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 13px 15px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface); font-size: .93rem; color: var(--text); outline: none; font-family: var(--f-body); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fld input::placeholder, .fld textarea::placeholder { color: rgba(167, 159, 196, .55); }
+    .fld select option { background: #17122b; color: var(--text); }
+    .fld textarea { min-height: 92px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--purple); background: var(--surface-2); box-shadow: 0 0 0 4px rgba(143, 107, 255, .22); }
+    .form-card .btn { width: 100%; padding: 17px 26px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--bg); padding: 62px 0 90px; border-top: 1px solid var(--line); }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 34px; }
+    .foot-brand { max-width: 330px; }
+    .foot-brand p { margin: 16px 0 0; font-size: .9rem; line-height: 1.72; color: var(--mute); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 14px; font-size: .64rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 9px; font-size: .88rem; color: var(--mute); }
+    .foot-col a:hover { color: var(--purple-2); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line); font-size: .75rem; color: rgba(167, 159, 196, .62); }
+
+    @media (max-width: 1080px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 64px; }
+      .hero-art { max-width: 620px; width: 100%; margin-inline: auto; }
+      .why-grid { grid-template-columns: 1fr; }
+      .cta-panel { grid-template-columns: 1fr; }
+      .proc-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 20px; background: #17122b; border: 1px solid var(--line); box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .8); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; z-index: 85; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 14px 2px; border-bottom: 1px solid var(--line); color: var(--text); }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .nav-links .btn-nav { margin-top: 14px; text-align: center; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .card-feature { grid-column: span 2; }
+      .card.span2 { grid-column: span 2; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero h1 { font-size: clamp(2rem, 9.6vw, 2.8rem); }
+      .hero-stats { grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+      .browser { transform: none; }
+      .fc-a { top: -16px; right: -4px; }
+      .fc-b { bottom: -20px; left: -4px; }
+      .float-card { padding: 10px 12px; gap: 9px; }
+      .float-card .fc-ico { width: 32px; height: 32px; }
+      .float-card b { font-size: .84rem; }
+      .float-card span { font-size: .62rem; }
+      .bento { grid-template-columns: 1fr; }
+      .card, .card.span2, .card-feature { grid-column: auto; min-height: 0; padding: 24px 22px 26px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .proc-grid { grid-template-columns: 1fr; }
+      .step-num { margin-bottom: 18px; }
+      .mini-cards { grid-template-columns: 1fr; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .cta-panel { border-radius: 28px; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="siteNav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="Pixelory home">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.4 6.5 6.6 2.4-6.6 2.4L12 19.3l-2.4-6.5L3 10.4l6.6-2.4L12 1.5z"/><circle cx="19" cy="18.5" r="2.2"/></svg></span>
+        pixelory<i>.</i>
+      </a>
+      <nav class="nav-links" id="pxNav" data-menu aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#why">Why us</a>
+        <a href="#contact" class="btn btn-lime btn-nav btn-sm">Start a project ↗</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="pxNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="pxNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <span class="orb orb-a" aria-hidden="true"></span>
+      <span class="orb orb-b" aria-hidden="true"></span>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="hero-pill"><i aria-hidden="true"></i> Design + Development studio · India se, duniya ke liye</p>
+          <h1>Websites jo sirf dikhte nahi, <span class="grad">bikte hain.</span></h1>
+          <p class="hero-sub">Pixelory ek chhoti si studio hai jo <b>D2C brands, startups aur local businesses</b> ke liye fast, sundar aur conversion-focused websites banati hai. Strategy se lekar launch tak — sab ek hi jagah, bina jargon ke.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-lime">Start a project →</a>
+            <a href="#work" class="btn btn-ghost">See our work</a>
+          </div>
+          <div class="hero-micro">
+            <span><b>✓</b> No templates</span>
+            <span><b>✓</b> Fixed scope &amp; price</span>
+            <span><b>✓</b> Live in 2–3 weeks (demo)</span>
+          </div>
+          <div class="hero-stats">
+            <div><b>48<i>+</i></b><span>projects live (demo)</span></div>
+            <div><b>14<i> din</i></b><span>average launch time</span></div>
+            <div><b>4.9<i> ★</i></b><span>client rating (demo)</span></div>
+            <div><b>100<i>%</i></b><span>custom design</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="browser" aria-label="Sample website preview in a browser window">
+            <div class="browser-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>pixelory.studio</span>
+              <span style="width:32px" aria-hidden="true"></span>
+            </div>
+            <div class="browser-body">
+              <img src="assets/img/agency-desk.jpg" alt="Bright workspace where a Pixelory website project is being designed" width="900" height="600" />
+            </div>
+          </div>
+          <div class="float-card fc-a">
+            <span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+            <div><b>+38% enquiries</b><span>avg. in 60 days (demo)</span></div>
+          </div>
+          <div class="float-card fc-b">
+            <span class="fc-ico p" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>
+            <div><b>Live in 14 days</b><span>design → dev → launch</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track">
+        <div class="mq-grp"><span>WEB DESIGN</span><i>✦</i><span class="out">UI/UX</span><i>✦</i><span>E-COMMERCE</span><i>✦</i><span class="out">LANDING PAGES</span><i>✦</i><span>BRANDING</span><i>✦</i><span class="out">SEO-READY BUILD</span><i>✦</i><span>WEBSITE CARE</span><i>✦</i></div>
+        <div class="mq-grp"><span>WEB DESIGN</span><i>✦</i><span class="out">UI/UX</span><i>✦</i><span>E-COMMERCE</span><i>✦</i><span class="out">LANDING PAGES</span><i>✦</i><span>BRANDING</span><i>✦</i><span class="out">SEO-READY BUILD</span><i>✦</i><span>WEBSITE CARE</span><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="sec services" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2 class="h2">Ek website ke liye sab kuch — <span class="grad">ek hi roof ke neeche.</span></h2>
+            <p class="lead">Design aur development alag-alag log karte hain to ideas beech me hi dhundhle ho jaate hain. Yahan ek hi team sochti hai, design karti hai aur code karti hai.</p>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card card-feature span2">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14.5" rx="2.5"/><path d="M2.5 8.5h19M8 21h8M12 18.5V21"/></svg></span>
+            <h3>Conversion-focused websites</h3>
+            <p>Aapki website ka pehla kaam hai visitor ko samajhna aur usse customer banana. Isliye hum har page pehle story aur structure ke liye likhte hain, phir design karte hain — taaki message saaf ho aur action aasaan lage.</p>
+            <div class="chips"><span>Business websites</span><span>Landing pages</span><span>Portfolios</span><span>Launch pages</span><span>Copy structure</span></div>
+          </article>
+
+          <article class="card card-lime">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1.2 12H4.8L6 8z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></svg></span>
+            <h3>E-commerce storefronts</h3>
+            <p>D2C brands ke liye fast, clean storefronts — product pages jo bharose ke saath bechte hain. Payment aur shipping ke liye aapke existing tools ke saath jodte hain.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-4-4-7 7v4h4z"/><path d="M15 8l1.5-1.5a2.5 2.5 0 013.5 3.5L18.5 11.5"/><path d="M5 21h6"/></svg></span>
+            <h3>UI/UX design</h3>
+            <p>Apps, dashboards aur dashboards ke liye clean screens — wireframes se clickable prototype tak, taaki launch se pehle hi experience test ho sake.</p>
+            <div class="chips"><span>Figma</span><span>Prototypes</span><span>Design systems</span></div>
+          </article>
+
+          <article class="card">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span>
+            <h3>Clean development</h3>
+            <p>Handover ke baad bhi jo sambhaalna aasaan ho. Fast static builds ya aapka pasandida CMS — jo aapke budget aur team ke liye sahi ho.</p>
+            <div class="chips"><span>Static / CDN</span><span>CMS-ready</span><span>Mobile-first</span></div>
+          </article>
+
+          <article class="card">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6M8.5 11a2.5 2.5 0 015 0"/></svg></span>
+            <h3>Speed &amp; SEO basics</h3>
+            <p>Tez load, clean meta titles, sitemap aur image optimisation — taaki Google aur aapke visitors, dono khush rahein.</p>
+            <div class="chips"><span>Core Web Vitals</span><span>Schema</span><span>Analytics</span></div>
+          </article>
+
+          <article class="card">
+            <span class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V7l8-4z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
+            <h3>Care &amp; growth</h3>
+            <p>Launch khatam nahi, shuruaat hai. Monthly care plan me changes, naye sections, backups aur performance check — sab included.</p>
+            <div class="chips"><span>Updates</span><span>Backups</span><span>Priority support</span></div>
+          </article>
+        </div>
+
+        <div class="bento-cta">
+          <p>Samajh nahi aa raha kahan se shuru karein? <span>20-minute free discovery call me hum aapki zaroorat samajh kar clear scope bata denge.</span></p>
+          <a href="#contact" class="btn btn-purple">Book a free discovery call →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="sec work" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2 class="h2">Recent launches, <span class="grad">asli results.</span></h2>
+            <p class="lead">Har project pehle business problem samajhne se shuru hota hai, phir design aata hai. Ye rahe kuch recent favourites.</p>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <article class="case">
+            <div class="case-media">
+              <img src="assets/img/agency-work.jpg" alt="Laptop and notebook showing a newly launched brand website" loading="lazy" width="900" height="600" />
+              <span class="case-tag">D2C Fashion</span>
+              <span class="case-metric">+62% <span>online orders (demo)</span></span>
+            </div>
+            <div class="case-body">
+              <div>
+                <h3>Nova Threads</h3>
+                <p>Naya storefront, clear size guide aur 1-page checkout — festive drop se pehle live.</p>
+              </div>
+              <span class="case-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-media">
+              <img src="assets/img/agency-office.jpg" alt="Warm, modern cafe-style office interior of a client brand" loading="lazy" width="900" height="600" />
+              <span class="case-tag">F&amp;B Chain</span>
+              <span class="case-metric">3.2× <span>table bookings (demo)</span></span>
+            </div>
+            <div class="case-body">
+              <div>
+                <h3>Brewlab Café</h3>
+                <p>Menu, outlet locator aur table reservation — sab WhatsApp ke saath juda hua.</p>
+              </div>
+              <span class="case-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-media">
+              <img src="assets/img/agency-team.jpg" alt="Team working together on a website design project" loading="lazy" width="900" height="600" />
+              <span class="case-tag">B2B SaaS</span>
+              <span class="case-metric">−41% <span>bounce rate (demo)</span></span>
+            </div>
+            <div class="case-body">
+              <div>
+                <h3>Finlytic</h3>
+                <p>Complex finance product ko simple story me badla — demo request form ke saath.</p>
+              </div>
+              <span class="case-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+
+          <article class="case">
+            <div class="case-media">
+              <img src="assets/img/agency-desk.jpg" alt="Clean desk setup where a portfolio website is being built" loading="lazy" width="900" height="600" />
+              <span class="case-tag">Portfolio</span>
+              <span class="case-metric">2 weeks <span>idea to live (demo)</span></span>
+            </div>
+            <div class="case-body">
+              <div>
+                <h3>Studio Kaya</h3>
+                <p>Interior design studio ke liye editorial portfolio — project gallery aur enquiry form ke saath.</p>
+              </div>
+              <span class="case-arrow" aria-hidden="true">↗</span>
+            </div>
+          </article>
+        </div>
+        <p class="work-note">Ye sample case studies hain (demo ke liye). Numbers aur brands fictional hain, photos Unsplash se.</p>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="sec process" id="process">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">How we work</p>
+            <h2 class="h2">Chaar simple steps. <span class="grad">Zero confusion.</span></h2>
+            <p class="lead">Har step pe aapko pata rahega kya ho raha hai, kab milega aur agla kadam kya hai. Updates WhatsApp par, files aapke naam par.</p>
+          </div>
+        </div>
+
+        <div class="proc-grid">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Discovery call</h3>
+            <p>20 minute, bina pressure. Aapka business, audience aur website ka goal samajhte hain. Call ke baad clear scope + fixed quote.</p>
+            <small>Day 0</small>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Blueprint &amp; copy</h3>
+            <p>Page structure, section order aur rough copy pehle likhte hain. Aap padhke haan bolo, tabhi design shuru hota hai.</p>
+            <small>Day 1–3</small>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Design + build</h3>
+            <p>Homepage ka look approve hone ke baad baaki pages, animations aur development — sab ek saath, live preview link par.</p>
+            <small>Day 4–12</small>
+          </article>
+          <article class="step">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; handover</h3>
+            <p>Testing, speed check, domain connect aur launch. Saath me ek short walkthrough video aur full access — sab aapka.</p>
+            <small>Day 13–14</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="sec why" id="why">
+      <div class="wrap why-grid">
+        <div>
+          <p class="eyebrow">Why Pixelory</p>
+          <h2 class="h2">Agency jaisa polish, <span class="grad">freelancer jaisi flexibility.</span></h2>
+          <p class="lead">Hum bade agency ke overhead ke bina kaam karte hain — isliye aapko seedhi baat, seedha contact aur reasonable price milta hai.</p>
+          <ul class="checks">
+            <li><i>✓</i><div>Fixed scope, fixed price<span>Quote me sab likha hota hai — surprise bill nahi.</span></div></li>
+            <li><i>✓</i><div>Weekly progress updates<span>Har Friday ek short update ya live link, WhatsApp par.</span></div></li>
+            <li><i>✓</i><div>Custom design, koi template nahi<span>Aapki brand jaisi dikhne wali website — copy-paste layout nahi.</span></div></li>
+            <li><i>✓</i><div>Fast + SEO-ready dono<span>Design sundar ho aur Google pe bhi mil sake — dono ka dhyan.</span></div></li>
+            <li><i>✓</i><div>Launch ke baad bhi saath<span>Handover video, documentation aur optional care plan.</span></div></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="quote-card">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <blockquote>“Teen hafte me nayi website live thi — aur sabse badi baat, team ne har cheez aasaan bhasha me samjhayi. Purani site ke muqable enquiries saaf dikhne lagi hain.”</blockquote>
+            <div class="quote-who">
+              <span class="qw-av" aria-hidden="true">RK</span>
+              <div><b>Riya Kapoor</b><span>Founder, Nova Threads (fictional demo testimonial)</span></div>
+            </div>
+          </div>
+          <div class="mini-cards">
+            <div class="mini"><b>&lt; 2 hrs</b><span>Average reply time on working days (demo)</span></div>
+            <div class="mini"><b>2–3 hafte</b><span>Typical project timeline, scope ke hisaab se (demo)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec contact" id="contact">
+      <div class="wrap">
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <p class="eyebrow">Start a project</p>
+            <h2 class="h2">Chalo, aapki website ko <em>agli level</em> par le jaate hain.</h2>
+            <p class="lead">Form bhar do ya seedha WhatsApp/email karo. Ek working day ke andar hum reply karke free discovery call ka time denge. (Demo site hai — ye form kahin save nahi hota.)</p>
+            <div class="cta-lines">
+              <a href="mailto:hello@pixelory.studio">
+                <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></i>
+                <div>hello@pixelory.studio<small>Email (demo)</small></div>
+              </a>
+              <div>
+                <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c1 .3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg></i>
+                <div>+91 98765 43210<small>Call / WhatsApp (fictional demo number) · Mon–Sat, 10am–7pm</small></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card" data-demo-form data-success="Brief mil gaya! Asli studio website par ye details seedha Pixelory ke inbox + WhatsApp par pahunch jayengi.">
+            <h3>Project brief bhejo</h3>
+            <p>Jitna clear brief, utna accha pehla draft. (Demo form — data save nahi hota.)</p>
+            <div class="frow">
+              <div class="fld">
+                <label for="px-name">Aapka naam</label>
+                <input id="px-name" name="name" type="text" placeholder="Jaise: Riya Kapoor" required />
+              </div>
+              <div class="fld">
+                <label for="px-contact">Email ya WhatsApp</label>
+                <input id="px-contact" name="contact" type="text" placeholder="riya@brand.com / 98765 43210" required />
+              </div>
+              <div class="fld">
+                <label for="px-service">Kya chahiye?</label>
+                <select id="px-service" name="service" required>
+                  <option value="">Select karo</option>
+                  <option>Business website</option>
+                  <option>E-commerce storefront</option>
+                  <option>Landing page</option>
+                  <option>UI/UX design</option>
+                  <option>Website redesign</option>
+                  <option>Care plan / maintenance</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label for="px-budget">Budget (approx.)</label>
+                <select id="px-budget" name="budget" required>
+                  <option value="">Select karo</option>
+                  <option>₹25k se kam</option>
+                  <option>₹25k – ₹50k</option>
+                  <option>₹50k – ₹1 lakh</option>
+                  <option>₹1 lakh – ₹2 lakh</option>
+                  <option>₹2 lakh+</option>
+                </select>
+              </div>
+              <div class="fld full">
+                <label for="px-msg">Thoda project ke baare me</label>
+                <textarea id="px-msg" name="message" placeholder="Business kya hai, audience kaun hai, koi website pehle se hai, aur kab tak live karni hai…" required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-lime">Brief bhejo →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.4 6.5 6.6 2.4-6.6 2.4L12 19.3l-2.4-6.5L3 10.4l6.6-2.4L12 1.5z"/><circle cx="19" cy="18.5" r="2.2"/></svg></span>
+            pixelory<i>.</i>
+          </a>
+          <p>Ek chhoti si design + development studio, jo brands ke liye fast, sundar aur kaam ki websites banati hai — bina jargon, bina drama.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#process">Process</a>
+            <a href="#why">Why us</a>
+            <a href="#contact">Start a project</a>
+          </div>
+          <div class="foot-col">
+            <h5>Services</h5>
+            <span>Business websites</span>
+            <span>E-commerce storefronts</span>
+            <span>UI/UX design</span>
+            <span>Speed &amp; SEO basics</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>hello@pixelory.studio</span>
+            <span>+91 98765 43210</span>
+            <span>Mon–Sat · 10am – 7pm IST</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> Pixelory — sample demo website. Fictional studio, projects &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var nav = document.getElementById("siteNav");
+      function onScroll() {
+        if (window.scrollY > 24) nav.classList.add("is-stuck");
+        else nav.classList.remove("is-stuck");
+      }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+  </script>
+</body>
+</html>

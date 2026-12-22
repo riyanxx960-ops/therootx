@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Threadly — Everyday Fashion &amp; New-Season Edit</title>
+  <meta name="description" content="Threadly — bold everyday fashion, curated new arrivals and lookbook. Editorial fashion storefront demo by Banwao." />
+  <meta name="theme-color" content="#c2282f" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --cream: #f4efe5;
+      --paper: #fbf8f2;
+      --ink: #16130f;
+      --red: #c2282f;
+      --red-deep: #9a1c23;
+      --camel: #c59a6b;
+      --mute: #6f665c;
+      --line: rgba(22, 19, 15, .16);
+      --f-disp: "Bodoni Moda", "Didot", Georgia, serif;
+      --f-body: "Archivo", -apple-system, "Segoe UI", sans-serif;
+      --f-hand: "Caveat", cursive;
+    }
+    body { font-family: var(--f-body); background: var(--paper); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; }
+    .wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--red); color: #fff; }
+
+    /* ---------- BANNER + HEADER ---------- */
+    .banner { background: var(--ink); color: var(--cream); text-align: center; padding: 9px 16px; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .banner b { color: #ffd27a; font-weight: 700; }
+    .head { position: sticky; top: 0; z-index: 60; background: rgba(251, 248, 242, .93); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .head-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 14px 0; }
+    .head-nav { display: flex; align-items: center; gap: 26px; font-size: .74rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .head-nav a { position: relative; padding: 4px 0; color: var(--ink); }
+    .head-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .head-nav a:hover::after { transform: scaleX(1); }
+    .logo { font-family: var(--f-disp); font-weight: 700; font-size: 1.82rem; letter-spacing: .16em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    .logo span { color: var(--red); }
+    .head-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .tool { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: var(--ink); transition: border-color .2s ease, background .2s ease; position: relative; }
+    .tool:hover { border-color: var(--line); background: #fff; }
+    .tool svg { width: 19px; height: 19px; }
+    .bag-count { position: absolute; top: 3px; right: 1px; display: grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--red); color: #fff; font-size: .58rem; font-weight: 700; }
+    .menu-btn { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1.05rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; background: var(--cream); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; min-height: min(84vh, 780px); }
+    .hero-copy { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(36px, 5vw, 72px) clamp(24px, 5vw, 72px) clamp(40px, 5vw, 64px) 0; }
+    .hero-issue { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+    .hero-issue::before { content: ""; width: 34px; height: 1.5px; background: var(--red); }
+    .hero h1 { margin: 0; font-family: var(--f-disp); font-weight: 500; font-size: clamp(3.1rem, 7vw, 6.2rem); line-height: .94; letter-spacing: -.025em; }
+    .hero h1 em { font-style: italic; font-weight: 400; color: var(--red); display: block; }
+    .hero-sub { margin: 24px 0 0; max-width: 44ch; font-size: 1rem; line-height: 1.75; color: var(--mute); }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 30px; border-radius: 0; border: 1.5px solid var(--ink); background: var(--ink); color: var(--cream); font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; line-height: 1; transition: background .2s ease, color .2s ease, transform .2s ease; cursor: pointer; }
+    .btn:hover { background: var(--red); border-color: var(--red); color: #fff; transform: translateY(-2px); }
+    .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; transition: color .2s ease, border-color .2s ease, gap .2s ease; }
+    .link-arrow:hover { color: var(--red); border-color: var(--red); gap: 13px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 38px; }
+    .hero-tags span { padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: .68rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); background: rgba(255, 255, 255, .5); }
+    .hero-note { position: absolute; right: clamp(24px, 5vw, 72px); bottom: 26px; margin: 0; font-family: var(--f-hand); font-weight: 700; font-size: 1.5rem; color: var(--red); transform: rotate(-5deg); display: none; }
+
+    .hero-art { position: relative; overflow: hidden; background: #d8cfc2; }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
+    .hero-stamp { position: absolute; left: -62px; top: 50%; transform: translateY(-50%) rotate(-90deg); z-index: 3; padding: 10px 26px; background: var(--red); color: #fff; font-size: .62rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
+    .price-tag { position: absolute; left: 22px; bottom: 22px; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 11px 16px; background: rgba(251, 248, 242, .95); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 16px 32px -16px rgba(0, 0, 0, .5); }
+    .price-tag .pt-dot { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a9cbff, #3f7fe0 60%, #1c4b9a); flex: 0 0 auto; }
+    .price-tag b { display: block; font-family: var(--f-disp); font-size: 1.1rem; font-weight: 600; line-height: 1.15; font-style: italic; }
+    .price-tag span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-top: 2px; }
+    .price-tag a { padding: 9px 13px; background: var(--ink); color: #fff; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-left: 4px; transition: background .2s ease; }
+    .price-tag a:hover { background: var(--red); }
+
+    /* ---------- GIANT TICKER ---------- */
+    .bigtick { overflow: hidden; background: var(--paper); border-bottom: 1px solid var(--line); padding: 20px 0; }
+    .bigtick-track { display: flex; width: max-content; animation: slide 36s linear infinite; }
+    .bigtick-grp { display: flex; align-items: center; gap: 34px; padding-right: 34px; font-family: var(--f-disp); font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+    .bigtick-grp .out { color: transparent; -webkit-text-stroke: 1.2px var(--ink); }
+    .bigtick-grp em { font-style: italic; color: var(--red); }
+    .bigtick-grp i { font-style: normal; font-size: .5em; color: var(--red); }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(70px, 8.5vw, 112px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+    .eyebrow::before { content: ""; width: 24px; height: 1.5px; background: var(--red); }
+    .h2 { margin: 0; font-family: var(--f-disp); font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.02; letter-spacing: -.02em; }
+    .h2 em { font-style: italic; color: var(--red); }
+    .lead { margin: 14px 0 0; max-width: 50ch; font-size: .98rem; line-height: 1.75; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 44px; flex-wrap: wrap; margin-bottom: clamp(30px, 4vw, 48px); }
+
+    /* ---------- PRODUCTS ---------- */
+    .shop { background: var(--paper); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .chip { padding: 9px 17px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); transition: all .2s ease; }
+    .chip:hover { border-color: var(--ink); }
+    .chip.is-active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 20px; }
+    .prod { display: flex; flex-direction: column; animation: pop .35s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .prod-img { position: relative; overflow: hidden; background: #e9e2d6; aspect-ratio: 4 / 4.4; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+    .prod:hover .prod-img img { transform: scale(1.05); }
+    .prod-badge { position: absolute; top: 12px; left: 12px; padding: 5px 10px; background: var(--paper); font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .prod-badge.sale { background: var(--red); color: #fff; }
+    .quick-add { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 12px; border: 0; background: var(--ink); color: var(--cream); font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease, background .2s ease; cursor: pointer; }
+    .prod:hover .quick-add, .quick-add:focus-visible { opacity: 1; transform: none; }
+    .quick-add:hover { background: var(--red); }
+    .prod-info { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-top: 13px; }
+    .prod-info h3 { margin: 0; font-family: var(--f-disp); font-size: 1.22rem; font-weight: 500; line-height: 1.25; }
+    .prod-info span { display: block; font-size: .7rem; color: var(--mute); letter-spacing: .04em; margin-top: 3px; }
+    .prod-price { text-align: right; white-space: nowrap; }
+    .prod-price b { font-family: var(--f-disp); font-size: 1.12rem; font-weight: 600; }
+    .prod-price s { display: block; font-size: .76rem; color: var(--mute); }
+
+    /* ---------- LOOKBOOK ---------- */
+    .look { background: var(--ink); color: var(--cream); overflow: hidden; }
+    .look-grid { display: grid; grid-template-columns: 1.1fr .9fr; min-height: 520px; }
+    .look-media { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 2px; background: var(--ink); }
+    .look-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .look-media .lm-a { aspect-ratio: auto; min-height: 420px; }
+    .look-copy { position: relative; display: flex; flex-direction: column; justify-content: center; padding: clamp(34px, 5vw, 72px); background: var(--red); color: #fff; }
+    .look-copy .eyebrow { color: #ffd9c2; }
+    .look-copy .eyebrow::before { background: #ffd9c2; }
+    .look-copy .h2 { color: #fff; }
+    .look-copy .h2 em { color: #1a1210; }
+    .look-copy p { margin: 18px 0 28px; max-width: 42ch; font-size: .98rem; line-height: 1.75; color: rgba(255, 255, 255, .88); }
+    .btn-cream { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+    .btn-cream:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .look-quote { margin: 30px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .28); font-family: var(--f-disp); font-style: italic; font-size: 1.22rem; line-height: 1.45; color: #fff; }
+    .look-quote span { display: block; margin-top: 8px; font-family: var(--f-body); font-style: normal; font-size: .64rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #ffd9c2; }
+
+    /* ---------- VALUES ---------- */
+    .values { background: var(--cream); border-bottom: 1px solid var(--line); }
+    .val-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .val { padding: 44px 34px; border-right: 1px solid var(--line); }
+    .val:first-child { padding-left: 0; }
+    .val:last-child { border-right: 0; padding-right: 0; }
+    .val b { display: inline-grid; place-items: center; width: 42px; height: 42px; margin-bottom: 16px; border-radius: 50%; border: 1.5px solid var(--ink); font-family: var(--f-disp); font-style: italic; font-size: 1.1rem; }
+    .val h3 { margin: 0 0 7px; font-family: var(--f-disp); font-size: 1.5rem; font-weight: 500; line-height: 1.15; }
+    .val p { margin: 0; font-size: .88rem; line-height: 1.68; color: var(--mute); }
+
+    /* ---------- NEWSLETTER ---------- */
+    .news { background: var(--paper); padding: clamp(60px, 7vw, 96px) 0; }
+    .news-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(24px, 4vw, 60px); align-items: center; padding: clamp(28px, 4.5vw, 58px); background: var(--ink); color: var(--cream); }
+    .news-box::before { content: "NEW"; position: absolute; right: -20px; top: -50px; font-family: var(--f-disp); font-weight: 700; font-size: 17rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(244, 239, 229, .08); pointer-events: none; user-select: none; }
+    .news-box .eyebrow { color: #ffd27a; }
+    .news-box .eyebrow::before { background: #ffd27a; }
+    .news-box .h2 { color: var(--cream); font-size: clamp(2rem, 3.6vw, 3.1rem); }
+    .news-box .h2 em { color: #ff8f86; }
+    .news-box p { margin: 14px 0 0; font-size: .94rem; line-height: 1.72; color: rgba(244, 239, 229, .72); max-width: 46ch; }
+    .news-form { position: relative; z-index: 2; }
+    .nf-row { display: flex; gap: 0; flex-wrap: wrap; }
+    .nf-row input { flex: 1 1 200px; padding: 16px 18px; border: 1.5px solid rgba(244, 239, 229, .35); background: transparent; color: var(--cream); font-size: .92rem; outline: none; transition: border-color .2s ease; }
+    .nf-row input::placeholder { color: rgba(244, 239, 229, .48); }
+    .nf-row input:focus { border-color: #ffd27a; }
+    .nf-row button { padding: 16px 26px; border: 1.5px solid var(--red); background: var(--red); color: #fff; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+    .nf-row button:hover { background: #e23a42; border-color: #e23a42; }
+    .news-form small { display: block; margin-top: 12px; font-size: .72rem; color: rgba(244, 239, 229, .5); }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--cream); border-top: 1px solid var(--line); padding: 54px 0 92px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.72; color: var(--mute); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .64rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .88rem; color: var(--mute); }
+    .foot-col a:hover { color: var(--red); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .74rem; color: var(--mute); }
+
+    @media (max-width: 1060px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 44px 0 40px; order: 2; }
+      .hero-art { order: 1; height: 480px; }
+      .hero-stamp { display: none; }
+      .hero-note { display: block; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .look-grid { grid-template-columns: 1fr; }
+      .look-media { grid-template-columns: 1.1fr .9fr; height: 440px; }
+      .val-grid { grid-template-columns: 1fr; }
+      .val { border-right: 0; border-bottom: 1px solid var(--line); padding: 30px 0; }
+      .val:last-child { border-bottom: 0; }
+      .news-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .head-in { grid-template-columns: auto 1fr; position: relative; }
+      .menu-btn { display: inline-grid; place-items: center; justify-self: start; }
+      .logo { justify-self: center; font-size: 1.5rem; }
+      .head-tools { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
+      .head-nav { position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 16px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 26px 40px -22px rgba(22, 19, 15, .35); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; z-index: 70; font-size: .8rem; }
+      .head-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+      .head-nav a { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .head-nav a::after { display: none; }
+      .head-nav a:last-child { border-bottom: 0; }
+      .tool.search-tool { display: none; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero-art { height: 380px; }
+      .hero h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+      .hero-note { position: static; display: inline-block; margin-top: 18px; }
+      .prod-grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+      .prod-info { flex-direction: column; gap: 2px; padding-top: 10px; }
+      .prod-price { text-align: left; }
+      .prod-info h3 { font-size: 1.08rem; }
+      .quick-add { opacity: 1; transform: none; padding: 11px 8px; font-size: .6rem; }
+      .look-media { height: 300px; }
+      .price-tag { right: 12px; bottom: 12px; left: 12px; }
+      .price-tag a { margin-left: auto; }
+      .nf-row button { flex: 1 1 100%; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner">New season drop live <b>✦</b> Free shipping on orders above ₹1,499 <b>✦</b> Easy 7-day returns</div>
+
+  <header class="head">
+    <div class="wrap head-in">
+      <button type="button" class="menu-btn" data-menu-btn="tNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="tNav">☰</button>
+      <nav class="head-nav" id="tNav" data-menu aria-label="Main navigation">
+        <a href="#new">New in</a>
+        <a href="#new">Women</a>
+        <a href="#new">Men</a>
+        <a href="#look">Lookbook</a>
+        <a href="#values">Our promise</a>
+      </nav>
+      <a href="#top" class="logo" aria-label="Threadly home">Thread<span>ly</span></a>
+      <div class="head-tools">
+        <button type="button" class="tool search-tool" aria-label="Search (demo)" title="Search (demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+        <button type="button" class="tool" id="bagBtn" aria-label="Shopping bag (demo)" title="Bag (demo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="bag-count" id="bagCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="hero-issue">The Autumn Edit · Vol. 04</p>
+          <h1>Everyday, but <em>make it bold.</em></h1>
+          <p class="hero-sub">Threadly ka naya season — easy silhouettes, rich colours aur wo pieces jo aapke wardrobe me turant ghar jaisa feel karein. Boring outfits, goodbye.</p>
+          <div class="hero-ctas">
+            <a href="#new" class="btn">Shop new arrivals →</a>
+            <a href="#look" class="link-arrow">See lookbook</a>
+          </div>
+          <div class="hero-tags" aria-label="Collection highlights">
+            <span>Linen shirts</span>
+            <span>Wide-leg denim</span>
+            <span>Statement knits</span>
+            <span>Festive co-ords</span>
+          </div>
+          <p class="hero-note">psst… ye blue wala sabse hit hai! ↘</p>
+        </div>
+        <div class="hero-art">
+          <img src="assets/img/fashion-hero.jpg" alt="Model in a powder-blue trench coat posing in front of a historic city square" width="900" height="1350" />
+          <span class="hero-stamp">New collection · 2026</span>
+          <div class="price-tag">
+            <span class="pt-dot" aria-hidden="true"></span>
+            <div><b>Powder Blue Trench</b><span>₹3,499 · featured look</span></div>
+            <a href="#new">Shop</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIG TICKER -->
+    <div class="bigtick" aria-hidden="true">
+      <div class="bigtick-track">
+        <div class="bigtick-grp"><span>NEW SEASON</span><i>✦</i><span class="out">EVERYDAY</span><i>✦</i><em>bold.</em><i>✦</i><span>THREADLY</span><i>✦</i><span class="out">EDIT 04</span><i>✦</i><em>shop now</em><i>✦</i></div>
+        <div class="bigtick-grp"><span>NEW SEASON</span><i>✦</i><span class="out">EVERYDAY</span><i>✦</i><em>bold.</em><i>✦</i><span>THREADLY</span><i>✦</i><span class="out">EDIT 04</span><i>✦</i><em>shop now</em><i>✦</i></div>
+      </div>
+    </div>
+
+    <!-- NEW ARRIVALS -->
+    <section class="sec shop" id="new">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">New arrivals</p>
+            <h2 class="h2">Fresh off the rack, <em>straight to you.</em></h2>
+          </div>
+          <p class="lead">Chhota capsule, badi baat — har piece 2–3 alag tarah se style ho jaata hai. Apna size aur colour select karo, baaki hum sambhaal lenge.</p>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Shop by category">
+          <button type="button" class="chip is-active" data-filter="all" role="tab" aria-selected="true">All pieces</button>
+          <button type="button" class="chip" data-filter="women" role="tab" aria-selected="false">Women</button>
+          <button type="button" class="chip" data-filter="men" role="tab" aria-selected="false">Men</button>
+          <button type="button" class="chip" data-filter="festive" role="tab" aria-selected="false">Festive edit</button>
+        </div>
+
+        <div class="prod-grid" id="prodGrid" aria-live="polite"></div>
+        <p style="margin:26px 0 0;font-size:.8rem;color:var(--mute)">Demo storefront hai — “Add to bag” sirf counter badhata hai, koi payment ya order nahi hota.</p>
+      </div>
+    </section>
+
+    <!-- LOOKBOOK -->
+    <section class="look" id="look">
+      <div class="look-grid">
+        <div class="look-media">
+          <img class="lm-a" src="assets/img/fashion-store.jpg" alt="Curated racks of clothing inside the Threadly store" loading="lazy" width="900" height="601" />
+          <img src="assets/img/fashion-dress.jpg" alt="Floral wrap dress styled for a seaside evening" loading="lazy" width="900" height="600" />
+        </div>
+        <div class="look-copy">
+          <p class="eyebrow">The Threadly lookbook</p>
+          <h2 class="h2">Ek outfit, <em>teen mood.</em></h2>
+          <p>Office se lekar dinner tak — hamari styling team ne 3 easy swaps me dikhaya hai ki ek hi outfit kaise poore din ka saathi ban sakta hai. Pura lookbook WhatsApp par bhi bhej dete hain.</p>
+          <div><a href="#new" class="btn btn-cream">Shop the edit →</a></div>
+          <blockquote class="look-quote">
+            “Fashion ka matlab trend nahi — apne aap ko comfortable feel karna hai.”
+            <span>— Threadly styling team</span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values" id="values">
+      <div class="wrap val-grid">
+        <div class="val">
+          <b>01</b>
+          <h3>Achhe fabric, fair price</h3>
+          <p>Koi inflated MRP nahi. Jo price dikh raha hai, wahi final hai — aur fabric quality har baar wahi rehti hai, season ho ya sale.</p>
+        </div>
+        <div class="val">
+          <b>02</b>
+          <h3>7-day easy exchange</h3>
+          <p>Size fit nahi hua? Ghar se pickup ke saath exchange kar lo. Koi lambi chitthi nahi, sirf WhatsApp par ek message.</p>
+        </div>
+        <div class="val">
+          <b>03</b>
+          <h3>Styling, always free</h3>
+          <p>Confusion ho to hamari stylists ko message karo — event, interview ya shaadi, wo aapke budget me poora look suggest karengi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="news">
+      <div class="wrap">
+        <div class="news-box">
+          <div>
+            <p class="eyebrow">Threadly insider</p>
+            <h2 class="h2">Pehle pata chale, <em>pehle pao.</em></h2>
+            <p>New drops, restocks aur insider-only offers — mahine me sirf 2 emails. Spam nahi, sirf style.</p>
+          </div>
+          <form class="news-form" data-demo-form data-success="Ho gaya! Aap Threadly insider list me aa gaye ho. Asli website par offers aapke email par aayenge.">
+            <div class="nf-row">
+              <label for="nl-email" class="sr-only">Email address</label>
+              <input id="nl-email" name="email" type="email" placeholder="aapka@email.com" required />
+              <button type="submit">Join the list</button>
+            </div>
+            <small>Join karte hi inbox me pehla style note. Kabhi bhi unsubscribe kar sakte ho. (Demo form — koi data save nahi hota.)</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">Thread<span>ly</span></a>
+          <p>Roz ke kapde, thode zyada bold. Threadly ka har piece aapke wardrobe ke 3 purane favourites ke saath ghar bas jaata hai.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Shop</h5>
+            <a href="#new">New arrivals</a>
+            <a href="#new">Women</a>
+            <a href="#new">Men</a>
+            <a href="#look">Lookbook</a>
+          </div>
+          <div class="foot-col">
+            <h5>Help (demo)</h5>
+            <span>Free shipping above ₹1,499</span>
+            <span>7-day exchange</span>
+            <span>Mon–Sat · 10am – 7pm</span>
+          </div>
+          <div class="foot-col">
+            <h5>Say hi (demo)</h5>
+            <span>hello@threadly.in</span>
+            <span>+91 98765 43210</span>
+            <span>@threadly.studio</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> Threadly — sample demo website. Fictional brand, sample products &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var PRODUCTS = [
+        { n: "Seaside Wrap Dress", c: "Women · floral print", cats: ["women", "festive"], p: "₹2,499", o: "", img: "assets/img/fashion-dress.jpg", alt: "Floral wrap dress worn by the sea", badge: "Bestseller" },
+        { n: "Sage Linen Shirt", c: "Men · relaxed fit", cats: ["men"], p: "₹1,499", o: "₹1,899", img: "assets/img/fashion-hangers.jpg", alt: "Sage green shirts hung neatly on wooden hangers", badge: "New" },
+        { n: "Golden Hour Kurta Set", c: "Women · festive edit", cats: ["women", "festive"], p: "₹2,299", o: "", img: "assets/img/fashion-racks.jpg", alt: "Festive kurtas and drapes on racks in warm golden tones", badge: "" },
+        { n: "Burgundy Longline Coat", c: "Women · winter edit", cats: ["women"], p: "₹3,999", o: "", img: "assets/img/fashion-shop.jpg", alt: "Woman in a burgundy coat carrying shopping bags", badge: "New" },
+        { n: "Powder Blue Trench", c: "Women · new season", cats: ["women"], p: "₹3,499", o: "", img: "assets/img/fashion-hero.jpg", alt: "Model in a powder-blue trench coat in a city square", badge: "Bestseller" },
+        { n: "Store Edit Overshirt", c: "Men · cotton twill", cats: ["men"], p: "₹1,799", o: "₹2,299", img: "assets/img/fashion-store.jpg", alt: "Menswear laid out inside the Threadly store", badge: "Sale" }
+      ];
+      var grid = document.getElementById("prodGrid");
+      var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      var bag = 0;
+      var bagEl = document.getElementById("bagCount");
+      var bagBtn = document.getElementById("bagBtn");
+      var current = "all";
+
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+      function render() {
+        var list = PRODUCTS.filter(function (p) { return current === "all" || p.cats.indexOf(current) !== -1; });
+        grid.innerHTML = list.map(function (p, i) {
+          var badge = p.badge ? '<span class="prod-badge' + (p.badge === "Sale" ? " sale" : "") + '">' + esc(p.badge) + "</span>" : "";
+          return '<article class="prod" style="animation-delay:' + (i * 45) + 'ms">' +
+            '<div class="prod-img"><img src="' + p.img + '" alt="' + esc(p.alt) + '" loading="lazy" width="900" height="600" />' + badge +
+            '<button type="button" class="quick-add" data-add="' + esc(p.n) + '">Add to bag +</button></div>' +
+            '<div class="prod-info"><div><h3>' + esc(p.n) + "</h3><span>" + esc(p.c) + '</span></div><div class="prod-price"><b>' + esc(p.p) + "</b>" + (p.o ? "<s>" + esc(p.o) + "</s>" : "") + "</div></div></article>";
+        }).join("");
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { var on = c === chip; c.classList.toggle("is-active", on); c.setAttribute("aria-selected", String(on)); });
+          current = chip.getAttribute("data-filter");
+          render();
+        });
+      });
+
+      grid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-add]");
+        if (!btn) return;
+        bag++;
+        bagEl.textContent = String(bag);
+        btn.textContent = "Added ✓";
+        setTimeout(function () { btn.textContent = "Add to bag +"; }, 1200);
+      });
+      bagBtn.addEventListener("click", function () {
+        bagEl.animate([{ transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }], { duration: 320, easing: "ease" });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

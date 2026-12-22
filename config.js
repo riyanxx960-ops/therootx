@@ -1,0 +1,162 @@
+/* ============================================================
+   BANWAO STUDIO — SITE CONFIG
+   ------------------------------------------------------------
+   Yahan apni details badlo, poori website update ho jayegi.
+   1) whatsapp  -> country code ke saath, bina + ya space
+   2) email     -> optional (khali chhodne par WhatsApp hi dikhega)
+   3) instagram -> optional poora URL
+   4) formEndpoint -> optional Formspree/Getform URL
+   5) adminPassHash -> admin.html ka SHA-256 hash
+      (naya hash tools/passcode.html se banao)
+   6) demos -> demo gallery ka data (cards isi se bante hain)
+   ============================================================ */
+
+window.BANWAO_CONFIG = {
+  brand: "banwao",
+  tagline: "Websites that sell.",
+  whatsapp: "917828854123",
+  phoneDisplay: "+91 78288 54123",
+  email: "",
+  instagram: "",
+  formEndpoint: "",
+
+  // admin.html login (SHA-256 of passcode). Passcode user ke paas private hai.
+  adminPassHash: "7bfcd22530bcec07ce33f07e7db4e15d10d1f788a528b97909806230e91d2477",
+
+  plans: {
+    launch: {
+      id: "launch",
+      name: "Launch",
+      price: "₹10,000",
+      priceShort: "10k",
+      note: "Naye businesses & local shops ke liye",
+      timeline: "7–10 days"
+    },
+    growth: {
+      id: "growth",
+      name: "Growth",
+      price: "₹18,000",
+      priceShort: "18k",
+      note: "Growing brands ke liye — zyada pages + animations",
+      timeline: "10–14 days"
+    },
+    custom: {
+      id: "custom",
+      name: "Not sure yet",
+      price: "Let's talk",
+      priceShort: "custom",
+      note: "Pehle baat karte hain, phir decide karenge",
+      timeline: "Flexible"
+    }
+  },
+
+  domainAddon: "₹1,500",
+
+  categories: [
+    { id: "all", label: "All demos" },
+    { id: "food", label: "Food & Drink" },
+    { id: "wellness", label: "Beauty & Wellness" },
+    { id: "lifestyle", label: "Lifestyle & Living" },
+    { id: "portfolio", label: "Portfolio" },
+    { id: "business", label: "Business" }
+  ],
+
+  demos: [
+    {
+      slug: "cafe",
+      name: "Brew & Co.",
+      category: "food",
+      label: "Café & Bakery",
+      tagline: "Bold coffee-shop site with 4 live themes, menu & drink carousel.",
+      color: "#f2a44a"
+    },
+    {
+      slug: "restaurant",
+      name: "Tadka House",
+      category: "food",
+      label: "Restaurant",
+      tagline: "Warm North-Indian restaurant site with tabbed menu & table booking.",
+      color: "#6e1b14"
+    },
+    {
+      slug: "salon",
+      name: "Glow Room",
+      category: "wellness",
+      label: "Salon & Spa",
+      tagline: "Soft, elegant salon site with services, gallery & booking form.",
+      color: "#e9765b"
+    },
+    {
+      slug: "gym",
+      name: "IronPulse",
+      category: "wellness",
+      label: "Gym & Fitness",
+      tagline: "High-energy gym site with programs & membership plans.",
+      color: "#d9ff3f"
+    },
+    {
+      slug: "clinic",
+      name: "CareWell Clinic",
+      category: "wellness",
+      label: "Clinic & Health",
+      tagline: "Clean, trustworthy clinic site with services & appointment form.",
+      color: "#0f6b63"
+    },
+    {
+      slug: "realestate",
+      name: "Keynest Realty",
+      category: "lifestyle",
+      label: "Real Estate",
+      tagline: "Premium property site with listings, search bar & advisor CTA.",
+      color: "#101c2c"
+    },
+    {
+      slug: "fashion",
+      name: "Threadly",
+      category: "lifestyle",
+      label: "Fashion & Boutique",
+      tagline: "Editorial fashion storefront with new-arrival grid & lookbook.",
+      color: "#c2282f"
+    },
+    {
+      slug: "travel",
+      name: "Wanderly",
+      category: "lifestyle",
+      label: "Travel & Tours",
+      tagline: "Bright travel agency site with destinations & holiday packages.",
+      color: "#0d6e6e"
+    },
+    {
+      slug: "events",
+      name: "Shubh Events",
+      category: "lifestyle",
+      label: "Weddings & Events",
+      tagline: "Elegant event planner site with gallery & enquiry form.",
+      color: "#5a1a25"
+    },
+    {
+      slug: "portfolio",
+      name: "Aarav Mehta",
+      category: "portfolio",
+      label: "Personal Portfolio",
+      tagline: "Bold personal portfolio for designers, developers & freelancers.",
+      color: "#ff5b2e"
+    },
+    {
+      slug: "agency",
+      name: "Pixelory",
+      category: "business",
+      label: "Digital Agency",
+      tagline: "Dark, bold agency site with services, numbers & case studies.",
+      color: "#8f6bff"
+    },
+    {
+      slug: "coaching",
+      name: "BrightMinds",
+      category: "business",
+      label: "Coaching & Tuition",
+      tagline: "Friendly coaching site with courses, results & demo-class form.",
+      color: "#1f4fd8"
+    }
+  ]
+};

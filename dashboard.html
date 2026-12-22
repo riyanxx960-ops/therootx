@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>My Dashboard — Banwao Studio</title>
+  <meta name="description" content="Apna website project brief bhejo aur Banwao ke saath projects track karo." />
+  <meta name="theme-color" content="#f4eee2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body class="portal-body">
+
+  <!-- ============ PORTAL NAV ============ -->
+  <header class="portal-nav">
+    <div class="container portal-nav-inner">
+      <div class="portal-nav-left">
+        <a href="index.html" class="brand" aria-label="Banwao — home">banwao<span class="brand-dot">.</span></a>
+        <a href="index.html#demos" class="nav-pill-link">← Demos dekho</a>
+      </div>
+      <div class="portal-nav-right">
+        <span class="user-chip" id="userChip">
+          <span class="user-avatar" id="userAvatar" aria-hidden="true">B</span>
+          <span class="user-chip-copy">
+            <b id="userName">Client</b>
+            <span id="userPhone">+91</span>
+          </span>
+        </span>
+        <button type="button" class="nav-logout" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash container">
+    <!-- ============ HEAD ============ -->
+    <div class="dash-head">
+      <div>
+        <p class="dash-hello" id="helloLine">Client dashboard</p>
+        <h1 class="h-display">Namaste, <em id="helloName">friend</em>.</h1>
+        <p class="dash-sub">Yahan se apna website project brief bhejo aur apne saare projects ka status dekho. Koi confusion ho to WhatsApp button hamesha ready hai.</p>
+      </div>
+      <span class="dash-head-art">2 min ka kaam, promise ✦</span>
+    </div>
+
+    <!-- ============ MINI STATS ============ -->
+    <div class="mini-stats" aria-label="Aapke project ka summary">
+      <div class="mini-stat">
+        <b id="statTotal">0</b>
+        <span>Projects bheje</span>
+      </div>
+      <div class="mini-stat">
+        <b id="statActive">0</b>
+        <span>In progress / review</span>
+      </div>
+      <div class="mini-stat">
+        <b id="statLatest" style="font-size:1.45rem;line-height:1.15">—</b>
+        <span>Latest project</span>
+      </div>
+    </div>
+
+    <div class="dash-layout">
+      <!-- ============ LEFT: BRIEF FORM / SUCCESS ============ -->
+      <div>
+        <!-- BRIEF FORM -->
+        <section class="panel" id="formPanel" aria-labelledby="briefTitle">
+          <div class="panel-head">
+            <h2 class="panel-title" id="briefTitle"><b>✦</b> New project brief <small>2 minute me</small></h2>
+            <p class="panel-note"><span style="color:#b3261a">*</span> wale fields zaroori hain</p>
+          </div>
+
+          <form id="briefForm" class="brief-form" novalidate>
+            <!-- 01 DEMO -->
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="num">01</span>
+                <h3>Kaunsa demo pasand hai? <span style="color:#b3261a">*</span></h3>
+                <p>Ek chuno — baaki hum aapke business jaisa bana denge</p>
+              </div>
+              <div class="demo-picker" id="demoPicker" role="radiogroup" aria-label="Demo chuno"></div>
+              <p class="field-error" id="errDemo" style="margin:-4px 0 10px"></p>
+              <p class="demo-picker-meta">
+                <span id="demoSelectedText">Abhi koi demo select nahi hai.</span>
+                <a href="#" id="demoPreviewLink" target="_blank" rel="noopener" hidden>Preview kholo ↗</a>
+                <a href="#" class="js-wa-custom" target="_blank" rel="noopener" style="margin-left:auto">List me nahi mila? Custom demo maango →</a>
+              </p>
+            </div>
+
+            <!-- 02 BUSINESS -->
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="num">02</span>
+                <h3>Aapke business ke baare me</h3>
+                <p>Sirf basics — detail baad me WhatsApp par</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="field" id="fieldBusinessName">
+                  <label for="businessName">Business / brand ka naam <span style="color:#b3261a">*</span></label>
+                  <input class="input" type="text" id="businessName" name="businessName" placeholder="Jaise: Sharma Ji Tea Stall" maxlength="80" autocomplete="organization" />
+                  <p class="field-error" id="errBusinessName"></p>
+                </div>
+
+                <div class="field" id="fieldCategory">
+                  <label for="businessCategory">Business kya hai? <span style="color:#b3261a">*</span></label>
+                  <select class="select" id="businessCategory" name="category">
+                    <option value="">Category chuno…</option>
+                    <option>Café / Bakery</option>
+                    <option>Restaurant / Cloud kitchen</option>
+                    <option>Salon / Spa</option>
+                    <option>Gym / Fitness studio</option>
+                    <option>Clinic / Healthcare</option>
+                    <option>Real estate / Property</option>
+                    <option>Fashion / Boutique</option>
+                    <option>Travel / Tours &amp; taxi</option>
+                    <option>Events / Wedding planner</option>
+                    <option>Coaching / School / Tuition</option>
+                    <option>Agency / Professional services</option>
+                    <option>Personal / Portfolio</option>
+                    <option>Other (WhatsApp par batayenge)</option>
+                  </select>
+                  <p class="field-error" id="errCategory"></p>
+                </div>
+
+                <div class="field" id="fieldCity">
+                  <label for="city">City / area <span style="color:#b3261a">*</span></label>
+                  <input class="input" type="text" id="city" name="city" placeholder="Jaise: Patna, Bihar" maxlength="60" autocomplete="address-level2" />
+                  <p class="field-error" id="errCity"></p>
+                </div>
+
+                <div class="field">
+                  <label for="deadline">Kab tak website chahiye?</label>
+                  <select class="select" id="deadline" name="deadline">
+                    <option value="flexible">Flexible — aap suggest karo</option>
+                    <option value="7-10-days">Jaldi chahiye (7–10 din)</option>
+                    <option value="2-3-weeks">2–3 hafte me theek hai</option>
+                    <option value="1-month-plus">1 mahine se zyada, abhi plan kar rahe hain</option>
+                  </select>
+                </div>
+
+                <div class="span-2">
+                  <p class="field-label" id="planLabel" style="margin-top:4px">Package chuno <span>50% advance par booking, baaki live hone se pehle</span></p>
+                  <div class="plan-options" id="planOptions" role="radiogroup" aria-labelledby="planLabel"></div>
+                </div>
+
+                <div class="span-2">
+                  <p class="field-label" style="margin-top:6px">Domain (website ka naam) — kya chahiye? <span>Hosting + SSL setup free</span></p>
+                  <div class="radio-cards" role="radiogroup" aria-label="Domain choice">
+                    <label class="radio-card">
+                      <input type="radio" name="domainChoice" value="need" checked />
+                      <span>
+                        <b>Naya domain chahiye <span style="display:inline;color:#1a6b3a">(+₹1,500 first year)</span></b>
+                        <span>Hum aapke business naam se .com / .in book karke DNS + SSL connect kar denge. Domain aapke hi naam par rahega.</span>
+                      </span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="domainChoice" value="have" />
+                      <span>
+                        <b>Mera apna domain hai</b>
+                        <span>Bilkul! Connect karna free hai. Neeche domain naam likh do (agar yaad ho).</span>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="field hidden" id="existingDomainWrap" style="margin-top:-4px">
+                    <label for="existingDomain">Aapka domain naam</label>
+                    <input class="input" type="text" id="existingDomain" name="domainName" placeholder="jaise: myshop.in" inputmode="url" maxlength="80" />
+                    <p class="field-hint">Abhi final nahi hai? Koi baat nahi — khaali chhod do, baad me connect kar lenge.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 PAGES & FEATURES -->
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="num">03</span>
+                <h3>Pages &amp; features</h3>
+                <p>Jo chahiye woh tick karo</p>
+              </div>
+
+              <p class="field-label">Website me kaunse pages chahiye? <span>* kam se kam ek</span></p>
+              <div class="choice-grid" id="pagesGroup" role="group" aria-label="Pages">
+                <label class="choice"><input type="checkbox" name="pages" value="Home" checked />Home</label>
+                <label class="choice"><input type="checkbox" name="pages" value="About / Our story" checked />About / Our story</label>
+                <label class="choice"><input type="checkbox" name="pages" value="Services / Menu" checked />Services / Menu</label>
+                <label class="choice"><input type="checkbox" name="pages" value="Gallery" />Gallery</label>
+                <label class="choice"><input type="checkbox" name="pages" value="Testimonials / Reviews" />Reviews</label>
+                <label class="choice"><input type="checkbox" name="pages" value="Pricing / Packages" />Pricing</label>
+                <label class="choice"><input type="checkbox" name="pages" value="Contact" checked />Contact</label>
+                <label class="choice"><input type="checkbox" name="pages" value="Booking / Enquiry form" />Booking form</label>
+                <label class="choice"><input type="checkbox" name="pages" value="FAQ" />FAQ</label>
+              </div>
+              <p class="field-error" id="errPages" style="margin:-6px 0 12px"></p>
+
+              <p class="field-label" style="margin-top:10px">Koi extra feature chahiye? <span>optional</span></p>
+              <div class="choice-grid" id="featuresGroup" role="group" aria-label="Features">
+                <label class="choice"><input type="checkbox" name="features" value="WhatsApp button" checked />WhatsApp button</label>
+                <label class="choice"><input type="checkbox" name="features" value="Click-to-call" checked />Click-to-call</label>
+                <label class="choice"><input type="checkbox" name="features" value="Google Maps location" />Google Maps</label>
+                <label class="choice"><input type="checkbox" name="features" value="Instagram feed / gallery" />Instagram link</label>
+                <label class="choice"><input type="checkbox" name="features" value="Custom animations" />Animations</label>
+                <label class="choice"><input type="checkbox" name="features" value="Online payment / UPI" />Payment / UPI</label>
+                <label class="choice"><input type="checkbox" name="features" value="Hindi + English content" />Hindi + English</label>
+                <label class="choice"><input type="checkbox" name="features" value="Discount / offer banner" />Offer banner</label>
+              </div>
+            </div>
+
+            <!-- 04 NOTES -->
+            <div class="form-section">
+              <div class="form-section-head">
+                <span class="num">04</span>
+                <h3>Kuch aur batana hai?</h3>
+                <p>Optional par helpful</p>
+              </div>
+              <div class="field" style="margin-bottom:16px">
+                <label for="notes">Business ke baare me ya koi khaas request <span>max 600 characters</span></label>
+                <textarea class="textarea" id="notes" name="notes" maxlength="600" placeholder="Jaise: humne 2018 se shop chalayi hai, 3 outlets hain, menu photo WhatsApp par bhejenge… ya colours/style ka koi idea ho to likho."></textarea>
+                <p class="field-hint">Logo, photos, menu ya content baad me WhatsApp par bhej dena — pehle brief se hum shuruaat kar lenge.</p>
+              </div>
+            </div>
+
+            <div class="form-submit-bar">
+              <button type="submit" class="btn btn-ink" id="submitBriefBtn">Project brief bhejo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <p><strong>Abhi koi payment nahi.</strong> Pehle hum brief dekh kar scope confirm karenge, phir 50% advance par kaam shuru.</p>
+            </div>
+          </form>
+        </section>
+
+        <!-- SUCCESS PANEL -->
+        <section class="panel success-panel" id="successPanel" hidden aria-live="polite">
+          <p class="success-kicker"><span aria-hidden="true">●</span> Brief mil gaya</p>
+          <h2 class="success-title">Ab bas <em>shuru</em> hone ki baari.</h2>
+          <p class="success-sub" id="successSub">Neeche wale button se brief seedha Banwao ke WhatsApp par bhej do. Hum jaldi reply karke scope, design aur timeline confirm karenge.</p>
+
+          <div class="order-ticket" id="successTicket"></div>
+
+          <div class="success-actions">
+            <a class="btn btn-wa" id="successWa" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.83 14.15c-.25.7-1.45 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.31-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/></svg>
+              WhatsApp par brief bhejo
+            </a>
+            <button type="button" class="btn btn-ghost" id="successCopy">Brief copy karo</button>
+            <button type="button" class="btn btn-lime" id="successNew">+ Naya project add karo</button>
+          </div>
+          <p class="success-fine" id="successFine">Aapka brief is dashboard me save ho gaya hai (isi browser me). WhatsApp button dabaane par message pehle se likha hua khulega — bas send dabana. Kuch aur poochna ho to usi chat me likh dena.</p>
+        </section>
+      </div>
+
+      <!-- ============ RIGHT: MY PROJECTS + PROMO ============ -->
+      <aside class="side-stack">
+        <section class="panel" aria-labelledby="ordersTitle">
+          <div class="panel-head">
+            <h2 class="panel-title" id="ordersTitle"><b>▤</b> Mere projects <small id="ordersCount">0</small></h2>
+          </div>
+          <div class="orders-list" id="ordersList"></div>
+        </section>
+
+        <div class="promo-card">
+          <span class="hand">Confused ho?</span>
+          <h3>Humse seedha poocho.</h3>
+          <p>Kaunsa demo aapke business ke liye best hai? Domain kahan se lena hai? Budget kya rahega? WhatsApp par message karo — simple Hindi me samjhayenge, bina jargon ke.</p>
+          <a class="btn btn-sm" id="promoWa" href="#" target="_blank" rel="noopener">WhatsApp par baat karo →</a>
+        </div>
+
+        <div class="promo-card is-purple">
+          <span class="hand">Aage kya hoga?</span>
+          <ol class="promo-steps">
+            <li><b>1</b> Aapka brief hum padhenge aur scope confirm karenge</li>
+            <li><b>2</b> 50% advance par design shuru — 1–2 din me pehla draft</li>
+            <li><b>3</b> 2 revision rounds, phir domain + hosting par live</li>
+            <li><b>4</b> Final 50% aur poora handover aapke naam</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="portal-foot">
+    © <span id="year">2026</span> Banwao · <a href="index.html">Home</a> · <a href="index.html#pricing">Pricing</a> · <a href="index.html#faq">FAQ</a> · <a href="#" id="footWa" target="_blank" rel="noopener">WhatsApp</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/sha256.min.js"></script>
+  <script src="store.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

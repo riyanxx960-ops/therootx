@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin passcode hash generator — Banwao Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#15140f" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../portal.css" />
+  <style>
+    body { background: var(--ink); color: var(--cream); }
+    .tool-wrap { padding-top: 20px; }
+    .tool-top { display: flex; justify-content: space-between; align-items: center; }
+    .tool-top .brand { color: var(--cream); font-size: 1.55rem; }
+    .tool-top .brand-dot { color: var(--lime); }
+    .tool-top a { color: rgba(251,248,241,0.65); font-size: 0.85rem; text-decoration: none; }
+    .tool-top a:hover { color: var(--lime); }
+    .tool-eyebrow { margin: 26px 0 8px; color: var(--lime); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .tool-lead { margin: 0 0 22px; color: rgba(251,248,241,0.68); font-size: 0.95rem; line-height: 1.62; max-width: 560px; }
+  </style>
+</head>
+<body>
+  <div class="tool-wrap">
+    <div class="tool-top">
+      <a href="../index.html" class="brand">banwao<span class="brand-dot">.</span></a>
+      <a href="../admin.html">← Admin panel</a>
+    </div>
+
+    <p class="tool-eyebrow">Owner tool · Private</p>
+    <h1 class="h-display" style="color:var(--cream);font-size:clamp(2.2rem,5vw,3.6rem)">Admin passcode <em style="font-family:var(--font-serif);font-style:italic;text-transform:none;font-weight:400">hash</em> banao</h1>
+    <p class="tool-lead">Naya admin passcode socho, yahan likho, aur neeche mila SHA-256 hash <code>config.js</code> ke <code>adminPassHash</code> me daal do. Passcode khud kahin save nahi hota — sirf hash store hota hai.</p>
+
+    <div class="tool-card">
+      <div class="field">
+        <label for="passInput">Naya passcode <span>kam se kam 8 characters</span></label>
+        <div class="input-wrap">
+          <input class="input" type="text" id="passInput" placeholder="Jaise: MeraNaya@Pass2026" autocomplete="off" spellcheck="false" />
+          <button type="button" class="input-icon-btn" id="genBtn" aria-label="Hash banao" title="Hash banao">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="field-hint">Passcode yaad rakhna — ye reset nahi ho sakta, sirf naya hash bana sakte ho.</p>
+      </div>
+
+      <button type="button" class="btn btn-lime btn-block" id="hashBtn" style="padding:13px 18px">SHA-256 hash generate karo</button>
+
+      <div id="hashOut" hidden style="margin-top:18px">
+        <p class="field-label" style="margin-bottom:4px">Ye lines <code>config.js</code> me replace karo:</p>
+        <code class="code-out" id="hashCode"></code>
+        <div class="tool-actions">
+          <button type="button" class="btn btn-sm btn-ink" id="copyHash">Copy hash</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="copyLine">Copy poori line</button>
+        </div>
+        <p class="field-hint" style="margin-top:12px">Save karke page refresh karo — purana passcode turant band, naya passcode chalega. Naya passcode kisi ko bhi publicly mat batao.</p>
+      </div>
+    </div>
+
+    <p style="margin:22px 0 0;color:rgba(251,248,241,0.42);font-size:0.78rem;line-height:1.55">Security note: ye pure client-side static site hai. Admin gate sirf casual protection ke liye hai — asli business data ke liye README me diya Firebase/Supabase setup use karo.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../vendor/sha256.min.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var input = document.getElementById("passInput");
+      var out = document.getElementById("hashOut");
+      var code = document.getElementById("hashCode");
+      var toastEl = document.getElementById("toast");
+      var timer = null;
+      var current = "";
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2600);
+      }
+
+      function copy(text, okMsg) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          return ok;
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { toast(okMsg); }).catch(function () {
+            toast(fallback() ? okMsg : "Copy nahi hua — manually select karo.");
+          });
+        } else {
+          toast(fallback() ? okMsg : "Copy nahi hua — manually select karo.");
+        }
+      }
+
+      function generate() {
+        var val = input.value;
+        if (val.length < 8) {
+          toast("Passcode kam se kam 8 characters ka rakho.");
+          input.focus();
+          return;
+        }
+        var hash = sha256(val);
+        current = hash;
+        code.textContent = 'adminPassHash: "' + hash + '",';
+        out.hidden = false;
+        toast("Hash ban gaya — copy karke config.js me daalo.");
+      }
+
+      document.getElementById("hashBtn").addEventListener("click", generate);
+      document.getElementById("genBtn").addEventListener("click", generate);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); generate(); }
+      });
+      document.getElementById("copyHash").addEventListener("click", function () {
+        if (current) copy(current, "Hash copy ho gaya ✓");
+      });
+      document.getElementById("copyLine").addEventListener("click", function () {
+        if (code.textContent) copy(code.textContent, "config.js wali line copy ho gayi ✓");
+      });
+    })();
+  </script>
+</body>
+</html>

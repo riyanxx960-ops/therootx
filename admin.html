@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Admin — Banwao Studio</title>
+  <meta name="description" content="Banwao Studio admin panel — project briefs aur clients dekho." />
+  <meta name="theme-color" content="#15140f" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body class="portal-body">
+
+  <!-- ============ PASSCODE GATE ============ -->
+  <div class="admin-gate" id="adminGate" hidden>
+    <div class="admin-gate-top">
+      <a href="index.html" class="brand" aria-label="Banwao — home">banwao<span class="brand-dot">.</span></a>
+      <a href="index.html" class="nav-pill-link" style="color:#fbf8f1">← Website</a>
+    </div>
+
+    <form class="admin-gate-card" id="gateForm" novalidate>
+      <p class="eyebrow"><span class="eyebrow-num">ADMIN</span> Owner only</p>
+      <h1>Admin <em style="font-family:var(--font-serif);font-style:italic;text-transform:none;font-weight:400">panel</em></h1>
+      <p>Yahan se aapke paas aaye project briefs aur registered clients dikhte hain. Passcode daal kar andar aao.</p>
+
+      <div class="form-banner is-error" id="gateError" hidden role="alert">
+        <span aria-hidden="true">!</span>
+        <span id="gateErrorText">Passcode galat hai.</span>
+      </div>
+
+      <div class="field" id="gateField">
+        <label for="gatePass">Admin passcode</label>
+        <input type="text" name="username" value="owner" autocomplete="username" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" />
+        <div class="input-wrap">
+          <input class="input" type="password" id="gatePass" name="passcode" autocomplete="current-password" placeholder="Passcode daalo" />
+          <button type="button" class="input-icon-btn" id="gateToggle" aria-label="Passcode dikhao" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <p class="field-hint">Session 2 ghante tak valid rehta hai. Public device par logout karna mat bhoolo.</p>
+      </div>
+
+      <button type="submit" class="btn btn-ink btn-block" style="padding:14px 20px">Unlock admin panel
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+      </button>
+    </form>
+
+    <p class="admin-gate-foot">Passcode badalna hai? <a href="tools/passcode.html">tools/passcode.html</a> se naya hash banao aur <code>config.js</code> me daalo.</p>
+  </div>
+
+  <!-- ============ ADMIN APP ============ -->
+  <div id="adminApp" hidden>
+    <header class="portal-nav is-dark">
+      <div class="container portal-nav-inner">
+        <div class="portal-nav-left">
+          <a href="index.html" class="brand" aria-label="Banwao — home">banwao<span class="brand-dot">.</span> <span style="font-family:var(--font-body);font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--lime);margin-left:6px;transform:translateY(-2px)">Admin</span></a>
+          <a href="index.html" class="nav-pill-link">← Website</a>
+        </div>
+        <div class="portal-nav-right">
+          <span class="user-chip">
+            <span class="user-avatar" aria-hidden="true">★</span>
+            <span class="user-chip-copy">
+              <b>Owner mode</b>
+              <span>Session 2 hours</span>
+            </span>
+          </span>
+          <button type="button" class="nav-logout" id="adminLogout">Lock panel</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash container">
+      <div class="admin-head">
+        <div>
+          <p class="dash-hello">Banwao Studio · Admin panel</p>
+          <h1 class="h-display">Projects <em>&amp; clients.</em></h1>
+        </div>
+        <div class="admin-head-actions">
+          <button type="button" class="btn btn-sm btn-lime" id="exportCsv">Export CSV ↓</button>
+          <button type="button" class="btn btn-sm btn-danger" id="clearData">Clear all data</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-stats" aria-label="Summary">
+        <div class="admin-stat s-lime"><b id="aTotal">0</b><span>Total projects</span></div>
+        <div class="admin-stat s-purple"><b id="aNew">0</b><span>Naye briefs</span></div>
+        <div class="admin-stat s-orange"><b id="aActive">0</b><span>In progress</span></div>
+        <div class="admin-stat s-ink"><b id="aDelivered">0</b><span>Delivered</span></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-tab="orders">Projects <b id="tabOrdersCount">0</b></button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="users">Clients <b id="tabUsersCount">0</b></button>
+      </div>
+
+      <!-- ORDERS VIEW -->
+      <section id="ordersView" role="tabpanel" aria-label="Projects">
+        <div class="admin-toolbar">
+          <input class="input" type="search" id="orderSearch" placeholder="Search: order ID, client, business, city…" aria-label="Projects search karo" />
+          <select class="select" id="statusFilter" aria-label="Status se filter karo">
+            <option value="all">All statuses</option>
+            <option value="new">New</option>
+            <option value="review">Review</option>
+            <option value="progress">In progress</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Client</th>
+                <th>Demo &amp; package</th>
+                <th>Domain</th>
+                <th>Status</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="ordersFoot">0 projects</span>
+          <span>Tip: order par <strong>View</strong> dabao — status badlo, note likho, WhatsApp reply bhejo.</span>
+        </div>
+      </section>
+
+      <!-- USERS VIEW -->
+      <section id="usersView" role="tabpanel" aria-label="Clients" hidden>
+        <div class="admin-toolbar">
+          <input class="input" type="search" id="userSearch" placeholder="Search: naam, WhatsApp number, email…" aria-label="Clients search karo" />
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>WhatsApp</th>
+                <th>Email</th>
+                <th>Joined</th>
+                <th>Projects</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="usersFoot">0 clients</span>
+          <span>Passwords hashed form me store hote hain — plain password kahin save nahi hota.</span>
+        </div>
+      </section>
+
+      <p class="portal-foot" style="text-align:left;padding-bottom:0">
+        ⚠️ Ye admin panel demo data browser ke <strong>localStorage</strong> me rakhta hai (isi device/browser me). Live business ke liye <a href="README.md">README</a> me diya Firebase/Supabase upgrade path dekho.
+      </p>
+    </main>
+  </div>
+
+  <!-- ============ ORDER DETAIL MODAL ============ -->
+  <div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="omTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p>Project brief · <span id="omDate">—</span></p>
+          <h3 id="omTitle">BW-XXX</h3>
+        </div>
+        <button type="button" class="modal-close" id="omClose" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="omBody"></div>
+      <div class="modal-foot">
+        <a class="btn btn-wa" id="omWa" href="#" target="_blank" rel="noopener">WhatsApp reply bhejo</a>
+        <button type="button" class="btn btn-ghost" id="omCopy">Brief copy karo</button>
+        <button type="button" class="btn btn-danger" id="omDelete">Delete order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="vendor/sha256.min.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

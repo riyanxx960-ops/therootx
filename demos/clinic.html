@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CareWell Clinic — Family Clinic, Diagnostics &amp; Online Appointments</title>
+  <meta name="description" content="CareWell Clinic — general medicine, pediatrics, women's health and diagnostics under one roof. Clean clinic website demo by Banwao." />
+  <meta name="theme-color" content="#0f6b63" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --teal: #0f6b63;
+      --teal-deep: #0a4a45;
+      --teal-dark: #082f2c;
+      --mint: #e7f3ef;
+      --mint-2: #f4faf8;
+      --paper: #fcfdfc;
+      --ink: #122a27;
+      --mute: #5a716d;
+      --coral: #f08a6a;
+      --sun: #ffd166;
+      --line: rgba(15, 107, 99, .14);
+      --f-head: "Fraunces", Georgia, serif;
+      --f-body: "Manrope", -apple-system, "Segoe UI", sans-serif;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: var(--f-body); line-height: 1.65; }
+    a { text-decoration: none; }
+    .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--teal); color: #fff; }
+
+    /* ---------- INFO BAR + NAV ---------- */
+    .topbar { background: var(--teal-deep); color: rgba(244, 250, 248, .9); font-size: .78rem; }
+    .topbar-in { display: flex; justify-content: space-between; align-items: center; gap: 10px 24px; flex-wrap: wrap; padding: 8px 0; }
+    .topbar-in span { display: inline-flex; align-items: center; gap: 7px; }
+    .topbar-in svg { width: 14px; height: 14px; color: #9fe0d3; }
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(252, 253, 252, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; color: var(--teal-dark); }
+    .logo-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--teal); color: #fff; box-shadow: 3px 3px 0 #bfe3da; }
+    .logo-mark svg { width: 23px; height: 23px; }
+    .logo-copy { display: flex; flex-direction: column; line-height: 1.05; }
+    .logo-copy b { font-family: var(--f-head); font-size: 1.42rem; font-weight: 600; letter-spacing: -.015em; }
+    .logo-copy small { font-size: .58rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .9rem; font-weight: 600; }
+    .nav-links > a:not(.btn-nav) { color: var(--ink); position: relative; padding: 4px 0; }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; background: var(--teal); color: #fff; font-size: .86rem; font-weight: 700; line-height: 1; box-shadow: 0 10px 20px -10px rgba(15, 107, 99, .6); transition: background .2s ease, transform .2s ease; }
+    .btn-nav:hover { background: var(--teal-deep); transform: translateY(-2px); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1.15rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; overflow: hidden; padding: clamp(34px, 5vw, 74px) 0 clamp(56px, 7vw, 98px); background: linear-gradient(180deg, var(--mint-2) 0%, var(--paper) 100%); }
+    .hero::before { content: ""; position: absolute; top: -160px; right: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(15, 107, 99, .13), transparent 68%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; left: -80px; bottom: -140px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(240, 138, 106, .14), transparent 68%); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px 7px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .74rem; font-weight: 700; letter-spacing: .04em; color: var(--teal-deep); margin-bottom: 20px; box-shadow: 0 8px 18px -12px rgba(15, 107, 99, .4); }
+    .badge i { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: var(--teal); font-style: normal; font-size: .8rem; }
+    .hero h1 { margin: 0; font-family: var(--f-head); font-weight: 600; font-size: clamp(2.7rem, 5.4vw, 4.8rem); line-height: 1.04; letter-spacing: -.025em; }
+    .hero h1 em { font-style: italic; font-weight: 500; color: var(--teal); }
+    .hero-sub { margin: 20px 0 0; max-width: 48ch; font-size: 1.03rem; line-height: 1.75; color: var(--mute); }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 26px; border-radius: 13px; font-size: .94rem; font-weight: 700; line-height: 1; border: 1.5px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease; cursor: pointer; }
+    .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 14px 26px -12px rgba(15, 107, 99, .65); }
+    .btn-teal:hover { background: var(--teal-deep); transform: translateY(-2px); }
+    .btn-outline { border-color: var(--line); color: var(--teal-deep); background: #fff; }
+    .btn-outline:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .trust-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .trust-faces { display: flex; }
+    .trust-faces span { display: grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; border-radius: 50%; border: 2.5px solid var(--paper); background: var(--mint); color: var(--teal-deep); font-family: var(--f-head); font-weight: 600; font-size: .9rem; }
+    .trust-faces span:first-child { margin-left: 0; background: var(--teal); color: #fff; }
+    .trust-faces span:nth-child(2) { background: #cdeae3; }
+    .trust-faces span:nth-child(3) { background: var(--sun); color: #6b4e00; }
+    .trust-row p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--mute); }
+    .trust-row b { color: var(--ink); font-weight: 700; }
+
+    .hero-art { position: relative; padding: 0 0 26px 26px; }
+    .hero-photo { position: relative; overflow: hidden; border-radius: 30px 30px 30px 110px; border: 6px solid #fff; box-shadow: 0 34px 60px -30px rgba(15, 107, 99, .5); background: #fff; }
+    .hero-photo img { width: 100%; aspect-ratio: 4 / 4.25; object-fit: cover; display: block; }
+    .hero-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; background: linear-gradient(180deg, transparent, rgba(8, 47, 44, .55)); pointer-events: none; }
+    .photo-cap { position: absolute; z-index: 3; left: 26px; bottom: 28px; right: 26px; display: flex; align-items: center; gap: 11px; color: #fff; }
+    .photo-cap b { display: block; font-family: var(--f-head); font-weight: 600; font-size: 1.12rem; line-height: 1.2; }
+    .photo-cap span { display: block; font-size: .74rem; opacity: .82; }
+    .photo-cap i { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--teal); color: #fff; flex: 0 0 auto; font-style: normal; font-weight: 800; font-family: var(--f-head); }
+    .hero-deco { position: absolute; z-index: -1; left: 0; top: 36px; width: 70%; height: 78%; border-radius: 30px 30px 30px 110px; background: repeating-linear-gradient(-45deg, rgba(15, 107, 99, .12) 0 2px, transparent 2px 12px); }
+
+    .next-slot { position: absolute; z-index: 5; left: -10px; top: 12%; display: flex; align-items: center; gap: 11px; padding: 12px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 20px 36px -18px rgba(15, 107, 99, .5); animation: bob 4.5s ease-in-out infinite; }
+    .next-slot .dot { width: 10px; height: 10px; border-radius: 50%; background: #22a06b; box-shadow: 0 0 0 4px rgba(34, 160, 107, .2); flex: 0 0 auto; }
+    .next-slot small { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+    .next-slot b { display: block; font-size: .9rem; font-weight: 700; color: var(--teal-dark); white-space: nowrap; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .float-rating { position: absolute; z-index: 5; right: -6px; bottom: 8%; padding: 12px 17px; border-radius: 16px; background: var(--teal-dark); color: #fff; box-shadow: 0 20px 34px -16px rgba(8, 47, 44, .7); }
+    .float-rating b { display: block; font-family: var(--f-head); font-size: 1.5rem; font-weight: 600; line-height: 1; color: #ffe08a; }
+    .float-rating span { display: block; font-size: .68rem; letter-spacing: .06em; color: rgba(255, 255, 255, .76); margin-top: 3px; }
+
+    /* ---------- QUICK STRIP ---------- */
+    .quick { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .quick-item { display: flex; align-items: flex-start; gap: 14px; padding: 24px 26px; border-right: 1px solid var(--line); }
+    .quick-item:first-child { padding-left: 0; }
+    .quick-item:last-child { border-right: 0; padding-right: 0; }
+    .quick-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--mint); color: var(--teal); flex: 0 0 auto; }
+    .quick-ico svg { width: 21px; height: 21px; }
+    .quick-item b { display: block; font-size: .95rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .quick-item span { display: block; font-size: .84rem; line-height: 1.55; color: var(--mute); }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(72px, 9vw, 118px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--teal); }
+    .h2 { margin: 0; font-family: var(--f-head); font-weight: 600; font-size: clamp(2.2rem, 4.4vw, 3.7rem); line-height: 1.08; letter-spacing: -.022em; }
+    .h2 em { font-style: italic; font-weight: 500; color: var(--teal); }
+    .lead { margin: 16px 0 0; max-width: 52ch; font-size: 1rem; line-height: 1.78; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 50px; flex-wrap: wrap; margin-bottom: clamp(34px, 4.5vw, 54px); }
+
+    /* ---------- SERVICES ---------- */
+    .services { background: var(--paper); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .svc-card { display: flex; flex-direction: column; padding: 28px 26px 26px; border-radius: 22px; background: #fff; border: 1.5px solid var(--line); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .svc-card:hover { transform: translateY(-5px); border-color: rgba(15, 107, 99, .4); box-shadow: 0 24px 40px -28px rgba(15, 107, 99, .5); }
+    .svc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .svc-ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--mint); color: var(--teal); }
+    .svc-ico svg { width: 24px; height: 24px; }
+    .svc-tag { padding: 5px 10px; border-radius: 999px; background: #fff3df; color: #8a5a00; font-size: .64rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .svc-card h3 { margin: 0 0 8px; font-family: var(--f-head); font-size: 1.48rem; font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+    .svc-card p { margin: 0 0 18px; font-size: .9rem; line-height: 1.68; color: var(--mute); flex: 1; }
+    .svc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: .78rem; font-weight: 700; color: var(--teal-deep); }
+    .svc-foot a { display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px; border-radius: 999px; background: var(--teal); color: #fff; font-size: .74rem; font-weight: 700; transition: background .2s ease; }
+    .svc-foot a:hover { background: var(--teal-deep); }
+
+    /* ---------- ABOUT ---------- */
+    .about { background: var(--mint); }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 5vw, 72px); align-items: center; }
+    .about-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+    .about-art img { width: 100%; object-fit: cover; border-radius: 22px; border: 5px solid #fff; box-shadow: 0 22px 40px -24px rgba(15, 107, 99, .45); }
+    .about-art img:first-child { aspect-ratio: 3 / 3.6; }
+    .about-art img:last-child { aspect-ratio: 3 / 2.8; transform: translateY(-24px); }
+    .about-exp { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); display: flex; align-items: center; gap: 11px; padding: 12px 18px; border-radius: 16px; background: var(--teal-dark); color: #fff; box-shadow: 0 20px 34px -16px rgba(8, 47, 44, .6); white-space: nowrap; }
+    .about-exp b { font-family: var(--f-head); font-size: 1.7rem; font-weight: 600; line-height: 1; color: #ffe08a; }
+    .about-exp span { font-size: .72rem; line-height: 1.3; color: rgba(255, 255, 255, .82); }
+    .checks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 22px; }
+    .checks li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+    .checks li i { display: grid; place-items: center; flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--teal); color: #fff; font-style: normal; font-size: .7rem; }
+    .about-doc { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 28px; padding: 16px 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+    .about-doc img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: top; }
+    .about-doc b { display: block; font-family: var(--f-head); font-size: 1.12rem; font-weight: 600; line-height: 1.2; }
+    .about-doc span { display: block; font-size: .78rem; color: var(--mute); margin-top: 2px; }
+    .about-doc .doc-note { margin-left: auto; font-size: .72rem; font-weight: 700; color: var(--teal); background: var(--mint); padding: 8px 12px; border-radius: 999px; }
+
+    /* ---------- STEPS ---------- */
+    .steps-sec { background: var(--paper); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    .step { position: relative; padding: 30px 26px 28px; border-radius: 22px; background: #fff; border: 1.5px solid var(--line); }
+    .step b { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 14px; background: var(--teal-dark); color: #ffe08a; font-family: var(--f-head); font-size: 1.24rem; font-weight: 600; }
+    .step h3 { margin: 0 0 7px; font-family: var(--f-head); font-size: 1.42rem; font-weight: 600; line-height: 1.2; }
+    .step p { margin: 0; font-size: .9rem; line-height: 1.68; color: var(--mute); }
+
+    /* ---------- APPOINTMENT ---------- */
+    .appt { position: relative; overflow: hidden; background: linear-gradient(155deg, #0f6b63 0%, var(--teal-deep) 52%, var(--teal-dark) 100%); color: #fff; }
+    .appt::before { content: ""; position: absolute; right: -120px; top: -140px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 209, 102, .22), transparent 68%); pointer-events: none; }
+    .appt-grid { position: relative; display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 5vw, 72px); align-items: center; }
+    .appt .eyebrow { color: #ffe08a; }
+    .appt .eyebrow::before { background: #ffe08a; }
+    .appt .h2 { color: #fff; }
+    .appt .h2 em { color: #ffe08a; }
+    .appt .lead { color: rgba(255, 255, 255, .78); }
+    .appt-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .appt-card { padding: 17px 18px; border-radius: 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
+    .appt-card small { display: block; margin-bottom: 4px; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #9fe0d3; }
+    .appt-card b { display: block; font-size: .93rem; font-weight: 700; line-height: 1.5; }
+    .appt-card span { display: block; margin-top: 2px; font-size: .8rem; line-height: 1.5; color: rgba(255, 255, 255, .7); }
+    .form-card { padding: clamp(24px, 3vw, 36px); border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 40px 70px -34px rgba(0, 0, 0, .55); }
+    .form-card h3 { margin: 0 0 4px; font-family: var(--f-head); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+    .form-card > p { margin: 0 0 20px; font-size: .86rem; line-height: 1.6; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(15, 107, 99, .18); background: #fbfdfc; font-size: .93rem; outline: none; transition: border-color .2s ease, box-shadow .2s ease; color: var(--ink); }
+    .fld textarea { min-height: 76px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 107, 99, .14); background: #fff; }
+    .form-card .btn-teal { width: 100%; padding: 16px 26px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: var(--teal-dark); color: rgba(244, 250, 248, .82); padding: 58px 0 92px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand .logo { color: #fff; }
+    .foot-brand .logo-copy small { color: #9fe0d3; }
+    .foot-brand .logo-mark { background: rgba(255, 255, 255, .1); box-shadow: none; }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.75; color: rgba(244, 250, 248, .66); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .64rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #9fe0d3; }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(244, 250, 248, .78); }
+    .foot-col a:hover { color: #ffe08a; }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .76rem; color: rgba(244, 250, 248, .46); }
+    .disclaimer { margin: 0; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, .06); font-size: .76rem; line-height: 1.6; color: rgba(244, 250, 248, .62); margin-bottom: 26px; }
+
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+      .hero-art { max-width: 500px; width: 100%; margin: 0 auto; }
+      .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-art { max-width: 520px; }
+      .appt-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); box-shadow: 0 28px 44px -22px rgba(8, 47, 44, .4); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .btn-nav { margin-top: 14px; justify-content: center; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .quick-item { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 0; }
+      .quick-item:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar-in { justify-content: center; text-align: center; }
+      .hero h1 { font-size: clamp(2.35rem, 11.5vw, 3.2rem); }
+      .svc-grid { grid-template-columns: 1fr; }
+      .checks { grid-template-columns: 1fr; }
+      .appt-cards { grid-template-columns: 1fr; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .next-slot { left: -4px; top: 8%; }
+      .float-rating { right: 4px; bottom: 2%; }
+      .about-exp { bottom: -16px; padding: 10px 14px; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mon–Sat: 9:00 am – 8:00 pm &nbsp;·&nbsp; Sun: 10:00 am – 1:00 pm</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c1 .3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg> Appointments: +91 98765 43210 (demo)</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="CareWell Clinic home">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="logo-copy"><b>CareWell Clinic</b><small>Family health · Since 2009</small></span>
+      </a>
+      <nav class="nav-links" id="cNav" data-menu aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#about">Why CareWell</a>
+        <a href="#visit">How it works</a>
+        <a href="#appointment" class="btn-nav">Book appointment ↗</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="cNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="cNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge"><i aria-hidden="true">✓</i> Trusted family clinic · Patna</span>
+          <h1>Sehat ke liye ek <em>acchi jagah.</em></h1>
+          <p class="hero-sub">CareWell Clinic me experienced doctors, saaf-suthri saari suvidhaayein aur poori baat-cheet ka waqt — sab ek hi chhat ke neeche. Aap aur aapka parivaar, hamari zimmedari.</p>
+          <div class="hero-ctas">
+            <a href="#appointment" class="btn btn-teal">Book an appointment →</a>
+            <a href="#services" class="btn btn-outline">Our services</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-faces" aria-hidden="true"><span>+</span><span>अ</span><span>♥</span><span>+</span></div>
+            <p><b>15+ saal se 20,000+ families</b> ki sehat ka saath <span style="opacity:.7">(demo data)</span></p>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <span class="hero-deco" aria-hidden="true"></span>
+          <div class="hero-photo">
+            <img src="assets/img/clinic-doctor.jpg" alt="CareWell Clinic doctor in a white coat, smiling warmly" width="900" height="1125" />
+          </div>
+          <div class="next-slot" aria-hidden="true">
+            <span class="dot"></span>
+            <div><small>Aaj ka next slot</small><b>5:30 PM — available</b></div>
+          </div>
+          <div class="float-rating">
+            <b>4.9 ★</b>
+            <span>1,100+ patient reviews (demo)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STRIP -->
+    <div class="quick">
+      <div class="wrap quick-grid">
+        <div class="quick-item">
+          <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><b>Easy to reach</b><span>CareWell Clinic, Bailey Road, Patna — 800014 (demo address)</span></div>
+        </div>
+        <div class="quick-item">
+          <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>Open 6 days a week</b><span>Mon–Sat · 9am – 8pm · Sunday: 10am – 1pm (only OPD)</span></div>
+        </div>
+        <div class="quick-item">
+          <span class="quick-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg></span>
+          <div><b>Sab ke liye</b><span>General medicine, paediatrics, women's health &amp; diagnostics</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="sec services" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Our services</p>
+            <h2 class="h2">Aapke parivaar ki har <em>zaroorat,</em> ek jagah.</h2>
+          </div>
+          <p class="lead">Chhoti khansi se lekar regular health check-up tak — hum aapko sahi doctor tak pahunchate hain, sahi guidance dete hain aur zaroorat padne par aage ke steps bhi batate hain.</p>
+        </div>
+
+        <div class="svc-grid">
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5h4l1.5 4-2 1.5a12 12 0 006 6l1.5-2 4 1.5v4a2 2 0 01-2.2 2A16 16 0 012.5 6.7a2 2 0 012-2.2z"/></svg></span>
+              <span class="svc-tag">Most visited</span>
+            </div>
+            <h3>General medicine</h3>
+            <p>Bukhaar, khansi, zukam, infections, BP aur diabetes jaise common problems ka sahi diagnosis aur clear treatment plan.</p>
+            <div class="svc-foot"><span>Mon–Sat · 9am – 8pm</span><a href="#appointment">Book →</a></div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.6-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>
+            </div>
+            <h3>Child care (paediatrics)</h3>
+            <p>Bachchon ke vaccination, growth check-up, pet dard aur seasonal allergies — bachchon ke saath dosti wala approach.</p>
+            <div class="svc-foot"><span>Mon–Fri · 10am – 2pm</span><a href="#appointment">Book →</a></div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-3.9-6.5-9.5A6.5 6.5 0 0112 5a6.5 6.5 0 016.5 6.5C18.5 17.1 12 21 12 21z"/><path d="M12 9v4M10 11h4"/></svg></span>
+            </div>
+            <h3>Women's health</h3>
+            <p>PCOD, pregnancy care, anaemia, thyroid aur routine check-ups — ek female doctor ke saath comfortable, private consultation.</p>
+            <div class="svc-foot"><span>Mon–Sat · By appointment</span><a href="#appointment">Book →</a></div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+              <span class="svc-tag">In-house lab</span>
+            </div>
+            <h3>Basic diagnostics</h3>
+            <p>Blood sugar, lipid profile, CBC, thyroid aur urine routine — reports usi din shaam tak WhatsApp par bhi mil jaati hain.</p>
+            <div class="svc-foot"><span>Mon–Sat · 8am – 6pm</span><a href="#appointment">Book →</a></div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c2-4 5-6 8-6s6 2 8 6"/><circle cx="12" cy="7" r="3.5"/></svg></span>
+            </div>
+            <h3>Diet &amp; lifestyle clinic</h3>
+            <p>Diabetes, weight aur PCOS ke liye practical diet plans — aapke ghar ke khane ko badalne ke bajaye usme smart changes.</p>
+            <div class="svc-foot"><span>Wed &amp; Sat · 11am – 1pm</span><a href="#appointment">Book →</a></div>
+          </article>
+
+          <article class="svc-card">
+            <div class="svc-top">
+              <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>
+            </div>
+            <h3>Health check-up packages</h3>
+            <p>Basic, diabetes aur full-body packages — family ke liye saal me ek routine check-up, affordable aur transparent pricing me.</p>
+            <div class="svc-foot"><span>From ₹999 (demo)</span><a href="#appointment">Book →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art">
+          <img src="assets/img/clinic-consult.jpg" alt="Doctor consulting a patient at CareWell Clinic" loading="lazy" width="900" height="587" />
+          <img src="assets/img/clinic-steth.jpg" alt="Stethoscope resting on a clean clinic desk" loading="lazy" width="900" height="599" />
+          <div class="about-exp"><b>15+</b><span>saal ka experience<br />20,000+ families</span></div>
+        </div>
+        <div>
+          <p class="eyebrow">Why CareWell</p>
+          <h2 class="h2">Doctor jo <em>sunte</em> bhi hain.</h2>
+          <p class="lead">Humara maanna hai ki aadha ilaaj hi sahi baat-cheet se shuru hota hai. Isliye yahan har patient ko poora waqt, saaf samjhane wali bhasha aur likha hua treatment plan milta hai.</p>
+          <ul class="checks">
+            <li><i>✓</i> 30-minute detailed consultations</li>
+            <li><i>✓</i> Same-day appointments available</li>
+            <li><i>✓</i> Reports WhatsApp par bhi</li>
+            <li><i>✓</i> Clean, sanitised consultation rooms</li>
+            <li><i>✓</i> Transparent fees, no hidden charges</li>
+            <li><i>✓</i> Follow-up call for serious cases</li>
+          </ul>
+          <div class="about-doc">
+            <img src="assets/img/clinic-doctor.jpg" alt="Dr. Meera Sinha, MBBS, MD" loading="lazy" width="900" height="1125" />
+            <div>
+              <b>Dr. Meera Sinha</b>
+              <span>MBBS, MD (Internal Medicine) · Chief Consultant (fictional)</span>
+            </div>
+            <span class="doc-note">Leading CareWell</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT STEPS -->
+    <section class="sec steps-sec" id="visit">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Visiting is simple</p>
+            <h2 class="h2">Teen chhote steps, <em>zero confusion.</em></h2>
+          </div>
+          <p class="lead">Pehli baar aaye ho? Ghabrane ki koi baat nahi — poora process itna simple hai.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step">
+            <b>1</b>
+            <h3>Slot book karo</h3>
+            <p>Neeche form bhar do ya WhatsApp karo — hum apna slot, doctor ka naam aur waiting time confirm kar denge.</p>
+          </article>
+          <article class="step">
+            <b>2</b>
+            <h3>Aao aur milo</h3>
+            <p>Reception par sirf naam batao, 5 minute me aapko doctor ke cabin me bulaya jayega. Purani reports saath laao.</p>
+          </article>
+          <article class="step">
+            <b>3</b>
+            <h3>Clear plan ghar le jao</h3>
+            <p>Likhi hui dawai, diet aur agli visit ki date — sab kuch WhatsApp par bhi. Sawaal ho to dobara poochh sakte ho.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENT -->
+    <section class="sec appt" id="appointment">
+      <div class="wrap appt-grid">
+        <div>
+          <p class="eyebrow">Book appointment</p>
+          <h2 class="h2">Aapki sehat ka <em>agla kadam.</em></h2>
+          <p class="lead">Form bhar do — hamari team 15 minute ke andar (clinic hours me) WhatsApp ya call par slot confirm karegi. Emergency me seedha call karo.</p>
+          <div class="appt-cards">
+            <div class="appt-card"><small>Clinic (demo)</small><b>CareWell Clinic</b><span>Bailey Road, Patna — 800014</span></div>
+            <div class="appt-card"><small>Reception</small><b>+91 98765 43210</b><span>Fictional demo number</span></div>
+            <div class="appt-card"><small>OPD timings</small><b>Mon–Sat · 9am – 8pm</b><span>Sunday · 10am – 1pm</span></div>
+            <div class="appt-card"><small>Follow-up</small><b>WhatsApp par reports</b><span>Dawai aur diet reminders</span></div>
+          </div>
+        </div>
+
+        <form class="form-card" data-demo-form data-success="Appointment request mil gayi! Asli website par ye details seedha clinic ke WhatsApp par pahunch jayengi.">
+          <h3>Request an appointment</h3>
+          <p>Demo hai — koi health data save nahi hota. Asli clinic Website par ye form WhatsApp/email par jaata hai.</p>
+          <div class="frow">
+            <div class="fld">
+              <label for="p-name">Patient ka naam</label>
+              <input id="p-name" name="name" type="text" placeholder="Jaise: Sunita Devi" required />
+            </div>
+            <div class="fld">
+              <label for="p-phone">WhatsApp number</label>
+              <input id="p-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="p-dept">Kis ke liye?</label>
+              <select id="p-dept" name="department" required>
+                <option value="">Select karo</option>
+                <option>General medicine</option>
+                <option>Child care (paediatrics)</option>
+                <option>Women's health</option>
+                <option>Diet &amp; lifestyle</option>
+                <option>Basic diagnostics / check-up</option>
+                <option>Samajh nahi aaya — guide karo</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="p-who">Patient kaun hai?</label>
+              <select id="p-who" name="patient" required>
+                <option value="">Select karo</option>
+                <option>Khud</option>
+                <option>Bachcha</option>
+                <option>Papa / Mummy</option>
+                <option>Pati / Patni</option>
+                <option>Koi aur</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="p-date">Preferred date</label>
+              <input id="p-date" name="date" type="date" required />
+            </div>
+            <div class="fld">
+              <label for="p-time">Preferred time</label>
+              <select id="p-time" name="time" required>
+                <option value="">Select karo</option>
+                <option>Morning · 9am – 12pm</option>
+                <option>Afternoon · 12pm – 4pm</option>
+                <option>Evening · 4pm – 8pm</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="p-note">Kya problem hai? (optional)</label>
+              <textarea id="p-note" name="note" placeholder="2 din se bukhaar hai, dawai bata do… (jo aaraam se batana ho)"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-teal">Request appointment →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="disclaimer"><strong>Demo disclaimer:</strong> Ye ek sample website hai. Yahan diye doctors, fees, addresses aur numbers fictional hain. Asli clinic website ke liye medical content doctor se verify karwana zaroori hai. Health emergency me turant nazdeeki hospital jayein.</p>
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span class="logo-copy"><b>CareWell Clinic</b><small>Family health · Since 2009</small></span>
+          </a>
+          <p>Ek aisa clinic jahan aapko suna jaata hai, samjhaya jaata hai aur sahi raasta dikhaya jaata hai — Patna me, 2009 se.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#services">Services</a>
+            <a href="#about">Why CareWell</a>
+            <a href="#visit">How it works</a>
+            <a href="#appointment">Book appointment</a>
+          </div>
+          <div class="foot-col">
+            <h5>Timings</h5>
+            <span>Mon–Sat · 9am – 8pm</span>
+            <span>Sunday · 10am – 1pm</span>
+            <span>Emergency: nearest hospital</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@carewellclinic.in</span>
+            <span>Bailey Road, Patna — 800014</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> CareWell Clinic — sample demo website. Fictional clinic, sample content &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+</body>
+</html>

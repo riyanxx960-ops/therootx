@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Keynest Realty — Premium Homes, Plots &amp; Commercial Spaces</title>
+  <meta name="description" content="Keynest Realty — verified homes, plots and commercial spaces with honest advice. Premium real-estate website demo by Banwao." />
+  <meta name="theme-color" content="#101c2c" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css" />
+  <style>
+    :root {
+      --navy: #101c2c;
+      --navy-2: #182a40;
+      --ink: #16202c;
+      --cream: #f6f1e7;
+      --sand: #ece3d2;
+      --paper: #fffdf8;
+      --gold: #c49a54;
+      --gold-2: #e3c17d;
+      --mute: #66707c;
+      --line: rgba(16, 28, 44, .12);
+      --line-gold: rgba(196, 154, 84, .35);
+      --f-head: "DM Serif Display", Georgia, serif;
+      --f-body: "Inter", -apple-system, "Segoe UI", sans-serif;
+      --f-hand: "Caveat", cursive;
+    }
+    body { font-family: var(--f-body); background: var(--paper); color: var(--ink); line-height: 1.65; font-size: 15.5px; }
+    a { text-decoration: none; }
+    .wrap { width: min(1220px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--gold); color: #101c2c; }
+
+    /* ---------- NAV ---------- */
+    .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 60; }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; color: #fff; }
+    .logo-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--gold-2); border-radius: 10px; color: var(--gold-2); }
+    .logo-mark svg { width: 22px; height: 22px; }
+    .logo-copy { display: flex; flex-direction: column; line-height: 1.04; }
+    .logo-copy b { font-family: var(--f-head); font-weight: 400; font-size: 1.42rem; letter-spacing: .01em; }
+    .logo-copy small { font-size: .56rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-2); margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; font-size: .86rem; font-weight: 500; }
+    .nav-links > a:not(.btn-nav) { color: rgba(255, 255, 255, .82); position: relative; padding: 4px 0; }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--gold-2); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links > a:not(.btn-nav):hover { color: #fff; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn-nav { padding: 12px 22px; border-radius: 6px; background: var(--gold); color: var(--navy); font-size: .82rem; font-weight: 600; letter-spacing: .03em; transition: background .2s ease, transform .2s ease; }
+    .btn-nav:hover { background: var(--gold-2); transform: translateY(-2px); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(16, 28, 44, .3); color: #fff; font-size: 1.15rem; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(92vh, 900px); padding: 150px 0 clamp(42px, 6vw, 82px); color: #fff; overflow: hidden; background: var(--navy); }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 17, 28, .93) 0%, rgba(9, 17, 28, .7) 42%, rgba(9, 17, 28, .22) 100%), linear-gradient(0deg, rgba(9, 17, 28, .86) 0%, transparent 44%); }
+    .hero-in { position: relative; z-index: 2; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: .7rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--gold-2); }
+    .kicker::before { content: ""; width: 34px; height: 1px; background: var(--gold-2); }
+    .hero h1 { margin: 0; max-width: 16ch; font-family: var(--f-head); font-weight: 400; font-size: clamp(2.9rem, 6vw, 5.3rem); line-height: 1.02; letter-spacing: -.012em; }
+    .hero h1 em { font-style: italic; color: var(--gold-2); }
+    .hero-sub { margin: 18px 0 0; max-width: 52ch; font-size: 1.02rem; line-height: 1.75; color: rgba(255, 255, 255, .78); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; }
+    .hero-badges span { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 500; color: rgba(255, 255, 255, .86); }
+    .hero-badges i { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: rgba(227, 193, 125, .22); color: var(--gold-2); font-style: normal; font-size: .66rem; }
+
+    /* ---------- SEARCH CARD ---------- */
+    .search-card { position: relative; z-index: 5; margin-top: 34px; padding: 20px 22px 22px; border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 34px 60px -28px rgba(0, 0, 0, .65); border: 1px solid rgba(255, 255, 255, .6); }
+    .s-tabs { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .s-tab { padding: 4px 16px 12px; border: 0; background: transparent; font-size: .84rem; font-weight: 600; color: var(--mute); position: relative; }
+    .s-tab::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--gold); transform: scaleX(0); transition: transform .2s ease; }
+    .s-tab.is-active { color: var(--navy); }
+    .s-tab.is-active::after { transform: scaleX(1); }
+    .s-fields { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 12px; align-items: end; }
+    .sf { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .sf label { font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+    .sf select, .sf input { width: 100%; padding: 12px 13px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: .9rem; color: var(--ink); outline: none; transition: border-color .2s ease, box-shadow .2s ease; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%2366707c' stroke-width='1.6' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 34px; }
+    .sf input { background-image: none; padding-right: 13px; }
+    .sf select:focus, .sf input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196, 154, 84, .2); }
+    .s-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font-size: .88rem; font-weight: 600; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
+    .s-go:hover { background: #1c3049; transform: translateY(-1px); }
+
+    /* ---------- STATS STRIP ---------- */
+    .stats { background: var(--navy); color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat { padding: 28px 24px; border-right: 1px solid rgba(255, 255, 255, .1); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat b { display: block; font-family: var(--f-head); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1; color: var(--gold-2); }
+    .stat span { display: block; margin-top: 6px; font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(72px, 8.5vw, 116px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .68rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); }
+    .h2 { margin: 0; font-family: var(--f-head); font-weight: 400; font-size: clamp(2.2rem, 4.4vw, 3.7rem); line-height: 1.08; letter-spacing: -.01em; color: var(--navy); }
+    .h2 em { font-style: italic; color: var(--gold); }
+    .lead { margin: 16px 0 0; max-width: 54ch; font-size: 1rem; line-height: 1.78; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 50px; flex-wrap: wrap; margin-bottom: clamp(32px, 4vw, 50px); }
+
+    /* ---------- LISTINGS ---------- */
+    .listings { background: var(--cream); }
+    .list-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .prop { display: flex; flex-direction: column; overflow: hidden; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); transition: transform .25s ease, box-shadow .25s ease; }
+    .prop:hover { transform: translateY(-5px); box-shadow: 0 28px 46px -28px rgba(16, 28, 44, .45); }
+    .prop-media { position: relative; overflow: hidden; }
+    .prop-media img { width: 100%; aspect-ratio: 4 / 2.9; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .prop:hover .prop-media img { transform: scale(1.05); }
+    .prop-tag { position: absolute; top: 14px; left: 14px; padding: 6px 11px; border-radius: 6px; background: var(--navy); color: #fff; font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .prop-tag.gold { background: var(--gold); color: var(--navy); }
+    .prop-fav { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255, 253, 248, .92); color: var(--navy); transition: transform .2s ease, background .2s ease, color .2s ease; }
+    .prop-fav svg { width: 16px; height: 16px; }
+    .prop-fav:hover, .prop-fav.is-on { background: var(--gold); transform: scale(1.08); }
+    .prop-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 22px; }
+    .prop-price { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .prop-price b { font-family: var(--f-head); font-weight: 400; font-size: 1.65rem; color: var(--navy); line-height: 1; }
+    .prop-price span { font-size: .72rem; font-weight: 500; color: var(--mute); white-space: nowrap; }
+    .prop-body h3 { margin: 0 0 4px; font-family: var(--f-head); font-weight: 400; font-size: 1.24rem; line-height: 1.25; color: var(--ink); }
+    .prop-loc { display: flex; align-items: center; gap: 6px; margin: 0 0 16px; font-size: .84rem; color: var(--mute); }
+    .prop-loc svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--gold); }
+    .prop-specs { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: .8rem; font-weight: 500; color: var(--ink); }
+    .prop-specs span { display: inline-flex; align-items: center; gap: 6px; }
+    .prop-specs svg { width: 15px; height: 15px; color: var(--gold); }
+    .prop-cta { display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 16px; padding: 12px 16px; border-radius: 8px; border: 1px solid var(--navy); color: var(--navy); font-size: .82rem; font-weight: 600; transition: background .2s ease, color .2s ease; }
+    .prop-cta:hover { background: var(--navy); color: #fff; }
+    .list-more { text-align: center; margin-top: 38px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 28px; border-radius: 8px; font-size: .9rem; font-weight: 600; line-height: 1; border: 1.5px solid transparent; transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; cursor: pointer; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: #1c3049; transform: translateY(-2px); box-shadow: 0 14px 26px -14px rgba(16, 28, 44, .7); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-2); transform: translateY(-2px); }
+    .btn-line { border-color: rgba(16, 28, 44, .25); color: var(--navy); background: transparent; }
+    .btn-line:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* ---------- WHY ---------- */
+    .why { background: var(--paper); }
+    .why-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(30px, 5vw, 76px); align-items: center; }
+    .why-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .why-art img { width: 100%; object-fit: cover; border-radius: 16px; }
+    .why-art .wa-a { grid-column: 1 / -1; aspect-ratio: 16 / 8.6; }
+    .why-art .wa-b, .why-art .wa-c { aspect-ratio: 4 / 3.4; }
+    .why-art .wa-b { border-radius: 16px 16px 16px 64px; }
+    .why-art .wa-c { border-radius: 16px 16px 64px 16px; }
+    .why-card { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-3deg); padding: 14px 20px; border-radius: 12px; background: var(--navy); color: #fff; text-align: center; box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .55); border: 1px solid rgba(227, 193, 125, .4); white-space: nowrap; }
+    .why-card b { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--gold-2); }
+    .why-card span { display: block; margin-top: 4px; font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .74); }
+    .why-list { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px; }
+    .why-list li { display: grid; grid-template-columns: 42px 1fr; gap: 15px; }
+    .why-list .wl-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--cream); border: 1px solid var(--line-gold); color: var(--gold); }
+    .why-list .wl-ico svg { width: 20px; height: 20px; }
+    .why-list b { display: block; font-family: var(--f-head); font-weight: 400; font-size: 1.2rem; line-height: 1.3; color: var(--navy); }
+    .why-list span { display: block; margin-top: 2px; font-size: .88rem; line-height: 1.62; color: var(--mute); }
+
+    /* ---------- SELL BAND ---------- */
+    .sell { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+    .sell::before { content: ""; position: absolute; right: -140px; top: -160px; width: 480px; height: 480px; border-radius: 50%; border: 1px solid rgba(227, 193, 125, .18); pointer-events: none; }
+    .sell::after { content: ""; position: absolute; right: -60px; top: -80px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(227, 193, 125, .22); pointer-events: none; }
+    .sell-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 72px); align-items: start; }
+    .sell .h2 { color: #fff; }
+    .sell .h2 em { color: var(--gold-2); }
+    .sell .lead { color: rgba(255, 255, 255, .72); }
+    .sell-points { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 14px; }
+    .sell-points li { display: flex; align-items: flex-start; gap: 12px; font-size: .93rem; line-height: 1.6; color: rgba(255, 255, 255, .84); }
+    .sell-points i { display: grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: rgba(227, 193, 125, .18); color: var(--gold-2); font-style: normal; font-size: .74rem; }
+    .sell-contact { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 34px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); }
+    .sell-contact div small { display: block; font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 4px; }
+    .sell-contact div b { display: block; font-size: .94rem; font-weight: 500; line-height: 1.5; color: #fff; }
+
+    .form-card { padding: clamp(24px, 3vw, 36px); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 66px -32px rgba(0, 0, 0, .65); }
+    .form-card h3 { margin: 0 0 4px; font-family: var(--f-head); font-weight: 400; font-size: 1.95rem; line-height: 1.12; color: var(--navy); }
+    .form-card > p { margin: 0 0 20px; font-size: .86rem; line-height: 1.6; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .64rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line); background: #fff; font-size: .93rem; color: var(--ink); outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+    .fld textarea { min-height: 76px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196, 154, 84, .2); }
+    .form-card .btn-navy { width: 100%; padding: 16px 26px; }
+    .radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .radio-pill { position: relative; flex: 1 1 140px; }
+    .radio-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .radio-pill span { display: flex; align-items: center; justify-content: center; padding: 11px 12px; border-radius: 9px; border: 1.5px solid var(--line); font-size: .84rem; font-weight: 600; color: var(--mute); transition: all .2s ease; text-align: center; }
+    .radio-pill input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .radio-pill input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: #0b1420; color: rgba(255, 255, 255, .78); padding: 58px 0 92px; }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+    .foot-brand { max-width: 330px; }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.72; color: rgba(255, 255, 255, .58); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 86px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .62rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-2); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(255, 255, 255, .74); }
+    .foot-col a:hover { color: var(--gold-2); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .76rem; color: rgba(255, 255, 255, .42); }
+
+    @media (max-width: 1020px) {
+      .s-fields { grid-template-columns: 1fr 1fr; }
+      .s-go { grid-column: 1 / -1; }
+      .list-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; gap: 52px; }
+      .sell-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid rgba(255, 255, 255, .1); }
+      .stat:nth-child(3) { padding-left: 0; }
+      .stat { padding-left: 20px; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 8px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 14px; background: var(--navy); border: 1px solid rgba(227, 193, 125, .25); box-shadow: 0 28px 44px -18px rgba(0, 0, 0, .7); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 13px 2px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .btn-nav { margin-top: 14px; text-align: center; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .hero { min-height: 0; padding-top: 128px; }
+      .hero-bg::after { background: linear-gradient(180deg, rgba(9, 17, 28, .82) 0%, rgba(9, 17, 28, .78) 50%, rgba(9, 17, 28, .94) 100%); }
+      .hero h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+      .list-grid { grid-template-columns: 1fr; }
+      .s-fields { grid-template-columns: 1fr; }
+      .s-tab { padding: 4px 12px 12px; font-size: .8rem; }
+      .search-card { padding: 16px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat b { font-size: 1.9rem; }
+      .stat { padding: 20px 12px; }
+      .stat span { font-size: .64rem; letter-spacing: .06em; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .why-card { top: 42%; padding: 11px 15px; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="Keynest Realty home">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
+        <span class="logo-copy"><b>Keynest Realty</b><small>Premium homes · Est. 2012</small></span>
+      </a>
+      <nav class="nav-links" id="kNav" data-menu aria-label="Main navigation">
+        <a href="#listings">Buy</a>
+        <a href="#why">Why Keynest</a>
+        <a href="#sell">Sell / Rent</a>
+        <a href="#sell" class="btn-nav">Talk to an advisor ↗</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="kNav" aria-label="Menu kholo" aria-expanded="false" aria-controls="kNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/img/real-main.jpg" alt="" width="900" height="600" />
+      </div>
+      <div class="wrap hero-in">
+        <p class="kicker">Verified properties · Patna &amp; nearby</p>
+        <h1>Ghar dhoondhna, ab <em>aasaan.</em></h1>
+        <p class="hero-sub">Keynest Realty par har property pehle verify hoti hai — clear title, real photos aur imaandaar baat. Aap sirf wo ghar dekho jo sach me aapke budget aur sapno se match kare.</p>
+        <div class="hero-badges">
+          <span><i>✓</i> 100% verified listings</span>
+          <span><i>✓</i> Zero brokerage on new projects</span>
+          <span><i>✓</i> Legal check support</span>
+        </div>
+
+        <div class="search-card" role="search">
+          <div class="s-tabs" role="tablist" aria-label="Property type">
+            <button type="button" class="s-tab is-active" role="tab" aria-selected="true" data-purpose="buy">Buy</button>
+            <button type="button" class="s-tab" role="tab" aria-selected="false" data-purpose="rent">Rent</button>
+            <button type="button" class="s-tab" role="tab" aria-selected="false" data-purpose="commercial">Commercial</button>
+          </div>
+          <form class="s-fields" id="searchForm" novalidate>
+            <div class="sf">
+              <label for="f-loc">Location</label>
+              <input id="f-loc" type="text" placeholder="Jaise: Patliputra Colony" />
+            </div>
+            <div class="sf">
+              <label for="f-type">Property type</label>
+              <select id="f-type">
+                <option>Any type</option>
+                <option>Apartment</option>
+                <option>Independent villa</option>
+                <option>Builder floor</option>
+                <option>Plot</option>
+                <option>Showroom / Office</option>
+              </select>
+            </div>
+            <div class="sf">
+              <label for="f-budget">Budget</label>
+              <select id="f-budget">
+                <option>Any budget</option>
+                <option>Under ₹50 lakh</option>
+                <option>₹50 lakh – ₹1 crore</option>
+                <option>₹1 crore – ₹2 crore</option>
+                <option>₹2 crore+</option>
+                <option>Rent: under ₹25,000 / month</option>
+              </select>
+            </div>
+            <button type="submit" class="s-go">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              Search
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats" aria-label="Keynest numbers">
+      <div class="wrap stats-grid">
+        <div class="stat"><b>1,200+</b><span>Homes delivered</span></div>
+        <div class="stat"><b>18</b><span>Localities covered</span></div>
+        <div class="stat"><b>14</b><span>Saal ka experience</span></div>
+        <div class="stat"><b>4.8 ★</b><span>Client rating (demo)</span></div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="sec listings" id="listings">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Featured properties</p>
+            <h2 class="h2">Hand-picked ghar, <em>aapke liye.</em></h2>
+          </div>
+          <p class="lead">Har listing ka site visit, photo aur document hum khud check karte hain. Shortlist karo aur site visit ke liye form bhar do.</p>
+        </div>
+
+        <div class="list-grid" id="listGrid">
+          <article class="prop" data-loc="Patliputra Colony" data-purpose="buy">
+            <div class="prop-media">
+              <img src="assets/img/real-villa.jpg" alt="Modern independent villa with garden and warm exterior lights" loading="lazy" width="900" height="600" />
+              <span class="prop-tag gold">For sale · Featured</span>
+              <button type="button" class="prop-fav" aria-label="Save property" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg></button>
+            </div>
+            <div class="prop-body">
+              <div class="prop-price"><b>₹1.85 Cr</b><span>₹8,050 / sq.ft</span></div>
+              <h3>Ivory Grove Villa</h3>
+              <p class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Patliputra Colony, Patna</p>
+              <div class="prop-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3"/></svg>4 Beds</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2z"/><path d="M6 12V6a2 2 0 012-2h1"/></svg>3 Baths</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 8H5.5V5.5M16 16h2.5v2.5"/></svg>2,300 sq.ft</span>
+              </div>
+              <button type="button" class="prop-cta" data-visit="Ivory Grove Villa">Request site visit →</button>
+            </div>
+          </article>
+
+          <article class="prop" data-loc="Rajendra Nagar" data-purpose="buy">
+            <div class="prop-media">
+              <img src="assets/img/real-int.jpg" alt="Sunlit modern living room with large windows and sofa" loading="lazy" width="900" height="612" />
+              <span class="prop-tag">For sale</span>
+              <button type="button" class="prop-fav" aria-label="Save property" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg></button>
+            </div>
+            <div class="prop-body">
+              <div class="prop-price"><b>₹86 Lakh</b><span>₹6,140 / sq.ft</span></div>
+              <h3>The Skyline 3BHK</h3>
+              <p class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Rajendra Nagar, Patna</p>
+              <div class="prop-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3"/></svg>3 Beds</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2z"/><path d="M6 12V6a2 2 0 012-2h1"/></svg>2 Baths</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 8H5.5V5.5M16 16h2.5v2.5"/></svg>1,400 sq.ft</span>
+              </div>
+              <button type="button" class="prop-cta" data-visit="The Skyline 3BHK">Request site visit →</button>
+            </div>
+          </article>
+
+          <article class="prop" data-loc="Bailey Road" data-purpose="rent">
+            <div class="prop-media">
+              <img src="assets/img/real-pool.jpg" alt="Poolside view of a premium residential complex" loading="lazy" width="900" height="597" />
+              <span class="prop-tag">For rent · Semi-furnished</span>
+              <button type="button" class="prop-fav" aria-label="Save property" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg></button>
+            </div>
+            <div class="prop-body">
+              <div class="prop-price"><b>₹32,000</b><span>/ month</span></div>
+              <h3>Palm Court Residency</h3>
+              <p class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Bailey Road, Patna</p>
+              <div class="prop-specs">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3"/></svg>3 Beds</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2z"/><path d="M6 12V6a2 2 0 012-2h1"/></svg>3 Baths</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 8H5.5V5.5M16 16h2.5v2.5"/></svg>1,650 sq.ft</span>
+              </div>
+              <button type="button" class="prop-cta" data-visit="Palm Court Residency">Request site visit →</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="list-more">
+          <button type="button" class="btn btn-line" id="moreBtn">Show 3 more properties ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="sec why" id="why">
+      <div class="wrap why-grid">
+        <div class="why-art">
+          <img class="wa-a" src="assets/img/real-wood.jpg" alt="Warm wooden interiors of a Keynest-listed home" loading="lazy" width="900" height="600" />
+          <img class="wa-b" src="assets/img/real-villa.jpg" alt="Exterior of a premium villa at dusk" loading="lazy" width="900" height="600" />
+          <img class="wa-c" src="assets/img/real-pool.jpg" alt="Residential complex with swimming pool" loading="lazy" width="900" height="597" />
+          <div class="why-card"><b>14+ saal</b><span>ka bharosa · Patna</span></div>
+        </div>
+        <div>
+          <p class="eyebrow">Why Keynest Realty</p>
+          <h2 class="h2">Property kharidna bada faisla hai — <em>hum saath hain.</em></h2>
+          <p class="lead">Hum sirf broker nahi hain; aapke saath har step par hain — shortlist se lekar registry tak. Isliye hamare paas zyadatar clients referral se aate hain.</p>
+          <ul class="why-list">
+            <li>
+              <span class="wl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+              <div><b>Verified, ready-to-register listings</b><span>Title, RERA approval aur bank loan eligibility — documents pehle check, phir aapko dikhate hain.</span></div>
+            </li>
+            <li>
+              <span class="wl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg></span>
+              <div><b>Site visits aapki suvidha se</b><span>Ek din me 3–4 shortlisted properties ka planned visit — transport aur route, dono hum sambhaalte hain.</span></div>
+            </li>
+            <li>
+              <span class="wl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7h7.5a3 3 0 010 6H9a3 3 0 000 6h8"/></svg></span>
+              <div><b>Home loan &amp; legal support</b><span>Partner banks se loan compare karo, aur registry ke waqt advocate aur stamp duty me bhi poori madad.</span></div>
+            </li>
+            <li>
+              <span class="wl-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+              <div><b>Ek hi point of contact</b><span>Ek dedicated advisor, WhatsApp par available — har sawaal ka jawab, bina ghumaaye.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELL / ADVICE -->
+    <section class="sec sell" id="sell">
+      <div class="wrap sell-grid">
+        <div>
+          <p class="eyebrow" style="color:var(--gold-2)">Sell · Rent · Invest</p>
+          <h2 class="h2">Aapki property, <em>sahi keemat par.</em></h2>
+          <p class="lead">Property bechni hai, kiraye par deni hai ya investment ke liye dhoondh rahe ho? Hum pehle aapki zaroorat samajhte hain, phir ek clear plan dete hain — koi pressure nahi, koi hidden brokerage nahi.</p>
+          <ul class="sell-points">
+            <li><i>✓</i> Free property valuation — market rate ka honest estimate</li>
+            <li><i>✓</i> Professional photos, video walkthrough aur listing setup</li>
+            <li><i>✓</i> Verified buyer/tenant pool se direct matching</li>
+            <li><i>✓</i> Agreement, rent deposit aur registry me end-to-end help</li>
+          </ul>
+          <div class="sell-contact">
+            <div><small>Office (demo)</small><b>Keynest Realty, 2nd Floor,<br />Boring Road, Patna — 800001</b></div>
+            <div><small>Call / WhatsApp</small><b>+91 98765 43210<br />(fictional demo number)</b></div>
+            <div><small>Hours</small><b>Mon–Sat · 10am – 7pm<br />Sunday · By appointment</b></div>
+          </div>
+        </div>
+
+        <form class="form-card" data-demo-form data-success="Request mil gayi! Asli website par ye details seedha Keynest advisor ke WhatsApp par pahunch jayengi.">
+          <h3>Talk to an advisor</h3>
+          <p>Form bharo, 24 ghante ke andar advisor call karega. (Demo hai — koi data save nahi hota.)</p>
+          <div class="fld">
+            <label>Mujhe kya karna hai?</label>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="goal" value="Buy" checked /><span>Buy karna hai</span></label>
+              <label class="radio-pill"><input type="radio" name="goal" value="Sell" /><span>Sell karni hai</span></label>
+              <label class="radio-pill"><input type="radio" name="goal" value="Rent" /><span>Rent / kiraye par</span></label>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fld">
+              <label for="k-name">Naam</label>
+              <input id="k-name" name="name" type="text" placeholder="Jaise: Nitin Kumar" required />
+            </div>
+            <div class="fld">
+              <label for="k-phone">WhatsApp number</label>
+              <input id="k-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="k-type">Property type</label>
+              <select id="k-type" name="type" required>
+                <option value="">Select karo</option>
+                <option>2BHK / 3BHK apartment</option>
+                <option>Independent house / villa</option>
+                <option>Builder floor</option>
+                <option>Plot / land</option>
+                <option>Shop / office / commercial</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="k-area">Area / locality</label>
+              <input id="k-area" name="area" type="text" placeholder="Jaise: Boring Road" />
+            </div>
+            <div class="fld full">
+              <label for="k-budget">Budget ya expectation (optional)</label>
+              <input id="k-budget" name="budget" type="text" placeholder="Jaise: ₹60–80 lakh, ya 3BHK rent under ₹20k" />
+            </div>
+            <div class="fld full">
+              <label for="k-note">Aur kuch? (optional)</label>
+              <textarea id="k-note" name="note" placeholder="Loan chahiye, agle mahine shift karna hai, family ke liye chahiye…"></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-navy">Request a callback →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
+            <span class="logo-copy"><b>Keynest Realty</b><small>Premium homes · Est. 2012</small></span>
+          </a>
+          <p>Patna ka bharosemand real-estate partner — verified homes, plots aur commercial spaces, imaandaar advice ke saath.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#listings">Featured properties</a>
+            <a href="#why">Why Keynest</a>
+            <a href="#sell">Sell / Rent</a>
+            <a href="#sell">Talk to an advisor</a>
+          </div>
+          <div class="foot-col">
+            <h5>Timings</h5>
+            <span>Mon–Sat · 10am – 7pm</span>
+            <span>Sunday · By appointment</span>
+            <span>Site visits on booking</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@keynestrealty.in</span>
+            <span>Boring Road, Patna — 800001</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> Keynest Realty — sample demo website. Fictional business, sample listings &amp; Unsplash photos.</span>
+        <span>Website demo by Banwao ✦ banwao</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      // Search tabs + form: demo scroll to listings with a gentle note
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".s-tab"));
+      var purpose = "buy";
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (x) { var on = x === t; x.classList.toggle("is-active", on); x.setAttribute("aria-selected", String(on)); });
+          purpose = t.getAttribute("data-purpose");
+        });
+      });
+
+      var form = document.getElementById("searchForm");
+      var grid = document.getElementById("listGrid");
+      var locInput = document.getElementById("f-loc");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = locInput.value.trim().toLowerCase();
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(".prop"));
+        var shown = 0;
+        // reveal extra cards so search covers all 6 when present
+        if (moreBtn && moreBtn.dataset.open === "1") { /* already open */ }
+        cards.forEach(function (card) {
+          var loc = (card.getAttribute("data-loc") || "").toLowerCase();
+          var ok = !q || loc.indexOf(q) !== -1;
+          card.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        });
+        document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
+        if (!shown) {
+          // reset filter if nothing matched so user isn't stuck on an empty grid
+          cards.forEach(function (card) { card.style.display = ""; });
+          locInput.value = "";
+          flashNote("Is locality me demo listings nahi hain — saare featured properties dikha rahe hain. Aapki locality ke liye advisor se baat karo.");
+        } else if (q) {
+          flashNote(shown + " matching properties mili — neeche dekho.");
+        }
+      });
+
+      function flashNote(msg) {
+        var old = document.getElementById("searchNote");
+        if (old) old.remove();
+        var p = document.createElement("p");
+        p.id = "searchNote";
+        p.setAttribute("role", "status");
+        p.textContent = msg;
+        p.style.cssText = "margin:0 0 22px;padding:12px 16px;border-radius:10px;background:rgba(196,154,84,.16);border:1px solid rgba(196,154,84,.4);color:var(--navy);font-size:.88rem;font-weight:500;line-height:1.5";
+        grid.parentNode.insertBefore(p, grid);
+      }
+
+      // Favourite hearts
+      grid.addEventListener("click", function (e) {
+        var fav = e.target.closest(".prop-fav");
+        if (fav) {
+          var on = fav.classList.toggle("is-on");
+          fav.setAttribute("aria-pressed", String(on));
+          fav.setAttribute("aria-label", on ? "Property saved" : "Save property");
+          return;
+        }
+        var visit = e.target.closest("[data-visit]");
+        if (visit) {
+          var name = visit.getAttribute("data-visit");
+          var note = document.getElementById("k-note");
+          var goal = document.querySelector('input[name="goal"][value="Buy"]');
+          if (goal) goal.checked = true;
+          if (note) note.value = "Mujhe \"" + name + "\" ka site visit book karna hai. Please call karke slot confirm karo.";
+          document.getElementById("sell").scrollIntoView({ behavior: "smooth" });
+          setTimeout(function () { var n = document.getElementById("k-name"); if (n) n.focus({ preventScroll: true }); }, 700);
+        }
+      });
+
+      // More listings (3 extra cards inserted before the button)
+      var moreBtn = document.getElementById("moreBtn");
+      var EXTRA = [
+        { img: "assets/img/real-wood.jpg", alt: "Warm wooden living space with reading corner", tag: "For sale", loc: "Kankarbagh", price: "₹58 Lakh", unit: "₹5,270 / sq.ft", name: "Woodside Residences", beds: "2 Beds", baths: "2 Baths", area: "1,100 sq.ft" },
+        { img: "assets/img/real-villa.jpg", alt: "Elegant duplex villa with landscaped front yard", tag: "For sale · New launch", loc: "Danapur", price: "₹1.24 Cr", unit: "₹6,200 / sq.ft", name: "Serene Duplex", beds: "4 Beds", baths: "4 Baths", area: "2,000 sq.ft" },
+        { img: "assets/img/real-main.jpg", alt: "Modern apartment block with landscaped entrance", tag: "For rent · Furnished", loc: "Fraser Road", price: "₹48,000", unit: "/ month", name: "Central Park Studio", beds: "2 Beds", baths: "2 Baths", area: "1,250 sq.ft" }
+      ];
+      var heartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 10-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 000-7.8z"/></svg>';
+      var pinSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+      var bedSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 012-2h14a2 2 0 012 2v6"/><path d="M3 18h18M5 10V7a2 2 0 012-2h10a2 2 0 012 2v3"/></svg>';
+      var bathSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2z"/><path d="M6 12V6a2 2 0 012-2h1"/></svg>';
+      var sqSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 8H5.5V5.5M16 16h2.5v2.5"/></svg>';
+
+      moreBtn.addEventListener("click", function () {
+        if (moreBtn.dataset.open === "1") {
+          Array.prototype.slice.call(grid.querySelectorAll(".prop.extra")).forEach(function (c) { c.remove(); });
+          moreBtn.dataset.open = "0";
+          moreBtn.textContent = "Show 3 more properties ↓";
+          return;
+        }
+        var html = EXTRA.map(function (p) {
+          return '<article class="prop extra" data-loc="' + p.loc + '" data-purpose="buy">' +
+            '<div class="prop-media"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy" width="900" height="600" /><span class="prop-tag">' + p.tag + '</span>' +
+            '<button type="button" class="prop-fav" aria-label="Save property" aria-pressed="false">' + heartSVG + '</button></div>' +
+            '<div class="prop-body"><div class="prop-price"><b>' + p.price + '</b><span>' + p.unit + '</span></div>' +
+            '<h3>' + p.name + '</h3><p class="prop-loc">' + pinSVG + p.loc + ', Patna</p>' +
+            '<div class="prop-specs"><span>' + bedSVG + p.beds + '</span><span>' + bathSVG + p.baths + '</span><span>' + sqSVG + p.area + '</span></div>' +
+            '<button type="button" class="prop-cta" data-visit="' + p.name + '">Request site visit →</button></div></article>';
+        }).join("");
+        grid.insertAdjacentHTML("beforeend", html);
+        moreBtn.dataset.open = "1";
+        moreBtn.textContent = "Show fewer properties ↑";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Custom domain lagane ke baad niche wali line update karein (README ka "Domain" section dekhein).
+Sitemap: https://riyanxx960-ops.github.io/banwao-studio/sitemap.xml
