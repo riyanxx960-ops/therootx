@@ -482,6 +482,11 @@
     var hero = $(".hero");
     var nav = $("#siteNav");
     var parallaxEls = $$("[data-parallax]");
+    var scenes = $$("[data-scene]").map(function (el) {
+      return { el: el, cards: $$(".step-card", el), process: el.classList.contains("scene-process") };
+    });
+    var pinQuery = window.matchMedia ? window.matchMedia("(min-height: 541px)") : null;
+    var pinOK = !pinQuery || pinQuery.matches;
     var lenis = null;
 
     if (typeof window.Lenis === "function") {
@@ -535,13 +540,40 @@
         if (d > 1) d = 1; else if (d < -1) d = -1;
         el.style.translate = "0 " + (d * speed * 100).toFixed(1) + "px";
       }
+
+      // Pinned cinematic scenes: sticky panel stays framed while --sp runs 0 -> 1
+      for (var s = 0; s < scenes.length; s++) {
+        var sc = scenes[s];
+        var sr = sc.el.getBoundingClientRect();
+        var active = pinOK && sr.top < vh && sr.bottom > 0;
+        if (sc.el.classList.contains("scene-anim") !== active) sc.el.classList.toggle("scene-anim", active);
+        if (!active) continue;
+        var range = Math.max(1, sr.height - vh);
+        var sp = clamp01(-sr.top / range);
+        sc.el.style.setProperty("--sp", sp.toFixed(4));
+        if (sc.process) {
+          var dp = sp * Math.max(0, sc.cards.length - 1);
+          sc.el.style.setProperty("--dp", dp.toFixed(4));
+          for (var c = 0; c < sc.cards.length; c++) {
+            sc.cards[c].style.setProperty("--o", (c - dp).toFixed(3));
+          }
+        }
+      }
     }
 
     window.addEventListener("resize", function () {
       vh = window.innerHeight || 800;
+      pinOK = !pinQuery || pinQuery.matches;
       lastY = -1;
       update();
     }, { passive: true });
+    if (pinQuery && pinQuery.addEventListener) {
+      pinQuery.addEventListener("change", function () {
+        pinOK = pinQuery.matches;
+        lastY = -1;
+        update();
+      });
+    }
     window.addEventListener("load", function () { lastY = -1; update(); });
     if (!lenis) window.addEventListener("scroll", update, { passive: true });
 
@@ -562,7 +594,8 @@
       var target = document.getElementById(href.slice(1));
       if (!target) return;
       e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: -86, duration: 1.25 });
+      var offset = target.hasAttribute("data-scene") ? 0 : -86;
+      if (lenis) lenis.scrollTo(target, { offset: offset, duration: 1.25 });
       else target.scrollIntoView({ behavior: "smooth", block: "start" });
       try { history.replaceState(null, "", href); } catch (err) {}
     });
