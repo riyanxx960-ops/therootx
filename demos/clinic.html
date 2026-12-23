@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CareWell Clinic — Family Clinic, Diagnostics &amp; Online Appointments</title>
-  <meta name="description" content="CareWell Clinic — general medicine, pediatrics, women's health and diagnostics under one roof. Clean clinic website demo by Therootx." />
+  <meta name="description" content="CareWell Clinic — general medicine, pediatrics, women's health, diagnostics and online consultation via WhatsApp or phone/video meeting. Clean clinic website demo by Therootx." />
   <meta name="theme-color" content="#0f6b63" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,7 +45,7 @@
     .logo-copy { display: flex; flex-direction: column; line-height: 1.05; }
     .logo-copy b { font-family: var(--f-head); font-size: 1.42rem; font-weight: 600; letter-spacing: -.015em; }
     .logo-copy small { font-size: .58rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); margin-top: 3px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .9rem; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); font-size: .9rem; font-weight: 600; }
     .nav-links > a:not(.btn-nav) { color: var(--ink); position: relative; padding: 4px 0; }
     .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
     .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
@@ -185,6 +185,45 @@
     .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 107, 99, .14); background: #fff; }
     .form-card .btn-teal { width: 100%; padding: 16px 26px; }
 
+    /* ---------- ONLINE CONSULTATION ---------- */
+    .consult { background: var(--paper); }
+    .consult-grid { display: grid; grid-template-columns: 1fr 1.04fr; gap: 20px; align-items: stretch; }
+    .consult-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: clamp(24px, 3vw, 36px); border-radius: 26px; border: 1.5px solid var(--line); background: #fff; }
+    .consult-card > p { margin: 0 0 18px; font-size: .9rem; line-height: 1.68; color: var(--mute); }
+    .consult-card h3 { margin: 0 0 8px; font-family: var(--f-head); font-size: clamp(1.65rem, 2.5vw, 2.08rem); font-weight: 600; line-height: 1.12; letter-spacing: -.012em; }
+    .consult-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .consult-ico { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--mint); color: var(--teal); flex: 0 0 auto; }
+    .consult-ico svg { width: 25px; height: 25px; }
+    .consult-fee { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .consult-fee b { font-family: var(--f-head); font-size: 1.9rem; font-weight: 600; line-height: 1; color: var(--teal-dark); }
+    .consult-fee s { font-size: .88rem; color: var(--mute); }
+    .consult-fee em { font-style: normal; padding: 5px 10px; border-radius: 999px; background: #fff3df; color: #8a5a00; font-size: .62rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; }
+    .consult-label { display: block; margin: 0 0 6px; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+    .consult-input { width: 100%; min-height: 96px; margin-bottom: 14px; padding: 12px 14px; border-radius: 13px; border: 1.5px solid rgba(15, 107, 99, .2); background: #fbfdfc; font-size: .93rem; line-height: 1.55; color: var(--ink); outline: none; resize: vertical; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .consult-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 107, 99, .14); background: #fff; }
+    .consult-wa .btn-teal { width: 100%; padding: 16px 24px; }
+    .consult-wa .consult-small { text-align: center; }
+    .consult-card .consult-small { margin: 12px 0 0; font-size: .76rem; line-height: 1.55; color: var(--mute); }
+
+    .consult-meet { background: linear-gradient(155deg, var(--teal) 0%, var(--teal-deep) 55%, var(--teal-dark) 100%); border-color: transparent; color: #fff; box-shadow: 0 34px 60px -34px rgba(8, 47, 44, .6); }
+    .consult-meet::before { content: ""; position: absolute; right: -90px; top: -100px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 208, 102, .24), transparent 68%); pointer-events: none; }
+    .consult-meet > * { position: relative; }
+    .consult-meet .consult-ico { background: rgba(255, 255, 255, .12); color: #ffe08a; }
+    .consult-meet .consult-fee b { color: #ffe08a; }
+    .consult-meet .consult-fee s { color: rgba(255, 255, 255, .6); }
+    .consult-meet .consult-fee em { background: rgba(255, 255, 255, .14); color: #ffe08a; }
+    .consult-meet > p { color: rgba(255, 255, 255, .78); }
+    .consult-meet .fld { margin-bottom: 12px; }
+    .consult-meet .fld label { color: rgba(255, 255, 255, .72); }
+    .consult-meet .fld input, .consult-meet .fld select, .consult-meet .fld textarea { border-color: transparent; background: rgba(255, 255, 255, .96); color: var(--ink); }
+    .consult-meet .fld textarea { min-height: 70px; }
+    .consult-meet .fld input:focus, .consult-meet .fld select:focus, .consult-meet .fld textarea:focus { border-color: #ffe08a; box-shadow: 0 0 0 3px rgba(255, 224, 138, .28); background: #fff; }
+    .consult-meet .btn-teal { width: 100%; padding: 16px 24px; background: #ffe08a; color: var(--teal-dark); box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .55); }
+    .consult-meet .btn-teal:hover { background: #fff; }
+    .consult-meet .consult-small { color: rgba(255, 255, 255, .66); }
+    .consult-wa-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: 12px; font-size: .82rem; font-weight: 700; color: #ffe08a; text-decoration: underline; text-underline-offset: 3px; }
+    .consult-wa-link:hover { color: #fff; }
+
     /* ---------- FOOTER ---------- */
     footer { background: var(--teal-dark); color: rgba(244, 250, 248, .82); padding: 58px 0 92px; }
     .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
@@ -208,6 +247,7 @@
       .about-art { max-width: 520px; }
       .appt-grid { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: 1fr; }
+      .consult-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 900px) {
       .menu-btn { display: inline-grid; place-items: center; }
@@ -254,6 +294,7 @@
       <nav class="nav-links" id="cNav" data-menu aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#about">Why CareWell</a>
+        <a href="#consult">Online consult</a>
         <a href="#visit">How it works</a>
         <a href="#appointment" class="btn-nav">Book appointment ↗</a>
       </nav>
@@ -271,7 +312,7 @@
           <p class="hero-sub">CareWell Clinic me experienced doctors, saaf-suthri saari suvidhaayein aur poori baat-cheet ka waqt — sab ek hi chhat ke neeche. Aap aur aapka parivaar, hamari zimmedari.</p>
           <div class="hero-ctas">
             <a href="#appointment" class="btn btn-teal">Book an appointment →</a>
-            <a href="#services" class="btn btn-outline">Our services</a>
+            <a href="#consult" class="btn btn-outline">Online consult · ₹900</a>
           </div>
           <div class="trust-row">
             <div class="trust-faces" aria-hidden="true"><span>+</span><span>अ</span><span>♥</span><span>+</span></div>
@@ -417,6 +458,82 @@
       </div>
     </section>
 
+    <!-- ONLINE CONSULTATION -->
+    <section class="sec consult" id="consult">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Online consultation</p>
+            <h2 class="h2">Doctor se baat karo — <em>ghar se.</em></h2>
+          </div>
+          <p class="lead">Chhote sawaal ya confusion? WhatsApp par direct message karo ya phone/video meeting book karo — doctor ya clinic team khud jawab degi. Travel ki zaroorat nahi.</p>
+        </div>
+
+        <div class="consult-grid">
+          <!-- WhatsApp consultation -->
+          <article class="consult-card consult-wa">
+            <div class="consult-top">
+              <span class="consult-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 01-9 8.3 9.3 9.3 0 01-2.8-.4L4 21l1.7-4.5A8.2 8.2 0 013 11.5 8.4 8.4 0 0111 3a8.4 8.4 0 0110 8.5z"/><circle cx="8.4" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.6" cy="11.5" r=".9" fill="currentColor" stroke="none"/></svg></span>
+              <span class="consult-fee"><b>₹900</b><s>₹2,000</s><em>Abhi ke liye</em></span>
+            </div>
+            <h3>WhatsApp par poochho</h3>
+            <p>Apna sawaal type karo aur seedha clinic ke WhatsApp par bhejo — doctor ya team reply karegi. Photo ya report bhi bhej sakte ho.</p>
+            <label class="consult-label" for="wa-question">Aapka sawaal (optional)</label>
+            <textarea id="wa-question" class="consult-input" rows="3" maxlength="500" placeholder="Jaise: 3 din se bukhaar aur khansi hai, kya karun?"></textarea>
+            <a class="btn btn-teal" id="consultWa" href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp par poochho ↗</a>
+            <p class="consult-small">Mon–Sat · 9am–8pm · Demo number par WhatsApp khulega (asli site par clinic ka number lagega)</p>
+          </article>
+
+          <!-- Phone / video meeting -->
+          <article class="consult-card consult-meet">
+            <div class="consult-top">
+              <span class="consult-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10.5l5-3v9l-5-3z"/></svg></span>
+              <span class="consult-fee"><b>₹900</b><s>₹2,000</s><em>Abhi ke liye</em></span>
+            </div>
+            <h3>Phone / Video meeting book karo</h3>
+            <p>Doctor se 15-minute private meeting — ghar se. Slot choose karo aur apna sawaal likho; clinic WhatsApp par confirm karega.</p>
+            <form data-demo-form data-success="Meeting request mil gayi! Asli website par clinic aapko isi WhatsApp number par confirm karega. Demo me koi data save nahi hota.">
+              <div class="frow">
+                <div class="fld">
+                  <label for="c-name">Aapka naam</label>
+                  <input id="c-name" name="name" type="text" placeholder="Jaise: Sunita Devi" required />
+                </div>
+                <div class="fld">
+                  <label for="c-phone">WhatsApp number</label>
+                  <input id="c-phone" name="phone" type="tel" placeholder="98765 43210" required />
+                </div>
+                <div class="fld">
+                  <label for="c-mode">Meeting ka type</label>
+                  <select id="c-mode" name="meeting" required>
+                    <option value="">Select karo</option>
+                    <option>Phone call</option>
+                    <option>Video call (WhatsApp / Meet)</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label for="c-slot">Kab baat karein?</label>
+                  <select id="c-slot" name="slot" required>
+                    <option value="">Select karo</option>
+                    <option>Aaj · 11am – 2pm</option>
+                    <option>Aaj · 4pm – 8pm</option>
+                    <option>Kal · 9am – 12pm</option>
+                    <option>Kal · 4pm – 8pm</option>
+                  </select>
+                </div>
+                <div class="fld full">
+                  <label for="c-q">Aapka sawaal / problem</label>
+                  <textarea id="c-q" name="question" rows="2" placeholder="Jaise: BP ki dawai chal rahi hai, chakkar aa rahe hain…" required></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-teal">Book meeting →</button>
+            </form>
+            <a class="consult-wa-link" href="https://wa.me/919876543210?text=Namaste%20CareWell%20Clinic!%20Mujhe%20phone%2Fvideo%20meeting%20book%20karni%20hai%20(fee%20%E2%82%B9900).%20Kaunsa%20slot%20available%20hai%3F" target="_blank" rel="noopener">Ya WhatsApp par slot poochho ↗</a>
+            <p class="consult-small">Meeting fee ₹900 (regular ₹2,000) — slot confirm hone par WhatsApp par bataya jayega. Demo me koi payment nahi hota.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- VISIT STEPS -->
     <section class="sec steps-sec" id="visit">
       <div class="wrap">
@@ -537,6 +654,7 @@
             <h5>Explore</h5>
             <a href="#services">Services</a>
             <a href="#about">Why CareWell</a>
+            <a href="#consult">Online consultation</a>
             <a href="#visit">How it works</a>
             <a href="#appointment">Book appointment</a>
           </div>
@@ -562,5 +680,21 @@
   </footer>
 
   <script src="assets/demo.js"></script>
+  <script>
+    (function () {
+      var q = document.getElementById("wa-question");
+      var link = document.getElementById("consultWa");
+      if (!q || !link) return;
+      var number = "919876543210";
+      var intro = "Namaste CareWell Clinic! Mujhe online consultation (fee \u20b9900 \u2014 abhi ke liye) chahiye. Mera sawaal: ";
+      var general = "Namaste CareWell Clinic! Mujhe online consultation (fee \u20b9900 \u2014 abhi ke liye) ke baare me jaanna hai. Kya aap guide kar sakte hain?";
+      function syncWhatsApp() {
+        var text = q.value.trim();
+        link.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(text ? intro + text : general);
+      }
+      q.addEventListener("input", syncWhatsApp);
+      syncWhatsApp();
+    })();
+  </script>
 </body>
 </html>

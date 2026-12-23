@@ -99,7 +99,7 @@ window.THEROOTX_CONFIG = {
       name: "CareWell Clinic",
       category: "wellness",
       label: "Clinic & Health",
-      tagline: "Clean, trustworthy clinic site with services & appointment form.",
+      tagline: "Clinic site with services, appointments & online WhatsApp/video consult (₹900).",
       color: "#0f6b63"
     },
     {
