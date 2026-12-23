@@ -55,6 +55,35 @@ body {
   overflow-x: hidden;
 }
 
+body.landing {
+  position: relative;
+  isolation: isolate;
+}
+
+/* iPhone-style ambient colour wash behind the glass hero */
+body.landing::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 38% at 14% 14%, rgba(255, 196, 92, 0.95), transparent 70%),
+    radial-gradient(30% 34% at 86% 10%, rgba(255, 122, 89, 0.9), transparent 70%),
+    radial-gradient(36% 40% at 82% 82%, rgba(217, 242, 75, 0.9), transparent 68%),
+    radial-gradient(32% 38% at 16% 86%, rgba(154, 123, 255, 0.8), transparent 70%),
+    radial-gradient(40% 42% at 50% 52%, rgba(255, 255, 255, 0.85), transparent 72%),
+    linear-gradient(140deg, #fbf8f1 0%, #f4eee2 100%);
+  animation: ambientDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate3d(-2.5%, -1.5%, 0) scale(1.04) rotate(-1.5deg); }
+  50% { transform: translate3d(1.5%, 2%, 0) scale(1.08) rotate(1deg); }
+  100% { transform: translate3d(2.5%, -1%, 0) scale(1.05) rotate(2deg); }
+}
+
 body.modal-open {
   overflow: hidden;
 }
@@ -465,6 +494,7 @@ button {
    ============================================================ */
 .hero {
   --hero-bg: #f3a44b;
+  --hero-glass: rgba(243, 164, 75, 0.58);
   --hero-ink: #2a1708;
   --hero-cream: #fff4e2;
   --hero-pop: #ff5b2e;
@@ -473,15 +503,19 @@ button {
   flex-direction: column;
   min-height: 100vh;
   padding-top: 104px;
-  background: var(--hero-bg);
+  background-color: var(--hero-glass);
+  -webkit-backdrop-filter: blur(34px) saturate(165%);
+  backdrop-filter: blur(34px) saturate(165%);
   color: var(--hero-ink);
   overflow: hidden;
   isolation: isolate;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
   transition: background-color 0.7s ease, color 0.5s ease;
 }
 
 .hero[data-theme="matcha"] {
   --hero-bg: #cfe07a;
+  --hero-glass: rgba(207, 224, 122, 0.56);
   --hero-ink: #18250e;
   --hero-cream: #fbf7e8;
   --hero-pop: #ff7a4d;
@@ -489,6 +523,7 @@ button {
 
 .hero[data-theme="mango"] {
   --hero-bg: #f3a44b;
+  --hero-glass: rgba(243, 164, 75, 0.58);
   --hero-ink: #2a1708;
   --hero-cream: #fff4e2;
   --hero-pop: #1f5c3a;
@@ -496,6 +531,7 @@ button {
 
 .hero[data-theme="coral"] {
   --hero-bg: #ef8d87;
+  --hero-glass: rgba(239, 141, 135, 0.58);
   --hero-ink: #371114;
   --hero-cream: #fff1e7;
   --hero-pop: #ffe14d;
@@ -503,6 +539,7 @@ button {
 
 .hero[data-theme="mocha"] {
   --hero-bg: #b47a5c;
+  --hero-glass: rgba(180, 122, 92, 0.58);
   --hero-ink: #22110a;
   --hero-cream: #ffecd9;
   --hero-pop: #d9f24b;
@@ -514,8 +551,9 @@ button {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(60% 50% at 12% 8%, rgba(255, 255, 255, 0.28), transparent 60%),
-    radial-gradient(50% 45% at 92% 30%, rgba(255, 255, 255, 0.16), transparent 65%);
+    linear-gradient(118deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 26%, transparent 46%),
+    radial-gradient(60% 50% at 10% 6%, rgba(255, 255, 255, 0.34), transparent 62%),
+    radial-gradient(50% 45% at 92% 30%, rgba(255, 255, 255, 0.2), transparent 65%);
   pointer-events: none;
 }
 
@@ -539,7 +577,7 @@ button {
 .hero-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 16px;
   min-height: 30px;
 }
@@ -547,56 +585,6 @@ button {
 .hero .eyebrow {
   margin: 0;
   color: var(--hero-ink);
-}
-
-.hero-right-meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.hand-note {
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: 1.15rem;
-  transform: rotate(-3deg);
-  white-space: nowrap;
-}
-
-.theme-dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 9px;
-  background: rgba(255, 255, 255, 0.32);
-  border: 1.5px solid rgba(21, 20, 15, 0.2);
-  border-radius: 999px;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-}
-
-.theme-dot {
-  width: 21px;
-  height: 21px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1.8px solid rgba(21, 20, 15, 0.75);
-  cursor: pointer;
-  transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease;
-}
-
-.theme-dot[data-theme-btn="matcha"] { background: #cfe07a; }
-.theme-dot[data-theme-btn="mango"] { background: #f3a44b; }
-.theme-dot[data-theme-btn="coral"] { background: #ef8d87; }
-.theme-dot[data-theme-btn="mocha"] { background: #b47a5c; }
-
-.theme-dot:hover {
-  transform: scale(1.14) rotate(8deg);
-}
-
-.theme-dot.is-active {
-  transform: scale(1.18);
-  box-shadow: 0 0 0 2px var(--hero-cream), 0 0 0 4px var(--hero-ink);
 }
 
 .hero-title {
@@ -1451,6 +1439,97 @@ button {
 }
 
 /* ============================================================
+   FLOATING WHATSAPP BUTTON (landing)
+   ============================================================ */
+.wa-float {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 17px 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(37, 211, 102, 0.95);
+  color: #fff;
+  font-family: var(--font-body);
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 16px 32px -14px rgba(11, 92, 48, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, background 0.2s ease, opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.wa-float::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  width: 38px;
+  height: 38px;
+  margin-top: -19px;
+  border: 2px solid rgba(37, 211, 102, 0.75);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: waPing 2.6s ease-out infinite;
+}
+
+.wa-float:hover {
+  transform: translateY(-3px);
+  background: #1ebe5b;
+  box-shadow: 0 20px 38px -14px rgba(11, 92, 48, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.wa-float:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.wa-float-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex: 0 0 auto;
+}
+
+.wa-float-ico svg {
+  width: 23px;
+  height: 23px;
+}
+
+.wa-float-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wa-float-txt small {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.86;
+}
+
+body.modal-open .wa-float {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes waPing {
+  0% { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* ============================================================
    DEMO PREVIEW MODAL
    ============================================================ */
 .demo-modal {
@@ -1474,9 +1553,9 @@ button {
 .demo-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 6, 0.74);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: rgba(14, 12, 8, 0.26);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
 }
 
 .demo-modal-card {
@@ -1488,10 +1567,17 @@ button {
   height: min(86vh, 820px);
   height: min(86dvh, 820px);
   padding: 14px;
-  border: 1.5px solid var(--ink);
-  border-radius: 24px;
-  background: var(--cream);
-  box-shadow: 12px 12px 0 rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 32px;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 246, 232, 0.32) 46%, rgba(255, 255, 255, 0.46) 100%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  backdrop-filter: blur(40px) saturate(200%);
+  box-shadow:
+    0 36px 90px -28px rgba(0, 0, 0, 0.56),
+    0 2px 0 0 rgba(255, 255, 255, 0.65) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 0 rgba(255, 255, 255, 0.25) inset;
   transform: translateY(18px) scale(0.98);
   transition: transform 0.32s var(--ease-out);
 }
@@ -1514,15 +1600,17 @@ button {
 
 .modal-kicker {
   margin: 0 0 3px;
-  color: var(--muted);
+  color: var(--ink-soft);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  opacity: 0.82;
 }
 
 .demo-modal-head h3 {
   margin: 0;
+  color: var(--ink);
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -1530,6 +1618,14 @@ button {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.demo-modal-head .btn-ghost {
+  border-color: rgba(21, 20, 15, 0.22);
+  background: rgba(255, 255, 255, 0.46);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .modal-actions {
@@ -1547,13 +1643,16 @@ button {
   width: 38px;
   height: 38px;
   padding: 0;
-  border: 1.5px solid var(--ink);
+  border: 1px solid rgba(21, 20, 15, 0.18);
   border-radius: 50%;
-  background: var(--cream);
+  background: rgba(255, 255, 255, 0.46);
   color: var(--ink);
   font-size: 0.95rem;
   line-height: 1;
   cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
   transition: background 0.2s ease, color 0.2s ease, transform 0.25s ease;
 }
 
@@ -1567,9 +1666,13 @@ button {
   position: relative;
   flex: 1;
   min-height: 0;
-  border: 1.5px solid var(--ink);
-  border-radius: 16px;
-  background: var(--paper-2);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(21, 20, 15, 0.08),
+    0 16px 34px -20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
   overflow: hidden;
 }
 
@@ -1588,9 +1691,11 @@ button {
   z-index: 1;
   display: grid;
   place-items: center;
-  background: var(--paper-2);
-  color: var(--muted);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-soft);
   font-size: 0.9rem;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   transition: opacity 0.3s ease;
 }
 
@@ -2925,7 +3030,7 @@ button {
     height: 90vh;
     height: 90dvh;
     padding: 10px;
-    border-radius: 20px;
+    border-radius: 28px;
   }
 
   .demo-modal-head {
@@ -2944,6 +3049,36 @@ button {
   }
 }
 
+@media (max-width: 560px) {
+  .wa-float {
+    left: 12px;
+    bottom: 12px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .wa-float::before {
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    margin-top: 0;
+  }
+
+  .wa-float-ico {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+
+  .wa-float-txt {
+    display: none;
+  }
+}
+
 @media (max-width: 680px) {
   .container {
     width: calc(100% - 32px);
@@ -2953,24 +3088,10 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .hand-note {
-    display: none;
-  }
-
   .hero .eyebrow {
     gap: 8px;
     font-size: 0.65rem;
     letter-spacing: 0.1em;
-  }
-
-  .theme-dots {
-    gap: 6px;
-    padding: 5px 7px;
-  }
-
-  .theme-dot {
-    width: 18px;
-    height: 18px;
   }
 
   .hero-title {
@@ -3092,16 +3213,6 @@ button {
     letter-spacing: 0.07em;
   }
 
-  .theme-dots {
-    padding: 4px 6px;
-    gap: 5px;
-  }
-
-  .theme-dot {
-    width: 16px;
-    height: 16px;
-  }
-
   .btn-lg {
     padding: 14px 18px;
     font-size: 0.93rem;
@@ -3158,7 +3269,15 @@ button {
   }
 
   .reveal-init {
-    opacity: 1;
     transform: none;
+    transition: opacity 0.6s ease !important;
+  }
+
+  .reveal-init.is-visible {
+    opacity: 1;
+  }
+
+  .wa-float::before {
+    animation: none !important;
   }
 }

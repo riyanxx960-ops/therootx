@@ -145,12 +145,8 @@
   function initHeroThemes() {
     var hero = $(".hero");
     if (!hero) return;
-    var buttons = $$("[data-theme-btn]");
     var order = ["mango", "coral", "mocha", "matcha"];
     var index = Math.max(0, order.indexOf(hero.getAttribute("data-theme") || "mango"));
-    var timer = null;
-    var hoverPaused = false;
-    var locked = false;
 
     var siteEls = {
       url: $(".browser-url-text", hero),
@@ -167,16 +163,17 @@
     }
 
     function pulsePreview() {
-      if (reduceMotion || typeof Element.prototype.animate !== "function") return;
+      if (typeof Element.prototype.animate !== "function") return;
+      // Reduced Motion me bhi soft fade chalta hai (koi scale/move nahi).
+      var frames = reduceMotion
+        ? [{ opacity: 0.25 }, { opacity: 1 }]
+        : [{ opacity: 0.35, transform: "scale(1.015)" }, { opacity: 1, transform: "scale(1)" }];
       [siteEls.shot, siteEls.phoneShot].forEach(function (img) {
         if (!img) return;
-        img.animate(
-          [
-            { opacity: 0.35, transform: "scale(1.015)" },
-            { opacity: 1, transform: "scale(1)" }
-          ],
-          { duration: 380, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
-        );
+        img.animate(frames, {
+          duration: reduceMotion ? 460 : 420,
+          easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
+        });
       });
     }
 
@@ -197,11 +194,6 @@
       if (!HERO_SITES[name]) name = "mango";
       hero.setAttribute("data-theme", name);
       index = Math.max(0, order.indexOf(name));
-      buttons.forEach(function (b) {
-        var on = b.getAttribute("data-theme-btn") === name;
-        b.classList.toggle("is-active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", HERO_THEME_COLORS[name] || "#f3a44b");
       applySite(name);
@@ -221,14 +213,6 @@
       });
     }
 
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        locked = true;
-        if (timer) clearInterval(timer);
-        apply(b.getAttribute("data-theme-btn"));
-      });
-    });
-
     apply(hero.getAttribute("data-theme") || "mango");
 
     // Baaki demo screenshots ko background me preload karo taaki switching turant lage.
@@ -238,24 +222,10 @@
       window.addEventListener("load", function () { window.setTimeout(preloadHeroSites, 900); });
     }
 
-    // Theme auto-cycle chalta rahega even with "Reduce Motion" on — CSS us case me
-    // transitions ko instant kar deta hai, to sirf colour + preview badalta hai (no motion).
-    var stage = $(".hero-stage");
-    var prefersHover = window.matchMedia("(hover: hover)").matches;
-    if (stage && prefersHover) {
-      stage.addEventListener("mouseenter", function () { hoverPaused = true; });
-      stage.addEventListener("mouseleave", function () { hoverPaused = false; });
-    }
-    var dots = $(".theme-dots");
-    if (dots) {
-      dots.addEventListener("mouseenter", function () { hoverPaused = true; });
-      dots.addEventListener("mouseleave", function () { hoverPaused = false; });
-      dots.addEventListener("focusin", function () { hoverPaused = true; });
-      dots.addEventListener("focusout", function () { hoverPaused = false; });
-    }
-
-    timer = setInterval(function () {
-      if (locked || hoverPaused || document.hidden) return;
+    // Har 4.2s me agla demo + theme apne aap badalta hai — hover, click ya scroll se rukta nahi.
+    // (Sirf tab hidden hone par pause hota hai; reduced motion me bhi soft fade ke saath chalta hai.)
+    setInterval(function () {
+      if (document.hidden) return;
       apply(order[(index + 1) % order.length]);
     }, 4200);
   }
@@ -263,7 +233,7 @@
   /* ---------- Reveal on scroll ---------- */
   var revealObserver = null;
   function initReveal() {
-    if (!("IntersectionObserver" in window) || reduceMotion) return;
+    if (!("IntersectionObserver" in window)) return;
     revealObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
