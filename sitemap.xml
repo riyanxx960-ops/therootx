@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Custom domain lagane ke baad base URL ko apne domain se replace karein (README dekhein). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/</loc><priority>1.0</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/cafe.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/restaurant.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/salon.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/gym.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/clinic.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/realestate.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/fashion.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/travel.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/events.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/portfolio.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/agency.html</loc><priority>0.8</priority></url>
-  <url><loc>https://riyanxx960-ops.github.io/banwao-studio/demos/coaching.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/</loc><priority>1.0</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/cafe.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/restaurant.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/salon.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/gym.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/clinic.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/realestate.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/fashion.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/travel.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/events.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/portfolio.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/agency.html</loc><priority>0.8</priority></url>
+  <url><loc>https://riyanxx960-ops.github.io/therootx/demos/coaching.html</loc><priority>0.8</priority></url>
 </urlset>

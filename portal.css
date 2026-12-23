@@ -1,5 +1,5 @@
 /* ============================================================
-   BANWAO STUDIO — PORTAL STYLES
+   THEROOTX STUDIO — PORTAL STYLES
    Shared by auth.html, dashboard.html, admin.html, tools
    ============================================================ */
 
@@ -101,7 +101,7 @@ button {
 /* ---------- Shared bits ---------- */
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 700;
@@ -112,8 +112,23 @@ button {
   flex: 0 0 auto;
 }
 
-.brand-dot {
-  color: #ff5b2e;
+.brand-x {
+  width: 1.2em;
+  height: 1.42em;
+  margin-left: 0.005em;
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--lime);
+  filter: drop-shadow(1.3px 1.6px 0 var(--ink));
+  transform: translateY(-0.03em);
+}
+
+.brand-x path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .btn {
@@ -379,8 +394,8 @@ button {
   font-size: 1.6rem;
 }
 
-.auth-top .brand-dot {
-  color: var(--lime);
+.auth-top .brand-x {
+  filter: none;
 }
 
 .auth-back {
@@ -1020,8 +1035,8 @@ button {
   color: var(--cream);
 }
 
-.portal-nav.is-dark .brand-dot {
-  color: var(--lime);
+.portal-nav.is-dark .brand-x {
+  filter: none;
 }
 
 .portal-nav-left,
@@ -2113,8 +2128,8 @@ button {
   font-size: 1.6rem;
 }
 
-.admin-gate-top .brand-dot {
-  color: var(--lime);
+.admin-gate-top .brand-x {
+  filter: none;
 }
 
 .admin-gate-card {
@@ -2700,6 +2715,19 @@ button {
 
   .auth-art-orbit > span {
     font-size: 16px;
+  }
+
+  .auth-art-eyebrow {
+    padding-right: 86px;
+    align-items: flex-start;
+    font-size: 0.66rem;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+  }
+
+  .auth-art-eyebrow i {
+    flex: 0 0 auto;
+    margin-top: 4px;
   }
 
   .dash-layout {

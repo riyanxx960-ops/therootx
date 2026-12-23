@@ -1,4 +1,4 @@
-/* Banwao demo shared behaviour: badge, demo forms, mobile menu, year */
+/* Therootx demo shared behaviour: badge, demo forms, mobile menu, year */
 (function () {
   "use strict";
 
@@ -9,8 +9,8 @@
     badge.href = "../index.html#contact";
     badge.target = "_top";
     badge.rel = "noopener";
-    badge.setAttribute("aria-label", "Ye demo pasand aaya? Apni website Banwao se banwao");
-    badge.innerHTML = '<span class="bw-badge-dot" aria-hidden="true"></span><span>Ye demo pasand aaya?</span><b>Apni website banwao ↗</b>';
+    badge.setAttribute("aria-label", "Ye demo pasand aaya? Apni website Therootx se banao");
+    badge.innerHTML = '<span class="bw-badge-dot" aria-hidden="true"></span><span>Ye demo pasand aaya?</span><b>Apni website Therootx se banao ↗</b>';
     document.body.appendChild(badge);
   }
 

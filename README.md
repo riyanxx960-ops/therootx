@@ -1,4 +1,4 @@
-# Banwao Studio — Website + 12 Live Demos + Client Portal
+# Therootx Studio — Website + 12 Live Demos + Client Portal
 
 Ye ek **100% static website** hai (HTML + CSS + JS, koi build step nahi). Isme 4 cheezein ek saath hain:
 
@@ -7,14 +7,14 @@ Ye ek **100% static website** hai (HTML + CSS + JS, koi build step nahi). Isme 4
 3. **Client portal** (`auth.html` + `dashboard.html`) — register/login karo, demo chuno, project brief bhejo.
 4. **Admin panel** (`admin.html`) — passcode se khulta hai; saare briefs, clients, status/notes update aur CSV export.
 
-Sab kuch folder ke andar hai — `banwao-studio/` ko copy karo, host karo, done.
+Sab kuch folder ke andar hai — `therootx/` ko copy karo, host karo, done.
 
 ---
 
 ## 1. Folder me kya hai
 
 ```
-banwao-studio/
+therootx/
 ├── index.html            # Landing page
 ├── 404.html              # Branded "page not found" page (GitHub Pages ise automatically use karta hai)
 ├── styles.css            # Landing page ki CSS
@@ -61,7 +61,7 @@ banwao-studio/
 **Sabse aasaan tarika (recommended):** folder ke andar terminal kholo aur ye chalao:
 
 ```bash
-cd "/Users/noxbornhurt/Documents/Default Project/banwao-studio"
+cd "/Users/noxbornhurt/Documents/Default Project/therootx"
 python3 -m http.server 8000
 ```
 
@@ -72,13 +72,13 @@ Phir browser me kholo: **http://localhost:8000**
 
 Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 
-> **Live URL (GitHub Pages):** `https://riyanxx960-ops.github.io/banwao-studio/` — repo public hai aur site live deploy ho chuki hai. Custom domain baad me connect kar sakte ho.
+> **Live URL (GitHub Pages):** `https://riyanxx960-ops.github.io/therootx/` — repo public hai aur site live deploy ho chuki hai. Custom domain baad me connect kar sakte ho.
 
 ---
 
 ## 3. Admin panel kaise kholein
 
-1. Browser me kholo: `http://localhost:8000/admin.html` (live: `https://riyanxx960-ops.github.io/banwao-studio/admin.html`).
+1. Browser me kholo: `http://localhost:8000/admin.html` (live: `https://riyanxx960-ops.github.io/therootx/admin.html`).
 2. Default passcode owner ko alag se diya gaya hai (public repo me literal passcode nahi likha).
 3. Login 2 ghante ke liye valid rehta hai; "Lock panel" se turant band kar sakte ho.
 
@@ -101,7 +101,7 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 | `whatsapp` | WhatsApp number **country code ke saath, bina `+` ya space** (default `917828854123`). Saare WhatsApp buttons isi se bante hain. |
 | `phoneDisplay` | Jo number screen par dikhega (default `+91 78288 54123`) |
 | `email` | Optional. Bharne par footer me email link dikhega. Khali chhodo to nahi dikhega. |
-| `instagram` | Optional. Poora URL daalo (jaise `https://instagram.com/banwao`). Bharne par footer me Instagram link dikhega. |
+| `instagram` | Optional. Poora URL daalo (jaise `https://instagram.com/therootx`). Bharne par footer me Instagram link dikhega. |
 | `formEndpoint` | Optional. Formspree/Getform URL. Bharne par brief submit hone ke baad details email par bhi jaate hain (client tab tak bhi bhejta hai jab tak WhatsApp bheje nahi). |
 | `adminPassHash` | Admin passcode ka SHA-256 hash (upar section 3 dekho). |
 | `domainAddon` | Domain add-on price text (default `₹1,500`). |
@@ -144,7 +144,7 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 
 Ye site **front-end only** hai. Koi server/database nahi hai. Isliye:
 
-- **Users, orders, session aur admin session sab browser ke `localStorage` me hain** (keys: `banwao_users_v1`, `banwao_orders_v1`, `banwao_session_v1`, `banwao_admin_v1`).
+- **Users, orders, session aur admin session sab browser ke `localStorage` me hain** (keys: `therootx_users_v1`, `therootx_orders_v1`, `therootx_session_v1`, `therootx_admin_v1`).
 - Iska matlab:
   - Client ka brief **sirf usi browser/device** me save hota hai jahan se usne form bhara. Aapke laptop ke browser me wo automatically **nahi** dikhega.
   - Aap admin.html apne browser me kholo ge to wahan sirf wahi orders dikhenge jo usi browser me bane hain (isliye testing ke baad "Clear all data" kar dena, taaki aapke asli clients ke saath dummy entries na mix hon).
@@ -162,26 +162,26 @@ Ye site **front-end only** hai. Koi server/database nahi hai. Isliye:
 
 ## 7. Site ko live kaise karein (GitHub Pages — ₹0 hosting)
 
-> **Current live site:** `https://riyanxx960-ops.github.io/banwao-studio/` — ye already GitHub Pages par deploy hai (public repo `riyanxx960-ops/banwao-studio`). Neeche wale steps dobara deploy karne ya kisi dusre GitHub account par daalne ke liye hain.
+> **Current live site:** `https://riyanxx960-ops.github.io/therootx/` — ye already GitHub Pages par deploy hai (public repo `riyanxx960-ops/therootx`). Neeche wale steps dobara deploy karne ya kisi dusre GitHub account par daalne ke liye hain.
 
-GitHub Pages static sites ke liye free hai, HTTPS bhi free milta hai, aur `banwao-studio/` ki saari links relative hain — isliye ye `https://<username>.github.io/<repo-name>/` jaise subfolder par bhi sahi chalega.
+GitHub Pages static sites ke liye free hai, HTTPS bhi free milta hai, aur `therootx/` ki saari links relative hain — isliye ye `https://<username>.github.io/<repo-name>/` jaise subfolder par bhi sahi chalega.
 
 ### Step-by-step (bina coding, browser se)
 
 1. [github.com](https://github.com) par login karo (account nahi hai to bana lo).
-2. **New repository** banao, naam jaise `banwao-studio`, Public rakho (Private repo par free GitHub Pages nahi milta unless plan ho), "Add a README" ko unchhoda (blank).
+2. **New repository** banao, naam jaise `therootx`, Public rakho (Private repo par free GitHub Pages nahi milta unless plan ho), "Add a README" ko unchhoda (blank).
 3. Repository me **Add file → Upload files** par click karo.
-4. Apne computer se `banwao-studio` folder ke **andar ki saari files aur folders** drag karo:
+4. Apne computer se `therootx` folder ke **andar ki saari files aur folders** drag karo:
    - `index.html`, `styles.css`, `app.js`, `config.js`, `store.js`, `portal.css`, `auth.html`, `auth.js`, `dashboard.html`, `dashboard.js`, `admin.html`, `admin.js`, `favicon.svg`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`
    - folders: `assets/`, `demos/`, `tools/`, `vendor/`
    - **`.nojekyll`** file bhi upload karo (hidden file hai; Finder me `Cmd + Shift + .` se dikhegi). Isse GitHub Pages aapki files ko bina chhede serve karta hai.
-   - **`banwao-studio` folder ko khud upload mat karo** — andar ki cheezein upload karo, taaki `index.html` root par ho.
+   - **`therootx` folder ko khud upload mat karo** — andar ki cheezein upload karo, taaki `index.html` root par ho.
 5. Neeche **Commit changes** par click karo.
 6. Repository me **Settings → Pages** kholo.
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` (ya `master` jo repo me ho) aur folder `/ (root)` → **Save**.
 7. 1–2 minute wait karo. Settings → Pages par URL dikhega:
-   `https://<username>.github.io/banwao-studio/`
+   `https://<username>.github.io/therootx/`
 8. Khol kar check karo: landing page, koi bhi demo, signup/login, admin panel, mobile view.
 
 ### Git se upload karna ho (optional, terminal)
@@ -189,10 +189,10 @@ GitHub Pages static sites ke liye free hai, HTTPS bhi free milta hai, aur `banwa
 Repo already GitHub par bana ho to:
 
 ```bash
-cd "/Users/noxbornhurt/Documents/Default Project/banwao-studio"
+cd "/Users/noxbornhurt/Documents/Default Project/therootx"
 git init
 git add .
-git commit -m "Banwao studio website + 12 demos + client portal"
+git commit -m "Therootx studio website + 12 demos + client portal"
 git branch -M main
 git remote add origin https://github.com/<username>/<repo-name>.git
 git push -u origin main
@@ -203,18 +203,18 @@ Phir Settings → Pages me branch `main` / root select kar lo.
 ### Alternative: Cloudflare Pages
 
 1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages → Create → Pages → Upload assets** (ya Git connect karo).
-2. Project naam `banwao-studio` rakho, `banwao-studio` folder ki saari files upload karo (build command khali, output directory `/` ya `.`).
+2. Project naam `therootx` rakho, `therootx` folder ki saari files upload karo (build command khali, output directory `/` ya `.`).
 3. Free plan par bhi custom domain + HTTPS mil jata hai; static file size limit GitHub se zyada generous hai.
 
 ### Custom domain lagane par ye 3 cheezein update karein
 
-Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Pages URL (`https://riyanxx960-ops.github.io/banwao-studio/`) par set hain. Custom domain connect hone ke baad:
+Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Pages URL (`https://riyanxx960-ops.github.io/therootx/`) par set hain. Custom domain connect hone ke baad:
 
 | File | Kya badalna hai |
 |---|---|
 | `index.html` | `og:image`: `https://aapka-domain.com/assets/og-image.jpg` (WhatsApp/Facebook par preview image ke liye). |
 | `robots.txt` | `Sitemap: https://aapka-domain.com/sitemap.xml` |
-| `sitemap.xml` | Sab `https://riyanxx960-ops.github.io/banwao-studio/` ko `https://aapka-domain.com/` se replace karo. |
+| `sitemap.xml` | Sab `https://riyanxx960-ops.github.io/therootx/` ko `https://aapka-domain.com/` se replace karo. |
 | `404.html` | Project-site subfolder ke alawa custom domain/rename repo par base path apne aap adjust hota hai; kuch manual nahi. |
 
 > `VITE`/build jaisa koi step nahi hai. File save karo, repo me upload/commit karo, 1–2 minute me live.
@@ -233,7 +233,7 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 ### GitHub Pages se connect kaise karein
 
 1. Domain khareedne ke baad registrar ke **DNS settings** kholo.
-2. **Apex domain (banwao.in / banwao.com — bina www)** ke liye 4 `A` records banao:
+2. **Apex domain (therootx.in / therootx.com — bina www)** ke liye 4 `A` records banao:
    | Type | Name | Value |
    |---|---|---|
    | A | `@` | `185.199.108.153` |
@@ -244,12 +244,12 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
    | Type | Name | Value |
    |---|---|---|
    | CNAME | `www` | `<username>.github.io` |
-3. GitHub par repo → **Settings → Pages → Custom domain** me apna domain daalo (`banwao.in` ya `www.banwao.in`) → **Save**.
+3. GitHub par repo → **Settings → Pages → Custom domain** me apna domain daalo (`therootx.in` ya `www.therootx.in`) → **Save**.
 4. GitHub domain verify karne ke baad **Enforce HTTPS** par tick kar do (kabhi 5–30 min lag sakte hain jab tak SSL certificate ban jaye).
 5. DNS propagate hone me 15 minute se 24–48 ghante lag sakte hain. Check karne ke liye terminal me:
    ```bash
-   dig +short banwao.in A
-   dig +short www.banwao.in CNAME
+   dig +short therootx.in A
+   dig +short www.therootx.in CNAME
    ```
    (Output me upar wale 4 GitHub IPs aur `<username>.github.io` dikhna chahiye.)
 6. **Cloudflare Pages** use kar rahe ho to Cloudflare me domain add karna sabse aasaan hai — nameservers Cloudflare ke set kar do, phir Pages → Custom domain me click karke record auto ban jate hain (proxy ON = orange cloud, SSL mode Full).
@@ -272,7 +272,7 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 6. **Domain + live:** Custom domain client ke naam par kharido, DNS connect karo, Enforce HTTPS on karo. Balances 50% live hone se pehle lo.
 7. **Handover:**
    - GitHub repo/ownership (ya collaborator) aur domain registrar login client ko transfer karo; ek "handover note" me repo URL, hosting, domain, DNS, admin/Contact details likh do.
-   - Client ki site se Banwao credit footer hataana ho to hata do (optional).
+   - Client ki site se Therootx credit footer hataana ho to hata do (optional).
    - Aap apne records se client ka final WhatsApp/order status `Delivered` mark karo aur Care Plan (₹2,500/saal, optional) offer karo — isme 1–2 small updates/month + priority WhatsApp support hota hai.
 8. **Baad ke changes:** Chhote updates Care Plan me, ya per-task quote. Har change ke liye naya repo commit/backup rakho.
 
@@ -286,7 +286,7 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 | Testimonials / stats / results | Fictional sample, "(demo)" labelled |
 | Forms | Sirf dikhawe ke liye — koi data save nahi hota |
 | Floating badge | `demos/assets/demo.js` inject karta hai — client site me hata dena |
-| Footer credit | "Website demo by Banwao ✦ banwao" — demo me rehne do, client site me optional |
+| Footer credit | "Website demo by Therootx ✦ therootx" — demo me rehne do, client site me optional |
 
 ---
 
@@ -336,7 +336,7 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 - **Photos (demo pages ke liye):** [Unsplash](https://unsplash.com) — Unsplash License ke andar free to use. Ye fictional demo businesses ke liye hain; asli client site me apni/client ki photos use karo. Demo pages ke footer me "Unsplash photos" credit diya gaya hai.
 - **Fonts:** Google Fonts (Anton, Instrument Serif, Space Grotesk, Caveat, Playfair Display, Cormorant Garamond, Bebas Neue, Outfit, Fraunces, Manrope, DM Serif Display, Inter, Bodoni Moda, Archivo, Bricolage Grotesque, Plus Jakarta Sans, Marcellus, Mulish, Unbounded, Sora, Lora, aur kuch demo-specific) — sab open-source (OFL) hain.
 - **SHA-256:** `vendor/sha256.min.js` (js-sha256, MIT license).
-- **Code, design, copy:** Banwao Studio ke liye banaya gaya.
+- **Code, design, copy:** Therootx Studio ke liye banaya gaya.
 
 ---
 

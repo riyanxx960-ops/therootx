@@ -1,5 +1,5 @@
 /* ============================================================
-   BANWAO STUDIO — SITE CONFIG
+   THEROOTX STUDIO — SITE CONFIG
    ------------------------------------------------------------
    Yahan apni details badlo, poori website update ho jayegi.
    1) whatsapp  -> country code ke saath, bina + ya space
@@ -11,8 +11,8 @@
    6) demos -> demo gallery ka data (cards isi se bante hain)
    ============================================================ */
 
-window.BANWAO_CONFIG = {
-  brand: "banwao",
+window.THEROOTX_CONFIG = {
+  brand: "therootx",
   tagline: "Websites that sell.",
   whatsapp: "917828854123",
   phoneDisplay: "+91 78288 54123",
@@ -21,7 +21,7 @@ window.BANWAO_CONFIG = {
   formEndpoint: "",
 
   // admin.html login (SHA-256 of passcode). Passcode user ke paas private hai.
-  adminPassHash: "7bfcd22530bcec07ce33f07e7db4e15d10d1f788a528b97909806230e91d2477",
+  adminPassHash: "6ff48ec9ddb6cc88917e3574e43c578581a116b7b907de5cbc3d777c099ed058",
 
   plans: {
     launch: {

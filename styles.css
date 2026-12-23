@@ -1,5 +1,5 @@
 /* ============================================================
-   BANWAO STUDIO — LANDING STYLES
+   THEROOTX STUDIO — LANDING STYLES
    Palette: warm paper, ink, lime, purple, coral
    Display: Anton · Serif accent: Instrument Serif · Body: Space Grotesk
    ============================================================ */
@@ -346,7 +346,7 @@ button {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   color: var(--ink);
   font-family: var(--font-body);
   font-weight: 700;
@@ -357,8 +357,23 @@ button {
   flex: 0 0 auto;
 }
 
-.brand-dot {
-  color: #ff5b2e;
+.brand-x {
+  width: 1.2em;
+  height: 1.42em;
+  margin-left: 0.005em;
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--lime);
+  filter: drop-shadow(1.3px 1.6px 0 var(--ink));
+  transform: translateY(-0.03em);
+}
+
+.brand-x path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .nav-links {
@@ -2708,7 +2723,7 @@ button {
   bottom: -0.18em;
   z-index: -1;
   font-family: var(--font-display);
-  font-size: clamp(8rem, 24vw, 22rem);
+  font-size: clamp(6rem, 20vw, 18rem);
   line-height: 0.8;
   letter-spacing: 0.005em;
   text-transform: uppercase;
@@ -2731,8 +2746,8 @@ button {
   font-size: 2.15rem;
 }
 
-.footer-brand .brand-dot {
-  color: var(--lime);
+.footer-brand .brand-x {
+  filter: none;
 }
 
 .footer-brand p {

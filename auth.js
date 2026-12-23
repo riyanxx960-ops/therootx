@@ -1,11 +1,11 @@
 /* ============================================================
-   BANWAO STUDIO — AUTH PAGE LOGIC
+   THEROOTX STUDIO — AUTH PAGE LOGIC
    Login / Signup + safe "next" redirect
    ============================================================ */
 (function () {
   "use strict";
 
-  var Store = window.BanwaoStore;
+  var Store = window.TherootxStore;
   var $ = function (sel) { return document.querySelector(sel); };
 
   var params = new URLSearchParams(window.location.search);
@@ -94,7 +94,7 @@
     tabSignup.setAttribute("aria-selected", String(isSignup));
     loginForm.hidden = isSignup;
     signupForm.hidden = !isSignup;
-    document.title = (isSignup ? "Free account banao" : "Log in") + " — Banwao Studio";
+    document.title = (isSignup ? "Free account banao" : "Log in") + " — Therootx Studio";
     ["#loginForm", "#signupForm"].forEach(function (s) { clearFormErrors($(s)); });
     if (updateUrl && window.history && history.replaceState) {
       var url = new URL(window.location.href);
@@ -237,7 +237,7 @@
 
     var btn = loginForm.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = true; btn.textContent = "Login ho raha hai…"; }
-    try { sessionStorage.setItem("banwao_flash", "Welcome back, " + res.user.name.split(" ")[0] + "! 👋"); } catch (err2) {}
+    try { sessionStorage.setItem("therootx_flash", "Welcome back, " + res.user.name.split(" ")[0] + "! 👋"); } catch (err2) {}
     window.location.href = next;
   });
 
@@ -296,7 +296,7 @@
     var btn = signupForm.querySelector('button[type="submit"]');
     if (btn) { btn.disabled = true; btn.textContent = "Account ban raha hai…"; }
     try {
-      sessionStorage.setItem("banwao_flash", "Account ban gaya, " + res.user.name.split(" ")[0] + "! Ab apna project brief bhejo. 🎉");
+      sessionStorage.setItem("therootx_flash", "Account ban gaya, " + res.user.name.split(" ")[0] + "! Ab apna project brief bhejo. 🎉");
     } catch (err3) {}
     window.location.href = next;
   });

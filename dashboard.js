@@ -1,12 +1,12 @@
 /* ============================================================
-   BANWAO STUDIO — CLIENT DASHBOARD
+   THEROOTX STUDIO — CLIENT DASHBOARD
    Brief form -> order (localStorage) -> WhatsApp handoff
    ============================================================ */
 (function () {
   "use strict";
 
-  var Store = window.BanwaoStore;
-  var cfg = window.BANWAO_CONFIG || {};
+  var Store = window.TherootxStore;
+  var cfg = window.THEROOTX_CONFIG || {};
   if (!Store) return;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -60,11 +60,11 @@
     $("#helloLine").textContent = "Client dashboard · Member since " + Store.formatDate(user.createdAt);
     $("#year").textContent = String(new Date().getFullYear());
 
-    var waGeneral = Store.waLink("Hi Banwao! Mujhe apni website ke baare me baat karni hai.");
+    var waGeneral = Store.waLink("Hi Therootx! Mujhe apni website ke baare me baat karni hai.");
     $("#promoWa").href = waGeneral;
     $("#footWa").href = waGeneral;
     $$(".js-wa-custom").forEach(function (a) {
-      a.href = Store.waLink("Hi Banwao! Mujhe demo list ke alawa kuch aur design chahiye. Baat karte hain.");
+      a.href = Store.waLink("Hi Therootx! Mujhe demo list ke alawa kuch aur design chahiye. Baat karte hain.");
     });
 
     $("#logoutBtn").addEventListener("click", function () {
@@ -164,7 +164,7 @@
       ? "Mera domain hai" + (order.domainName ? ": " + order.domainName : " (naam baad me batayenge)")
       : "Naya domain chahiye (+₹1,500 first year)";
     var lines = [
-      "Namaste Banwao! 👋",
+      "Namaste Therootx! 👋",
       "Mujhe website banwani hai. Ye raha mera project brief:",
       "",
       "🧾 Order ID: " + order.id,
@@ -254,7 +254,7 @@
     var plan = Store.planById(order.plan) || { name: order.plan, price: "" };
     var first = user.name.split(/\s+/)[0] || user.name;
 
-    $("#successSub").textContent = first + ", aapka brief dashboard me save ho gaya. Ab neeche wale WhatsApp button se ise seedha Banwao tak bhej do — message pehle se likha hua khulega, bas send dabana.";
+    $("#successSub").textContent = first + ", aapka brief dashboard me save ho gaya. Ab neeche wale WhatsApp button se ise seedha Therootx tak bhej do — message pehle se likha hua khulega, bas send dabana.";
 
     var domainVal = order.domainChoice === "have"
       ? "Mera domain" + (order.domainName ? ": " + order.domainName : " (baad me)")
@@ -466,9 +466,9 @@
   renderOrders();
 
   try {
-    var flash = sessionStorage.getItem("banwao_flash");
+    var flash = sessionStorage.getItem("therootx_flash");
     if (flash) {
-      sessionStorage.removeItem("banwao_flash");
+      sessionStorage.removeItem("therootx_flash");
       setTimeout(function () { toast(flash); }, 350);
     }
   } catch (e) {}

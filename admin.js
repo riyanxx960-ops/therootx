@@ -1,12 +1,12 @@
 /* ============================================================
-   BANWAO STUDIO — ADMIN PANEL
+   THEROOTX STUDIO — ADMIN PANEL
    Passcode gate (SHA-256), orders, clients, CSV, WhatsApp reply
    ============================================================ */
 (function () {
   "use strict";
 
-  var Store = window.BanwaoStore;
-  var cfg = window.BANWAO_CONFIG || {};
+  var Store = window.TherootxStore;
+  var cfg = window.THEROOTX_CONFIG || {};
   if (!Store) return;
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
@@ -187,7 +187,7 @@
   /* ---------- Users table ---------- */
   function userRowHTML(u) {
     var orders = userProjects(u.id);
-    var wa = Store.waLink("Namaste " + u.name.split(/\s+/)[0] + "! Banwao se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
+    var wa = Store.waLink("Namaste " + u.name.split(/\s+/)[0] + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
     return (
       "<tr>" +
         '<td class="col-client">' +
@@ -226,7 +226,7 @@
     } else {
       body.innerHTML = list.map(function (u) {
         var orders = userProjects(u.id);
-        var wa = Store.waLink("Namaste " + u.name.split(/\s+/)[0] + "! Banwao se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
+        var wa = Store.waLink("Namaste " + u.name.split(/\s+/)[0] + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
         return (
           "<tr>" +
             '<td class="col-client">' +
@@ -282,7 +282,7 @@
     var noteLine = String(adminNote || "").trim() || statusReplyText(o.status || "new");
     var lines = [
       "Namaste " + first + "! 👋",
-      "Banwao se baat kar rahe hain — aapka project brief " + o.id + " mil gaya hai.",
+      "Therootx se baat kar rahe hain — aapka project brief " + o.id + " mil gaya hai.",
       "",
       "📦 Package: " + plan.name + (plan.price ? " — " + plan.price : ""),
       "🎨 Demo: " + (o.demoName || "Custom project"),
@@ -290,7 +290,7 @@
       "",
       noteLine,
       "",
-      "— Team Banwao"
+      "— Team Therootx"
     ];
     return lines.filter(function (l, i, arr) { return !(l === "" && arr[i - 1] === ""); }).join("\n");
   }
@@ -569,7 +569,7 @@
     });
     var d = new Date();
     var stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    Store.downloadCSV("banwao-projects-" + stamp + ".csv", rows);
+    Store.downloadCSV("therootx-projects-" + stamp + ".csv", rows);
     toast(orders.length + " projects CSV me export ho gaye ✓");
   });
 

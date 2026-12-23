@@ -1,11 +1,11 @@
 /* ============================================================
-   BANWAO STUDIO — LANDING SCRIPT
+   THEROOTX STUDIO — LANDING SCRIPT
    ============================================================ */
 (function () {
   "use strict";
 
-  var cfg = window.BANWAO_CONFIG || {};
-  var Store = window.BanwaoStore || null;
+  var cfg = window.THEROOTX_CONFIG || {};
+  var Store = window.TherootxStore || null;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduceMotion = false;
@@ -17,7 +17,7 @@
   function initCommon() {
     if (Store) {
       $$("a.js-wa").forEach(function (a) {
-        a.href = Store.waLink(a.getAttribute("data-wa-text") || "Hi Banwao! Mujhe website banwani hai.");
+        a.href = Store.waLink(a.getAttribute("data-wa-text") || "Hi Therootx! Mujhe website banwani hai.");
         a.target = "_blank";
         a.rel = "noopener";
       });
@@ -399,7 +399,7 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove("is-visible"); }, 2800);
   }
-  window.BanwaoToast = showToast;
+  window.TherootxToast = showToast;
 
   /* ---------- Boot ---------- */
   function boot() {

@@ -1,4 +1,4 @@
-/* Banwao demo base — shared reset + floating "get this website" badge */
+/* Therootx demo base — shared reset + floating "get this website" badge */
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -23,7 +23,7 @@ button { cursor: pointer; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Floating Banwao demo bar */
+/* Floating Therootx demo bar */
 .bw-badge {
   position: fixed;
   right: 18px;

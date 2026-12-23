@@ -1,5 +1,5 @@
 /* ============================================================
-   BANWAO STUDIO — SHARED STORE (no dependencies)
+   THEROOTX STUDIO — SHARED STORE (no dependencies)
    ------------------------------------------------------------
    Accounts, session, orders aur admin login sab yahin se chalte
    hain. Data browser ke localStorage me save hota hai (is device
@@ -9,10 +9,10 @@
   "use strict";
 
   var KEYS = {
-    users: "banwao_users_v1",
-    session: "banwao_session_v1",
-    orders: "banwao_orders_v1",
-    admin: "banwao_admin_v1"
+    users: "therootx_users_v1",
+    session: "therootx_session_v1",
+    orders: "therootx_orders_v1",
+    admin: "therootx_admin_v1"
   };
 
   /* ---------- SHA-256 (vendor/sha256.min.js — MIT, js-sha256) ---------- */
@@ -42,7 +42,7 @@
   }
 
   function cfg() {
-    return window.BANWAO_CONFIG || {};
+    return window.THEROOTX_CONFIG || {};
   }
 
   /* ---------- Tiny utilities ---------- */
@@ -347,7 +347,7 @@
     } catch (e) {}
   }
 
-  window.BanwaoStore = {
+  window.TherootxStore = {
     KEYS: KEYS,
     hashText: hashText,
     escapeHTML: escapeHTML,
