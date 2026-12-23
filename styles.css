@@ -698,10 +698,18 @@ button {
   color: var(--hero-ink);
 }
 
+.browser-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .browser-dots {
   display: inline-flex;
   gap: 5px;
-  flex: 1;
+  flex: 0 0 auto;
 }
 
 .browser-dots i {
@@ -710,6 +718,38 @@ button {
   border-radius: 50%;
   background: currentColor;
   opacity: 0.28;
+}
+
+.browser-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  color: var(--hero-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(10px, 0.86vw, 12.5px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.browser-brand svg {
+  width: 1.2em;
+  height: 1.42em;
+  margin-left: 0.005em;
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--lime);
+  filter: drop-shadow(0.07em 0.09em 0 var(--hero-ink));
+  transform: translateY(-0.03em);
+}
+
+.browser-brand svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .browser-url {
@@ -728,6 +768,7 @@ button {
 .browser-url svg {
   width: 10px;
   height: 10px;
+  flex: 0 0 auto;
 }
 
 .browser-live {
@@ -735,7 +776,7 @@ button {
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
-  flex: 1;
+  flex: 1 1 0;
   font-size: clamp(8px, 0.7vw, 10px);
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -753,176 +794,19 @@ button {
 
 .mock-site {
   position: relative;
-  padding: 1.45em 1.7em 1.4em;
-  font-size: clamp(7px, 1.02vw, 12.4px);
+  aspect-ratio: 1280 / 889;
   background: var(--hero-bg);
-  color: var(--hero-ink);
   border-radius: clamp(8px, 1vw, 13px);
   overflow: hidden;
-  transition: background-color 0.7s ease, color 0.5s ease;
+  transition: background-color 0.7s ease;
 }
 
-.mock-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  font-size: 0.98em;
-}
-
-.mock-logo {
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  font-size: 1.08em;
-}
-
-.mock-links {
-  display: inline-flex;
-  gap: 1.6em;
-  font-size: 0.86em;
-  font-weight: 500;
-  opacity: 0.86;
-}
-
-.mock-pill {
-  padding: 0.5em 1.15em;
-  border-radius: 99em;
-  background: var(--hero-ink);
-  color: var(--hero-cream);
-  font-size: 0.8em;
-  font-weight: 700;
-  transition: background-color 0.5s ease, color 0.5s ease;
-}
-
-.mock-hero {
-  position: relative;
-  height: 23em;
-  margin-top: 0.35em;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.mock-word {
-  position: absolute;
-  top: 22%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 16em;
-  line-height: 0.8;
-  letter-spacing: 0.004em;
-  text-transform: uppercase;
-  color: var(--hero-cream);
-  white-space: nowrap;
-  transition: color 0.5s ease;
-}
-
-.mock-drink {
-  position: relative;
-  z-index: 2;
-  width: 11.6em;
-  height: 22.2em;
+.mock-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center;
-  border-radius: 8em 8em 1.5em 1.5em;
-  border: 0.3em solid var(--hero-cream);
-  box-shadow: 0 1.6em 2.4em -1em rgba(20, 10, 0, 0.5);
-  transition: border-color 0.5s ease;
-}
-
-.mock-tag {
-  position: absolute;
-  z-index: 3;
-  padding: 0.62em 1.05em;
-  border-radius: 99em;
-  background: var(--hero-cream);
-  color: var(--hero-ink);
-  font-size: 0.62em;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0.22em 0.28em 0 rgba(21, 20, 15, 0.32);
-  transition: background-color 0.5s ease, color 0.5s ease;
-}
-
-.mock-tag-left {
-  left: 0.8em;
-  top: 8.8em;
-  transform: rotate(-7deg);
-}
-
-.mock-tag-right {
-  right: 0.8em;
-  top: 4.6em;
-  transform: rotate(6deg);
-}
-
-.mock-card {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.6em;
-  margin-top: 0.7em;
-  padding: 1.25em 1.35em;
-  border-radius: 1.3em;
-  background: var(--hero-cream);
-  color: var(--hero-ink);
-  box-shadow: 0 0.5em 1.2em rgba(21, 20, 15, 0.14);
-  transition: background-color 0.6s ease, color 0.5s ease;
-}
-
-.mock-card-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3em;
-  min-width: 0;
-}
-
-.mock-card-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.85em;
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-
-.mock-card-text {
-  font-size: 0.82em;
-  line-height: 1.42;
-  opacity: 0.74;
-  max-width: 30em;
-}
-
-.mock-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  flex: 0 0 auto;
-  font-size: 0.8em;
-  font-weight: 600;
-}
-
-.mock-btn-ghost,
-.mock-btn-solid {
-  padding: 0.62em 1.1em;
-  border-radius: 99em;
-  white-space: nowrap;
-}
-
-.mock-btn-ghost {
-  border: 1px solid rgba(21, 20, 15, 0.22);
-}
-
-.mock-btn-solid {
-  background: var(--hero-ink);
-  color: var(--hero-cream);
-  transition: background-color 0.5s ease, color 0.5s ease;
+  object-position: top center;
 }
 
 /* ---------- Phone mockup ---------- */
@@ -949,15 +833,11 @@ button {
 
 .phone-screen {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  aspect-ratio: 9 / 18.4;
-  padding: 13px 10px 10px;
+  aspect-ratio: 390 / 844;
   border-radius: 24px;
   background: var(--hero-bg);
-  color: var(--hero-ink);
   overflow: hidden;
-  transition: background-color 0.7s ease, color 0.5s ease;
+  transition: background-color 0.7s ease;
 }
 
 .phone-notch {
@@ -965,108 +845,20 @@ button {
   top: 8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 36%;
-  height: 10px;
+  width: 32%;
+  height: 9px;
   border-radius: 99px;
   background: var(--hero-ink);
   z-index: 6;
   transition: background-color 0.5s ease;
 }
 
-.phone-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 5px;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.phone-hero {
-  position: relative;
-  flex: 1;
-  min-height: 118px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.phone-word {
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-display);
-  font-size: 38px;
-  line-height: 0.8;
-  letter-spacing: 0.008em;
-  text-transform: uppercase;
-  color: var(--hero-cream);
-  white-space: nowrap;
-  transition: color 0.5s ease;
-}
-
-.phone-drink {
-  position: relative;
-  z-index: 2;
-  width: 64px;
-  height: 126px;
-  object-fit: cover;
-  border-radius: 40px 40px 9px 9px;
-  border: 2px solid var(--hero-cream);
-  box-shadow: 0 12px 18px -7px rgba(20, 10, 2, 0.55);
-  margin-top: 8px;
-  transition: border-color 0.5s ease;
-}
-
-.phone-card {
-  position: relative;
-  z-index: 3;
-  padding: 9px 9px 8px;
-  border-radius: 11px;
-  background: var(--hero-cream);
-  color: var(--hero-ink);
-  box-shadow: 0 5px 12px rgba(21, 20, 15, 0.16);
-  transition: background-color 0.6s ease, color 0.5s ease;
-}
-
-.phone-card b {
+.phone-shot {
   display: block;
-  margin-bottom: 2px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 12.5px;
-  line-height: 1.02;
-}
-
-.phone-card p {
-  margin: 0 0 7px;
-  font-size: 6.4px;
-  line-height: 1.38;
-  opacity: 0.72;
-}
-
-.phone-pills {
-  display: flex;
-  gap: 4px;
-}
-
-.phone-pills span {
-  flex: 1;
-  padding: 4px 0;
-  border: 1px solid rgba(21, 20, 15, 0.22);
-  border-radius: 99px;
-  text-align: center;
-  font-size: 6px;
-  font-weight: 700;
-}
-
-.phone-pills .solid {
-  background: var(--hero-ink);
-  color: var(--hero-cream);
-  border-color: var(--hero-ink);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 /* ---------- Floating stickers ---------- */
@@ -2998,6 +2790,7 @@ button {
 
   .browser-frame {
     width: 100%;
+    margin-top: 42px;
   }
 
   .hero-stage {
@@ -3005,8 +2798,8 @@ button {
   }
 
   .sticker-from {
-    top: -22px;
-    left: -4px;
+    top: -30px;
+    left: -2px;
     padding: 8px 12px 7px;
     border-radius: 13px;
     box-shadow: 4px 4px 0 var(--ink);
@@ -3025,8 +2818,8 @@ button {
   }
 
   .sticker-orbit {
-    top: -26px;
-    right: -4px;
+    top: -40px;
+    right: -2px;
     width: 74px;
   }
 
@@ -3188,29 +2981,30 @@ button {
     -webkit-text-stroke-width: 2px;
   }
 
-  .mock-site {
-    font-size: 2.05vw;
-    padding: 1.3em 1.2em 1.2em;
+  .browser-bar {
+    gap: 6px;
+    padding: 2px 4px 7px;
   }
 
-  .mock-links {
-    display: none;
+  .browser-left {
+    gap: 7px;
   }
 
-  .mock-card {
-    padding: 1.1em;
-    gap: 0.8em;
+  .browser-dots {
+    gap: 4px;
   }
 
-  .mock-actions {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-    gap: 0.4em;
+  .browser-dots i {
+    width: 7px;
+    height: 7px;
   }
 
-  .mock-card-text {
-    font-size: 0.8em;
+  .browser-url {
+    padding: 3px 10px;
+  }
+
+  .browser-live {
+    gap: 4px;
   }
 
   .domain-addon {

@@ -106,7 +106,42 @@
     });
   }
 
-  /* ---------- Hero theme switcher ---------- */
+  /* ---------- Hero theme + featured website switcher ---------- */
+  // Har colour theme ke saath ek poora real demo website preview jodta hai.
+  // Browser frame me demo ka desktop screenshot, phone frame me uska mobile screenshot.
+  var HERO_SITES = {
+    mango: {
+      slug: "cafe",
+      url: "brewandco.in",
+      img: "assets/shots/cafe.jpg",
+      phoneImg: "assets/shots/cafe-m.jpg"
+    },
+    coral: {
+      slug: "salon",
+      url: "glowroom.in",
+      img: "assets/shots/salon.jpg",
+      phoneImg: "assets/shots/salon-m.jpg"
+    },
+    mocha: {
+      slug: "restaurant",
+      url: "tadkahouse.in",
+      img: "assets/shots/restaurant.jpg",
+      phoneImg: "assets/shots/restaurant-m.jpg"
+    },
+    matcha: {
+      slug: "clinic",
+      url: "carewellclinic.in",
+      img: "assets/shots/clinic.jpg",
+      phoneImg: "assets/shots/clinic-m.jpg"
+    }
+  };
+  var HERO_THEME_COLORS = {
+    matcha: "#cfe07a",
+    mango: "#f3a44b",
+    coral: "#ef8d87",
+    mocha: "#b47a5c"
+  };
+
   function initHeroThemes() {
     var hero = $(".hero");
     if (!hero) return;
@@ -117,7 +152,49 @@
     var hoverPaused = false;
     var locked = false;
 
+    var siteEls = {
+      url: $(".browser-url-text", hero),
+      shot: $(".mock-shot", hero),
+      phoneShot: $(".phone-shot", hero),
+      mockSite: $(".mock-site", hero),
+      mockPhone: $(".phone-screen", hero)
+    };
+    var lastSite = null;
+
+    function swapImage(img, src) {
+      if (!img || !src) return;
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+    }
+
+    function pulsePreview() {
+      if (reduceMotion || typeof Element.prototype.animate !== "function") return;
+      [siteEls.shot, siteEls.phoneShot].forEach(function (img) {
+        if (!img) return;
+        img.animate(
+          [
+            { opacity: 0.35, transform: "scale(1.015)" },
+            { opacity: 1, transform: "scale(1)" }
+          ],
+          { duration: 380, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+        );
+      });
+    }
+
+    function applySite(name) {
+      var site = HERO_SITES[name] || HERO_SITES.mango;
+      var changed = lastSite !== null && lastSite !== name;
+
+      if (siteEls.url) siteEls.url.textContent = site.url;
+      swapImage(siteEls.shot, site.img);
+      swapImage(siteEls.phoneShot, site.phoneImg);
+      if (siteEls.mockSite) siteEls.mockSite.setAttribute("data-site", site.slug);
+      if (siteEls.mockPhone) siteEls.mockPhone.setAttribute("data-site", site.slug);
+      if (changed) pulsePreview();
+      lastSite = name;
+    }
+
     function apply(name) {
+      if (!HERO_SITES[name]) name = "mango";
       hero.setAttribute("data-theme", name);
       index = Math.max(0, order.indexOf(name));
       buttons.forEach(function (b) {
@@ -126,10 +203,22 @@
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) {
-        var bg = getComputedStyle(hero).backgroundColor;
-        if (bg) meta.setAttribute("content", bg);
-      }
+      if (meta) meta.setAttribute("content", HERO_THEME_COLORS[name] || "#f3a44b");
+      applySite(name);
+    }
+
+    function preloadHeroSites() {
+      if (typeof window.Image !== "function") return;
+      var showPhone = !window.matchMedia || !window.matchMedia("(max-width: 820px)").matches;
+      Object.keys(HERO_SITES).forEach(function (key) {
+        var site = HERO_SITES[key];
+        var shot = new window.Image();
+        shot.src = site.img;
+        if (showPhone) {
+          var phone = new window.Image();
+          phone.src = site.phoneImg;
+        }
+      });
     }
 
     buttons.forEach(function (b) {
@@ -142,8 +231,15 @@
 
     apply(hero.getAttribute("data-theme") || "mango");
 
+    // Baaki demo screenshots ko background me preload karo taaki switching turant lage.
+    if (document.readyState === "complete") {
+      window.setTimeout(preloadHeroSites, 900);
+    } else {
+      window.addEventListener("load", function () { window.setTimeout(preloadHeroSites, 900); });
+    }
+
     // Theme auto-cycle chalta rahega even with "Reduce Motion" on — CSS us case me
-    // transitions ko instant kar deta hai, to sirf colour badalta hai (no motion).
+    // transitions ko instant kar deta hai, to sirf colour + preview badalta hai (no motion).
     var stage = $(".hero-stage");
     var prefersHover = window.matchMedia("(hover: hover)").matches;
     if (stage && prefersHover) {
@@ -154,6 +250,8 @@
     if (dots) {
       dots.addEventListener("mouseenter", function () { hoverPaused = true; });
       dots.addEventListener("mouseleave", function () { hoverPaused = false; });
+      dots.addEventListener("focusin", function () { hoverPaused = true; });
+      dots.addEventListener("focusout", function () { hoverPaused = false; });
     }
 
     timer = setInterval(function () {

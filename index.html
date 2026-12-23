@@ -56,12 +56,12 @@
         <div class="hero-meta">
           <p class="eyebrow"><span class="pulse-dot"></span> Web design studio · India</p>
           <div class="hero-right-meta">
-            <span class="hand-note">4 themes, 1 click ↓</span>
-            <div class="theme-dots" role="group" aria-label="Change hero colour theme">
-              <button type="button" class="theme-dot" data-theme-btn="matcha" aria-label="Matcha green theme" title="Matcha"></button>
-              <button type="button" class="theme-dot is-active" data-theme-btn="mango" aria-label="Mango orange theme" title="Mango"></button>
-              <button type="button" class="theme-dot" data-theme-btn="coral" aria-label="Coral pink theme" title="Coral"></button>
-              <button type="button" class="theme-dot" data-theme-btn="mocha" aria-label="Mocha brown theme" title="Mocha"></button>
+            <span class="hand-note">4 websites, 1 click ↓</span>
+            <div class="theme-dots" role="group" aria-label="Switch featured website and colour theme">
+              <button type="button" class="theme-dot" data-theme-btn="matcha" aria-label="CareWell Clinic demo — Matcha green theme" aria-pressed="false" title="CareWell Clinic · Matcha"></button>
+              <button type="button" class="theme-dot is-active" data-theme-btn="mango" aria-label="Brew &amp; Co. demo — Mango orange theme" aria-pressed="true" title="Brew &amp; Co. · Mango"></button>
+              <button type="button" class="theme-dot" data-theme-btn="coral" aria-label="Glow Room demo — Coral pink theme" aria-pressed="false" title="Glow Room · Coral"></button>
+              <button type="button" class="theme-dot" data-theme-btn="mocha" aria-label="Tadka House demo — Mocha brown theme" aria-pressed="false" title="Tadka House · Mocha"></button>
             </div>
           </div>
         </div>
@@ -76,56 +76,32 @@
         </h1>
 
         <div class="hero-stage">
-          <!-- Desktop browser mockup (live CSS version of the Cafe demo) -->
+          <!-- Desktop browser mockup — 4 featured demo sites, one per colour theme -->
           <div class="browser-frame" aria-hidden="true">
             <div class="browser-bar">
-              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-left">
+                <span class="browser-dots"><i></i><i></i><i></i></span>
+                <span class="browser-brand">
+                  <span>theroot</span>
+                  <svg viewBox="0 0 60 64" aria-hidden="true" focusable="false"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg>
+                </span>
+              </span>
               <span class="browser-url">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-                brewandco.in
+                <span class="browser-url-text">brewandco.in</span>
               </span>
               <span class="browser-live"><i></i> Live demo</span>
             </div>
-            <div class="mock-site">
-              <div class="mock-nav">
-                <span class="mock-logo">brew &amp; co.</span>
-                <span class="mock-links"><span>Our story</span><span>Menu</span><span>Visit us</span></span>
-                <span class="mock-pill">Order now</span>
-              </div>
-              <div class="mock-hero">
-                <span class="mock-word">Coffee</span>
-                <span class="mock-tag mock-tag-left">Premium quality</span>
-                <img class="mock-drink" src="demos/assets/img/cafe-drink.jpg" alt="" width="900" height="1350" />
-                <span class="mock-tag mock-tag-right">Fresh daily</span>
-              </div>
-              <div class="mock-card">
-                <div class="mock-card-copy">
-                  <span class="mock-card-title">Your daily dose of happy.</span>
-                  <span class="mock-card-text">Explore a world of rich aromas with our exclusive coffee selection — from bold cold brews to creamy classics.</span>
-                </div>
-                <div class="mock-actions">
-                  <span class="mock-btn-ghost">Prev</span>
-                  <span class="mock-btn-solid">Order now</span>
-                  <span class="mock-btn-ghost">Next</span>
-                </div>
-              </div>
+            <div class="mock-site" data-site="cafe">
+              <img class="mock-shot" src="assets/shots/cafe.jpg" alt="" width="1280" height="889" decoding="async" fetchpriority="high" />
             </div>
           </div>
 
-          <!-- Phone mockup -->
+          <!-- Phone mockup — real mobile demo screenshot -->
           <div class="phone-frame" aria-hidden="true">
-            <div class="phone-screen">
+            <div class="phone-screen" data-site="cafe">
               <span class="phone-notch"></span>
-              <div class="phone-nav"><span>brew &amp; co.</span><span>☰</span></div>
-              <div class="phone-hero">
-                <span class="phone-word">Coffee</span>
-                <img class="phone-drink" src="demos/assets/img/cafe-drink.jpg" alt="" width="900" height="1350" />
-              </div>
-              <div class="phone-card">
-                <b>Your daily dose of happy.</b>
-                <p>Rich aromas, smooth pours — crafted fresh, every single day.</p>
-                <div class="phone-pills"><span>Prev</span><span class="solid">Order now</span><span>Next</span></div>
-              </div>
+              <img class="phone-shot" src="assets/shots/cafe-m.jpg" alt="" width="780" height="1688" decoding="async" />
             </div>
           </div>
 
