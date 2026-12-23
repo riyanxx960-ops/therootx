@@ -74,7 +74,7 @@
     </header>
 
     <main class="dash container">
-      <div class="admin-head">
+      <div class="admin-head" data-reveal>
         <div>
           <p class="dash-hello">Therootx Studio · Admin panel</p>
           <h1 class="h-display">Projects <em>&amp; clients.</em></h1>
@@ -87,16 +87,18 @@
 
       <!-- Stats -->
       <div class="admin-stats" aria-label="Summary">
-        <div class="admin-stat s-lime"><b id="aTotal">0</b><span>Total projects</span></div>
-        <div class="admin-stat s-purple"><b id="aNew">0</b><span>Naye briefs</span></div>
-        <div class="admin-stat s-orange"><b id="aActive">0</b><span>In progress</span></div>
-        <div class="admin-stat s-ink"><b id="aDelivered">0</b><span>Delivered</span></div>
+        <div class="admin-stat s-lime" data-reveal><b id="aTotal">0</b><span>Total projects</span></div>
+        <div class="admin-stat s-purple" data-reveal><b id="aNew">0</b><span>Naye briefs</span></div>
+        <div class="admin-stat s-orange" data-reveal><b id="aActive">0</b><span>In progress</span></div>
+        <div class="admin-stat s-ink" data-reveal><b id="aDelivered">0</b><span>Delivered</span></div>
+        <div class="admin-stat s-cream" data-reveal><b id="aCoins">0</b><span>Therootx Coins issued</span></div>
       </div>
 
       <!-- Tabs -->
-      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections" data-reveal>
         <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-tab="orders">Projects <b id="tabOrdersCount">0</b></button>
         <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="users">Clients <b id="tabUsersCount">0</b></button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="automation">Automation <b id="tabAutomationCount">0</b></button>
       </div>
 
       <!-- ORDERS VIEW -->
@@ -144,8 +146,8 @@
               <tr>
                 <th>Client</th>
                 <th>WhatsApp</th>
-                <th>Email</th>
-                <th>Joined</th>
+                <th>Coins wallet</th>
+                <th>Referrals</th>
                 <th>Projects</th>
                 <th style="text-align:right">Actions</th>
               </tr>
@@ -156,6 +158,76 @@
         <div class="table-foot">
           <span id="usersFoot">0 clients</span>
           <span>Passwords hashed form me store hote hain — plain password kahin save nahi hota.</span>
+        </div>
+      </section>
+
+      <!-- AUTOMATION VIEW -->
+      <section id="automationView" role="tabpanel" aria-label="WhatsApp automation" hidden>
+        <div class="auto-grid">
+          <div class="auto-card" data-reveal>
+            <div class="auto-card-head">
+              <h2>WhatsApp detail automation</h2>
+              <span class="auto-status" id="autoStatus"><i aria-hidden="true"></i> <span id="autoStatusText">Active</span></span>
+            </div>
+            <p class="auto-lede">Naya website brief aate hi uski poori detail ka WhatsApp digest apne aap ban jata hai — order ID, client, business, package, domain, pages, features, notes, sab kuch. Aap ek tap me owner WhatsApp par bhej sakte ho.</p>
+
+            <div class="auto-form">
+              <div class="field">
+                <label for="autoNumber">Owner WhatsApp number <span>country code ke saath, bina +</span></label>
+                <input class="input" type="tel" id="autoNumber" inputmode="numeric" maxlength="15" placeholder="917828854123" autocomplete="tel" />
+              </div>
+              <div class="field">
+                <label for="autoOrderSelect">Digest kis order ka? <span>preview</span></label>
+                <select class="select" id="autoOrderSelect"></select>
+              </div>
+
+              <label class="auto-switch">
+                <input type="checkbox" id="autoEnabled" checked />
+                <span><b>Auto digest on</b><span>Naya brief aane par digest taiyaar + alert</span></span>
+              </label>
+              <label class="auto-switch">
+                <input type="checkbox" id="autoOpen" />
+                <span><b>Auto-open WhatsApp</b><span>Naya brief aane par WhatsApp bhejne ki koshish (browser popup block kar sakta hai)</span></span>
+              </label>
+
+              <div class="field span-2">
+                <label for="autoTemplate">Digest template <span>{tokens} apne aap bhar jayenge</span></label>
+                <textarea class="textarea" id="autoTemplate" rows="9" spellcheck="false"></textarea>
+                <div class="auto-tools">
+                  <button type="button" class="btn btn-sm btn-ghost" data-auto-preset="full">Full detail preset</button>
+                  <button type="button" class="btn btn-sm btn-ghost" data-auto-preset="compact">Compact preset</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="autoTokensBtn">Tokens dekho</button>
+                </div>
+                <p class="auto-tokens" id="autoTokens" hidden>Tokens: {orderId} {client} {phone} {email} {business} {category} {city} {demo} {demoLink} {plan} {price} {timeline} {domain} {pages} {features} {deadline} {notes} {date} {summary}</p>
+              </div>
+            </div>
+
+            <div class="auto-actions">
+              <button type="button" class="btn btn-lime" id="autoSave">Automation settings save karo</button>
+              <button type="button" class="btn btn-ghost" id="autoRefresh">Digest refresh karo</button>
+            </div>
+          </div>
+
+          <div class="auto-card is-preview" data-reveal>
+            <div class="auto-card-head">
+              <h2>Preview</h2>
+              <span class="auto-status is-idle" id="autoPreviewBadge">Ready</span>
+            </div>
+            <div class="auto-pending" id="autoPending" hidden>
+              <b>Naya brief aaya!</b>
+              <span id="autoPendingText"></span>
+            </div>
+            <pre class="auto-preview" id="autoPreview" aria-live="polite"></pre>
+            <div class="auto-send">
+              <a class="btn btn-wa" id="autoWa" href="#" target="_blank" rel="noopener">WhatsApp par digest bhejo ↗</a>
+              <button type="button" class="btn btn-ghost" id="autoCopy">Digest copy karo</button>
+            </div>
+            <div class="auto-log-wrap">
+              <h3>Bheje gaye digests <small id="autoLogCount"></small></h3>
+              <ul class="auto-log" id="autoLog"></ul>
+            </div>
+            <p class="auto-fine">Note: ye automation is browser me chalta hai (koi server nahi). Admin panel khula rakho — naya brief aane par digest turant ban jayega. WhatsApp message aapke WhatsApp se hi jayega.</p>
+          </div>
         </div>
       </section>
 
@@ -190,6 +262,7 @@
   <script src="config.js"></script>
   <script src="vendor/sha256.min.js"></script>
   <script src="store.js"></script>
+  <script src="portal.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

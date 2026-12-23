@@ -12,10 +12,19 @@
   try {
     reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
+  var currentLang = "hi";
+  function L(en, hi) { return currentLang === "en" ? en : hi; }
 
   /* ---------- Shared links / year / account aware nav ---------- */
   function initCommon() {
     if (Store) {
+      // Referral link (?ref=CODE) ko yaad rakho — signup par referrer ko
+      // 200 Therootx Coins tabhi milte hain jab friend website order kare.
+      try {
+        var refFromUrl = new URLSearchParams(window.location.search).get("ref");
+        if (refFromUrl && Store.rememberRef) Store.rememberRef(refFromUrl);
+      } catch (e) {}
+
       $$("a.js-wa").forEach(function (a) {
         a.href = Store.waLink(a.getAttribute("data-wa-text") || "Hi Therootx! Mujhe website banwani hai.");
         a.target = "_blank";
@@ -261,6 +270,56 @@
     });
   }
 
+  /* ---------- English / Hinglish toggle ---------- */
+  function initLangToggle() {
+    var els = $$("[data-en]");
+    els.forEach(function (el) {
+      if (typeof el.__hiHTML !== "string") el.__hiHTML = el.innerHTML;
+    });
+
+    var saved = "hi";
+    try {
+      var st = localStorage.getItem("therootx_lang_v1");
+      if (st === "en" || st === "hi") saved = st;
+    } catch (e) {}
+
+    function apply(mode, persist) {
+      currentLang = mode === "en" ? "en" : "hi";
+      els.forEach(function (el) {
+        var en = el.getAttribute("data-en");
+        var html = currentLang === "en" && en !== null ? en : el.__hiHTML;
+        if (typeof html === "string" && el.innerHTML !== html) el.innerHTML = html;
+      });
+      $$("[data-en-placeholder]").forEach(function (el) {
+        var en = el.getAttribute("data-en-placeholder");
+        var hi = el.getAttribute("data-hi-placeholder") || el.getAttribute("placeholder") || "";
+        if (!el.hasAttribute("data-hi-placeholder")) el.setAttribute("data-hi-placeholder", hi);
+        el.setAttribute("placeholder", currentLang === "en" ? en : hi);
+      });
+      $$("[data-lang-toggle]").forEach(function (btn) {
+        btn.textContent = currentLang === "en" ? "हिं" : "EN";
+        btn.classList.toggle("is-en", currentLang === "en");
+        btn.setAttribute("aria-label", currentLang === "en" ? "Hinglish me dekho" : "Switch to English");
+        btn.setAttribute("title", currentLang === "en" ? "Hinglish me dekho" : "Switch to English");
+      });
+      document.documentElement.setAttribute("lang", currentLang === "en" ? "en" : "hi");
+      if (persist) {
+        try { localStorage.setItem("therootx_lang_v1", currentLang); } catch (e2) {}
+      }
+      window.dispatchEvent(new CustomEvent("therootx:lang", { detail: { lang: currentLang } }));
+      // Section heights badalte hain — scroll-driven values ko turant refresh karo.
+      window.setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 0);
+    }
+
+    $$("[data-lang-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        apply(currentLang === "en" ? "hi" : "en", true);
+      });
+    });
+
+    apply(saved, false);
+  }
+
   /* ---------- Demo gallery ---------- */
   var demos = Array.isArray(cfg.demos) ? cfg.demos.slice() : [];
   var categories = Array.isArray(cfg.categories) ? cfg.categories : [{ id: "all", label: "All demos" }];
@@ -477,6 +536,237 @@
   }
   window.TherootxToast = showToast;
 
+  /* ---------- Rootx AI chat (free site assistant, rule-based; no network) ---------- */
+  function initChat() {
+    var root = $("#aiChat");
+    var toggle = $("#aiChatToggle");
+    var panel = $("#aiChatPanel");
+    var log = $("#aiChatLog");
+    var form = $("#aiChatForm");
+    var input = $("#aiChatInput");
+    var closeBtn = $("#aiChatClose");
+    if (!root || !toggle || !panel || !log || !form || !input) return;
+
+    var greeted = false;
+    var busy = false;
+    var greetEl = null;
+    var replyTimer = null;
+
+    function esc(t) {
+      return String(t).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function greetingHTML() {
+      return L(
+        "Namaste! I'm <b>Rootx AI</b> — ask me about pricing, demos, process, e-commerce setup, domain, Therootx Coins or add-ons.<br>Try a quick chip below, or type your question.",
+        "Namaste! Main <b>Rootx AI</b> hoon — pricing, demos, process, e-commerce setup, domain, Therootx Coins ya add-ons ke baare me kuch bhi poocho.<br>Neeche quick chip dabao ya apna sawaal likho."
+      );
+    }
+
+    function addMsg(html, who, extraClass) {
+      var el = document.createElement("div");
+      el.className = "ai-msg " + (who === "user" ? "is-user" : "is-bot") + (extraClass ? " " + extraClass : "");
+      if (who === "user") el.textContent = html; else el.innerHTML = html;
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+      return el;
+    }
+
+    function setTyping() {
+      var el = document.createElement("div");
+      el.className = "ai-msg is-bot is-typing";
+      el.setAttribute("aria-label", L("Typing…", "Type kar raha hoon…"));
+      el.innerHTML = "<i></i><i></i><i></i>";
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+      return el;
+    }
+
+    function link(href, label) {
+      return '<a href="' + href + '">' + label + "</a>";
+    }
+
+    function answerFor(raw) {
+      var t = String(raw || "").toLowerCase();
+      var has = function (re) { return re.test(t); };
+
+      if (has(/\b(domain|url|website name|\.com|\.in|dns|hosting)\b/)) {
+        return L(
+          "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nStatic hosting + SSL setup is <b>FREE</b> (GitHub Pages / Cloudflare Pages).",
+          "<b>Domain & hosting</b>\nDomain aapke naam par <b>actual / market cost</b> par book hota hai — site par koi fixed domain price nahi dikhaya jata. Apna domain hai? Connect karna free hai.\nStatic hosting + SSL setup <b>FREE</b> hai (GitHub Pages / Cloudflare Pages)."
+        );
+      }
+      if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
+        return L(
+          "<b>Complete E-commerce Setup — ₹14,999</b>\n• Store setup + product listing (up to 30 products)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →"),
+          "<b>Complete E-commerce Setup — ₹14,999</b>\n• Store setup + product listing (30 products tak)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
+        );
+      }
+      if (has(/\b(coin|coins|refer|referral|affiliate|invite|link share|wallet)\b/)) {
+        return L(
+          "<b>Therootx Coins — 1 Coin = ₹1</b>\nShare your referral link from the dashboard. You earn <b>200 Coins (₹200)</b> only when your friend actually places a website order / brief — <b>not on signup alone</b>. Coins are tracked in your dashboard wallet and can be redeemed against add-ons, Care Plan or your next project. " + link("#affiliate", "Affiliate program dekho →"),
+          "<b>Therootx Coins — 1 Coin = ₹1</b>\nDashboard se apna referral link share karo. Aapko <b>200 Coins (₹200)</b> tabhi milte hain jab aapke link se aaya friend sach me website order / brief place kare — <b>sirf signup par nahi</b>. Coins dashboard wallet me track hote hain aur add-ons, Care Plan ya agle project me redeem ho sakte hain. " + link("#affiliate", "Affiliate program dekho →")
+        );
+      }
+      if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
+        return L(
+          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹25,000</b> plan. All 12 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "Pricing dekho →"),
+          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nAapki website par 24/7 AI chat widget: customer ke sawaal answer kare, leads capture kare aur WhatsApp par handover kare. <b>Signature ₹25,000</b> plan me free included hai. Saare 12 demos par AI preview option hai.\nTherootx par ye chat free hai — aapki site ke liye ye paid add-on hai. " + link("#pricing", "Pricing dekho →")
+        );
+      }
+      if (has(/\b(animation|motion|scroll effect|scroll scene|parallax|add-?on|addon|extra)\b/)) {
+        return L(
+          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, parallax, reveals and micro-interactions on any plan. Signature already includes advanced animation and AI. Care Plan is ₹2,500/year. " + link("#pricing", "Add-ons dekho →"),
+          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nKisi bhi plan par premium cinematic scroll scenes, parallax, reveals aur micro-interactions. Signature me advanced animation aur AI already included hai. Care Plan ₹2,500/saal hai. " + link("#pricing", "Add-ons dekho →")
+        );
+      }
+      if (has(/\b(care|maintenance|support|update|backup|uptime)\b/)) {
+        return L(
+          "<b>Care Plan — ₹2,500/year (optional)</b>\nAfter launch: 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "Pricing dekho →"),
+          "<b>Care Plan — ₹2,500/saal (optional)</b>\nSite live hone ke baad: har month 1–2 chhote updates, backup + uptime check, domain renewal reminder aur hosting/SSL issue fix. " + link("#pricing", "Pricing dekho →")
+        );
+      }
+      if (has(/\b(payment|advance|upi|bank|emi|instal?ment|refund|token)\b/)) {
+        return L(
+          "<b>Payment</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Hosting + SSL setup is free; domain is at actual cost.",
+          "<b>Payment</b>\nBrief bhejne ke liye koi payment nahi. Scope confirm hone par: shuru karne ke liye <b>50% advance</b>, <b>live hone se pehle 50%</b> — UPI / bank transfer se. Hosting + SSL setup free; domain actual cost par."
+        );
+      }
+      if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
+        return L(
+          "<b>How it works — 4 steps</b>\n1. Pick a demo (2 min)\n2. Register free & send your brief (5 min)\n3. We customize & you review (7–14 days depending on plan)\n4. Site goes live + full handover\nLaunch 7–10 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →"),
+          "<b>How it works — 4 steps</b>\n1. Demo chuno (2 min)\n2. Free register karo & brief bhejo (5 min)\n3. Hum customize karte hain, aap review karo (plan ke hisaab se 7–14 din)\n4. Site live + poora handover\nLaunch 7–10 din · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →")
+        );
+      }
+      if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
+        return L(
+          "Seedha baat karni hai? WhatsApp par message karo: <b>+91 78288 54123</b> — reply usually within a few hours. Use the WhatsApp link below this chat.",
+          "Seedha baat karni hai? WhatsApp par message karo: <b>+91 78288 54123</b> — reply usually kuch hi ghanton me. Is chat ke neeche WhatsApp link hai."
+        );
+      }
+      if (has(/\b(demo|demos|sample|portfolio|design|template|example)\b/)) {
+        return L(
+          "There are <b>12 ready demos</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency and coaching. Every demo is customized with your logo, colours and content. " + link("#demos", "Demo gallery dekho →"),
+          "<b>12 ready demos</b> hain — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency aur coaching. Har demo aapke logo, colours aur content se customize hota hai. " + link("#demos", "Demo gallery dekho →")
+        );
+      }
+      if (has(/\b(seo|google|ranking|search console|business profile|listing)\b/)) {
+        return L(
+          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup is included. Growth adds Google Business Profile setup; Signature adds technical SEO + schema. " + link("#pricing", "Plans dekho →"),
+          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup included hai. Growth me Google Business Profile setup; Signature me technical SEO + schema. " + link("#pricing", "Plans dekho →")
+        );
+      }
+      if (has(/\b(hi|hello|hey|namaste|namaskar|hola|salaam)\b/) && t.split(/\s+/).length <= 5) {
+        return L(
+          "Hello! How can I help with your website? Ask about pricing, e-com setup, Therootx Coins, domain or AI add-on.",
+          "Namaste! Aapki website me kaise help karun? Pricing, e-com setup, Therootx Coins, domain ya AI add-on ke baare me poocho."
+        );
+      }
+      if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
+        return L(
+          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 pages, ideal for new businesses)\n• Growth — ₹18,000 (up to 8 pages + custom animations)\n• Signature — ₹25,000 (high-performance animated website + AI assistant included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
+          "<b>Plans</b>\n• Launch — ₹10,000 (5 pages tak, naye businesses ke liye)\n• Growth — ₹18,000 (8 pages tak + custom animations)\n• Signature — ₹25,000 (high-performance animated website + AI assistant included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
+        );
+      }
+      return L(
+        "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, Therootx Coins, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, WhatsApp us: +91 78288 54123.",
+        "Ye sawaal mujhe clear nahi mila. Main <b>pricing, plans, e-com setup, Therootx Coins, domain, AI Assistant, animations, process aur payment</b> ke baare me answer kar sakta hoon. Koi keyword likho ya chip dabao. Baaki kisi cheez ke liye WhatsApp karo: +91 78288 54123."
+      );
+    }
+
+    function ensureGreeting() {
+      if (greeted) return;
+      greeted = true;
+      greetEl = addMsg(greetingHTML(), "bot");
+    }
+
+    function ask(text) {
+      var q = String(text || "").trim();
+      if (!q || busy) return;
+      ensureGreeting();
+      addMsg(q, "user");
+      input.value = "";
+      busy = true;
+      var typing = setTyping();
+      var delay = reduceMotion ? 220 : 420;
+      replyTimer = setTimeout(function () {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        addMsg(answerFor(q), "bot");
+        busy = false;
+      }, delay);
+    }
+
+    function openChat() {
+      panel.hidden = false;
+      root.classList.add("is-open");
+      toggle.setAttribute("aria-expanded", "true");
+      ensureGreeting();
+      window.setTimeout(function () {
+        try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      }, 60);
+    }
+
+    function closeChat() {
+      panel.hidden = true;
+      root.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (toggle.focus) toggle.focus({ preventScroll: true });
+    }
+
+    toggle.addEventListener("click", function () {
+      if (panel.hidden) openChat(); else closeChat();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeChat);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ask(input.value);
+    });
+
+    var chips = $("#aiChatChips");
+    if (chips) {
+      chips.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-chat-q]");
+        if (!b) return;
+        var map = {
+          pricing: L("What are your plans and prices?", "Plans aur prices kya hain?"),
+          coins: L("How do Therootx Coins work?", "Therootx Coins kaise kaam karte hain?"),
+          ecom: L("Tell me about e-commerce setup.", "E-commerce setup ke baare me batao."),
+          ai: L("Tell me about the AI add-on.", "AI add-on ke baare me batao."),
+          domain: L("What about domain and hosting?", "Domain aur hosting ka kya scene hai?"),
+          process: L("How does the process work?", "Process kaise kaam karta hai?")
+        };
+        ask(map[b.getAttribute("data-chat-q")] || b.textContent);
+      });
+    }
+
+    log.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeChat();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) closeChat();
+    });
+
+    // Language badalne par chat UI strings + greeting update karo
+    window.addEventListener("therootx:lang", function () {
+      var sub = root.querySelector("[data-chat-sub]");
+      var online = root.querySelector("[data-chat-online]");
+      input.placeholder = L("Type your question…", "Apna sawaal likho…");
+      input.setAttribute("aria-label", L("Type your question", "Apna sawaal likho"));
+      toggle.setAttribute("aria-label", L("Ask Rootx AI a question", "Rootx AI se apna sawaal poocho"));
+      if (sub) sub.textContent = L("Ask, get instant answers", "Poocho, turant jawab");
+      if (online) online.textContent = L("Online · free help, 24/7", "Online · free help, 24/7");
+      if (greetEl && log.children.length === 1) greetEl.innerHTML = greetingHTML();
+    });
+    // Fire once so placeholder matches the initial language state
+    window.dispatchEvent(new CustomEvent("therootx:lang", { detail: { lang: currentLang } }));
+
+    window.TherootxChat = { open: openChat, close: closeChat, ask: ask };
+  }
+
   /* ---------- Smooth scroll (Lenis) + scroll-driven FX ---------- */
   function initScrollFX() {
     var hero = $(".hero");
@@ -487,6 +777,7 @@
     });
     var pinQuery = window.matchMedia ? window.matchMedia("(min-height: 541px)") : null;
     var pinOK = !pinQuery || pinQuery.matches;
+    var cineEls = $$("[data-cine]");
     var lenis = null;
 
     if (typeof window.Lenis === "function") {
@@ -541,6 +832,15 @@
         el.style.translate = "0 " + (d * speed * 100).toFixed(1) + "px";
       }
 
+      // Cinematic transparent sections: --cp 0 -> 1 while the section crosses the viewport
+      for (var k = 0; k < cineEls.length; k++) {
+        var ce = cineEls[k];
+        var cr = ce.getBoundingClientRect();
+        if (cr.bottom < -200 || cr.top > vh + 200) continue;
+        var cp = clamp01((vh - cr.top) / Math.max(1, vh + cr.height));
+        ce.style.setProperty("--cp", cp.toFixed(4));
+      }
+
       // Pinned cinematic scenes: sticky panel stays framed while --sp runs 0 -> 1
       for (var s = 0; s < scenes.length; s++) {
         var sc = scenes[s];
@@ -552,6 +852,7 @@
         var sp = clamp01(-sr.top / range);
         sc.el.style.setProperty("--sp", sp.toFixed(4));
         if (sc.process) {
+          sc.el.classList.toggle("is-complete", sp > 0.86);
           var dp = sp * Math.max(0, sc.cards.length - 1);
           sc.el.style.setProperty("--dp", dp.toFixed(4));
           for (var c = 0; c < sc.cards.length; c++) {
@@ -606,6 +907,7 @@
   /* ---------- Boot ---------- */
   function boot() {
     initCommon();
+    initLangToggle();
     initNav();
     initScrollFX();
     initHeroThemes();
@@ -613,6 +915,7 @@
     initGallery();
     initModal();
     initFaq();
+    initChat();
   }
 
   if (document.readyState === "loading") {

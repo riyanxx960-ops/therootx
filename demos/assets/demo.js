@@ -92,4 +92,191 @@
   Array.prototype.forEach.call(years, function (el) {
     el.textContent = String(new Date().getFullYear());
   });
+
+  /* ============================================================
+     AI ASSISTANT — DEMO PREVIEW + PAID ADD-ON UPSELL
+     Har demo page par ek floating AI option. Ye ek free rule-based
+     preview hai (generic jawab); asli AI Assistant paid add-on hai
+     (₹6,999, 2–4 din extra) — Signature plan me included.
+     ============================================================ */
+  if (!document.querySelector(".tx-ai")) {
+    var AI_NAMES = {
+      agency: "Pixelory",
+      cafe: "Brew & Co.",
+      clinic: "CareWell Clinic",
+      coaching: "BrightMinds",
+      events: "Shubh Events",
+      fashion: "Threadly",
+      gym: "IronPulse",
+      portfolio: "Aarav Mehta",
+      realestate: "Keynest Realty",
+      restaurant: "Tadka House",
+      salon: "Glow Room",
+      travel: "Wanderly"
+    };
+    var aiSlug = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
+    var aiDemoName = AI_NAMES[aiSlug] || "this website";
+    var AI_WA_NUMBER = "917828854123";
+    var AI_ADDON_PRICE = "₹6,999";
+    var aiReduced = false;
+    try { aiReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+    var aiRoot = document.createElement("div");
+    aiRoot.className = "tx-ai";
+    aiRoot.id = "txAi";
+    aiRoot.innerHTML =
+      '<button type="button" class="tx-ai-toggle" id="txAiToggle" aria-expanded="false" aria-controls="txAiPanel" aria-label="AI Assistant demo preview kholo">' +
+        '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
+        '<span class="tx-ai-toggle-copy"><b>AI Assistant</b><small>Demo preview · Add-on ' + AI_ADDON_PRICE + '</small></span>' +
+        '<span class="tx-ai-tag">Add-on</span>' +
+      "</button>" +
+      '<div class="tx-ai-panel" id="txAiPanel" role="dialog" aria-modal="false" aria-label="AI Assistant demo preview" hidden>' +
+        '<div class="tx-ai-head">' +
+          '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
+          '<span class="tx-ai-head-copy"><b>AI Assistant <i>preview</i></b><span><em aria-hidden="true"></em> ' + aiDemoName + ' · demo preview</span></span>' +
+          '<button type="button" class="tx-ai-close" id="txAiClose" aria-label="AI preview band karo">✕</button>' +
+        "</div>" +
+        '<div class="tx-ai-log" id="txAiLog" aria-live="polite"></div>' +
+        '<div class="tx-ai-chips" id="txAiChips" aria-label="Quick questions">' +
+          '<button type="button" data-tx-ai-q="services">Services / menu</button>' +
+          '<button type="button" data-tx-ai-q="price">Price / cost</button>' +
+          '<button type="button" data-tx-ai-q="book">Book / order</button>' +
+          '<button type="button" data-tx-ai-q="ai">AI add-on?</button>' +
+        "</div>" +
+        '<form class="tx-ai-form" id="txAiForm" autocomplete="off">' +
+          '<input type="text" id="txAiInput" placeholder="Apna sawaal likho… (demo preview)" aria-label="AI Assistant se sawaal poocho" maxlength="200" />' +
+          "<button type=\"submit\">Bhejo</button>" +
+        "</form>" +
+        '<div class="tx-ai-foot">' +
+          "<span>Free preview — har demo par AI option hai. Asli AI Assistant <b>paid add-on " + AI_ADDON_PRICE + "</b> (2–4 din extra); Signature plan me included.</span>" +
+          '<div class="tx-ai-cta">' +
+            '<a class="tx-ai-btn is-wa" id="txAiWa" href="#" target="_blank" rel="noopener">AI add-on WhatsApp par poocho ↗</a>' +
+            '<a class="tx-ai-btn is-lime" href="../index.html#pricing" target="_top">Plans dekho →</a>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(aiRoot);
+
+    var aiToggle = document.getElementById("txAiToggle");
+    var aiPanel = document.getElementById("txAiPanel");
+    var aiClose = document.getElementById("txAiClose");
+    var aiLog = document.getElementById("txAiLog");
+    var aiForm = document.getElementById("txAiForm");
+    var aiInput = document.getElementById("txAiInput");
+    var aiChips = document.getElementById("txAiChips");
+    var aiWa = document.getElementById("txAiWa");
+    var aiGreeted = false;
+    var aiBusy = false;
+
+    aiWa.href = "https://wa.me/" + AI_WA_NUMBER + "?text=" + encodeURIComponent(
+      "Hi Therootx! Mujhe " + aiDemoName + " jaisi website par AI Assistant add-on (" + AI_ADDON_PRICE + ") chahiye. Detail batao."
+    );
+
+    function aiAnswer(raw) {
+      var t = String(raw || "").toLowerCase();
+      var has = function (re) { return re.test(t); };
+      if (has(/\b(ai|addon|add-ons?|assistant|chatbot|signature)\b/)) {
+        return "AI Assistant paid add-on hai — " + AI_ADDON_PRICE + " (2–4 din extra). 24/7 AI chat + WhatsApp handoff, aapki website ke content se trained. Signature plan (₹25,000) me AI assistant included hai. Detail ke liye WhatsApp: +91 78288 54123.";
+      }
+      if (has(/\b(hi|hello|hey|namaste|namaskar|hola)\b/) && t.split(/\s+/).length <= 4) {
+        return "Namaste! Main " + aiDemoName + " ka AI Assistant preview hoon. Services, pricing ya booking ke baare me poocho — ya 'AI add-on' likho.";
+      }
+      if (has(/\b(price|pricing|cost|rate|rates|fees|budget|charge|kitna|kitne|paise)\b/)) {
+        return "Is demo page par pricing/rates section maujood hai. Asli website par AI Assistant aapki price list se exact rates batata hai aur ready customer ko WhatsApp par handoff kar deta hai.";
+      }
+      if (has(/\b(book|booking|appointment|order|reserve|table|enquir|enquiry|admission|class|consult|visit|apply)\b/)) {
+        return "Booking/enquiry form is page par ready hai — ya WhatsApp button dabao. AI Assistant add-on ke saath AI 24/7 customer se details leta hai aur seedha aapke WhatsApp par bhej deta hai.";
+      }
+      if (has(/\b(service|services|menu|treatment|course|program|package|product|collection|room|property|properties|plan)\b/)) {
+        return "Is demo me services/menu section hero ke neeche hai. Asli AI Assistant aapki poori website (services, prices, timings, FAQs) se trained hota hai, isliye har sawaal ka exact jawab deta hai.";
+      }
+      if (has(/\b(time|timing|timings|open|close|address|location|where|contact|phone)\b/)) {
+        return "Timings, address aur contact is page ke contact/footer section me hain. Real AI Assistant in sab ka jawab 24/7 deta hai — aur zarurat pade to WhatsApp par connect kar deta hai.";
+      }
+      return "Ye AI Assistant ka demo preview hai, isliye generic jawab deta hoon. Asli website par AI aapke business ke content se trained hota hai — AI Assistant add-on " + AI_ADDON_PRICE + " (2–4 din extra). Detail: WhatsApp +91 78288 54123.";
+    }
+
+    function aiAddMsg(html, who, typing) {
+      var row = document.createElement("div");
+      row.className = "tx-ai-msg is-" + who + (typing ? " is-typing" : "");
+      var bubble = document.createElement("div");
+      bubble.className = "tx-ai-bubble";
+      bubble.innerHTML = html;
+      row.appendChild(bubble);
+      aiLog.appendChild(row);
+      aiLog.scrollTop = aiLog.scrollHeight;
+      return row;
+    }
+
+    function aiGreeting() {
+      if (aiGreeted) return;
+      aiGreeted = true;
+      aiAddMsg("Namaste! Main <b>" + aiDemoName + "</b> ka <b>AI Assistant preview</b> hoon. Neeche chips dabao ya apna sawaal likho — asli website par AI aapke content se trained hota hai (paid add-on " + AI_ADDON_PRICE + ").", "bot");
+    }
+
+    function aiAsk(raw) {
+      var q = String(raw || "").trim();
+      if (!q || aiBusy) return;
+      aiGreeting();
+      var userBubble = document.createElement("b");
+      userBubble.textContent = q;
+      var row = aiAddMsg("", "user");
+      row.querySelector(".tx-ai-bubble").appendChild(userBubble);
+      aiInput.value = "";
+      aiBusy = true;
+      var typing = aiAddMsg("AI soch raha hai…", "bot", true);
+      window.setTimeout(function () {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        aiAddMsg(aiAnswer(q), "bot");
+        aiBusy = false;
+      }, aiReduced ? 140 : 380);
+    }
+
+    function aiOpen() {
+      aiPanel.hidden = false;
+      aiRoot.classList.add("is-open");
+      aiToggle.setAttribute("aria-expanded", "true");
+      aiGreeting();
+      window.setTimeout(function () {
+        try { aiInput.focus({ preventScroll: true }); } catch (e) { aiInput.focus(); }
+      }, 60);
+    }
+    function aiCloseFn() {
+      aiPanel.hidden = true;
+      aiRoot.classList.remove("is-open");
+      aiToggle.setAttribute("aria-expanded", "false");
+      try { aiToggle.focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    aiToggle.addEventListener("click", function () {
+      if (aiPanel.hidden) aiOpen(); else aiCloseFn();
+    });
+    aiClose.addEventListener("click", aiCloseFn);
+    aiForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      aiAsk(aiInput.value);
+    });
+    aiChips.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tx-ai-q]");
+      if (!b) return;
+      var map = {
+        services: "Services / menu kya hai?",
+        price: "Price kitna hai?",
+        book: "Book kaise karun?",
+        ai: "AI add-on kitne ka hai?"
+      };
+      aiAsk(map[b.getAttribute("data-tx-ai-q")] || b.textContent);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !aiPanel.hidden) aiCloseFn();
+    });
+
+    // Demo pages ke andar links "_top" par khulte hain; widget ka CTA top window me jaye.
+    aiRoot.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[target='_top']") : null;
+      if (a && window.top !== window.self) {
+        try { window.top.location.href = a.href; e.preventDefault(); } catch (err) {}
+      }
+    });
+  }
 })();

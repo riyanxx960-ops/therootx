@@ -40,6 +40,22 @@ window.THEROOTX_CONFIG = {
       note: "Growing brands ke liye — zyada pages + animations",
       timeline: "10–14 days"
     },
+    signature: {
+      id: "signature",
+      name: "Signature",
+      price: "₹25,000",
+      priceShort: "25k",
+      note: "High-performance animated website + AI assistant included",
+      timeline: "14–18 days"
+    },
+    ecom: {
+      id: "ecom",
+      name: "E-com Setup",
+      price: "₹14,999",
+      priceShort: "15k",
+      note: "Complete e-commerce setup: listing, logo, thumbnails & store",
+      timeline: "10–14 days"
+    },
     custom: {
       id: "custom",
       name: "Not sure yet",
@@ -50,7 +66,39 @@ window.THEROOTX_CONFIG = {
     }
   },
 
-  domainAddon: "₹1,500",
+  // Domain add-on: koi fixed price website par nahi dikhata — domain
+  // client ke naam par, market/actual cost par book hota hai.
+  domainAddon: "At actuals",
+  referralCoins: 200,
+  coinValue: 1,
+
+  // Optional paid add-ons (plans se alag, extra price par)
+  addons: {
+    animation: {
+      id: "animation",
+      name: "Animation Pack",
+      price: "₹7,999",
+      priceShort: "8k",
+      note: "Premium scroll scenes, parallax, reveal FX aur micro-interactions",
+      timeline: "3–5 days extra"
+    },
+    ai: {
+      id: "ai",
+      name: "AI Assistant",
+      price: "₹6,999",
+      priceShort: "7k",
+      note: "24/7 AI chat widget + WhatsApp handoff, aapki site ke content se trained",
+      timeline: "2–4 days extra"
+    }
+  },
+
+  carePlan: {
+    id: "care",
+    name: "Care Plan",
+    price: "₹2,500",
+    period: "/ year",
+    note: "Website live hone ke baad updates, backup, uptime aur priority support"
+  },
 
   categories: [
     { id: "all", label: "All demos" },

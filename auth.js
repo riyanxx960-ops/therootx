@@ -12,6 +12,13 @@
   var mode = params.get("mode") === "signup" ? "signup" : "login";
   var next = sanitizeNext(params.get("next"));
 
+  // Referral link (?ref=CODE) — friend ke signup par referrer ka code yaad rakho.
+  // 200 Therootx Coins referrer ko tab milte hain jab ye friend website brief/order submit kare.
+  var refFromUrl = params.get("ref");
+  if (refFromUrl && Store && Store.rememberRef) {
+    try { Store.rememberRef(refFromUrl); } catch (e) {}
+  }
+
   function sanitizeNext(raw) {
     var fallback = "dashboard.html";
     if (!raw) return fallback;
@@ -278,7 +285,7 @@
 
     var res;
     try {
-      res = Store.signup({ name: name, phone: phone, email: email, password: pass });
+      res = Store.signup({ name: name, phone: phone, email: email, password: pass, ref: Store.pendingRef ? Store.pendingRef() : "" });
     } catch (err) {
       showBanner("Kuch technical dikkat aayi: " + (err && err.message ? err.message : "dobara try karein."));
       return;
@@ -320,4 +327,18 @@
 
   setMode(mode, false);
   initNextAndSession();
+
+  // Referral link se aaye ho? Explain karo ki 200 Coins friend ko kab milenge.
+  try {
+    var pendingRef = Store.pendingRef ? Store.pendingRef() : "";
+    if (pendingRef) {
+      var chip = $("#nextChip");
+      var txt = $("#nextChipText");
+      if (chip && txt) {
+        var prefix = next !== "dashboard.html" ? txt.textContent + " " : "";
+        txt.textContent = prefix + "Aap referral link (" + pendingRef + ") se aaye ho — aapke friend ko 200 Therootx Coins tab milenge jab aap pehla project brief / website order submit karoge (sirf signup par nahi).";
+        chip.hidden = false;
+      }
+    }
+  } catch (e2) {}
 })();

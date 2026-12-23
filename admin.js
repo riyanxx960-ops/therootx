@@ -67,6 +67,13 @@
     gate.hidden = true;
     app.hidden = false;
     renderAll();
+    // Automation: abhi jo latest order hai wo "purana" mana jaye — sirf naya
+    // aane wala order auto-digest trigger karega.
+    var latest = Store.listOrders()[0];
+    autoState.lastKnownTopOrderId = latest ? latest.id : "";
+    fillAutoOrderSelect();
+    renderAutoPreview();
+    if (window.TherootxPortal && window.TherootxPortal.refresh) window.TherootxPortal.refresh();
   }
 
   gateForm.addEventListener("submit", function (e) {
@@ -110,7 +117,7 @@
   function domainLabel(o) {
     return o.domainChoice === "have"
       ? ("Mera domain" + (o.domainName ? ": " + o.domainName : " (naam baad me)"))
-      : "Naya domain (+₹1,500)";
+      : "Naya domain (at actuals)";
   }
 
   function planOf(o) {
@@ -134,8 +141,11 @@
     $("#aNew").textContent = String(count("new"));
     $("#aActive").textContent = String(count("review") + count("progress"));
     $("#aDelivered").textContent = String(count("delivered"));
+    var coinsEl = $("#aCoins");
+    if (coinsEl) coinsEl.textContent = Store.coinsIssued ? Number(Store.coinsIssued()).toLocaleString("en-IN") : "0";
     $("#tabOrdersCount").textContent = String(orders.length);
     $("#tabUsersCount").textContent = String(users.length);
+    updateAutoTabCount();
   }
 
   /* ---------- Orders table ---------- */
@@ -187,18 +197,26 @@
   /* ---------- Users table ---------- */
   function userRowHTML(u) {
     var orders = userProjects(u.id);
-    var wa = Store.waLink("Namaste " + u.name.split(/\s+/)[0] + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
+    var first = String(u.name || "").split(/\s+/)[0] || "ji";
+    var wa = Store.waLink("Namaste " + first + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
+    var coins = Number(u.coins || 0);
+    var value = coins * Number(cfg.coinValue || 1);
+    var refs = Store.referralsForUser ? Store.referralsForUser(u.id) : [];
+    var refBy = u.referredBy ? '<span class="col-sub">referrer: ' + esc(u.referredBy) + "</span>" : "";
     return (
       "<tr>" +
         '<td class="col-client">' +
-          '<span style="display:inline-flex;align-items:center;gap:9px">' +
+          '<span class="user-cell">' +
             '<span class="user-avatar" style="width:30px;height:30px;font-size:0.74rem" aria-hidden="true">' + esc(Store.initials(u.name)) + "</span>" +
-            "<span><b>" + esc(u.name) + "</b><span>Joined " + esc(Store.formatDate(u.createdAt)) + "</span></span>" +
+            '<span class="user-cell-copy"><b>' + esc(u.name) + "</b>" +
+              "<span>" + esc(u.email || "—") + "</span>" +
+              "<span>" + esc(u.id) + " · joined " + esc(Store.formatDate(u.createdAt)) + "</span></span>" +
           "</span>" +
         "</td>" +
-        "<td>+91 " + esc(u.phone) + "</td>" +
-        '<td style="word-break:break-word">' + esc(u.email) + "</td>" +
-        "<td>" + orders.length + "</td>" +
+        "<td>+91 " + esc(u.phone) + '<span class="col-sub">' + esc(u.refCode || "—") + "</span></td>" +
+        '<td><b class="coin-num">' + esc(coins.toLocaleString("en-IN")) + '</b><span class="col-sub">coins · ₹' + esc(value.toLocaleString("en-IN")) + "</span></td>" +
+        '<td><b class="coin-num">' + esc(String(refs.length)) + "</b>" + refBy + "</td>" +
+        '<td><b class="coin-num">' + orders.length + "</b>" + (orders.length ? '<span class="col-sub">' + esc(orders[0].businessName || orders[0].demoName || orders[0].id) + "</span>" : "") + "</td>" +
         '<td class="col-actions">' +
           '<span class="row-actions">' +
             '<button type="button" class="btn btn-sm btn-ghost" data-copy-phone="' + esc(u.phone) + '">Copy no.</button>' +
@@ -214,47 +232,24 @@
     var all = Store.listUsers();
     var list = all.filter(function (u) {
       if (!q) return true;
-      return (u.name + " " + u.phone + " " + u.email).toLowerCase().indexOf(q) !== -1;
+      return (u.name + " " + u.phone + " " + u.email + " " + (u.refCode || "") + " " + (u.referredBy || "")).toLowerCase().indexOf(q) !== -1;
     });
     var body = $("#usersBody");
-    // Users table doesn't have a WhatsApp column separate from actions; keep cells aligned:
-    // Columns: Client | WhatsApp | Email | Joined | Projects | Actions
+    // Columns: Client | WhatsApp | Coins wallet | Referrals | Projects | Actions
     if (!list.length) {
       body.innerHTML = '<tr><td colspan="6" class="table-empty">' +
         (all.length ? "Is search se koi client nahi mila." : "Abhi tak koi client register nahi hua.") +
         "</td></tr>";
     } else {
-      body.innerHTML = list.map(function (u) {
-        var orders = userProjects(u.id);
-        var wa = Store.waLink("Namaste " + u.name.split(/\s+/)[0] + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
-        return (
-          "<tr>" +
-            '<td class="col-client">' +
-              '<span style="display:inline-flex;align-items:center;gap:9px">' +
-                '<span class="user-avatar" style="width:30px;height:30px;font-size:0.74rem" aria-hidden="true">' + esc(Store.initials(u.name)) + "</span>" +
-                "<span><b>" + esc(u.name) + '</b><span>' + esc(u.id) + "</span></span>" +
-              "</span>" +
-            "</td>" +
-            "<td>+91 " + esc(u.phone) + "</td>" +
-            '<td style="word-break:break-word">' + esc(u.email) + "</td>" +
-            "<td>" + esc(Store.formatDate(u.createdAt)) + "</td>" +
-            "<td>" + orders.length + (orders.length ? " · " + esc(orders[0].businessName || orders[0].demoName || "") : "") + "</td>" +
-            '<td class="col-actions">' +
-              '<span class="row-actions">' +
-                '<button type="button" class="btn btn-sm btn-ghost" data-copy-phone="' + esc(u.phone) + '">Copy no.</button>' +
-                '<a class="btn btn-sm btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp ↗</a>' +
-              "</span>" +
-            "</td>" +
-          "</tr>"
-        );
-      }).join("");
+      body.innerHTML = list.map(userRowHTML).join("");
     }
-    $("#usersFoot").textContent = list.length + " of " + all.length + " clients dikh rahe hain";
+    var issued = Store.coinsIssued ? Number(Store.coinsIssued()) : 0;
+    $("#usersFoot").textContent = list.length + " of " + all.length + " clients dikh rahe hain · " + issued.toLocaleString("en-IN") + " Therootx Coins issued (₹" + (issued * Number(cfg.coinValue || 1)).toLocaleString("en-IN") + " value)";
   }
 
   /* ---------- Tabs ---------- */
   function setTab(name) {
-    state.tab = name === "users" ? "users" : "orders";
+    state.tab = name === "users" ? "users" : name === "automation" ? "automation" : "orders";
     $$(".admin-tab").forEach(function (b) {
       var on = b.getAttribute("data-tab") === state.tab;
       b.classList.toggle("is-active", on);
@@ -262,7 +257,433 @@
     });
     $("#ordersView").hidden = state.tab !== "orders";
     $("#usersView").hidden = state.tab !== "users";
+    var autoView = $("#automationView");
+    if (autoView) autoView.hidden = state.tab !== "automation";
+    if (state.tab === "automation") {
+      fillAutoOrderSelect();
+      renderAutoPreview();
+    }
+    if (window.TherootxPortal && window.TherootxPortal.refresh) {
+      window.setTimeout(window.TherootxPortal.refresh, 30);
+    }
   }
+
+  /* ============================================================
+     WHATSAPP DETAIL AUTOMATION
+     Har naye brief/order ki poori detail ka ready-made WhatsApp
+     digest. Settings Store.KEYS.automation me save hote hain;
+     doosre tab me order aane par "storage" event se digest
+     turant taiyaar ho jata hai (client-side, koi server nahi).
+     ============================================================ */
+  var AUTO_PRESET_FULL = [
+    "🏪 *Therootx — Naya website brief*",
+    "🧾 Order: {orderId}",
+    "👤 Client: {client} · +91 {phone}",
+    "✉️ Email: {email}",
+    "🎨 Demo: {demo}",
+    "🔗 Demo link: {demoLink}",
+    "📦 Package: {plan} — {price} ({timeline})",
+    "🌐 Domain: {domain}",
+    "🏢 Business: {business} ({category})",
+    "📍 City: {city}",
+    "📄 Pages: {pages}",
+    "✨ Features: {features}",
+    "⏳ Timeline: {deadline}",
+    "📝 Notes: {notes}",
+    "🕒 Submitted: {date}"
+  ].join("\n");
+
+  var AUTO_PRESET_COMPACT = [
+    "🏪 *{orderId}* · {client} · {phone}",
+    "🏢 {business} ({category}), {city}",
+    "📦 {plan} — {price} · 🎨 {demo}",
+    "🌐 {domain}",
+    "📝 {notes}"
+  ].join("\n");
+
+  var autoState = {
+    settings: null,
+    pending: null,
+    lastKnownTopOrderId: "",
+    currentDigest: ""
+  };
+
+  function defaultAutoSettings() {
+    return {
+      enabled: true,
+      autoOpen: false,
+      number: Store.digitsOnly(cfg.whatsapp || ""),
+      template: AUTO_PRESET_FULL,
+      log: [],
+      updatedAt: ""
+    };
+  }
+
+  function loadAutoSettings() {
+    var saved = null;
+    try {
+      var raw = localStorage.getItem(Store.KEYS.automation);
+      if (raw) saved = JSON.parse(raw);
+    } catch (e) { saved = null; }
+    var def = defaultAutoSettings();
+    if (!saved || typeof saved !== "object") return def;
+    return {
+      enabled: saved.enabled !== false,
+      autoOpen: !!saved.autoOpen,
+      number: Store.digitsOnly(saved.number || def.number) || def.number,
+      template: typeof saved.template === "string" && saved.template.trim() ? saved.template : def.template,
+      log: Array.isArray(saved.log) ? saved.log.slice(0, 12) : [],
+      updatedAt: saved.updatedAt || ""
+    };
+  }
+
+  function saveAutoSettings(settings) {
+    autoState.settings = settings;
+    try {
+      localStorage.setItem(Store.KEYS.automation, JSON.stringify(settings));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function digestDomain(o) {
+    return o.domainChoice === "have"
+      ? ("Mera domain hai" + (o.domainName ? ": " + o.domainName : " (naam baad me)"))
+      : "Naya domain chahiye (at actuals)";
+  }
+
+  function digestTokens(o) {
+    var plan = planOf(o);
+    var link = "";
+    if (o.demo) {
+      try { link = new URL("demos/" + o.demo + ".html", window.location.href).href; }
+      catch (e) { link = "demos/" + o.demo + ".html"; }
+    }
+    var pages = (o.pages || []).join(", ") || "—";
+    var features = (o.features || []).join(", ") || "—";
+    var summary = [
+      o.id,
+      o.userName,
+      o.businessName,
+      o.city,
+      plan.name + (plan.price ? " " + plan.price : ""),
+      o.demoName,
+      digestDomain(o)
+    ].filter(Boolean).join(" · ");
+    return {
+      orderId: o.id || "—",
+      client: o.userName || "—",
+      phone: o.userPhone || "—",
+      email: o.userEmail || "—",
+      business: o.businessName || "—",
+      category: o.category || "—",
+      city: o.city || "—",
+      demo: (o.demoName || "Custom") + (o.demo ? " (" + o.demo + ")" : ""),
+      demoLink: link || "—",
+      plan: plan.name || "—",
+      price: plan.price || "—",
+      timeline: plan.timeline || "—",
+      domain: digestDomain(o),
+      pages: pages,
+      features: features,
+      deadline: o.deadline || "Flexible",
+      notes: o.notes || "—",
+      date: Store.formatDateTime(o.createdAt),
+      summary: summary
+    };
+  }
+
+  function buildDigest(o, template) {
+    if (!o) return "";
+    var tpl = typeof template === "string" && template.trim() ? template : AUTO_PRESET_FULL;
+    var map = digestTokens(o);
+    return tpl.replace(/\{(\w+)\}/g, function (m, key) {
+      return Object.prototype.hasOwnProperty.call(map, key) ? String(map[key]) : m;
+    });
+  }
+
+  function digestWaLink(digest, number) {
+    var num = Store.digitsOnly(number || (autoState.settings && autoState.settings.number) || cfg.whatsapp || "");
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(digest || "");
+  }
+
+  function autoTemplateValue() {
+    var tplEl = $("#autoTemplate");
+    if (tplEl && typeof tplEl.value === "string" && tplEl.value.trim()) return tplEl.value;
+    return (autoState.settings && autoState.settings.template) || AUTO_PRESET_FULL;
+  }
+
+  function currentAutoOrder() {
+    var orders = Store.listOrders();
+    if (!orders.length) return null;
+    var id = state.selectedId || (autoState.pending && autoState.pending.orderId) || orders[0].id;
+    for (var i = 0; i < orders.length; i++) if (orders[i].id === id) return orders[i];
+    return orders[0];
+  }
+
+  function fillAutoForm() {
+    var s = autoState.settings || defaultAutoSettings();
+    var num = $("#autoNumber");
+    if (num) num.value = s.number || Store.digitsOnly(cfg.whatsapp || "");
+    var en = $("#autoEnabled");
+    if (en) en.checked = s.enabled !== false;
+    var ao = $("#autoOpen");
+    if (ao) ao.checked = !!s.autoOpen;
+    var tpl = $("#autoTemplate");
+    if (tpl) tpl.value = s.template || AUTO_PRESET_FULL;
+  }
+
+  function fillAutoOrderSelect() {
+    var sel = $("#autoOrderSelect");
+    if (!sel) return;
+    var orders = Store.listOrders();
+    if (!orders.length) {
+      sel.innerHTML = '<option value="">Abhi koi order nahi</option>';
+      sel.disabled = true;
+      return;
+    }
+    var current = currentAutoOrder();
+    sel.disabled = false;
+    sel.innerHTML = orders.map(function (o, i) {
+      return '<option value="' + esc(o.id) + '"' + (current && o.id === current.id ? " selected" : "") + ">" +
+        esc(o.id) + " — " + esc(o.businessName || o.userName || "Order") + (i === 0 ? " (latest)" : "") +
+        "</option>";
+    }).join("");
+  }
+
+  function updateAutoTabCount() {
+    var el = $("#tabAutomationCount");
+    if (!el) return;
+    var log = (autoState.settings && Array.isArray(autoState.settings.log)) ? autoState.settings.log.length : 0;
+    var pending = autoState.pending ? 1 : 0;
+    el.textContent = String(log + pending);
+    el.classList.toggle("is-alert", pending > 0);
+  }
+
+  function renderAutoLog() {
+    var log = (autoState.settings && Array.isArray(autoState.settings.log)) ? autoState.settings.log : [];
+    var list = $("#autoLog");
+    var count = $("#autoLogCount");
+    if (count) count.textContent = log.length ? "(" + log.length + ")" : "";
+    if (!list) return;
+    if (!log.length) {
+      list.innerHTML = '<li class="auto-empty">Abhi koi digest nahi bheja. Naya brief aane par ya kisi bhi order ka digest bana kar WhatsApp par bhejo — yahan history dikhegi.</li>';
+      return;
+    }
+    list.innerHTML = log.map(function (item) {
+      var link = digestWaLink(item.digest || "", autoState.settings && autoState.settings.number);
+      return (
+        '<li class="auto-log-row">' +
+          '<span class="auto-log-copy"><b>' + esc(item.orderId || "Order") + " · " + esc(item.business || "Website brief") + "</b>" +
+            "<span>" + esc(item.client || "") + (item.at ? " · " + esc(Store.formatDateTime(item.at)) : "") + "</span></span>" +
+          '<a class="btn btn-sm btn-ghost" href="' + esc(link) + '" target="_blank" rel="noopener">Dubara bhejo ↗</a>' +
+        "</li>"
+      );
+    }).join("");
+  }
+
+  function renderAutoPreview() {
+    var preview = $("#autoPreview");
+    if (!preview) return;
+    var order = currentAutoOrder();
+    var waBtn = $("#autoWa");
+    if (!order) {
+      preview.textContent = "Abhi koi brief/order nahi hai. Client jab dashboard se brief bhejega, yahan uska poora WhatsApp digest taiyaar ho jayega.";
+      autoState.currentDigest = "";
+      if (waBtn) { waBtn.href = "#"; waBtn.classList.add("is-off"); waBtn.setAttribute("aria-disabled", "true"); }
+    } else {
+      var digest = buildDigest(order, autoTemplateValue());
+      autoState.currentDigest = digest;
+      preview.textContent = digest;
+      if (waBtn) {
+        var num = ($("#autoNumber") && Store.digitsOnly($("#autoNumber").value)) || (autoState.settings && autoState.settings.number) || cfg.whatsapp;
+        waBtn.href = digestWaLink(digest, num);
+        waBtn.classList.remove("is-off");
+        waBtn.removeAttribute("aria-disabled");
+      }
+    }
+
+    var pend = $("#autoPending");
+    if (pend) {
+      var show = !!(autoState.pending && order && autoState.pending.orderId === order.id);
+      pend.hidden = !show;
+      if (show) {
+        var pt = $("#autoPendingText");
+        if (pt) pt.textContent = autoState.pending.orderId + " · " + (autoState.pending.business || "Naya brief") + " — digest neeche taiyaar hai. WhatsApp par bhej do!";
+      }
+    }
+
+    var st = $("#autoStatus");
+    var stt = $("#autoStatusText");
+    var enabled = autoState.settings ? autoState.settings.enabled !== false : true;
+    if (st) st.classList.toggle("is-off", !enabled);
+    if (stt) stt.textContent = enabled ? "Active" : "Paused";
+
+    renderAutoLog();
+    updateAutoTabCount();
+  }
+
+  function logDigestSent(order, digest) {
+    if (!order || !digest) return;
+    var settings = loadAutoSettings();
+    var log = Array.isArray(settings.log) ? settings.log.slice() : [];
+    log.unshift({
+      orderId: order.id,
+      business: order.businessName || order.userName || "",
+      client: order.userName || "",
+      at: new Date().toISOString(),
+      digest: String(digest).slice(0, 4000)
+    });
+    settings.log = log.slice(0, 12);
+    settings.updatedAt = new Date().toISOString();
+    saveAutoSettings(settings);
+    if (autoState.pending && autoState.pending.orderId === order.id) autoState.pending = null;
+  }
+
+  function initAutomation() {
+    if (!$("#automationView")) return;
+    autoState.settings = loadAutoSettings();
+    fillAutoForm();
+    fillAutoOrderSelect();
+    renderAutoPreview();
+
+    var orderSel = $("#autoOrderSelect");
+    if (orderSel) orderSel.addEventListener("change", function () {
+      state.selectedId = this.value;
+      renderAutoPreview();
+    });
+
+    var tpl = $("#autoTemplate");
+    if (tpl) tpl.addEventListener("input", function () { renderAutoPreview(); });
+
+    var enabledEl = $("#autoEnabled");
+    if (enabledEl) enabledEl.addEventListener("change", function () {
+      if (autoState.settings) autoState.settings.enabled = this.checked;
+      renderAutoPreview();
+    });
+
+    var numEl = $("#autoNumber");
+    if (numEl) numEl.addEventListener("input", function () { renderAutoPreview(); });
+
+    $$("[data-auto-preset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!tpl) return;
+        tpl.value = b.getAttribute("data-auto-preset") === "compact" ? AUTO_PRESET_COMPACT : AUTO_PRESET_FULL;
+        renderAutoPreview();
+        toast("Preset lag gaya — save karna na bhoolo.");
+      });
+    });
+
+    var tokensBtn = $("#autoTokensBtn");
+    if (tokensBtn) tokensBtn.addEventListener("click", function () {
+      var t = $("#autoTokens");
+      if (t) t.hidden = !t.hidden;
+    });
+
+    var saveBtn = $("#autoSave");
+    if (saveBtn) saveBtn.addEventListener("click", function () {
+      var num = Store.digitsOnly((numEl && numEl.value) || "") || Store.digitsOnly(cfg.whatsapp || "");
+      if (num.length < 10 || num.length > 15) {
+        toast("Owner WhatsApp number sahi daalo — country code ke saath, bina + (jaise 917828854123).");
+        if (numEl) numEl.focus();
+        return;
+      }
+      var prev = loadAutoSettings();
+      var next = {
+        enabled: enabledEl ? !!enabledEl.checked : true,
+        autoOpen: !!($("#autoOpen") && $("#autoOpen").checked),
+        number: num,
+        template: (tpl && tpl.value.trim()) ? tpl.value : AUTO_PRESET_FULL,
+        log: prev.log || [],
+        updatedAt: new Date().toISOString()
+      };
+      if (saveAutoSettings(next)) {
+        if (numEl) numEl.value = num;
+        renderAutoPreview();
+        toast("Automation settings save ho gayi ✓");
+      } else {
+        toast("Settings save nahi hui — browser storage full/blocked hai.");
+      }
+    });
+
+    var waBtn = $("#autoWa");
+    if (waBtn) waBtn.addEventListener("click", function (e) {
+      var order = currentAutoOrder();
+      var digest = order ? buildDigest(order, autoTemplateValue()) : "";
+      if (!order || !digest) {
+        e.preventDefault();
+        toast("Pehle koi order ka digest banao.");
+        return;
+      }
+      // Link khud khulta hai (wa.me); yahan hum history + pending clear karte hain.
+      logDigestSent(order, digest);
+      renderAutoPreview();
+      toast("Digest WhatsApp par khul raha hai — send dabana bas!");
+    });
+
+    var copyBtn = $("#autoCopy");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      var order = currentAutoOrder();
+      var digest = order ? buildDigest(order, autoTemplateValue()) : "";
+      if (!digest) { toast("Copy karne ke liye koi digest nahi hai."); return; }
+      copyText(digest).then(function (ok) {
+        toast(ok ? "WhatsApp digest copy ho gaya." : "Copy nahi hua — preview se manually copy karo.");
+      });
+    });
+
+    var refreshBtn = $("#autoRefresh");
+    if (refreshBtn) refreshBtn.addEventListener("click", function () {
+      fillAutoOrderSelect();
+      renderAutoPreview();
+      toast("Digest refresh ho gaya.");
+    });
+  }
+
+  function handleOrdersChanged() {
+    var appVisible = !!(app && !app.hidden);
+    var orders = Store.listOrders();
+    var latest = orders[0];
+    var latestId = latest ? latest.id : "";
+    var prevTop = autoState.lastKnownTopOrderId;
+    autoState.lastKnownTopOrderId = latestId;
+
+    var settings = autoState.settings || loadAutoSettings();
+    if (!settings.enabled || !latest || !latestId || latestId === prevTop) {
+      if (appVisible) renderAll();
+      return;
+    }
+
+    var digest = buildDigest(latest, settings.template);
+    autoState.pending = {
+      orderId: latestId,
+      business: latest.businessName || latest.userName || "Naya brief",
+      at: Date.now(),
+      digest: digest
+    };
+    state.selectedId = latestId;
+
+    if (appVisible) {
+      renderAll();
+      if (state.tab === "automation") {
+        fillAutoOrderSelect();
+        renderAutoPreview();
+      } else {
+        updateAutoTabCount();
+      }
+      toast("Naya brief aaya — WhatsApp digest taiyaar hai! (Automation tab dekho)");
+      if (settings.autoOpen) {
+        var win = null;
+        try { win = window.open(digestWaLink(digest, settings.number), "_blank", "noopener"); } catch (e) { win = null; }
+        if (!win) toast("Popup block hua — Automation tab me 'WhatsApp par digest bhejo' dabao.");
+      }
+    }
+  }
+
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key !== Store.KEYS.orders) return;
+    handleOrdersChanged();
+  });
 
   /* ---------- WhatsApp reply builder ---------- */
   function statusReplyText(status) {
@@ -558,7 +979,7 @@
         o.city || "",
         (o.demoName || "") + (o.demo ? " (" + o.demo + ")" : ""),
         plan.name + (plan.price ? " " + plan.price : ""),
-        o.domainChoice === "have" ? "Client ka domain" : "Naya domain (+Rs 1,500)",
+        o.domainChoice === "have" ? "Client ka domain" : "Naya domain (at actuals)",
         o.domainName || "",
         (o.pages || []).join("; "),
         (o.features || []).join("; "),
@@ -588,7 +1009,11 @@
       localStorage.removeItem(Store.KEYS.users);
       localStorage.removeItem(Store.KEYS.session);
     } catch (e) {}
+    autoState.pending = null;
+    autoState.lastKnownTopOrderId = "";
+    state.selectedId = "";
     renderAll();
+    if (state.tab === "automation") { fillAutoOrderSelect(); renderAutoPreview(); }
     toast("Saara demo data clear ho gaya.");
   });
 
@@ -601,6 +1026,8 @@
   }
 
   /* ---------- Boot ---------- */
+  initAutomation();
+
   var unlocked = false;
   try { unlocked = Store.adminUnlocked(); } catch (e) {}
   if (unlocked) {
