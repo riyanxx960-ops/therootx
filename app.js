@@ -248,8 +248,14 @@
 
   function observeReveals(elements) {
     if (!revealObserver) return;
+    var parents = [];
+    var counts = [];
     elements.forEach(function (el) {
       if (el.classList.contains("reveal-init")) return;
+      var pi = parents.indexOf(el.parentNode);
+      if (pi < 0) { parents.push(el.parentNode); counts.push(0); pi = parents.length - 1; }
+      var n = counts[pi]++;
+      if (n > 0) el.style.setProperty("transition-delay", (Math.min(n, 5) * 70) + "ms", "important");
       el.classList.add("reveal-init");
       revealObserver.observe(el);
     });
@@ -375,6 +381,7 @@
     els.modal.classList.add("is-open");
     els.modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
+    if (window.TherootxLenis) window.TherootxLenis.stop();
     window.setTimeout(function () { if (els.closeBtn) els.closeBtn.focus(); }, 60);
     if (window.history && history.replaceState) {
       try { history.replaceState(null, "", "#demo-" + demo.slug); } catch (e) {}
@@ -387,6 +394,7 @@
     els.modal.classList.remove("is-open");
     els.modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    if (window.TherootxLenis) window.TherootxLenis.start();
     window.setTimeout(function () {
       if (!els.modal.classList.contains("is-open")) els.iframe.src = "about:blank";
     }, 280);
@@ -469,10 +477,104 @@
   }
   window.TherootxToast = showToast;
 
+  /* ---------- Smooth scroll (Lenis) + scroll-driven FX ---------- */
+  function initScrollFX() {
+    var hero = $(".hero");
+    var nav = $("#siteNav");
+    var parallaxEls = $$("[data-parallax]");
+    var lenis = null;
+
+    if (typeof window.Lenis === "function") {
+      lenis = new window.Lenis({
+        lerp: 0.085,
+        wheelMultiplier: 1.05,
+        smoothWheel: true,
+        syncTouch: false,
+        anchors: false
+      });
+      window.TherootxLenis = lenis;
+    }
+
+    // Thin reading-progress line at the top
+    if (nav && !$(".scroll-progress", nav)) {
+      var bar = document.createElement("span");
+      bar.className = "scroll-progress";
+      bar.setAttribute("aria-hidden", "true");
+      nav.appendChild(bar);
+    }
+    var progress = nav ? $(".scroll-progress", nav) : null;
+    var vh = window.innerHeight || 800;
+    var lastY = -1;
+
+    function clamp01(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
+
+    function update() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (y === lastY) return;
+      lastY = y;
+
+      if (progress) {
+        var max = Math.max(1, document.documentElement.scrollHeight - vh);
+        progress.style.transform = "scaleX(" + clamp01(y / max).toFixed(4) + ")";
+      }
+
+      if (hero) {
+        var hh = hero.offsetHeight || vh;
+        if (y <= hh + vh) {
+          var p = clamp01(y / Math.max(hh * 0.82, 1));
+          hero.style.setProperty("--hp", p.toFixed(4));
+        }
+      }
+
+      for (var i = 0; i < parallaxEls.length; i++) {
+        var el = parallaxEls[i];
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -160 || r.top > vh + 160) continue;
+        var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+        var d = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+        if (d > 1) d = 1; else if (d < -1) d = -1;
+        el.style.translate = "0 " + (d * speed * 100).toFixed(1) + "px";
+      }
+    }
+
+    window.addEventListener("resize", function () {
+      vh = window.innerHeight || 800;
+      lastY = -1;
+      update();
+    }, { passive: true });
+    window.addEventListener("load", function () { lastY = -1; update(); });
+    if (!lenis) window.addEventListener("scroll", update, { passive: true });
+
+    function raf(time) {
+      if (lenis) lenis.raf(time);
+      update();
+      window.requestAnimationFrame(raf);
+    }
+    if (window.requestAnimationFrame) window.requestAnimationFrame(raf);
+
+    // Smooth in-page anchor scroll (nav, footer, CTAs)
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href || href === "#" || href.indexOf("#demo-") === 0) return;
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { offset: -86, duration: 1.25 });
+      else target.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { history.replaceState(null, "", href); } catch (err) {}
+    });
+
+    update();
+  }
+
   /* ---------- Boot ---------- */
   function boot() {
     initCommon();
     initNav();
+    initScrollFX();
     initHeroThemes();
     initReveal();
     initGallery();

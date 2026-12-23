@@ -568,6 +568,56 @@ button {
   pointer-events: none;
 }
 
+.hero {
+  --hp: 0;
+}
+
+/* Scroll-driven hero parallax: title exits faster, mockups lag, stickers drift */
+.hero-title {
+  translate: 0 calc(var(--hp) * -84px);
+  scale: calc(1 - var(--hp) * 0.06);
+  opacity: calc(1 - var(--hp) * 0.85);
+  transform-origin: center top;
+}
+
+.line-a {
+  translate: calc(var(--hp) * -56px) 0;
+}
+
+.line-b {
+  translate: calc(var(--hp) * 52px) 0;
+}
+
+.browser-frame {
+  translate: 0 calc(var(--hp) * 48px);
+  scale: calc(1 - var(--hp) * 0.04);
+  transform-origin: center top;
+}
+
+.phone-frame {
+  translate: calc(var(--hp) * -22px) calc(var(--hp) * -38px);
+}
+
+.sticker-orbit {
+  translate: calc(var(--hp) * 42px) calc(var(--hp) * -58px);
+}
+
+.sticker-from {
+  translate: calc(var(--hp) * -48px) calc(var(--hp) * 46px);
+}
+
+.sticker-open {
+  translate: calc(var(--hp) * 44px) calc(var(--hp) * -26px);
+}
+
+.hero-foot {
+  opacity: calc(1 - var(--hp) * 0.5);
+}
+
+.ticker-track {
+  translate: calc(var(--hp) * -150px) 0;
+}
+
 .hero-inner {
   display: flex;
   flex-direction: column;
@@ -1075,16 +1125,53 @@ button {
   color: rgba(251, 248, 241, 0.66);
 }
 
+/* Smooth scroll (Lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 /* Scroll reveal (JS adds .reveal-init) */
 .reveal-init {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.75s ease, transform 0.75s var(--ease-out);
+  transform: translateY(46px) scale(0.975);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-out);
 }
 
 .reveal-init.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Parallax items driven by scroll (app.js sets individual translate) */
+[data-parallax] {
+  will-change: translate;
+}
+
+/* Thin reading-progress line at the very top of the viewport */
+.site-nav .scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--lime), #9a7bff 55%, #ff5b2e);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 /* ============================================================
@@ -3272,7 +3359,7 @@ body.modal-open .wa-float {
      ye one-time, chhota reveal hai; infinite loops (ticker/orbit/spark/WA ping)
      reduced-motion par off hi rehte hain. */
   .reveal-init {
-    transition: opacity 0.75s ease, transform 0.75s var(--ease-out) !important;
+    transition: opacity 0.8s ease, transform 0.9s var(--ease-out) !important;
   }
 
   .reveal-init.is-visible {
