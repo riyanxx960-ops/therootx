@@ -35,17 +35,17 @@ window.THEROOTX_CONFIG = {
     growth: {
       id: "growth",
       name: "Growth",
-      price: "₹18,000",
-      priceShort: "18k",
-      note: "Growing brands ke liye — zyada pages + animations",
+      price: "₹20,000",
+      priceShort: "20k",
+      note: "Growing brands ke liye — 8 custom pages tak + animations & content polish",
       timeline: "10–14 days"
     },
     signature: {
       id: "signature",
       name: "Signature",
-      price: "₹25,000",
-      priceShort: "25k",
-      note: "High-performance animated website + AI assistant included",
+      price: "₹30,000",
+      priceShort: "30k",
+      note: "12 pages tak, high-performance animated website + AI assistant + 1-year Care Plan included",
       timeline: "14–18 days"
     },
     ecom: {

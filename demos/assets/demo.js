@@ -176,7 +176,7 @@
       var t = String(raw || "").toLowerCase();
       var has = function (re) { return re.test(t); };
       if (has(/\b(ai|addon|add-ons?|assistant|chatbot|signature)\b/)) {
-        return "The AI Assistant is a paid add-on — " + AI_ADDON_PRICE + " (2–4 days extra). 24/7 AI chat + WhatsApp handoff, trained on your website content. It's included in the Signature plan (₹25,000). Details on WhatsApp: +91 78288 54123.";
+        return "The AI Assistant is a paid add-on — " + AI_ADDON_PRICE + " (2–4 days extra). 24/7 AI chat + WhatsApp handoff, trained on your website content. It's included in the Signature plan (₹30,000, with 1-year Care Plan). Details on WhatsApp: +91 78288 54123.";
       }
       if (has(/\b(hi|hello|hey|namaste|namaskar|hola)\b/) && t.split(/\s+/).length <= 4) {
         return "Hello! I'm the AI Assistant preview for " + aiDemoName + ". Ask me about services, pricing or booking — or type 'AI add-on'.";

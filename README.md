@@ -108,7 +108,7 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 | `plans` | Plan names / prices / notes — dashboard aur WhatsApp ticket me use hote hain. |
 | `categories`, `demos` | Gallery ke filters aur 12 demo cards. Naya demo add karna ho to yahan entry banao, `assets/shots/{slug}.jpg` thumbnail daalo, aur `demos/{slug}.html` banao. |
 
-**Pricing note:** `config.js` ke `plans` (Launch ₹10,000, Growth ₹18,000, Not sure yet) dashboard/brief me use hote hain. Landing page ke pricing cards, FAQ answers aur WhatsApp plan text `index.html` me seedhe likhe hain. Agar price badalna ho to **dono jagah** (`config.js` + `index.html` pricing/FAQ section) aur `dashboard.html` me plan labels check kar lena.
+**Pricing note:** `config.js` ke `plans` (Launch ₹10,000, Growth ₹20,000, Signature ₹30,000, E-com Setup ₹14,999, Not sure yet) dashboard/brief me use hote hain. Landing page ke pricing cards, FAQ answers aur WhatsApp plan text `index.html` me seedhe likhe hain. Agar price badalna ho to **dono jagah** (`config.js` + `index.html` pricing/FAQ section) aur `dashboard.html` me plan labels check kar lena.
 
 ### WhatsApp + Formspree setup (optional)
 
