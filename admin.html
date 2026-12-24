@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Admin — Therootx Studio</title>
-  <meta name="description" content="Therootx Studio admin panel — project briefs aur clients dekho." />
+  <title data-hi="Admin — Therootx Studio">Admin — Therootx Studio</title>
+  <meta name="description" content="Therootx Studio admin panel — view project briefs and clients." data-hi-content="Therootx Studio admin panel — project briefs aur clients dekho." />
   <meta name="theme-color" content="#15140f" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal.css?v=20261224i" />
+  <link rel="stylesheet" href="portal.css?v=20261224j" />
 </head>
 <body class="portal-body">
 
@@ -19,37 +19,40 @@
   <div class="admin-gate" id="adminGate" hidden>
     <div class="admin-gate-top">
       <a href="index.html" class="brand" aria-label="Therootx — home"><span class="brand-word">theroot</span><svg class="brand-x" viewBox="0 0 60 64" aria-hidden="true" focusable="false"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg></a>
-      <a href="index.html" class="nav-pill-link" style="color:#fbf8f1">← Website</a>
+      <div class="admin-gate-right">
+        <button type="button" class="portal-lang-toggle" data-lang-toggle aria-label="Hinglish me dekho" title="Hinglish me dekho">हिं</button>
+        <a href="index.html" class="nav-pill-link" style="color:#fbf8f1" data-hi="← Website">← Website</a>
+      </div>
     </div>
 
     <form class="admin-gate-card" id="gateForm" novalidate>
-      <p class="eyebrow"><span class="eyebrow-num">ADMIN</span> Owner only</p>
+      <p class="eyebrow"><span class="eyebrow-num">ADMIN</span> <span data-hi="Sirf owner ke liye">Owner only</span></p>
       <h1>Admin <em style="font-family:var(--font-serif);font-style:italic;text-transform:none;font-weight:400">panel</em></h1>
-      <p>Yahan se aapke paas aaye project briefs aur registered clients dikhte hain. Passcode daal kar andar aao.</p>
+      <p data-hi="Yahan se aapke paas aaye project briefs aur registered clients dikhte hain. Passcode daal kar andar aao.">See project briefs and registered clients here. Enter the passcode to open the panel.</p>
 
       <div class="form-banner is-error" id="gateError" hidden role="alert">
         <span aria-hidden="true">!</span>
-        <span id="gateErrorText">Passcode galat hai.</span>
+        <span id="gateErrorText">Incorrect passcode.</span>
       </div>
 
       <div class="field" id="gateField">
         <label for="gatePass">Admin passcode</label>
         <input type="text" name="username" value="owner" autocomplete="username" tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" />
         <div class="input-wrap">
-          <input class="input" type="password" id="gatePass" name="passcode" autocomplete="current-password" placeholder="Passcode daalo" />
-          <button type="button" class="input-icon-btn" id="gateToggle" aria-label="Passcode dikhao" aria-pressed="false">
+          <input class="input" type="password" id="gatePass" name="passcode" autocomplete="current-password" placeholder="Enter passcode" data-hi-placeholder="Passcode daalo" />
+          <button type="button" class="input-icon-btn" id="gateToggle" aria-label="Show passcode" data-hi-aria-label="Passcode dikhao" aria-pressed="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
-        <p class="field-hint">Session 2 ghante tak valid rehta hai. Public device par logout karna mat bhoolo.</p>
+        <p class="field-hint" data-hi="Session 2 ghante tak valid rehta hai. Public device par logout karna mat bhoolo.">The session stays valid for 2 hours. Don't forget to log out on a public device.</p>
       </div>
 
-      <button type="submit" class="btn btn-ink btn-block" style="padding:14px 20px">Unlock admin panel
+      <button type="submit" class="btn btn-ink btn-block" style="padding:14px 20px"><span data-hi="Admin panel kholo">Unlock admin panel</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
       </button>
     </form>
 
-    <p class="admin-gate-foot">Passcode badalna hai? <a href="tools/passcode.html">tools/passcode.html</a> se naya hash banao aur <code>config.js</code> me daalo.</p>
+    <p class="admin-gate-foot"><span data-hi="Passcode badalna hai?">Need to change the passcode?</span> <a href="tools/passcode.html">tools/passcode.html</a> <span data-hi="se naya hash banao aur">to create a new hash and put it in</span> <code>config.js</code>.</p>
   </div>
 
   <!-- ============ ADMIN APP ============ -->
@@ -58,17 +61,18 @@
       <div class="container portal-nav-inner">
         <div class="portal-nav-left">
           <a href="index.html" class="brand" aria-label="Therootx — home"><span class="brand-word">theroot</span><svg class="brand-x" viewBox="0 0 60 64" aria-hidden="true" focusable="false"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg> <span style="font-family:var(--font-body);font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--lime);margin-left:6px;transform:translateY(-2px)">Admin</span></a>
-          <a href="index.html" class="nav-pill-link">← Website</a>
+          <a href="index.html" class="nav-pill-link" data-hi="← Website">← Website</a>
         </div>
         <div class="portal-nav-right">
+          <button type="button" class="portal-lang-toggle" data-lang-toggle aria-label="Hinglish me dekho" title="Hinglish me dekho">हिं</button>
           <span class="user-chip">
             <span class="user-avatar" aria-hidden="true">★</span>
             <span class="user-chip-copy">
-              <b>Owner mode</b>
-              <span>Session 2 hours</span>
+              <b data-hi="Owner mode">Owner mode</b>
+              <span data-hi="Session 2 hours">Session 2 hours</span>
             </span>
           </span>
-          <button type="button" class="nav-logout" id="adminLogout">Lock panel</button>
+          <button type="button" class="nav-logout" id="adminLogout" data-hi="Lock panel">Lock panel</button>
         </div>
       </div>
     </header>
@@ -80,49 +84,71 @@
           <h1 class="h-display">Projects <em>&amp; clients.</em></h1>
         </div>
         <div class="admin-head-actions">
-          <button type="button" class="btn btn-sm btn-lime" id="exportCsv">Export CSV ↓</button>
-          <button type="button" class="btn btn-sm btn-danger" id="clearData">Clear all data</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="importBriefBtn" data-hi="Brief import karo">Import brief</button>
+          <button type="button" class="btn btn-sm btn-lime" id="exportCsv" data-hi="Export CSV ↓">Export CSV ↓</button>
+          <button type="button" class="btn btn-sm btn-danger" id="clearData" data-hi="Saara data clear karo">Clear all data</button>
         </div>
       </div>
 
       <!-- Stats -->
       <div class="admin-stats" aria-label="Summary">
-        <div class="admin-stat s-lime" data-reveal><b id="aTotal">0</b><span>Total projects</span></div>
-        <div class="admin-stat s-purple" data-reveal><b id="aNew">0</b><span>Naye briefs</span></div>
-        <div class="admin-stat s-orange" data-reveal><b id="aActive">0</b><span>In progress</span></div>
-        <div class="admin-stat s-ink" data-reveal><b id="aDelivered">0</b><span>Delivered</span></div>
+        <div class="admin-stat s-lime" data-reveal><b id="aTotal">0</b><span data-hi="Total projects">Total projects</span></div>
+        <div class="admin-stat s-purple" data-reveal><b id="aNew">0</b><span data-hi="Naye briefs">New briefs</span></div>
+        <div class="admin-stat s-orange" data-reveal><b id="aActive">0</b><span data-hi="In progress">In progress</span></div>
+        <div class="admin-stat s-ink" data-reveal><b id="aDelivered">0</b><span data-hi="Delivered">Delivered</span></div>
       </div>
 
       <!-- Tabs -->
-      <div class="admin-tabs" role="tablist" aria-label="Admin sections" data-reveal>
-        <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-tab="orders">Projects <b id="tabOrdersCount">0</b></button>
-        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="users">Clients <b id="tabUsersCount">0</b></button>
-        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="automation">Automation <b id="tabAutomationCount">0</b></button>
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections" data-hi-aria-label="Admin sections" data-reveal>
+        <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-tab="orders"><span data-hi="Projects">Projects</span> <b id="tabOrdersCount">0</b></button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="users"><span data-hi="Clients">Clients</span> <b id="tabUsersCount">0</b></button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="automation"><span>Automation</span> <b id="tabAutomationCount">0</b></button>
       </div>
 
       <!-- ORDERS VIEW -->
       <section id="ordersView" role="tabpanel" aria-label="Projects">
+        <!-- Cross-device import panel (hidden by default) -->
+        <div class="import-panel" id="importPanel" hidden>
+          <div class="import-head">
+            <div>
+              <b data-hi="Doosre device se brief import karo">Import a brief from another device</b>
+              <span data-hi="Client ne WhatsApp par jo message / TXB1… code bheja hai use neeche paste karo. Brief is device ke admin panel me load ho jayega.">Paste the WhatsApp message / TXB1… brief code the client sent you. The brief will load into this device's admin panel.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="importCode"><span data-hi="WhatsApp message ya brief code">WhatsApp message or brief code</span> <span data-hi="TXB1… se shuru hota hai">starts with TXB1…</span></label>
+            <textarea class="textarea" id="importCode" rows="4" spellcheck="false" placeholder="Paste the full WhatsApp message or just the TXB1… code here" data-hi-placeholder="Poora WhatsApp message ya sirf TXB1… code yahan paste karo"></textarea>
+          </div>
+          <p class="field-error" id="importError" role="alert"></p>
+          <div class="import-actions">
+            <button type="button" class="btn btn-sm btn-ink" id="importRun" data-hi="Brief import karo">Import brief</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="importPaste" data-hi="Clipboard se paste karo">Paste from clipboard</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="importClose" data-hi="Band karo">Close</button>
+            <span class="import-hint" data-hi="Ek hi code dobara import nahi hoga — duplicate safely skip ho jata hai.">The same code won't be imported twice — duplicates are skipped safely.</span>
+          </div>
+        </div>
+
         <div class="admin-toolbar">
-          <input class="input" type="search" id="orderSearch" placeholder="Search: order ID, client, business, city…" aria-label="Projects search karo" />
-          <select class="select" id="statusFilter" aria-label="Status se filter karo">
-            <option value="all">All statuses</option>
-            <option value="new">New</option>
-            <option value="review">Review</option>
-            <option value="progress">In progress</option>
-            <option value="delivered">Delivered</option>
-            <option value="cancelled">Cancelled</option>
+          <input class="input" type="search" id="orderSearch" placeholder="Search: order ID, client, business, city…" data-hi-placeholder="Search: order ID, client, business, city…" aria-label="Search projects" data-hi-aria-label="Projects search karo" />
+          <select class="select" id="statusFilter" aria-label="Filter by status" data-hi-aria-label="Status se filter karo">
+            <option value="all" data-hi="All statuses">All statuses</option>
+            <option value="new" data-hi="New">New</option>
+            <option value="review" data-hi="Review">Review</option>
+            <option value="progress" data-hi="In progress">In progress</option>
+            <option value="delivered" data-hi="Delivered">Delivered</option>
+            <option value="cancelled" data-hi="Cancelled">Cancelled</option>
           </select>
         </div>
         <div class="table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Order</th>
-                <th>Client</th>
-                <th>Demo &amp; package</th>
-                <th>Domain</th>
-                <th>Status</th>
-                <th style="text-align:right">Actions</th>
+                <th data-hi="Order">Order</th>
+                <th data-hi="Client">Client</th>
+                <th data-hi="Demo &amp; package">Demo &amp; package</th>
+                <th data-hi="Domain">Domain</th>
+                <th data-hi="Status">Status</th>
+                <th style="text-align:right" data-hi="Actions">Actions</th>
               </tr>
             </thead>
             <tbody id="ordersBody"></tbody>
@@ -130,23 +156,23 @@
         </div>
         <div class="table-foot">
           <span id="ordersFoot">0 projects</span>
-          <span>Tip: order par <strong>View</strong> dabao — status badlo, note likho, WhatsApp reply bhejo.</span>
+          <span data-hi="Tip: order par <strong>View</strong> dabao — status badlo, note likho, WhatsApp reply bhejo.">Tip: click <strong>View</strong> on an order — change status, add a note, send a WhatsApp reply.</span>
         </div>
       </section>
 
       <!-- USERS VIEW -->
       <section id="usersView" role="tabpanel" aria-label="Clients" hidden>
         <div class="admin-toolbar">
-          <input class="input" type="search" id="userSearch" placeholder="Search: naam, WhatsApp number, email…" aria-label="Clients search karo" />
+          <input class="input" type="search" id="userSearch" placeholder="Search: name, WhatsApp number, email…" data-hi-placeholder="Search: naam, WhatsApp number, email…" aria-label="Search clients" data-hi-aria-label="Clients search karo" />
         </div>
         <div class="table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
-                <th>Client</th>
+                <th data-hi="Client">Client</th>
                 <th>WhatsApp</th>
-                <th>Projects</th>
-                <th style="text-align:right">Actions</th>
+                <th data-hi="Projects">Projects</th>
+                <th style="text-align:right" data-hi="Actions">Actions</th>
               </tr>
             </thead>
             <tbody id="usersBody"></tbody>
@@ -154,7 +180,7 @@
         </div>
         <div class="table-foot">
           <span id="usersFoot">0 clients</span>
-          <span>Passwords hashed form me store hote hain — plain password kahin save nahi hota.</span>
+          <span data-hi="Passwords hashed form me store hote hain — plain password kahin save nahi hota.">Passwords are stored in hashed form — plain passwords are never saved.</span>
         </div>
       </section>
 
@@ -163,73 +189,73 @@
         <div class="auto-grid">
           <div class="auto-card" data-reveal>
             <div class="auto-card-head">
-              <h2>WhatsApp detail automation</h2>
+              <h2 data-hi="WhatsApp detail automation">WhatsApp detail automation</h2>
               <span class="auto-status" id="autoStatus"><i aria-hidden="true"></i> <span id="autoStatusText">Active</span></span>
             </div>
-            <p class="auto-lede">Naya website brief aate hi uski poori detail ka WhatsApp digest apne aap ban jata hai — order ID, client, business, package, domain, pages, features, notes, sab kuch. Aap ek tap me owner WhatsApp par bhej sakte ho.</p>
+            <p class="auto-lede" data-hi="Naya website brief aate hi uski poori detail ka WhatsApp digest apne aap ban jata hai — order ID, client, business, package, domain, pages, features, notes, sab kuch. Aap ek tap me owner WhatsApp par bhej sakte ho.">As soon as a new website brief arrives, a full WhatsApp digest is built automatically — order ID, client, business, package, domain, pages, features, notes, everything. You can send it to the owner's WhatsApp in one tap.</p>
 
             <div class="auto-form">
               <div class="field">
-                <label for="autoNumber">Owner WhatsApp number <span>country code ke saath, bina +</span></label>
+                <label for="autoNumber"><span data-hi="Owner WhatsApp number">Owner WhatsApp number</span> <span data-hi="country code ke saath, bina +">with country code, without +</span></label>
                 <input class="input" type="tel" id="autoNumber" inputmode="numeric" maxlength="15" placeholder="917828854123" autocomplete="tel" />
               </div>
               <div class="field">
-                <label for="autoOrderSelect">Digest kis order ka? <span>preview</span></label>
+                <label for="autoOrderSelect"><span data-hi="Digest kis order ka?">Digest for which order?</span> <span data-hi="preview">preview</span></label>
                 <select class="select" id="autoOrderSelect"></select>
               </div>
 
               <label class="auto-switch">
                 <input type="checkbox" id="autoEnabled" checked />
-                <span><b>Auto digest on</b><span>Naya brief aane par digest taiyaar + alert</span></span>
+                <span><b data-hi="Auto digest on">Auto digest on</b><span data-hi="Naya brief aane par digest taiyaar + alert">Digest ready + alert when a new brief arrives</span></span>
               </label>
               <label class="auto-switch">
                 <input type="checkbox" id="autoOpen" />
-                <span><b>Auto-open WhatsApp</b><span>Naya brief aane par WhatsApp bhejne ki koshish (browser popup block kar sakta hai)</span></span>
+                <span><b data-hi="Auto-open WhatsApp">Auto-open WhatsApp</b><span data-hi="Naya brief aane par WhatsApp bhejne ki koshish (browser popup block kar sakta hai)">Try to open WhatsApp when a new brief arrives (browser may block the popup)</span></span>
               </label>
 
               <div class="field span-2">
-                <label for="autoTemplate">Digest template <span>{tokens} apne aap bhar jayenge</span></label>
+                <label for="autoTemplate"><span data-hi="Digest template">Digest template</span> <span data-hi="{tokens} apne aap bhar jayenge">{tokens} fill in automatically</span></label>
                 <textarea class="textarea" id="autoTemplate" rows="9" spellcheck="false"></textarea>
                 <div class="auto-tools">
-                  <button type="button" class="btn btn-sm btn-ghost" data-auto-preset="full">Full detail preset</button>
-                  <button type="button" class="btn btn-sm btn-ghost" data-auto-preset="compact">Compact preset</button>
-                  <button type="button" class="btn btn-sm btn-ghost" id="autoTokensBtn">Tokens dekho</button>
+                  <button type="button" class="btn btn-sm btn-ghost" data-auto-preset="full" data-hi="Full detail preset">Full detail preset</button>
+                  <button type="button" class="btn btn-sm btn-ghost" data-auto-preset="compact" data-hi="Compact preset">Compact preset</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="autoTokensBtn" data-hi="Tokens dekho">View tokens</button>
                 </div>
                 <p class="auto-tokens" id="autoTokens" hidden>Tokens: {orderId} {client} {phone} {email} {business} {category} {city} {demo} {demoLink} {plan} {price} {timeline} {domain} {pages} {features} {deadline} {notes} {date} {summary}</p>
               </div>
             </div>
 
             <div class="auto-actions">
-              <button type="button" class="btn btn-lime" id="autoSave">Automation settings save karo</button>
-              <button type="button" class="btn btn-ghost" id="autoRefresh">Digest refresh karo</button>
+              <button type="button" class="btn btn-lime" id="autoSave" data-hi="Automation settings save karo">Save automation settings</button>
+              <button type="button" class="btn btn-ghost" id="autoRefresh" data-hi="Digest refresh karo">Refresh digest</button>
             </div>
           </div>
 
           <div class="auto-card is-preview" data-reveal>
             <div class="auto-card-head">
               <h2>Preview</h2>
-              <span class="auto-status is-idle" id="autoPreviewBadge">Ready</span>
+              <span class="auto-status is-idle" id="autoPreviewBadge" data-hi="Ready">Ready</span>
             </div>
             <div class="auto-pending" id="autoPending" hidden>
-              <b>Naya brief aaya!</b>
+              <b data-hi="Naya brief aaya!">New brief arrived!</b>
               <span id="autoPendingText"></span>
             </div>
             <pre class="auto-preview" id="autoPreview" aria-live="polite"></pre>
             <div class="auto-send">
-              <a class="btn btn-wa" id="autoWa" href="#" target="_blank" rel="noopener">WhatsApp par digest bhejo ↗</a>
-              <button type="button" class="btn btn-ghost" id="autoCopy">Digest copy karo</button>
+              <a class="btn btn-wa" id="autoWa" href="#" target="_blank" rel="noopener" data-hi="WhatsApp par digest bhejo ↗">Send digest on WhatsApp ↗</a>
+              <button type="button" class="btn btn-ghost" id="autoCopy" data-hi="Digest copy karo">Copy digest</button>
             </div>
             <div class="auto-log-wrap">
-              <h3>Bheje gaye digests <small id="autoLogCount"></small></h3>
+              <h3><span data-hi="Bheje gaye digests">Sent digests</span> <small id="autoLogCount"></small></h3>
               <ul class="auto-log" id="autoLog"></ul>
             </div>
-            <p class="auto-fine">Note: ye automation is browser me chalta hai (koi server nahi). Admin panel khula rakho — naya brief aane par digest turant ban jayega. WhatsApp message aapke WhatsApp se hi jayega.</p>
+            <p class="auto-fine" data-hi="Note: ye automation is browser me chalta hai (koi server nahi). Admin panel khula rakho — naya brief aane par digest turant ban jayega. WhatsApp message aapke WhatsApp se hi jayega.">Note: this automation runs in this browser only (no server). Keep the admin panel open — when a new brief arrives, the digest is ready instantly. The WhatsApp message is sent from your own WhatsApp.</p>
           </div>
         </div>
       </section>
 
-      <p class="portal-foot" style="text-align:left;padding-bottom:0">
-        ⚠️ Ye admin panel demo data browser ke <strong>localStorage</strong> me rakhta hai (isi device/browser me). Live business ke liye <a href="README.md">README</a> me diya Firebase/Supabase upgrade path dekho.
+      <p class="portal-foot" style="text-align:left;padding-bottom:0" data-hi="⚠️ Ye admin panel data browser ke <strong>localStorage</strong> me rakhta hai (isi device par). Doosre device se bheja brief WhatsApp par TXB1… code ke saath aata hai — use <strong>Import brief</strong> me paste karke yahan load karo. Automatic cloud sync ke liye <a href=&quot;README.md&quot;>README</a> me diya setup dekho.">
+        ⚠️ This admin panel stores data in this browser's <strong>localStorage</strong> (this device only). A brief sent from another device arrives on WhatsApp with a TXB1… code — paste it into <strong>Import brief</strong> to load it here. For automatic cloud sync, see the setup in <a href="README.md">README</a>.
       </p>
     </main>
   </div>
@@ -240,26 +266,27 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <p>Project brief · <span id="omDate">—</span></p>
+          <p><span data-hi="Project brief">Project brief</span> · <span id="omDate">—</span></p>
           <h3 id="omTitle">BW-XXX</h3>
         </div>
-        <button type="button" class="modal-close" id="omClose" data-close-modal aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="omClose" data-close-modal aria-label="Close" data-hi-aria-label="Band karo">✕</button>
       </div>
       <div class="modal-body" id="omBody"></div>
       <div class="modal-foot">
-        <a class="btn btn-wa" id="omWa" href="#" target="_blank" rel="noopener">WhatsApp reply bhejo</a>
-        <button type="button" class="btn btn-ghost" id="omCopy">Brief copy karo</button>
-        <button type="button" class="btn btn-danger" id="omDelete">Delete order</button>
+        <a class="btn btn-wa" id="omWa" href="#" target="_blank" rel="noopener" data-hi="WhatsApp reply bhejo">Send WhatsApp reply</a>
+        <button type="button" class="btn btn-ghost" id="omCopy" data-hi="Brief copy karo">Copy brief</button>
+        <button type="button" class="btn btn-danger" id="omDelete" data-hi="Order delete karo">Delete order</button>
       </div>
     </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261224i"></script>
+  <script src="config.js?v=20261224j"></script>
+  <script src="portal-lang.js?v=20261224j"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js?v=20261224i"></script>
+  <script src="store.js?v=20261224j"></script>
   <script src="portal.js"></script>
-  <script src="admin.js?v=20261224i"></script>
+  <script src="admin.js?v=20261224j"></script>
 </body>
 </html>

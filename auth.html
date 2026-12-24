@@ -3,24 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Login ya Register — Therootx Studio</title>
-  <meta name="description" content="Therootx Studio par free account banao aur website project brief bhejo. Login ke liye email ya WhatsApp number use karein." />
+  <title data-hi="Login ya Register — Therootx Studio">Login or Register — Therootx Studio</title>
+  <meta name="description" content="Create a free account on Therootx Studio and send your website project brief. Use your email or WhatsApp number to log in." data-hi-content="Therootx Studio par free account banao aur website project brief bhejo. Login ke liye email ya WhatsApp number use karein." />
   <meta name="theme-color" content="#15140f" />
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal.css?v=20261224i" />
+  <link rel="stylesheet" href="portal.css?v=20261224j" />
 </head>
 <body class="auth-page portal-body">
 
   <header class="auth-top">
     <a href="index.html" class="brand" aria-label="Therootx — home"><span class="brand-word">theroot</span><svg class="brand-x" viewBox="0 0 60 64" aria-hidden="true" focusable="false"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg></a>
-    <a href="index.html" class="auth-back">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      Website par wapas
-    </a>
+    <div class="auth-top-right">
+      <button type="button" class="portal-lang-toggle" data-lang-toggle aria-label="Hinglish me dekho" title="Hinglish me dekho">हिं</button>
+      <a href="index.html" class="auth-back">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span data-hi="Website par wapas">Back to website</span>
+      </a>
+    </div>
   </header>
 
   <main class="auth-shell">
@@ -36,19 +39,19 @@
 
       <div>
         <p class="auth-art-eyebrow"><i></i> Therootx Studio · Client portal</p>
-        <h1 class="auth-art-title">Aapka idea.<br /><em>Hamara</em> code.<br />Aapki website.</h1>
-        <p class="auth-art-lede">Apna idea bhejo, project brief fill karo, aur Launch 3 din me apni website live dekho. Account bilkul free hai — payment sirf project confirm hone par.</p>
+        <h1 class="auth-art-title" data-hi="Aapka idea.<br /><em>Hamara</em> code.<br />Aapki website.">Your idea.<br /><em>Our</em> code.<br />Your website.</h1>
+        <p class="auth-art-lede" data-hi="Apna idea bhejo, project brief fill karo, aur Launch 3 din me apni website live dekho. Account bilkul free hai — payment sirf project confirm hone par.">Share your idea, fill the project brief, and watch your Launch website go live in 3 days. Creating an account is completely free — payment only after the project is confirmed.</p>
 
         <ol class="auth-art-steps">
-          <li><b>1</b> Free account banao — 30 second</li>
-          <li><b>2</b> Project brief bhejo (style reference optional)</li>
-          <li><b>3</b> Website live, handover aapke naam</li>
+          <li><b>1</b> <span data-hi="Free account banao — 30 second">Create a free account — 30 seconds</span></li>
+          <li><b>2</b> <span data-hi="Project brief bhejo (style reference optional)">Send your project brief (style reference optional)</span></li>
+          <li><b>3</b> <span data-hi="Website live, handover aapke naam">Website goes live, handover in your name</span></li>
         </ol>
       </div>
 
       <div class="auth-art-foot">
         <div class="auth-art-price">
-          <span>Websites from</span>
+          <span data-hi="Websites from">Websites from</span>
           <b>₹10,000</b>
         </div>
         <span class="auth-art-sticker">★ 12 sample websites</span>
@@ -58,22 +61,22 @@
     <!-- ============ FORM SIDE ============ -->
     <section class="auth-panel" data-reveal aria-label="Account form">
       <div class="auth-panel-inner">
-        <div class="auth-tabs" role="tablist" aria-label="Login ya signup">
-          <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false" aria-controls="loginForm" data-mode="login">Log in</button>
-          <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="signupForm" data-mode="signup">Create account</button>
+        <div class="auth-tabs" role="tablist" aria-label="Login or signup" data-hi-aria-label="Login ya signup">
+          <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false" aria-controls="loginForm" data-mode="login" data-hi="Log in">Log in</button>
+          <button type="button" class="auth-tab" id="tabSignup" role="tab" aria-selected="false" aria-controls="signupForm" data-mode="signup" data-hi="Account banao">Create account</button>
         </div>
 
         <!-- Already logged in notice -->
         <div class="form-banner" id="loggedBanner" hidden>
           <span aria-hidden="true">👋</span>
-          <span id="loggedBannerText">Aap pehle se logged in hain.</span>
+          <span id="loggedBannerText">You're already logged in.</span>
           <a href="dashboard.html" style="font-weight:700;margin-left:auto;white-space:nowrap" id="loggedContinue">Continue →</a>
         </div>
 
         <!-- Next destination hint -->
         <div class="next-chip" id="nextChip" hidden>
           <span aria-hidden="true">→</span>
-          <span id="nextChipText">Login ke baad aapka dashboard khulega.</span>
+          <span id="nextChipText">After logging in, your dashboard will open.</span>
         </div>
 
         <!-- Form-level error -->
@@ -84,41 +87,41 @@
 
         <!-- ============ LOGIN ============ -->
         <form id="loginForm" novalidate hidden>
-          <h2 class="auth-heading">Wapas swagat hai!</h2>
-          <p class="auth-sub">Apne account me login karke project brief bhejo ya apni website ka status dekho.</p>
+          <h2 class="auth-heading" data-hi="Wapas swagat hai!">Welcome back!</h2>
+          <p class="auth-sub" data-hi="Apne account me login karke project brief bhejo ya apni website ka status dekho.">Log in to your account to send a project brief or check your website status.</p>
 
           <div class="field" id="fieldLoginId">
-            <label for="loginId">Email ya WhatsApp number</label>
-            <input class="input" type="text" id="loginId" name="identifier" autocomplete="username" placeholder="aap@example.com ya 98765 43210" />
+            <label for="loginId" data-hi="Email ya WhatsApp number">Email or WhatsApp number</label>
+            <input class="input" type="text" id="loginId" name="identifier" autocomplete="username" placeholder="you@example.com or 98765 43210" data-hi-placeholder="aap@example.com ya 98765 43210" />
             <p class="field-error" id="errLoginId"></p>
           </div>
 
           <div class="field" id="fieldLoginPass">
-            <label for="loginPass">Password <button type="button" class="link-quiet" id="forgotBtn" style="font-size:0.74rem">Bhool gaye?</button></label>
+            <label for="loginPass"><span data-hi="Password">Password</span> <button type="button" class="link-quiet" id="forgotBtn" style="font-size:0.74rem" data-hi="Bhool gaye?">Forgot?</button></label>
             <div class="input-wrap">
-              <input class="input" type="password" id="loginPass" name="password" autocomplete="current-password" placeholder="Apna password" />
-              <button type="button" class="input-icon-btn" data-toggle-pass="loginPass" aria-label="Password dikhao" aria-pressed="false">
+              <input class="input" type="password" id="loginPass" name="password" autocomplete="current-password" placeholder="Your password" data-hi-placeholder="Apna password" />
+              <button type="button" class="input-icon-btn" data-toggle-pass="loginPass" aria-label="Show password" data-hi-aria-label="Password dikhao" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
             <p class="field-error" id="errLoginPass"></p>
           </div>
 
-          <button type="submit" class="btn btn-ink auth-submit">Log in &amp; dashboard kholo
+          <button type="submit" class="btn btn-ink auth-submit"><span data-hi="Log in &amp; dashboard kholo">Log in &amp; open dashboard</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
 
-          <p class="auth-switch">Nayi account chahiye? <button type="button" data-mode-link="signup">Free me register karo</button></p>
+          <p class="auth-switch"><span data-hi="Nayi account chahiye?">Need a new account?</span> <button type="button" data-mode-link="signup" data-hi="Free me register karo">Register free</button></p>
         </form>
 
         <!-- ============ SIGNUP ============ -->
         <form id="signupForm" novalidate hidden>
-          <h2 class="auth-heading">Account banao — free!</h2>
-          <p class="auth-sub">Register ke baad hi aap demo request / project brief bhej sakte ho. <strong>Payment abhi nahi</strong> — pehle baat, phir kaam.</p>
+          <h2 class="auth-heading" data-hi="Account banao — free!">Create your account — free!</h2>
+          <p class="auth-sub" data-hi="Register ke baad hi aap demo request / project brief bhej sakte ho. <strong>Payment abhi nahi</strong> — pehle baat, phir kaam.">Register first to send a demo request or project brief. <strong>No payment now</strong> — we talk first, then work starts.</p>
 
           <div class="field" id="fieldName">
-            <label for="suName">Poora naam</label>
-            <input class="input" type="text" id="suName" name="name" autocomplete="name" placeholder="Jaise: Rohit Sharma" />
+            <label for="suName" data-hi="Poora naam">Full name</label>
+            <input class="input" type="text" id="suName" name="name" autocomplete="name" placeholder="e.g. Rohit Sharma" data-hi-placeholder="Jaise: Rohit Sharma" />
             <p class="field-error" id="errName"></p>
           </div>
 
@@ -133,16 +136,16 @@
             </div>
             <div class="field" id="fieldEmail">
               <label for="suEmail">Email</label>
-              <input class="input" type="email" id="suEmail" name="email" autocomplete="email" placeholder="aap@example.com" />
+              <input class="input" type="email" id="suEmail" name="email" autocomplete="email" placeholder="you@example.com" data-hi-placeholder="aap@example.com" />
               <p class="field-error" id="errEmail"></p>
             </div>
           </div>
 
           <div class="field" id="fieldPass">
-            <label for="suPass">Password <span>kam se kam 6 characters</span></label>
+            <label for="suPass">Password <span data-hi="kam se kam 6 characters">at least 6 characters</span></label>
             <div class="input-wrap">
-              <input class="input" type="password" id="suPass" name="password" autocomplete="new-password" placeholder="Ek strong password socho" />
-              <button type="button" class="input-icon-btn" data-toggle-pass="suPass" aria-label="Password dikhao" aria-pressed="false">
+              <input class="input" type="password" id="suPass" name="password" autocomplete="new-password" placeholder="Think of a strong password" data-hi-placeholder="Ek strong password socho" />
+              <button type="button" class="input-icon-btn" data-toggle-pass="suPass" aria-label="Show password" data-hi-aria-label="Password dikhao" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
@@ -151,27 +154,71 @@
           </div>
 
           <div class="field" id="fieldConfirm">
-            <label for="suConfirm">Password dobara</label>
-            <input class="input" type="password" id="suConfirm" name="confirm" autocomplete="new-password" placeholder="Wahi password phir se likho" />
+            <label for="suConfirm" data-hi="Password dobara">Confirm password</label>
+            <input class="input" type="password" id="suConfirm" name="confirm" autocomplete="new-password" placeholder="Type the same password again" data-hi-placeholder="Wahi password phir se likho" />
             <p class="field-error" id="errConfirm"></p>
           </div>
 
           <label class="check-row" for="suTerms">
             <input type="checkbox" id="suTerms" name="terms" />
-            <span>Main <a href="terms.html" target="_blank" rel="noopener">terms &amp; privacy</a> se agree karta/karti hoon — Therootx mera brief aur WhatsApp number sirf is project ki baat ke liye use karega.</span>
+            <span><span data-hi="Main ">I agree to the </span><a href="terms.html" target="_blank" rel="noopener" data-hi="terms &amp; privacy">terms &amp; privacy</a><span data-hi=" se agree karta/karti hoon — Therootx mera brief aur WhatsApp number sirf is project ki baat ke liye use karega."> — Therootx will use my brief and WhatsApp number only to discuss this project.</span></span>
           </label>
           <p class="field-error" id="errTerms" style="margin:-10px 0 14px"></p>
 
-          <button type="submit" class="btn btn-ink auth-submit">Free account banao
+          <button type="submit" class="btn btn-ink auth-submit"><span data-hi="Free account banao">Create free account</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
 
-          <p class="auth-switch">Pehle se account hai? <button type="button" data-mode-link="login">Log in karo</button></p>
+          <p class="auth-switch"><span data-hi="Pehle se account hai?">Already have an account?</span> <button type="button" data-mode-link="login" data-hi="Log in karo">Log in</button></p>
+        </form>
+
+        <!-- ============ PASSWORD RESET ============ -->
+        <form id="resetForm" novalidate hidden>
+          <h2 class="auth-heading" data-hi="Password reset karo">Reset your password</h2>
+          <p class="auth-sub" data-hi="Jis email aur WhatsApp number se account banaya tha wo daalo, phir naya password chuno.">Enter the email and WhatsApp number you signed up with, then choose a new password.</p>
+
+          <div class="field" id="fieldResetEmail">
+            <label for="resetEmail" data-hi="Email (account wala)">Email (used at signup)</label>
+            <input class="input" type="email" id="resetEmail" name="resetEmail" autocomplete="email" placeholder="you@example.com" data-hi-placeholder="aap@example.com" />
+            <p class="field-error" id="errResetEmail"></p>
+          </div>
+
+          <div class="field" id="fieldResetPhone">
+            <label for="resetPhone" data-hi="WhatsApp number (account wala)">WhatsApp number (used at signup)</label>
+            <div class="input-wrap has-prefix">
+              <span class="input-prefix">+91</span>
+              <input class="input" type="tel" id="resetPhone" name="resetPhone" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="98765 43210" />
+            </div>
+            <p class="field-error" id="errResetPhone"></p>
+          </div>
+
+          <div class="field" id="fieldResetPass">
+            <label for="resetPass"><span data-hi="Naya password">New password</span> <span data-hi="kam se kam 6 characters">at least 6 characters</span></label>
+            <div class="input-wrap">
+              <input class="input" type="password" id="resetPass" name="resetPassword" autocomplete="new-password" placeholder="New password" data-hi-placeholder="Naya password" />
+              <button type="button" class="input-icon-btn" data-toggle-pass="resetPass" aria-label="Show password" data-hi-aria-label="Password dikhao" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <p class="field-error" id="errResetPass"></p>
+          </div>
+
+          <div class="field" id="fieldResetConfirm">
+            <label for="resetConfirm" data-hi="Naya password dobara">Confirm new password</label>
+            <input class="input" type="password" id="resetConfirm" name="resetConfirm" autocomplete="new-password" placeholder="Type the new password again" data-hi-placeholder="Naya password phir se likho" />
+            <p class="field-error" id="errResetConfirm"></p>
+          </div>
+
+          <button type="submit" class="btn btn-ink auth-submit"><span data-hi="Naya password save karo">Update password</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <p class="auth-switch"><button type="button" id="resetBack" data-hi="← Log in par wapas">← Back to log in</button></p>
         </form>
 
         <p class="auth-trust">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-          <span>Ye ek static website demo portal hai — aapka data isi browser me save hota hai aur brief WhatsApp par bhi jaata hai.</span>
+          <span data-hi="Ye ek static website demo portal hai — aapka data isi browser me save hota hai aur brief WhatsApp par bhi jaata hai.">This is a static demo portal — your data is saved in this browser and the brief is also sent via WhatsApp.</span>
         </p>
       </div>
     </section>
@@ -181,10 +228,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261224i"></script>
+  <script src="config.js?v=20261224j"></script>
+  <script src="portal-lang.js?v=20261224j"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js?v=20261224i"></script>
+  <script src="store.js?v=20261224j"></script>
   <script src="portal.js"></script>
-  <script src="auth.js?v=20261224i"></script>
+  <script src="auth.js?v=20261224j"></script>
 </body>
 </html>

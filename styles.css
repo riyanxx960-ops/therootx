@@ -4292,10 +4292,10 @@ body.modal-open .wa-float {
   box-shadow: 0 0 0 3px rgba(31, 138, 76, 0.18);
 }
 
-/* ---------- Pricing: 4 plans + paid add-ons + domain (no price) ---------- */
+/* ---------- Pricing: 3 plans + paid add-ons + domain (no price) ---------- */
 .pricing.cine-glass .price-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.15vw, 16px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
   max-width: none;
   margin: 0;
   padding-top: 12px;
@@ -5329,11 +5329,6 @@ body.modal-open .wa-float {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
-  .pricing.cine-glass .price-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
   .addons-grid {
     grid-template-columns: 1fr;
   }
@@ -5422,7 +5417,7 @@ body.modal-open .wa-float {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .pricing.cine-glass .price-grid {
     grid-template-columns: 1fr;
     max-width: 560px;
@@ -5433,6 +5428,9 @@ body.modal-open .wa-float {
   .pricing.cine-glass .price-note {
     min-height: 0;
   }
+}
+
+@media (max-width: 640px) {
 
   .ecom-price-row {
     align-items: flex-start;

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Terms &amp; Privacy — Therootx Studio</title>
-  <meta name="description" content="Simple terms and privacy summary for Therootx Studio — plans, pricing, payments, custom work, demo samples, domain billing and how your data is stored." />
+  <meta name="description" content="Plain-language terms and privacy policy for Therootx Studio — plans, pricing, payments, revisions, cancellation and refund policy, custom work, demo samples, domain billing and how your data is stored." />
   <meta name="theme-color" content="#f3a44b" />
   <meta property="og:title" content="Terms & Privacy — Therootx Studio" />
-  <meta property="og:description" content="Simple, honest terms for plans, payments, custom websites, e-commerce setup and your data — no jargon." />
+  <meta property="og:description" content="Plain-language terms for plans, payments, revisions, cancellation and refunds, custom websites, e-commerce setup and your data." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://riyanxx960-ops.github.io/therootx/assets/og-image.jpg" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -381,6 +381,8 @@
 
     tr:last-child td { border-bottom: 0; }
     td:first-child { font-weight: 600; white-space: nowrap; }
+    #refund td:first-child { white-space: normal; min-width: 118px; }
+    #refund td { font-size: 0.86rem; line-height: 1.55; }
 
     .note {
       padding: 11px 13px;
@@ -516,11 +518,11 @@
     </header>
 
     <section class="hero">
-      <p class="eyebrow"><b>LEGAL</b> Simple summary · No jargon</p>
+      <p class="eyebrow"><b>LEGAL</b> Plain-language terms · Refund policy</p>
       <h1>Terms &amp; <em>privacy.</em></h1>
-      <p class="lede">The short, honest version of how we work — plans, pricing, payments, custom websites, demo samples, domains and how your data is handled at Therootx.</p>
+      <p class="lede">The clear, honest version of how we work — plans, pricing, payments, revision rounds, cancellation and refunds, custom websites, demo samples, domains and how your data is handled at Therootx.</p>
       <div class="meta-row">
-        <span class="meta-pill"><i></i> Last updated: 24 December 2026</span>
+        <span class="meta-pill"><i></i> Last updated: 24 December 2026 · v2</span>
         <span class="meta-pill"><i></i> Applies to therootx website, demos &amp; client portal</span>
       </div>
     </section>
@@ -535,7 +537,7 @@
           <a href="#custom"><span>04</span> Demos &amp; custom work</a>
           <a href="#domain"><span>05</span> Domain &amp; Care Plan</a>
           <a href="#data"><span>06</span> Your data &amp; privacy</a>
-          <a href="#refund"><span>07</span> Cancellation &amp; changes</a>
+          <a href="#refund"><span>07</span> Cancellation &amp; refunds</a>
           <a href="#contact"><span>08</span> Contact us</a>
         </nav>
       </aside>
@@ -590,10 +592,11 @@
           <h2><span>03</span> Payment, revisions &amp; timeline</h2>
           <ul>
             <li><strong>No payment to enquire:</strong> creating an account and sending a brief is free.</li>
-            <li><strong>50% advance</strong> to confirm the project and start work; <strong>50% before the site goes live</strong> (UPI or bank transfer).</li>
-            <li><strong>Timeline</strong> depends on how quickly we receive your logo, photos, content and approvals. Delays in content or feedback may shift the delivery date.</li>
-            <li><strong>Revisions</strong> are included as per your plan. Work beyond those rounds or outside the scope is quoted separately.</li>
-            <li><strong>Hosting + SSL setup</strong> is free on static hosting (GitHub Pages / Cloudflare Pages). Paid hosting is only needed if your project requires a database, login system or similar backend.</li>
+            <li><strong>50% advance</strong> to confirm the project and start work; <strong>50% before the site goes live</strong> (UPI or bank transfer). The 50% advance is not a separate fee — it is the first half of the agreed plan price.</li>
+            <li><strong>Included revision rounds:</strong> Launch includes 2 rounds, Growth includes 3 rounds and Signature includes 4 rounds of reasonable changes to the agreed scope. A “round” means one consolidated list of feedback sent in one message. Extra rounds or new features are quoted separately before we start them.</li>
+            <li><strong>Timeline</strong> starts once the advance is received and depends on how quickly we receive your logo, photos, content and approvals. Delays in content or feedback may shift the delivery date. Plan timelines are working-day estimates, not guaranteed deadlines.</li>
+            <li><strong>Hosting + SSL setup</strong> is free on static hosting (GitHub Pages / Cloudflare Pages). Paid hosting is only needed if your project requires a database, login system or similar backend, and is billed at actual cost in your name.</li>
+            <li><strong>Add-ons:</strong> Animation Pack (₹7,999), AI Assistant (₹6,999) and Care Plan (₹2,500/year) are optional paid extras and are added only after you confirm them in writing.</li>
           </ul>
         </section>
 
@@ -621,19 +624,57 @@
           <ul>
             <li><strong>What we collect:</strong> when you create an account or send a project brief, you share details like your name, WhatsApp number, email, business name, city, project requirements and selected style reference.</li>
             <li><strong>Where it is stored:</strong> this website is static and has no server database. Account details and briefs are stored in your own browser's <strong>localStorage</strong> on that device. We also use localStorage to remember your language choice (English / Hinglish).</li>
+            <li><strong>Password reset:</strong> because there is no server, a password reset works only on the same browser/device where the account was created and requires matching the registered email + WhatsApp number. It cannot recover or sync an account across devices.</li>
             <li><strong>WhatsApp handoff:</strong> when you send your brief, the portal opens a pre-filled WhatsApp message for you to send to Therootx. Only what you send on WhatsApp reaches us.</li>
-            <li><strong>Admin panel note:</strong> the Therootx admin panel reads data from the same browser's localStorage. A brief submitted on another device does not appear in that admin panel automatically — WhatsApp is the primary handoff.</li>
-            <li><strong>Optional email form:</strong> if a form endpoint (such as Formspree) is enabled, the brief details you submit are sent to that form provider so Therootx can receive them by email.</li>
-            <li><strong>Third parties:</strong> fonts are loaded from Google Fonts, and WhatsApp links open WhatsApp's website/app. Their own privacy policies apply to those services.</li>
+            <li><strong>Brief code / admin import:</strong> the pre-filled WhatsApp message and optional email form include a compact <strong>TXB1… brief code</strong> that encodes the brief details you entered. If you send that message/code to Therootx, the team can paste it into the admin panel on any device to load the brief there. The code is not encrypted — anyone who has it can read those brief details, so share it only with Therootx.</li>
+            <li><strong>Admin panel note:</strong> the Therootx admin panel reads data from its own browser's localStorage. A brief submitted on another device does not appear automatically; it is loaded only when the brief code is imported, or when the brief arrives by WhatsApp/email.</li>
+            <li><strong>Optional email form:</strong> if a form endpoint (such as Formspree) is enabled, the brief details you submit (including the brief code) are sent to that form provider so Therootx can receive them by email.</li>
+            <li><strong>Optional analytics:</strong> this site loads no analytics by default. If the owner enables Google Analytics 4 or Plausible in <code>config.js</code>, those providers receive standard usage data (pages viewed, approximate location, device/browser and referral source) under their own privacy policies. The client portal pages and admin panel do not load analytics scripts.</li>
+            <li><strong>Third parties:</strong> fonts are loaded from Google Fonts, WhatsApp links open WhatsApp's website/app, and optional Formspree or analytics providers may be used if enabled. Their own privacy policies apply to those services.</li>
             <li><strong>We do not sell your data</strong> or use it for unrelated marketing. Your brief and phone number are used only to discuss and deliver your project.</li>
             <li><strong>Deleting data:</strong> clearing your browser's site data removes the account and briefs saved in that browser. You can also ask us on WhatsApp to delete any project conversation/details we hold.</li>
           </ul>
         </section>
 
         <section class="card" id="refund">
-          <h2><span>07</span> Cancellation, refunds &amp; changes</h2>
-          <p>Because every project is custom-built, if you cancel after work has started, any refund is reviewed based on the work already completed and third-party costs already paid (for example, domain booking).</p>
-          <p>The exact scope, revision limits and cancellation terms for your project are confirmed in writing (WhatsApp/email) before you pay the advance. If you are unsure about anything, ask first — we prefer clear expectations over surprises.</p>
+          <h2><span>07</span> Cancellation &amp; refund policy</h2>
+          <p>Every project is custom-built and reserves design time for you, so cancellations are handled in clear stages. This policy applies unless your written project confirmation (WhatsApp/email) says something different for your project.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When you cancel</th>
+                  <th>What happens to the amount paid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Before work starts</td>
+                  <td>If you cancel within 24 hours of paying the advance and we have not started any work or booked any third-party service for you, the advance is refunded in full.</td>
+                </tr>
+                <tr>
+                  <td>After work starts</td>
+                  <td>Once design, content setup, store setup or development has begun, the 50% advance is <strong>non-refundable</strong> because it covers work already done and reserved time. Any amount paid beyond the advance is refunded after deducting the value of work already completed and third-party costs already paid.</td>
+                </tr>
+                <tr>
+                  <td>After go-live / handover</td>
+                  <td>Once the site is live on your domain or handover is completed, all fees paid are <strong>non-refundable</strong>. Post-launch issues are handled under your included support period or the optional Care Plan.</td>
+                </tr>
+                <tr>
+                  <td>If Therootx cannot deliver</td>
+                  <td>If we are unable to complete the agreed scope and you do not want a revised timeline, you receive a refund for all work not yet delivered, minus third-party costs already paid at your request (for example, a domain registered in your name). Completed work and files are handed over to you.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>How to cancel:</strong> send a clear cancellation message on WhatsApp (+91 78288 54123) or email. The date we receive that message is the cancellation date.</li>
+            <li><strong>Refund timeline:</strong> approved refunds are processed within <strong>7–10 working days</strong> to the original payment method (UPI/bank account). Payment-gateway or bank charges already deducted are non-refundable.</li>
+            <li><strong>Third-party costs:</strong> domains, premium plugins, paid hosting, paid stock assets or similar services bought in your name are non-refundable and remain yours. We do not book a domain or paid service without telling you the actual cost first.</li>
+            <li><strong>Pausing a project:</strong> if you need to pause for more than 30 days, we can hold the project for up to 60 days from the pause date. After 60 days, restarting may need a fresh timeline or a new advance for the remaining work.</li>
+            <li><strong>Chargebacks:</strong> please message us first so we can resolve any issue. Filing a chargeback without contacting us may delay resolution; we will share the written scope, payment records and work completed with the payment provider.</li>
+          </ul>
+          <p class="note"><strong>Plain-language note:</strong> this page is written to be clear and fair, not as a substitute for formal legal advice. The exact scope, revision limits and any project-specific cancellation terms are confirmed in writing (WhatsApp/email) before you pay the advance, and those written terms prevail for your project. If anything is unclear, ask first.</p>
         </section>
 
         <section class="card contact-card" id="contact">
@@ -660,6 +701,8 @@
     </footer>
   </div>
 
+  <script src="config.js?v=20261224j"></script>
+  <script src="analytics.js?v=20261224j"></script>
   <script>
     (function () {
       var y = document.getElementById("yr");

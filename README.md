@@ -17,13 +17,15 @@ Sab kuch folder ke andar hai — `therootx/` ko copy karo, host karo, done.
 therootx/
 ├── index.html            # Landing page
 ├── 404.html              # Branded "page not found" page (GitHub Pages ise automatically use karta hai)
-├── terms.html            # Simple Terms & Privacy summary (signup checkbox + footer se linked)
+├── terms.html            # Terms, Privacy & Cancellation/Refund policy (signup checkbox + footer se linked)
 ├── styles.css            # Landing page ki CSS
 ├── app.js                # Landing page ka JS (theme switch, gallery, modal, mobile nav)
 ├── config.js             # ⭐ Sabse zaroori file — WhatsApp number, prices, demos, admin hash
 ├── store.js              # localStorage store (users, orders, admin session, WhatsApp link, CSV)
 ├── portal.css            # Auth + dashboard + admin ki shared CSS
-├── auth.html / auth.js           # Login / Signup
+├── portal-lang.js        # Portal ka EN (default) / Hinglish toggle layer (landing ke saath shared)
+├── analytics.js          # Optional GA4 / Plausible / Search Console hook (default me kuch load nahi karta)
+├── auth.html / auth.js           # Login / Signup / Password reset
 ├── dashboard.html / dashboard.js # Client dashboard + project brief form
 ├── admin.html / admin.js         # Admin panel
 ├── favicon.svg
@@ -103,18 +105,21 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 | `phoneDisplay` | Jo number screen par dikhega (default `+91 78288 54123`) |
 | `email` | Optional. Bharne par footer me email link dikhega. Khali chhodo to nahi dikhega. |
 | `instagram` | Optional. Poora URL daalo (jaise `https://instagram.com/therootx`). Bharne par footer me Instagram link dikhega. |
-| `formEndpoint` | Optional. Formspree/Getform URL. Bharne par brief submit hone ke baad details email par bhi jaate hain (client tab tak bhi bhejta hai jab tak WhatsApp bheje nahi). |
+| `formEndpoint` | Optional. Formspree/Getform URL. Bharne par brief submit hone ke baad details (brief code ke saath) email par bhi jaate hain. |
+| `googleSiteVerification` | Optional. Google Search Console "HTML tag" method ka `content="..."` value. Bharne par landing + terms par verification meta tag lag jata hai. |
+| `analytics.ga4` / `analytics.plausibleDomain` | Optional. GA4 measurement ID (`G-...`) ya Plausible domain. Khali = koi analytics script load nahi hoti (default privacy-friendly). |
 | `adminPassHash` | Admin passcode ka SHA-256 hash (upar section 3 dekho). |
 | `domainAddon` | Domain pricing note (default `"At actuals"` — site par koi fixed domain price nahi dikhaya jata). |
 | `plans` | Plan names / prices / notes — dashboard aur WhatsApp ticket me use hote hain. |
 | `categories`, `demos` | Gallery ke filters aur 12 demo cards. Naya demo add karna ho to yahan entry banao, `assets/shots/{slug}.jpg` thumbnail daalo, aur `demos/{slug}.html` banao. |
 
-**Pricing note:** `config.js` ke `plans` (Launch ₹10,000, Growth ₹20,000, Signature ₹30,000, E-com Setup ₹6,999, Not sure yet) dashboard/brief me use hote hain. Landing page ke pricing cards, FAQ answers aur WhatsApp plan text `index.html` me seedhe likhe hain. Agar price badalna ho to **dono jagah** (`config.js` + `index.html` pricing/FAQ section) aur `dashboard.html` me plan labels check kar lena.
+**Pricing note:** `config.js` ke `plans` (Launch ₹10,000, Growth ₹20,000, Signature ₹30,000, E-com Setup ₹6,999, Not sure yet) dashboard/brief me use hote hain. Landing page ke pricing grid me sirf **3 cards** hain — Launch, Growth, Signature; **E-com Setup (`₹6,999`) ka apna alag A-to-Z section `#ecom` me hai** (pricing grid me duplicate card nahi hai), aur E-com offer JSON-LD, FAQ, chat, config aur dashboard plan selector me hai. Landing page ke pricing cards, FAQ answers aur WhatsApp plan text `index.html` me seedhe likhe hain. Agar price badalna ho to **dono jagah** (`config.js` + `index.html` pricing/FAQ/ecom sections + JSON-LD) check kar lena.
 
-### WhatsApp + Formspree setup (optional)
+### WhatsApp + brief code + Formspree setup (optional)
 
 - WhatsApp: kuch setup nahi chahiye — `config.js` me number sahi ho to brief bhejne par "WhatsApp par bhejo" button pre-filled message ke saath khulta hai (order ID, demo, package, business name, brief sab included).
-- Formspree (optional): [formspree.io](https://formspree.io) par free account bana kar ek form banao, uska endpoint URL `config.js` me `formEndpoint` me daal do. Ab har brief WhatsApp ke saath-saath email par bhi aayega.
+- **Brief code (cross-device handoff, zero setup):** har WhatsApp message (aur optional email payload) ke end me ek compact `TXB1.…` code hota hai jisme brief ki poori detail encode hoti hai. Client kisi bhi device se bheje — aap us WhatsApp message/code ko admin panel me **Import brief** box me paste karke apne device par load kar sakte ho. Duplicate code safely skip ho jata hai. Code encrypted nahi hai — sirf Therootx ke saath share karna chahiye (terms me likha hai).
+- Formspree (optional): [formspree.io](https://formspree.io) par free account bana kar ek form banao, uska endpoint URL `config.js` me `formEndpoint` me daal do. Ab har brief WhatsApp ke saath-saath email par bhi aayega (same `TXB1.…` brief code email body me bhi hota hai).
 
 ---
 
@@ -129,13 +134,15 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
    - Pages (Home, About, Services/Menu, Gallery, Reviews, Pricing, Contact, Booking form, FAQ…)
    - Features (WhatsApp button, Click-to-call, Google Maps, Instagram link, Animations, Payment/UPI, Hindi+English, Offer banner…)
    - Notes (up to 600 characters)
-4. Submit karne par **order ID** (jaise `BW-547-F8`) milta hai. Client:
-   - **WhatsApp par brief bhejo** (pre-filled message ke saath `wa.me` link) — ye primary handoff hai
+4. Submit karne par **order ID** (jaise `BW-547-F8`) milta hai aur success panel par **Brief code** (`TXB1.…`) dikhta hai (copy button ke saath). Client:
+   - **WhatsApp par brief bhejo** (pre-filled message ke saath `wa.me` link, jisme brief code bhi included hai) — ye primary handoff hai
    - chahe to "Brief copy karo" se text copy kare
-   - chahe to email par bheje (agar Formspree set hai)
-5. Client "My projects" me apne saare orders aur status dekh sakta hai. Logout/login kaam karta hai.
+   - chahe to email par bheje (agar Formspree set hai — payload me `briefCode` field bhi jaata hai)
+5. Client "My projects" me apne saare orders aur status dekh sakta hai. Logout/login kaam karta hai. Password bhool jaye to login form me **Forgot?** → registered email + WhatsApp number + naya password daal kar **usi device/browser** par reset kar sakta hai (static site me email OTP nahi hota).
 6. Aap **admin.html** me wahi browser khol kar (same browser + same origin par localStorage shared hota hai) order dekhte ho, status badalte ho (`New → Review → In progress → Delivered`, ya `Cancelled`), "Quick reply hint" ya apna note likh kar "Save" karte ho, aur **"WhatsApp reply bhejo"** se updated status/note ke saath client ko reply bhejte ho.
-7. Admin me **Projects / Clients** tabs, search, status filter, "Brief copy karo", "Number copy karo", **CSV export** aur "Clear all data" (double confirm) bhi hai.
+7. **Doosre device se aaya brief:** admin panel me **Import brief** button dabao → client ke WhatsApp message (ya sirf `TXB1.…` code) ko paste karo → **Import brief** (ya clipboard se paste) → brief aapke device ke admin panel + stats + clients me load ho jayega. Wahi code dobara paste karne par "duplicate skipped" message aata hai, dobara add nahi hota.
+8. Admin me **Projects / Clients / Automation** tabs, search, status filter, "Brief copy karo", "Number copy karo", **CSV export** aur "Clear all data" (double confirm) bhi hai.
+9. **Language:** landing, auth, dashboard aur admin sab **English default** hain; top-right `हिं` / `EN` toggle se Hinglish switch hota hai (choice `therootx_lang_v1` me yaad rehti hai aur landing ↔ portal shared hai).
 
 > **Demo forms ka farq:** `demos/*.html` ke andar jo forms hain (table booking, appointment, enquiry, demo class, etc.) wo **sirf demo** hain — submit karne par koi data kahin save/nahi jata, bas ek green confirmation box dikhta hai. Asli lead capture portal ke brief form se hota hai (ya client ki final site par aap WhatsApp/Formspree/Google Form jod sakte ho).
 
@@ -151,7 +158,9 @@ Ye site **front-end only** hai. Koi server/database nahi hai. Isliye:
   - Aap admin.html apne browser me kholo ge to wahan sirf wahi orders dikhenge jo usi browser me bane hain (isliye testing ke baad "Clear all data" kar dena, taaki aapke asli clients ke saath dummy entries na mix hon).
   - Private/incognito window, doosra browser, ya "Clear site data" karne par data chala jata hai.
   - Admin panel ka data aur client ka data alag devices par alag hote hain — ye **real multi-user backend nahi hai**.
-- Isliye asli business ke liye **WhatsApp handoff primary hai** (client ka brief seedha aapke WhatsApp par aata hai) aur **CSV export** aapke browser ke orders ka backup hai. Har order WhatsApp/email par bhi save rakho.
+- Isliye asli business ke liye **WhatsApp handoff primary hai** (client ka brief seedha aapke WhatsApp par aata hai). Client ke WhatsApp message me jo `TXB1.…` **brief code** hota hai, use admin me **Import brief** se kisi bhi device par load kar sakte ho — isse cross-device gap fill hota hai bina server ke. **CSV export** aapke browser ke orders ka backup hai. Har order WhatsApp/email par bhi save rakho.
+- **Brief code ki limits:** ye code client ke message me plain text hota hai (encrypted nahi), isliye brief ki details sirf Therootx ke saath share karni chahiye. Code me sirf brief ki fields hoti hain — password ya payment details kabhi include nahi hote.
+- **Password reset ki limit:** static site me email/SMS OTP nahi ho sakta; reset sirf same browser/device par kaam karta hai jahan account bana tha, aur registered email + WhatsApp number dono match hone chahiye.
 
 ### Agar sach me multi-device portal chahiye (upgrade path)
 
@@ -173,7 +182,7 @@ GitHub Pages static sites ke liye free hai, HTTPS bhi free milta hai, aur `thero
 2. **New repository** banao, naam jaise `therootx`, Public rakho (Private repo par free GitHub Pages nahi milta unless plan ho), "Add a README" ko unchhoda (blank).
 3. Repository me **Add file → Upload files** par click karo.
 4. Apne computer se `therootx` folder ke **andar ki saari files aur folders** drag karo:
-   - `index.html`, `styles.css`, `app.js`, `config.js`, `store.js`, `portal.css`, `auth.html`, `auth.js`, `dashboard.html`, `dashboard.js`, `admin.html`, `admin.js`, `favicon.svg`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`
+   - `index.html`, `styles.css`, `app.js`, `config.js`, `store.js`, `portal.css`, `portal-lang.js`, `analytics.js`, `auth.html`, `auth.js`, `dashboard.html`, `dashboard.js`, `admin.html`, `admin.js`, `favicon.svg`, `404.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `README.md`
    - folders: `assets/`, `demos/`, `tools/`, `vendor/`
    - **`.nojekyll`** file bhi upload karo (hidden file hai; Finder me `Cmd + Shift + .` se dikhegi). Isse GitHub Pages aapki files ko bina chhede serve karta hai.
    - **`therootx` folder ko khud upload mat karo** — andar ki cheezein upload karo, taaki `index.html` root par ho.
@@ -257,6 +266,24 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 
 > Domain connect hone ke baad hi Google Search Console me `sitemap.xml` submit karo aur `index.html` ka `og:image` full URL karo. Jab tak custom domain nahi hai, GitHub Pages wala URL bhi kaam karta rahega — dono ek saath serve hote hain.
 
+### Custom domain, Search Console aur Analytics — owner account steps
+
+Ye teeno cheezein owner ke apne accounts/domain ke bina activate nahi ho sakti; code me hooks already ready hain:
+
+1. **Custom domain (GitHub Pages):**
+   - Upar wale DNS records set karo → repo **Settings → Pages → Custom domain** me domain daalo → Save → **Enforce HTTPS** tick karo.
+   - GitHub apne aap repo ke root me `CNAME` file bana deta hai (ya khud `CNAME` file banao jisme sirf `therootx.in` likha ho). Ise delete mat karna.
+   - `index.html` ka `og:image` full URL, `robots.txt` ka sitemap URL aur `sitemap.xml` ke URLs naye domain par update karo (table upar dekho).
+2. **Google Search Console verification:**
+   - [search.google.com/search-console](https://search.google.com/search-console) → **Add property** → apna domain ya URL-prefix property add karo.
+   - **HTML tag** method chuno → jo `<meta name="google-site-verification" content="...">` mile, usme ka `content` value copy karke `config.js` me `googleSiteVerification: "..."` daalo. Push karne ke baad landing/terms page par ye meta tag automatically lag jayega (analytics.js).
+   - Verify hone ke baad **Sitemaps** me `sitemap.xml` submit karo aur **URL Inspection** se homepage index karwao.
+3. **Analytics (GA4 ya Plausible — koi ek):**
+   - **GA4:** [analytics.google.com](https://analytics.google.com) → Admin → Create property → Data stream (Web) → Measurement ID (`G-XXXXXXXXXX`) copy karke `config.js` me `analytics.ga4` daalo.
+   - **Plausible (privacy-friendly, paid):** [plausible.io](https://plausible.io) par site add karke domain (`therootx.in`) `config.js` me `analytics.plausibleDomain` daalo.
+   - Khali chhodne par koi analytics script load nahi hoti. Analytics sirf landing + terms par load hoti hai; auth/dashboard/admin par nahi. Terms page ke section 06 me iski privacy note already hai.
+4. **Terms:** cancellation/refund wording ab clear stage-wise table ke saath hai, lekin high-value projects se pehle ek baar lawyer se review karwana best practice hai (page par ye honest note bhi diya hai).
+
 ---
 
 ## 9. Demo se client handover tak ka workflow
@@ -326,6 +353,9 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 - [ ] Admin panel me test ke baad **Clear all data** kiya hai (dummy clients/orders na dikhein).
 - [ ] `index.html` ka `og:image` full URL ban gaya hai.
 - [ ] `robots.txt` aur `sitemap.xml` me apna domain lag gaya hai.
+- [ ] (Optional) `config.js` me `googleSiteVerification`, `analytics.ga4` / `analytics.plausibleDomain` bhar ke Search Console verify + sitemap submit + analytics test kiya hai.
+- [ ] Doosre device se ek test brief bhej kar admin me **Import brief** (TXB1… code) test kiya hai.
+- [ ] Signup → logout → **Forgot?** password reset → naye password se login test kiya hai (same browser).
 - [ ] Demo pages ke sample phone numbers/testimonials waise hi "(demo)" labelled hain (client site me replace karne hain).
 - [ ] `.nojekyll` file upload ho gayi hai (GitHub Pages).
 - [ ] Live URL par mobile (phone) se kholi: gallery, modal, signup, dashboard form, admin passcode, 404 page sab check kiya.
@@ -347,7 +377,9 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 |---|---|
 | Theme auto-cycle nahi dikh raha | System me "Reduce Motion" on ho to bhi cycle chalta hai (instant colour swap); page load hone ke 4.2 second baad pehla change hota hai. Dot par click karte hi lock ho jata hai — refresh karne par wapas auto. |
 | Signup ke baad data gayab | Aapne browser ka data clear kiya ya doosra browser/incognito use kiya. Data localStorage me hai (section 6 padho). |
-| Admin me client ka order nahi dikh raha | Client ne apne device/browser se brief bheja hoga — uske localStorage me hai, aapke me nahi. Brief WhatsApp/Formspree se hi aayega. |
+| Admin me client ka order nahi dikh raha | Client ne apne device/browser se brief bheja hoga — uske localStorage me hai, aapke me nahi. Client ke WhatsApp message me aaye `TXB1.…` brief code ko admin me **Import brief** me paste karo (ya Formspree/email se brief lo). |
+| Password reset kaam nahi kar raha | Reset sirf usi browser/device par chalta hai jahan account bana tha, aur email + WhatsApp number dono registered hone chahiye. Doosre device par account dobara banao (ya WhatsApp par contact karo). |
+| Analytics/Search Console verify nahi ho raha | Pehle custom domain + HTTPS live hona chahiye, phir `config.js` me ID/verification value bhar kar push karo; GA4/Plausible me data aane me kuch ghante lag sakte hain. |
 | `python3 -m http.server` par fonts load nahi ho rahe | Internet connection check karo (Google Fonts online load hote hain). Offline demo ke liye fallback fonts already set hain. |
 | GitHub Pages par 404 | Check karo `index.html` repo ke root me hai (folder ke andar nahi), `.nojekyll` upload hua hai, aur Settings → Pages me branch + `/ (root)` select hai. |
 | Custom domain "not found" de raha | DNS records aur GitHub Pages custom domain spelling check karo; 24 ghante tak wait karo; Enforce HTTPS off karke page khol ke dekho. |

@@ -1,6 +1,7 @@
 /* ============================================================
    THEROOTX STUDIO — CLIENT DASHBOARD
-   Brief form -> order (localStorage) -> WhatsApp handoff
+   Bilingual (EN default / Hinglish) brief form -> order
+   (localStorage) -> WhatsApp handoff with cross-device brief code
    ============================================================ */
 (function () {
   "use strict";
@@ -12,6 +13,10 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = Store.escapeHTML;
+  var T = function (en, hi) {
+    var L = window.TxLang;
+    return L && typeof L.t === "function" ? L.t(en, hi) : en;
+  };
 
   /* ---------- Auth guard ---------- */
   var user = Store.currentUser();
@@ -33,11 +38,25 @@
   var prefillPlan = plans[urlParams.get("plan")] ? urlParams.get("plan") : "launch";
 
   var DEADLINES = {
-    "flexible": "Flexible — aap suggest karo",
-    "7-10-days": "Jaldi chahiye (7–10 days)",
-    "2-3-weeks": "2–3 hafte me theek hai",
-    "1-month-plus": "1 mahine se zyada"
+    "flexible": { en: "Flexible — you suggest", hi: "Flexible — aap suggest karo" },
+    "7-10-days": { en: "Urgent (7–10 days)", hi: "Jaldi chahiye (7–10 days)" },
+    "2-3-weeks": { en: "2–3 weeks is fine", hi: "2–3 hafte me theek hai" },
+    "1-month-plus": { en: "More than a month", hi: "1 mahine se zyada" }
   };
+  function deadlineText(value) {
+    var d = DEADLINES[value];
+    return d ? T(d.en, d.hi) : T("Flexible", "Flexible");
+  }
+
+  function planName(p) {
+    return T(p.nameEn || p.name || p.id, p.nameHi || p.name || p.nameEn || p.id);
+  }
+  function planNote(p) {
+    return T(p.noteEn || p.note || "", p.note || p.noteEn || "");
+  }
+  function planTimeline(p) {
+    return T(p.timeline || "", p.timelineHi || p.timeline || "");
+  }
 
   /* ---------- Toast ---------- */
   var toastTimer = null;
@@ -51,21 +70,33 @@
   }
 
   /* ---------- User header ---------- */
-  function initHeader() {
+  function refreshHeaderText() {
     var first = user.name.split(/\s+/)[0] || user.name;
     $("#helloName").textContent = first;
+    $("#helloLine").textContent = T(
+      "Client dashboard · Member since " + Store.formatDate(user.createdAt),
+      "Client dashboard · Member since " + Store.formatDate(user.createdAt)
+    );
+
+    var waGeneral = Store.waLink(T(
+      "Hi Therootx! I'd like to talk about my website.",
+      "Hi Therootx! Mujhe apni website ke baare me baat karni hai."
+    ));
+    $("#promoWa").href = waGeneral;
+    $("#footWa").href = waGeneral;
+    var waCustom = Store.waLink(T(
+      "Hi Therootx! I want a design different from the demo list. Let's talk.",
+      "Hi Therootx! Mujhe demo list ke alawa kuch aur design chahiye. Baat karte hain."
+    ));
+    $$(".js-wa-custom").forEach(function (a) { a.href = waCustom; });
+  }
+
+  function initHeader() {
     $("#userName").textContent = user.name;
     $("#userAvatar").textContent = Store.initials(user.name);
     $("#userPhone").textContent = "+91 " + user.phone;
-    $("#helloLine").textContent = "Client dashboard · Member since " + Store.formatDate(user.createdAt);
     $("#year").textContent = String(new Date().getFullYear());
-
-    var waGeneral = Store.waLink("Hi Therootx! Mujhe apni website ke baare me baat karni hai.");
-    $("#promoWa").href = waGeneral;
-    $("#footWa").href = waGeneral;
-    $$(".js-wa-custom").forEach(function (a) {
-      a.href = Store.waLink("Hi Therootx! Mujhe demo list ke alawa kuch aur design chahiye. Baat karte hain.");
-    });
+    refreshHeaderText();
 
     $("#logoutBtn").addEventListener("click", function () {
       Store.logout();
@@ -76,8 +107,10 @@
   /* ---------- Demo picker ---------- */
   function renderDemoPicker() {
     var wrap = $("#demoPicker");
+    var checkedEl = $('#demoPicker input[name="demo"]:checked');
+    var keep = checkedEl ? checkedEl.value : prefillDemo;
     wrap.innerHTML = demos.map(function (d) {
-      var checked = d.slug === prefillDemo ? " checked" : "";
+      var checked = d.slug === keep ? " checked" : "";
       return (
         '<label class="demo-opt">' +
           '<input type="radio" name="demo" value="' + esc(d.slug) + '"' + checked + " />" +
@@ -100,11 +133,11 @@
     var txt = $("#demoSelectedText");
     var link = $("#demoPreviewLink");
     if (demo) {
-      txt.innerHTML = "Selected: <strong>" + esc(demo.name) + "</strong> — " + esc(demo.label);
+      txt.innerHTML = T("Selected: ", "Selected: ") + "<strong>" + esc(demo.name) + "</strong> — " + esc(demo.label);
       link.href = "demos/" + demo.slug + ".html";
       link.hidden = false;
     } else {
-      txt.textContent = "Abhi koi sample select nahi hai — upar se ek chuno.";
+      txt.textContent = T("No sample selected yet — pick one above.", "Abhi koi sample select nahi hai — upar se ek chuno.");
       link.hidden = true;
     }
     $("#errDemo").textContent = "";
@@ -113,15 +146,18 @@
   /* ---------- Plan options ---------- */
   function renderPlanOptions() {
     var wrap = $("#planOptions");
+    var checkedEl = $('#planOptions input[name="plan"]:checked');
+    var keep = checkedEl ? checkedEl.value : prefillPlan;
+    if (!plans[keep]) keep = prefillPlan;
     wrap.innerHTML = planOrder.map(function (id) {
       var p = plans[id];
-      var checked = id === prefillPlan ? " checked" : "";
+      var checked = id === keep ? " checked" : "";
       return (
         '<label class="plan-opt">' +
           '<input type="radio" name="plan" value="' + esc(id) + '"' + checked + " />" +
-          "<b>" + esc(p.name) + "</b>" +
+          "<b>" + esc(planName(p)) + "</b>" +
           "<em>" + esc(p.price) + "</em>" +
-          "<span>" + esc(p.note) + " · " + esc(p.timeline) + "</span>" +
+          "<span>" + esc(planNote(p)) + " · " + esc(planTimeline(p)) + "</span>" +
         "</label>"
       );
     }).join("");
@@ -156,18 +192,22 @@
     el.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  /* ---------- WhatsApp brief message ---------- */
+  /* ---------- WhatsApp brief message (includes TXB1 brief code) ---------- */
   function buildMessage(order) {
     var plan = Store.planById(order.plan) || { name: order.plan, price: "" };
     var demoLink = order.demo ? new URL("demos/" + order.demo + ".html", window.location.href).href : "";
     var domainLine = order.domainChoice === "have"
       ? "Mera domain hai" + (order.domainName ? ": " + order.domainName : " (naam baad me batayenge)")
       : "Naya domain chahiye (at actuals — mere naam par register karna)";
+    var code = Store.encodeBrief(order);
     var lines = [
       "Namaste Therootx! 👋",
       "Mujhe website banwani hai. Ye raha mera project brief:",
       "",
       "🧾 Order ID: " + order.id,
+      // Brief code ko message me jaldi rakha hai taaki lamba message truncate ho
+      // jaye to bhi admin import ke liye code safe rahe.
+      code ? "🔐 Brief code (admin import): " + code : "",
       "🎨 Style reference: " + (order.demoName || "Custom / abhi decide nahi") + (order.demo ? " (" + order.demo + ")" : ""),
       demoLink ? "🔗 Sample link: " + demoLink : "",
       "📦 Package: " + plan.name + " — " + plan.price,
@@ -176,7 +216,7 @@
       "📍 City: " + (order.city || "—"),
       "📄 Pages: " + (order.pages && order.pages.length ? order.pages.join(", ") : "—"),
       "✨ Features: " + (order.features && order.features.length ? order.features.join(", ") : "—"),
-      "⏳ Timeline: " + (DEADLINES[order.deadline] || order.deadline || "Flexible"),
+      "⏳ Timeline: " + deadlineText(order.deadline),
       "📝 Notes: " + (order.notes || "—"),
       "",
       "👤 " + (order.userName || user.name),
@@ -208,14 +248,34 @@
   }
 
   /* ---------- Optional email endpoint (Formspree etc.) ---------- */
+  var endpointState = null; // null | "sending" | "sent" | "failed"
+  function renderEndpointNote() {
+    if (!cfg.formEndpoint || !endpointState) return;
+    var fine = $("#successFine");
+    if (!fine) return;
+    var note = $("#endpointNote");
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "success-fine";
+      note.id = "endpointNote";
+      fine.parentNode.insertBefore(note, fine);
+    }
+    if (endpointState === "sent") {
+      note.textContent = T("✅ Brief sent by email too.", "✅ Brief email par bhi bhej diya gaya.");
+    } else if (endpointState === "failed") {
+      note.textContent = T(
+        "⚠️ Email auto-send failed — use the WhatsApp button above to send the brief.",
+        "⚠️ Email par auto-send nahi hua — upar wale WhatsApp button se brief bhej do."
+      );
+    } else {
+      note.textContent = T("Sending brief by email…", "Brief email par bhej rahe hain…");
+    }
+  }
+
   function postToEndpoint(order) {
     if (!cfg.formEndpoint) return;
-    var note = document.createElement("p");
-    note.className = "success-fine";
-    note.id = "endpointNote";
-    note.textContent = "Brief email par bhej rahe hain…";
-    var fine = $("#successFine");
-    fine.parentNode.insertBefore(note, fine);
+    endpointState = "sending";
+    renderEndpointNote();
 
     var plan = Store.planById(order.plan) || {};
     fetch(cfg.formEndpoint, {
@@ -234,50 +294,79 @@
         city: order.city,
         pages: order.pages.join(", "),
         features: order.features.join(", "),
-        deadline: DEADLINES[order.deadline] || order.deadline,
+        deadline: deadlineText(order.deadline),
         notes: order.notes,
+        briefCode: Store.encodeBrief(order),
         _subject: "New website brief " + order.id + " — " + order.businessName
       })
     }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
-      note.textContent = "✅ Brief email par bhi bhej diya gaya.";
+      endpointState = "sent";
+      renderEndpointNote();
     }).catch(function () {
-      note.textContent = "⚠️ Email par auto-send nahi hua — upar wale WhatsApp button se brief bhej do.";
+      endpointState = "failed";
+      renderEndpointNote();
     });
   }
 
   /* ---------- Success panel ---------- */
   var lastMessage = "";
+  var lastOrder = null;
 
-  function showSuccess(order) {
+  function renderSuccess(order) {
     lastMessage = buildMessage(order);
     var plan = Store.planById(order.plan) || { name: order.plan, price: "" };
     var first = user.name.split(/\s+/)[0] || user.name;
 
-    $("#successSub").textContent = first + ", aapka brief dashboard me save ho gaya. Ab neeche wale WhatsApp button se ise seedha Therootx tak bhej do — message pehle se likha hua khulega, bas send dabana.";
+    $("#successSub").textContent = T(
+      first + ", your brief is saved in the dashboard. Now send it to Therootx using the WhatsApp button below — the message opens pre-filled, just press send.",
+      first + ", aapka brief dashboard me save ho gaya. Ab neeche wale WhatsApp button se ise seedha Therootx tak bhej do — message pehle se likha hua khulega, bas send dabana."
+    );
 
     var domainVal = order.domainChoice === "have"
-      ? "Mera domain" + (order.domainName ? ": " + order.domainName : " (baad me)")
-      : "Naya domain (at actuals)";
+      ? T("My domain", "Mera domain") + (order.domainName ? ": " + order.domainName : T(" (later)", " (baad me)"))
+      : T("New domain (at actuals)", "Naya domain (at actuals)");
 
     var cells = [
-      ["Order ID", order.id],
-      ["Style reference", order.demoName || "Custom project"],
-      ["Package", plan.name + " · " + plan.price],
-      ["Domain", domainVal],
-      ["Business", (order.businessName || "—") + (order.city ? ", " + order.city : "")],
-      ["Created", Store.formatDate(order.createdAt)]
+      [T("Order ID", "Order ID"), order.id],
+      [T("Style reference", "Style reference"), order.demoName || T("Custom project", "Custom project")],
+      [T("Package", "Package"), planName(plan) + " · " + plan.price],
+      [T("Domain", "Domain"), domainVal],
+      [T("Business", "Business"), (order.businessName || "—") + (order.city ? ", " + order.city : "")],
+      [T("Created", "Created"), Store.formatDate(order.createdAt)]
     ];
     $("#successTicket").innerHTML = cells.map(function (c) {
       return "<div><span>" + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>";
     }).join("");
 
+    var code = Store.encodeBrief(order);
+    var codeBox = $("#successCodeBox");
+    if (codeBox && code) {
+      $("#successCode").textContent = code;
+      codeBox.hidden = false;
+    } else if (codeBox) {
+      codeBox.hidden = true;
+    }
+
     $("#successWa").href = Store.waLink(lastMessage);
+    $("#successFine").textContent = cfg.formEndpoint
+      ? T(
+          "Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. The same brief code is also sent with the email form.",
+          "Aapka brief is dashboard me save ho gaya hai (isi browser me). WhatsApp button dabaane par message pehle se likha hua khulega jisme ek chhota brief code bhi hoga — use Therootx ko bhej do taaki team kisi bhi device par aapka brief load kar sake. Wahi brief code email form me bhi jaata hai."
+        )
+      : T(
+          "Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. (Email auto-send is currently off — WhatsApp is the primary channel.)",
+          "Aapka brief is dashboard me save ho gaya hai (isi browser me). WhatsApp button dabaane par message pehle se likha hua khulega jisme ek chhota brief code bhi hoga — use Therootx ko bhej do taaki team kisi bhi device par aapka brief load kar sake. (Email auto-send abhi off hai — WhatsApp hi primary channel hai.)"
+        );
+    renderEndpointNote();
+  }
+
+  function showSuccess(order) {
+    lastOrder = order;
     var oldNote = $("#endpointNote");
     if (oldNote) oldNote.remove();
-    $("#successFine").textContent = cfg.formEndpoint
-      ? "Aapka brief is dashboard me save ho gaya hai (isi browser me). WhatsApp button dabaane par message pehle se likha hua khulega — bas send dabana."
-      : "Aapka brief is dashboard me save ho gaya hai (isi browser me). WhatsApp button dabaane par message pehle se likha hua khulega — bas send dabana. (Note: email auto-send abhi off hai, WhatsApp hi primary channel hai.)";
+    endpointState = null;
+    renderSuccess(order);
 
     $("#formPanel").hidden = true;
     $("#successPanel").hidden = false;
@@ -293,6 +382,7 @@
   function backToForm() {
     $("#successPanel").hidden = true;
     $("#formPanel").hidden = false;
+    lastOrder = null;
     resetForm();
     scrollToEl($("#formPanel"));
   }
@@ -302,7 +392,9 @@
     var plan = Store.planById(o.plan) || { name: o.plan, price: "" };
     var demo = Store.demoBySlug(o.demo);
     var wa = Store.waLink(buildMessage(o));
-    var domainTxt = o.domainChoice === "have" ? ("Domain: " + (o.domainName || "aapka domain")) : "Naya domain";
+    var domainTxt = o.domainChoice === "have"
+      ? T("Domain: ", "Domain: ") + (o.domainName || T("your domain", "aapka domain"))
+      : T("New domain", "Naya domain");
     var status = o.status || "new";
     return (
       '<article class="order-card">' +
@@ -312,7 +404,7 @@
         "</div>" +
         '<div class="order-demo">' +
           (demo ? '<img src="assets/shots/' + esc(demo.slug) + '.jpg" alt="" loading="lazy" width="116" height="80" />' : "") +
-          "<div><b>" + esc(o.demoName || "Custom project") + "</b><span>" + esc(plan.name) + " · " + esc(plan.price) + " · " + esc(Store.formatDate(o.createdAt)) + "</span></div>" +
+          "<div><b>" + esc(o.demoName || "Custom project") + "</b><span>" + esc(planName(plan)) + " · " + esc(plan.price) + " · " + esc(Store.formatDate(o.createdAt)) + "</span></div>" +
         "</div>" +
         '<ul class="order-meta">' +
           "<li>" + esc(o.businessName || "Business") + "</li>" +
@@ -320,8 +412,8 @@
           "<li>" + esc(domainTxt) + "</li>" +
         "</ul>" +
         '<div class="order-card-actions">' +
-          '<a class="btn btn-sm btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp par bhejo</a>' +
-          (demo ? '<a class="btn btn-sm btn-ghost" href="demos/' + esc(demo.slug) + '.html" target="_blank" rel="noopener">Sample dekho ↗</a>' : "") +
+          '<a class="btn btn-sm btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(T("Send on WhatsApp", "WhatsApp par bhejo")) + "</a>" +
+          (demo ? '<a class="btn btn-sm btn-ghost" href="demos/' + esc(demo.slug) + '.html" target="_blank" rel="noopener">' + esc(T("View sample ↗", "Sample dekho ↗")) + "</a>" : "") +
         "</div>" +
       "</article>"
     );
@@ -336,8 +428,8 @@
       list.innerHTML =
         '<div class="empty-state">' +
           '<span class="empty-art" aria-hidden="true">📝</span>' +
-          "<b>Abhi koi project nahi hai</b>" +
-          "<p>Left wala brief form bharo aur pehla project bhejo — 2 minute me ho jayega.</p>" +
+          "<b>" + esc(T("No projects yet", "Abhi koi project nahi hai")) + "</b>" +
+          "<p>" + esc(T("Fill the brief form on the left and send your first project — it takes 2 minutes.", "Left wala brief form bharo aur pehla project bhejo — 2 minute me ho jayega.")) + "</p>" +
         "</div>";
     } else {
       list.innerHTML = orders.map(orderCardHTML).join("");
@@ -398,23 +490,38 @@
       var firstBad = null;
 
       if (!demo) {
-        $("#errDemo").textContent = "Pehle ek style reference sample select karo (ya custom style ke liye WhatsApp karo).";
+        $("#errDemo").textContent = T(
+          "Pick a style reference sample first (or message us on WhatsApp for a custom style).",
+          "Pehle ek style reference sample select karo (ya custom style ke liye WhatsApp karo)."
+        );
         firstBad = firstBad || $("#demoPicker");
       }
       if (businessName.length < 2) {
-        setFieldError("fieldBusinessName", "errBusinessName", "Business ka naam likhein (kam se kam 2 letters).");
+        setFieldError("fieldBusinessName", "errBusinessName", T(
+          "Enter your business name (at least 2 letters).",
+          "Business ka naam likhein (kam se kam 2 letters)."
+        ));
         firstBad = firstBad || $("#businessName");
       }
       if (!category) {
-        setFieldError("fieldCategory", "errCategory", "Business ki category chuno.");
+        setFieldError("fieldCategory", "errCategory", T(
+          "Choose your business category.",
+          "Business ki category chuno."
+        ));
         firstBad = firstBad || $("#businessCategory");
       }
       if (city.length < 2) {
-        setFieldError("fieldCity", "errCity", "City ya area ka naam likhein.");
+        setFieldError("fieldCity", "errCity", T(
+          "Enter your city or area name.",
+          "City ya area ka naam likhein."
+        ));
         firstBad = firstBad || $("#city");
       }
       if (!pages.length) {
-        $("#errPages").textContent = "Kam se kam ek page select karo.";
+        $("#errPages").textContent = T(
+          "Select at least one page.",
+          "Kam se kam ek page select karo."
+        );
         firstBad = firstBad || $("#pagesGroup");
       }
       if (firstBad) {
@@ -444,22 +551,47 @@
       });
 
       if (!res || !res.ok) {
-        toast((res && res.error) || "Brief save nahi hua — dobara try karein.");
+        toast((res && res.error) || T("Brief was not saved — please try again.", "Brief save nahi hua — dobara try karein."));
         return;
       }
 
       renderOrders();
       showSuccess(res.order);
-      toast("Brief save ho gaya! 🎉");
+      toast(T("Brief saved! 🎉", "Brief save ho gaya! 🎉"));
     });
 
     $("#successCopy").addEventListener("click", function () {
       copyText(lastMessage).then(function (ok) {
-        toast(ok ? "Brief copy ho gaya — WhatsApp ya email me paste kar do." : "Copy nahi hua — WhatsApp button use karo.");
+        toast(ok
+          ? T("Brief copied — paste it on WhatsApp or email.", "Brief copy ho gaya — WhatsApp ya email me paste kar do.")
+          : T("Copy failed — use the WhatsApp button.", "Copy nahi hua — WhatsApp button use karo."));
+      });
+    });
+
+    var codeCopy = $("#successCodeCopy");
+    if (codeCopy) codeCopy.addEventListener("click", function () {
+      if (!lastOrder) return;
+      var code = Store.encodeBrief(lastOrder);
+      if (!code) return;
+      copyText(code).then(function (ok) {
+        toast(ok
+          ? T("Brief code copied — paste it in the admin import box.", "Brief code copy ho gaya — admin import box me paste kar do.")
+          : T("Copy failed — select the code manually.", "Copy nahi hua — code manually select karo."));
       });
     });
 
     $("#successNew").addEventListener("click", backToForm);
+  }
+
+  /* ---------- Language change ---------- */
+  if (window.TxLang && typeof window.TxLang.onChange === "function") {
+    window.TxLang.onChange(function () {
+      refreshHeaderText();
+      renderDemoPicker();
+      renderPlanOptions();
+      renderOrders();
+      if (lastOrder && !$("#successPanel").hidden) renderSuccess(lastOrder);
+    });
   }
 
   /* ---------- Boot ---------- */

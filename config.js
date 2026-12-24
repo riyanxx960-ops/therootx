@@ -5,10 +5,11 @@
    1) whatsapp  -> country code ke saath, bina + ya space
    2) email     -> optional (khali chhodne par WhatsApp hi dikhega)
    3) instagram -> optional poora URL
-   4) formEndpoint -> optional Formspree/Getform URL
+   4) formEndpoint -> optional Formspree/Getform URL (email copy of briefs)
    5) adminPassHash -> admin.html ka SHA-256 hash
       (naya hash tools/passcode.html se banao)
-   6) demos -> demo gallery ka data (cards isi se bante hain)
+   6) analytics  -> optional GA4 / Plausible IDs (khali = koi tracking nahi)
+   7) demos -> demo gallery ka data (cards isi se bante hain)
    ============================================================ */
 
 window.THEROOTX_CONFIG = {
@@ -20,6 +21,18 @@ window.THEROOTX_CONFIG = {
   instagram: "",
   formEndpoint: "",
 
+  // Google Search Console verification (optional). Search Console me
+  // "HTML tag" method chuno aur content="..." ki value yahan paste karo.
+  // Khali = koi meta tag nahi.
+  googleSiteVerification: "",
+
+  // Optional analytics (README me setup steps hain). Khali chhodne par koi
+  // analytics script load nahi hoti — privacy-friendly default.
+  analytics: {
+    ga4: "",              // jaise "G-XXXXXXXXXX"
+    plausibleDomain: ""   // jaise "therootx.in" (Plausible script)
+  },
+
   // admin.html login (SHA-256 of passcode). Passcode user ke paas private hai.
   adminPassHash: "6ff48ec9ddb6cc88917e3574e43c578581a116b7b907de5cbc3d777c099ed058",
 
@@ -30,7 +43,9 @@ window.THEROOTX_CONFIG = {
       price: "₹10,000",
       priceShort: "10k",
       note: "Basic website — naye businesses & local shops ke liye",
-      timeline: "3 days"
+      noteEn: "Basic website for new businesses & local shops",
+      timeline: "3 days",
+      timelineHi: "3 din"
     },
     growth: {
       id: "growth",
@@ -38,7 +53,9 @@ window.THEROOTX_CONFIG = {
       price: "₹20,000",
       priceShort: "20k",
       note: "Growing brands ke liye — 8 custom pages tak + animations & content polish",
-      timeline: "10–14 days"
+      noteEn: "For growing brands — up to 8 custom pages + animations & content polish",
+      timeline: "10–14 days",
+      timelineHi: "10–14 din"
     },
     signature: {
       id: "signature",
@@ -46,7 +63,9 @@ window.THEROOTX_CONFIG = {
       price: "₹30,000",
       priceShort: "30k",
       note: "12 pages tak, high-performance animated website + AI assistant included",
-      timeline: "14–18 days"
+      noteEn: "Up to 12 pages, high-performance animated website + AI assistant included",
+      timeline: "14–18 days",
+      timelineHi: "14–18 din"
     },
     ecom: {
       id: "ecom",
@@ -54,15 +73,20 @@ window.THEROOTX_CONFIG = {
       price: "₹6,999",
       priceShort: "7k",
       note: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails",
-      timeline: "10–14 days"
+      noteEn: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails",
+      timeline: "10–14 days",
+      timelineHi: "10–14 din"
     },
     custom: {
       id: "custom",
       name: "Not sure yet",
+      nameHi: "Abhi pakka nahi",
       price: "Let's talk",
       priceShort: "custom",
       note: "Pehle baat karte hain, phir decide karenge",
-      timeline: "Flexible"
+      noteEn: "Let's talk first, then decide",
+      timeline: "Flexible",
+      timelineHi: "Flexible"
     }
   },
 
