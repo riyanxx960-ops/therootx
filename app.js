@@ -631,14 +631,14 @@
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
         return L(
-          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹30,000</b> plan (with 1-year Care Plan). All 12 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "Pricing dekho →"),
-          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nAapki website par 24/7 AI chat widget: customer ke sawaal answer kare, leads capture kare aur WhatsApp par handover kare. <b>Signature ₹30,000</b> plan me free included hai (1 saal ke Care Plan ke saath). Saare 12 demos par AI preview option hai.\nTherootx par ye chat free hai — aapki site ke liye ye paid add-on hai. " + link("#pricing", "Pricing dekho →")
+          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹30,000</b> plan. All 12 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "Pricing dekho →"),
+          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nAapki website par 24/7 AI chat widget: customer ke sawaal answer kare, leads capture kare aur WhatsApp par handover kare. <b>Signature ₹30,000</b> plan me free included hai. Saare 12 demos par AI preview option hai.\nTherootx par ye chat free hai — aapki site ke liye ye paid add-on hai. " + link("#pricing", "Pricing dekho →")
         );
       }
       if (has(/\b(animation|motion|scroll effect|scroll scene|parallax|add-?on|addon|extra)\b/)) {
         return L(
-          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, parallax, reveals and micro-interactions on any plan. Signature already includes advanced animation, AI Assistant and a 1-year Care Plan. Extra Care Plan is ₹2,500/year. " + link("#pricing", "Add-ons dekho →"),
-          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nKisi bhi plan par premium cinematic scroll scenes, parallax, reveals aur micro-interactions. Signature me advanced animation, AI Assistant aur 1 saal ka Care Plan already included hai. Extra Care Plan ₹2,500/saal hai. " + link("#pricing", "Add-ons dekho →")
+          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, parallax, reveals and micro-interactions on any plan. Signature already includes advanced animation and AI Assistant. Care Plan is optional at ₹2,500/year. " + link("#pricing", "Add-ons dekho →"),
+          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nKisi bhi plan par premium cinematic scroll scenes, parallax, reveals aur micro-interactions. Signature me advanced animation aur AI Assistant already included hai. Care Plan optional ₹2,500/saal hai. " + link("#pricing", "Add-ons dekho →")
         );
       }
       if (has(/\b(care|maintenance|support|update|backup|uptime)\b/)) {
@@ -673,8 +673,8 @@
       }
       if (has(/\b(seo|google|ranking|search console|business profile|listing)\b/)) {
         return L(
-          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup is included. Growth adds Google Business Profile setup; Signature adds technical SEO + schema + local SEO and a 1-year Care Plan. " + link("#pricing", "Plans dekho →"),
-          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup included hai. Growth me Google Business Profile setup; Signature me technical SEO + schema + local SEO aur 1 saal ka Care Plan. " + link("#pricing", "Plans dekho →")
+          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup is included. Growth adds Google Business Profile setup; Signature adds technical SEO + schema + local SEO. " + link("#pricing", "Plans dekho →"),
+          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup included hai. Growth me Google Business Profile setup; Signature me technical SEO + schema + local SEO. " + link("#pricing", "Plans dekho →")
         );
       }
       if (has(/\b(hi|hello|hey|namaste|namaskar|hola|salaam)\b/) && t.split(/\s+/).length <= 5) {
@@ -685,8 +685,8 @@
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
         return L(
-          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant + 1-year Care Plan included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
-          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant + 1 saal Care Plan included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
+          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
+          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
         );
       }
       return L(

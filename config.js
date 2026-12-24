@@ -45,7 +45,7 @@ window.THEROOTX_CONFIG = {
       name: "Signature",
       price: "₹30,000",
       priceShort: "30k",
-      note: "12 pages tak, high-performance animated website + AI assistant + 1-year Care Plan included",
+      note: "12 pages tak, high-performance animated website + AI assistant included",
       timeline: "14–18 days"
     },
     ecom: {
