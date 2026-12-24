@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terms &amp; Privacy — Therootx Studio</title>
+  <meta name="description" content="Simple terms and privacy summary for Therootx Studio — plans, pricing, payments, custom work, demo samples, domain billing and how your data is stored." />
+  <meta name="theme-color" content="#f3a44b" />
+  <meta property="og:title" content="Terms & Privacy — Therootx Studio" />
+  <meta property="og:description" content="Simple, honest terms for plans, payments, custom websites, e-commerce setup and your data — no jargon." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://riyanxx960-ops.github.io/therootx/assets/og-image.jpg" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf8f1;
+      --paper: #fffdf8;
+      --ink: #14130f;
+      --ink-soft: #5c574b;
+      --lime: #d9f24b;
+      --orange: #f3a44b;
+      --coral: #ff8b6b;
+      --mint: #b8d94a;
+      --purple: #8f6bff;
+      --line: rgba(20, 19, 15, 0.13);
+      --font-display: "Anton", Impact, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      background:
+        radial-gradient(46% 38% at 8% 4%, rgba(243, 164, 75, 0.62), transparent 70%),
+        radial-gradient(42% 36% at 96% 10%, rgba(255, 139, 107, 0.55), transparent 70%),
+        radial-gradient(44% 42% at 14% 96%, rgba(196, 170, 255, 0.55), transparent 72%),
+        radial-gradient(46% 42% at 90% 92%, rgba(217, 242, 75, 0.62), transparent 72%),
+        var(--cream);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    ::selection { background: var(--ink); color: var(--lime); }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* ---------- NAV ---------- */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 0 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.055em;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .brand-x {
+      width: 1.2em;
+      height: 1.42em;
+      margin-left: 0.005em;
+      flex: 0 0 auto;
+      overflow: visible;
+      color: var(--lime);
+      filter: drop-shadow(1.3px 1.6px 0 var(--ink));
+      transform: translateY(-0.03em);
+    }
+
+    .brand-x path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 11;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 17px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.72);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s var(--ease), background 0.2s ease, color 0.2s ease;
+    }
+
+    .top-link:hover {
+      background: var(--ink);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- HEADER ---------- */
+    .hero {
+      padding: clamp(28px, 5vw, 56px) 0 clamp(22px, 3vw, 34px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 7px 13px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.66);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow b {
+      display: inline-grid;
+      place-items: center;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.8rem, 7.4vw, 5.6rem);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: -0.01em;
+    }
+
+    .lede {
+      max-width: 620px;
+      margin: 16px 0 0;
+      color: #3c382e;
+      font-size: clamp(0.96rem, 1.3vw, 1.06rem);
+      line-height: 1.62;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.72);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #3d392f;
+    }
+
+    .meta-pill i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      border: 1px solid var(--ink);
+    }
+
+    /* ---------- CONTENT ---------- */
+    .layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(18px, 3vw, 40px);
+      align-items: start;
+      padding-bottom: clamp(40px, 6vw, 72px);
+    }
+
+    .toc {
+      position: sticky;
+      top: 22px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, 0.68);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 40px -30px rgba(20, 19, 15, 0.45);
+    }
+
+    .toc p {
+      margin: 0 0 9px;
+      padding: 0 6px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .toc nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+
+    .toc a span {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc a:hover {
+      background: rgba(20, 19, 15, 0.07);
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card {
+      padding: clamp(18px, 2.6vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.8);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 22px 48px -38px rgba(20, 19, 15, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      scroll-margin-top: 20px;
+    }
+
+    .card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .card h2 span {
+      display: inline-grid;
+      place-items: center;
+      flex: 0 0 auto;
+      min-width: 27px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--lime);
+      border: 1px solid var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .card p {
+      margin: 0 0 9px;
+      color: #3d392f;
+      font-size: 0.9rem;
+      line-height: 1.66;
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .card ul {
+      margin: 8px 0 10px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 20px;
+      color: #3d392f;
+      font-size: 0.9rem;
+      line-height: 1.58;
+    }
+
+    .card li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.52em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 1.5px solid var(--ink);
+    }
+
+    .card strong { color: var(--ink); font-weight: 700; }
+
+    .table-wrap {
+      margin: 10px 0 12px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 440px;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.65rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: rgba(20, 19, 15, 0.04);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+
+    .note {
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px dashed rgba(20, 19, 15, 0.28);
+      background: rgba(217, 242, 75, 0.22);
+      font-size: 0.84rem;
+      line-height: 1.58;
+      color: #333025;
+    }
+
+    .contact-card {
+      background:
+        radial-gradient(120% 160% at 100% 0%, rgba(143, 107, 255, 0.35), transparent 52%),
+        radial-gradient(120% 160% at 0% 100%, rgba(217, 242, 75, 0.42), transparent 56%),
+        var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    .contact-card h2 { color: var(--cream); }
+    .contact-card h2 span { color: var(--ink); }
+    .contact-card p { color: rgba(251, 248, 241, 0.78); }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.22s var(--ease), background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-lime { background: var(--lime); color: var(--ink); }
+    .btn-outline { border-color: rgba(251, 248, 241, 0.45); color: var(--cream); }
+    .btn-outline:hover { background: rgba(251, 248, 241, 0.12); }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 0 0 34px;
+    }
+
+    .foot-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .foot-links a {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .foot-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc {
+        position: static;
+        padding: 12px;
+      }
+      .toc nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .toc p { margin-bottom: 8px; }
+      .toc a {
+        padding: 6px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.55);
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .top { padding-top: 14px; }
+      .brand { font-size: 1.35rem; }
+      .top-link { padding: 8px 13px; font-size: 0.78rem; }
+      .card { border-radius: 18px; }
+      .contact-actions .btn { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html" class="brand" aria-label="Therootx — home">
+        <span class="brand-word">theroot</span>
+        <svg class="brand-x" viewBox="0 0 60 64" aria-hidden="true" focusable="false">
+          <path d="M9 9C17 22 27 36 43 57" />
+          <path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58" />
+        </svg>
+      </a>
+      <a class="top-link" href="index.html">← Back to website</a>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow"><b>LEGAL</b> Simple summary · No jargon</p>
+      <h1>Terms &amp; <em>privacy.</em></h1>
+      <p class="lede">The short, honest version of how we work — plans, pricing, payments, custom websites, demo samples, domains and how your data is handled at Therootx.</p>
+      <div class="meta-row">
+        <span class="meta-pill"><i></i> Last updated: 24 December 2026</span>
+        <span class="meta-pill"><i></i> Applies to therootx website, demos &amp; client portal</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <nav>
+          <a href="#short"><span>01</span> The short version</a>
+          <a href="#pricing"><span>02</span> Plans &amp; pricing</a>
+          <a href="#payment"><span>03</span> Payment &amp; timeline</a>
+          <a href="#custom"><span>04</span> Demos &amp; custom work</a>
+          <a href="#domain"><span>05</span> Domain &amp; Care Plan</a>
+          <a href="#data"><span>06</span> Your data &amp; privacy</a>
+          <a href="#refund"><span>07</span> Cancellation &amp; changes</a>
+          <a href="#contact"><span>08</span> Contact us</a>
+        </nav>
+      </aside>
+
+      <main class="sections">
+        <section class="card" id="short">
+          <h2><span>01</span> The short version</h2>
+          <p>Therootx is a small web design studio that builds custom websites and e-commerce setups for Indian businesses. By using this website, our sample demos or the free client portal, you agree to this simple summary.</p>
+          <p>Every project is different, so the final scope, timeline and deliverables are confirmed in writing (WhatsApp or email) before work starts. If something here sounds unclear, message us on WhatsApp — we will explain it in plain language.</p>
+        </section>
+
+        <section class="card" id="pricing">
+          <h2><span>02</span> Plans &amp; pricing</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Price (one-time)</th>
+                  <th>What it is for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Launch</td>
+                  <td>₹10,000</td>
+                  <td>Up to 5 basic pages, mobile-first, delivery in 3 working days.</td>
+                </tr>
+                <tr>
+                  <td>Growth</td>
+                  <td>₹20,000</td>
+                  <td>Up to 8 custom pages with animations and content polish, delivery in 10–14 days.</td>
+                </tr>
+                <tr>
+                  <td>Signature</td>
+                  <td>₹30,000</td>
+                  <td>Up to 12 pages, high-performance animated website with AI Assistant included, delivery in 14–18 days.</td>
+                </tr>
+                <tr>
+                  <td>E-com Setup</td>
+                  <td>₹6,999</td>
+                  <td>Complete store setup with delivery &amp; order settings, up to 30 product listings, logo + brand kit, 3 product thumbnails and marketplace listing guidance, in 10–14 days.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Optional paid add-ons:</strong> Animation Pack ₹7,999, AI Assistant ₹6,999 and Care Plan ₹2,500/year. Signature already includes advanced animation and AI Assistant. Care Plan is always optional and never added automatically.</p>
+          <p class="note">Any new page, feature or change outside the agreed written scope is quoted separately before we start it. Revision rounds are included as per your plan.</p>
+        </section>
+
+        <section class="card" id="payment">
+          <h2><span>03</span> Payment, revisions &amp; timeline</h2>
+          <ul>
+            <li><strong>No payment to enquire:</strong> creating an account and sending a brief is free.</li>
+            <li><strong>50% advance</strong> to confirm the project and start work; <strong>50% before the site goes live</strong> (UPI or bank transfer).</li>
+            <li><strong>Timeline</strong> depends on how quickly we receive your logo, photos, content and approvals. Delays in content or feedback may shift the delivery date.</li>
+            <li><strong>Revisions</strong> are included as per your plan. Work beyond those rounds or outside the scope is quoted separately.</li>
+            <li><strong>Hosting + SSL setup</strong> is free on static hosting (GitHub Pages / Cloudflare Pages). Paid hosting is only needed if your project requires a database, login system or similar backend.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="custom">
+          <h2><span>04</span> Demo websites &amp; custom work</h2>
+          <p>Our <strong>12 demo websites</strong> (café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency, coaching) are <strong>sample work only</strong> to show our design quality and style.</p>
+          <ul>
+            <li><strong>No demo or template is delivered</strong> in any plan. Your website is built custom from scratch with your own business name, logo, colours, content and pages.</li>
+            <li>Demo business names, phone numbers (<strong>+91 98765 43210</strong>), testimonials, prices and photos are fictional or sample content. Demo forms do not send or save real data.</li>
+            <li>Demo photos are sourced from Unsplash for illustration. Client websites use the client's own photos or properly licensed assets.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="domain">
+          <h2><span>05</span> Domains, hosting &amp; Care Plan</h2>
+          <ul>
+            <li><strong>Domain:</strong> we do not show a fixed domain price. Domains are booked in your name at actual market/registrar cost. Already have a domain? Connecting it is free.</li>
+            <li><strong>Renewals:</strong> domain and any third-party service renewals are billed at actual cost in your name, so you always stay the owner.</li>
+            <li><strong>Care Plan (optional, ₹2,500/year):</strong> after launch, covers 1–2 small updates per month, backup and uptime checks, renewal reminders and hosting/SSL fixes. It is a paid add-on and does not start automatically.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="data">
+          <h2><span>06</span> Your data &amp; privacy</h2>
+          <ul>
+            <li><strong>What we collect:</strong> when you create an account or send a project brief, you share details like your name, WhatsApp number, email, business name, city, project requirements and selected style reference.</li>
+            <li><strong>Where it is stored:</strong> this website is static and has no server database. Account details and briefs are stored in your own browser's <strong>localStorage</strong> on that device. We also use localStorage to remember your language choice (English / Hinglish).</li>
+            <li><strong>WhatsApp handoff:</strong> when you send your brief, the portal opens a pre-filled WhatsApp message for you to send to Therootx. Only what you send on WhatsApp reaches us.</li>
+            <li><strong>Admin panel note:</strong> the Therootx admin panel reads data from the same browser's localStorage. A brief submitted on another device does not appear in that admin panel automatically — WhatsApp is the primary handoff.</li>
+            <li><strong>Optional email form:</strong> if a form endpoint (such as Formspree) is enabled, the brief details you submit are sent to that form provider so Therootx can receive them by email.</li>
+            <li><strong>Third parties:</strong> fonts are loaded from Google Fonts, and WhatsApp links open WhatsApp's website/app. Their own privacy policies apply to those services.</li>
+            <li><strong>We do not sell your data</strong> or use it for unrelated marketing. Your brief and phone number are used only to discuss and deliver your project.</li>
+            <li><strong>Deleting data:</strong> clearing your browser's site data removes the account and briefs saved in that browser. You can also ask us on WhatsApp to delete any project conversation/details we hold.</li>
+          </ul>
+        </section>
+
+        <section class="card" id="refund">
+          <h2><span>07</span> Cancellation, refunds &amp; changes</h2>
+          <p>Because every project is custom-built, if you cancel after work has started, any refund is reviewed based on the work already completed and third-party costs already paid (for example, domain booking).</p>
+          <p>The exact scope, revision limits and cancellation terms for your project are confirmed in writing (WhatsApp/email) before you pay the advance. If you are unsure about anything, ask first — we prefer clear expectations over surprises.</p>
+        </section>
+
+        <section class="card contact-card" id="contact">
+          <h2><span>08</span> Questions or requests?</h2>
+          <p>Need clarity on pricing, privacy, a brief you sent, or want your data removed? Message us on WhatsApp — replies usually within a few hours.</p>
+          <div class="contact-actions">
+            <a class="btn btn-lime js-wa" href="https://wa.me/917828854123?text=Hi%20Therootx!%20Mujhe%20terms%20aur%20privacy%20ke%20baare%20me%20ek%20sawaal%20hai." target="_blank" rel="noopener">WhatsApp: +91 78288 54123 ↗</a>
+            <a class="btn btn-outline" href="index.html#faq">See common FAQs</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <div class="foot-inner">
+        <span>© <span id="yr">2026</span> Therootx · Websites that sell.</span>
+        <span class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#demos">Sample demos</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="auth.html?mode=signup">Create free account</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var y = document.getElementById("yr");
+      if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

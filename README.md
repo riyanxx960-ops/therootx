@@ -17,6 +17,7 @@ Sab kuch folder ke andar hai — `therootx/` ko copy karo, host karo, done.
 therootx/
 ├── index.html            # Landing page
 ├── 404.html              # Branded "page not found" page (GitHub Pages ise automatically use karta hai)
+├── terms.html            # Simple Terms & Privacy summary (signup checkbox + footer se linked)
 ├── styles.css            # Landing page ki CSS
 ├── app.js                # Landing page ka JS (theme switch, gallery, modal, mobile nav)
 ├── config.js             # ⭐ Sabse zaroori file — WhatsApp number, prices, demos, admin hash
@@ -104,7 +105,7 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 | `instagram` | Optional. Poora URL daalo (jaise `https://instagram.com/therootx`). Bharne par footer me Instagram link dikhega. |
 | `formEndpoint` | Optional. Formspree/Getform URL. Bharne par brief submit hone ke baad details email par bhi jaate hain (client tab tak bhi bhejta hai jab tak WhatsApp bheje nahi). |
 | `adminPassHash` | Admin passcode ka SHA-256 hash (upar section 3 dekho). |
-| `domainAddon` | Domain add-on price text (default `₹1,500`). |
+| `domainAddon` | Domain pricing note (default `"At actuals"` — site par koi fixed domain price nahi dikhaya jata). |
 | `plans` | Plan names / prices / notes — dashboard aur WhatsApp ticket me use hote hain. |
 | `categories`, `demos` | Gallery ke filters aur 12 demo cards. Naya demo add karna ho to yahan entry banao, `assets/shots/{slug}.jpg` thumbnail daalo, aur `demos/{slug}.html` banao. |
 
@@ -123,8 +124,8 @@ Port 8000 busy ho to `8000` ki jagah `8080` ya `3000` likh do.
 2. Signup me **naam, WhatsApp number, email, password (confirm) aur terms checkbox** bharta hai. (Signup ke baad login bhi wahi details se hota hai — email ya phone + password.)
 3. Dashboard khulta hai jisme chuna hua demo + plan pre-selected hote hain. Brief form me:
    - Demo (12 me se koi bhi), business naam, category, city, deadline
-   - Package (Launch / Growth / Not sure yet)
-   - Domain: "Naya domain chahiye (+₹1,500)" ya "Mera domain hai" (domain name input ke saath)
+   - Package (Launch / Growth / Signature / E-com Setup / Not sure yet)
+   - Domain: "Naya domain chahiye (at actuals)" ya "Mera domain hai" (domain name input ke saath)
    - Pages (Home, About, Services/Menu, Gallery, Reviews, Pricing, Contact, Booking form, FAQ…)
    - Features (WhatsApp button, Click-to-call, Google Maps, Instagram link, Animations, Payment/UPI, Hindi+English, Offer banner…)
    - Notes (up to 600 characters)
@@ -226,7 +227,7 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 ### Domain kahan se khareedein
 
 - **Namecheap, GoDaddy, Hostinger, BigRock** ya **Cloudflare Registrar** (Cloudflare sabse sasta renewal deta hai, lekin uske liye domain pehle kisi aur registrar se lena padta hai ya transfer karna padta hai).
-- Typical price: `.in` ₹700–1,200/saal, `.com` ₹900–1,600/saal (pehle saal ke offers kam ho sakte hain). Ye **actual registrar cost** hai — aapka ₹1,500 add-on first year ke domain + setup + DNS + SSL ke liye hai. Renewal har saal actual cost par aapko bataya jayega (~₹1,000–1,500/saal typical).
+- Typical price: `.in` ₹700–1,200/saal, `.com` ₹900–1,600/saal (pehle saal ke offers kam ho sakte hain). Ye **actual registrar cost** hai — website par koi fixed domain price nahi dikhaya jata; domain client ke naam par actual cost par book hota hai aur DNS + SSL connect karna free hai. Renewal har saal actual cost par client ko bataya jayega (~₹1,000–1,500/saal typical).
 - **Hamesha domain client ke naam/email par khareedo** (owner contact unka ho) — aap sirf manage karke handover karo. Isse trust banta hai aur future me transfer aasaan hota hai.
 - Domain ka naam short, bolne me aasaan aur business se match kare — jaise `sharmachai.in`, `glowroompatna.com`.
 
@@ -263,11 +264,11 @@ Abhi `index.html` ka `og:image`, `robots.txt` aur `sitemap.xml` live GitHub Page
 1. **Demo dikhao:** Client ko `https://aapka-domain.com/` ka gallery link bhejo, ya WhatsApp par specific demo link (`/demos/fashion.html`). Modal preview me "Live preview" se full screen bhi khul jata hai.
 2. **Brief lo:** Client se bolo "Use this demo →" par click karke free account bana kar brief bheje — ya aap khud form bhar ke WhatsApp par order confirm karo. Brief me demo, business naam, city, pages, features, domain choice sab aata hai.
 3. **Advance & ticket:** 50% advance (UPI/bank) lo, order ID (`BW-XXXX-XX`) ko apne records me note karo. Admin me status `In progress` set karo.
-4. **Demo ko client ki site banao:**
-   - Us demo HTML file ko copy karke naya file banao (jaise `demos/sharma-chai.html`) ya naya repo `client-site` banao.
-   - Brand naam, logo, colours, photos (client ke), menu/services, WhatsApp number, address, timings, testimonials (asli, permission ke saath) aur forms update karo.
-   - Demo ka floating badge `demos/assets/demo.js` se aata hai — client site me **`<script src="assets/demo.js"></script>` hata do** (aur `base.css` me demo ke liye zaroori reset rakho ya inline kar lo). Client ki site me "demo" jaisa koi shabd ya fake `+91 98765 43210` number na bache.
-   - Demo ke saare content (photos, testimonials, stats, prices) sample hain — client ke asli content aur permissions se replace karo.
+4. **Client ki custom site banao (demo as-is deliver na karo):**
+   - Demo sirf style/quality reference ke liye hai — **kisi bhi plan me demo ya template deliver nahi hota**. Client ki site fresh custom build karo (naya file/repo, jaise `client-site`), apne design system aur client ke content ke saath.
+   - Brand naam, logo, colours, photos (client ke), menu/services, WhatsApp number, address, timings, testimonials (asli, permission ke saath) aur forms client ke hisaab se banao.
+   - Demo ka floating badge `demos/assets/demo.js` se aata hai — client site me demo script/badge bilkul use na karo. Client ki site me "demo" jaisa koi shabd ya fake `+91 98765 43210` number na bache.
+   - Demo ke saare content (photos, testimonials, stats, prices) sample hain — client ke asli content aur permissions hi use karo.
 5. **Preview share karo:** GitHub par alag repo/branch ya Cloudflare Pages preview URL se draft dikhao. 2 revision rounds (plan ke hisaab se) complete karo.
 6. **Domain + live:** Custom domain client ke naam par kharido, DNS connect karo, Enforce HTTPS on karo. Balances 50% live hone se pehle lo.
 7. **Handover:**

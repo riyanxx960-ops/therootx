@@ -53,7 +53,7 @@ window.THEROOTX_CONFIG = {
       name: "E-com Setup",
       price: "₹6,999",
       priceShort: "7k",
-      note: "Complete e-commerce setup: listing, logo, thumbnails & store",
+      note: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails",
       timeline: "10–14 days"
     },
     custom: {

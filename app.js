@@ -625,8 +625,8 @@
       }
       if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
         return L(
-          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Store setup + product listing (up to 30 products)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →"),
-          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Store setup + product listing (30 products tak)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
+          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →"),
+          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• 30 products tak listing\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
         );
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
@@ -656,12 +656,12 @@
       if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
         return L(
           "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →"),
-          "<b>How it works — 4 steps</b>\n1. Apna idea bhejo — koi demo zaroori nahi (2 min)\n2. Free register karo & brief bhejo (5 min)\n3. Hum custom design & build karte hain, aap review karo (plan ke hisaab se)\n4. Site live + poora handover\nLaunch 3 din · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →")
+          "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →")
         );
       }
       if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
         return L(
-          "Seedha baat karni hai? WhatsApp par message karo: <b>+91 78288 54123</b> — reply usually within a few hours. Use the WhatsApp link below this chat.",
+          "Want to talk directly? Message on WhatsApp: <b>+91 78288 54123</b> — replies usually within a few hours. Use the WhatsApp link below this chat.",
           "Seedha baat karni hai? WhatsApp par message karo: <b>+91 78288 54123</b> — reply usually kuch hi ghanton me. Is chat ke neeche WhatsApp link hai."
         );
       }
@@ -685,8 +685,8 @@
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
         return L(
-          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
-          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
+          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
+          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, 30 listings tak, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
         );
       }
       return L(

@@ -1535,8 +1535,8 @@ html.lenis body {
   z-index: 95;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 17px 8px 9px;
+  gap: 0;
+  padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 999px;
   background: rgba(37, 211, 102, 0.95);
@@ -1544,10 +1544,11 @@ html.lenis body {
   font-family: var(--font-body);
   line-height: 1;
   text-decoration: none;
+  overflow: hidden;
   box-shadow: 0 16px 32px -14px rgba(11, 92, 48, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, background 0.2s ease, opacity 0.25s ease, visibility 0.25s ease;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, background 0.2s ease, opacity 0.25s ease, visibility 0.25s ease, gap 0.25s ease, padding 0.25s ease;
 }
 
 .wa-float::before {
@@ -1593,9 +1594,37 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
   font-size: 0.86rem;
   font-weight: 700;
   white-space: nowrap;
+  transition: max-width 0.32s var(--ease-out), opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-float:hover {
+    padding: 8px 17px 8px 8px;
+    gap: 10px;
+  }
+
+  .wa-float:hover .wa-float-txt {
+    max-width: 240px;
+    opacity: 1;
+  }
+}
+
+.wa-float:focus-visible {
+  padding: 8px 17px 8px 8px;
+  gap: 10px;
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.wa-float:focus-visible .wa-float-txt {
+  max-width: 240px;
+  opacity: 1;
 }
 
 .wa-float-txt small {
@@ -3163,6 +3192,11 @@ body.modal-open .wa-float {
 
   .wa-float-txt {
     display: none;
+  }
+
+  .wa-float:focus-visible {
+    padding: 0;
+    gap: 0;
   }
 }
 
@@ -4926,17 +4960,18 @@ body.modal-open .wa-float {
 .ai-chat-launcher {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 11px 7px 7px;
+  gap: 0;
+  padding: 7px;
   border: 1px solid rgba(255, 255, 255, 0.74);
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(251, 248, 241, 0.58));
   -webkit-backdrop-filter: blur(26px) saturate(185%);
   backdrop-filter: blur(26px) saturate(185%);
   color: var(--ink);
+  overflow: hidden;
   box-shadow: 0 20px 44px -18px rgba(21, 20, 15, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
   cursor: pointer;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, gap 0.25s ease, padding 0.25s ease;
 }
 
 .ai-chat-launcher:hover {
@@ -4968,8 +5003,13 @@ body.modal-open .wa-float {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
   line-height: 1.15;
   text-align: left;
+  white-space: nowrap;
+  transition: max-width 0.32s var(--ease-out), opacity 0.2s ease;
 }
 
 .ai-chat-launch-copy b {
@@ -4984,7 +5024,10 @@ body.modal-open .wa-float {
 }
 
 .ai-chat-badge {
-  padding: 4px 7px;
+  max-width: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
   border-radius: 999px;
   background: var(--ink);
   color: var(--lime);
@@ -4992,6 +5035,43 @@ body.modal-open .wa-float {
   font-weight: 700;
   letter-spacing: 0.1em;
   line-height: 1;
+  transition: max-width 0.32s var(--ease-out), padding 0.25s ease, opacity 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ai-chat-launcher:hover {
+    padding: 7px 11px 7px 7px;
+    gap: 10px;
+  }
+
+  .ai-chat-launcher:hover .ai-chat-launch-copy {
+    max-width: 150px;
+    opacity: 1;
+  }
+
+  .ai-chat-launcher:hover .ai-chat-badge {
+    max-width: 40px;
+    padding: 4px 7px;
+    opacity: 1;
+  }
+}
+
+.ai-chat-launcher:focus-visible {
+  padding: 7px 11px 7px 7px;
+  gap: 10px;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.ai-chat-launcher:focus-visible .ai-chat-launch-copy {
+  max-width: 150px;
+  opacity: 1;
+}
+
+.ai-chat-launcher:focus-visible .ai-chat-badge {
+  max-width: 40px;
+  padding: 4px 7px;
+  opacity: 1;
 }
 
 .ai-chat.is-open .ai-chat-orb {
@@ -5378,12 +5458,18 @@ body.modal-open .wa-float {
   }
 
   .ai-chat-launcher {
-    padding: 6px 10px 6px 6px;
-    gap: 7px;
+    padding: 6px;
+    gap: 0;
   }
 
-  .ai-chat-launch-copy {
+  .ai-chat-launch-copy,
+  .ai-chat-badge {
     display: none;
+  }
+
+  .ai-chat-launcher:focus-visible {
+    padding: 6px;
+    gap: 0;
   }
 
   .ai-chat-orb {
@@ -5902,5 +5988,406 @@ body.modal-open .wa-float {
 
   .scene-process .process-cta {
     margin-top: 18px;
+  }
+}
+
+/* ============================================================
+   FAQ — COMPACT 2-COLUMN NUMBERED ACCORDION (Dec 2026)
+   Questions ko 2 halke columns me numbered cards ki tarah set
+   kiya hai — pehle se aadhi height, kam scroll, zyada readable.
+   ============================================================ */
+#faq {
+  padding: clamp(58px, 5.4vw, 82px) 0;
+}
+
+#faq .faq-grid {
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(20px, 3vw, 42px);
+}
+
+#faq .faq-left {
+  top: 100px;
+}
+
+#faq .faq-left .h2 {
+  font-size: clamp(2rem, 4vw, 3.35rem);
+}
+
+#faq .faq-left-copy {
+  margin: 10px 0 14px;
+  max-width: 300px;
+  font-size: 0.86rem;
+  line-height: 1.52;
+}
+
+#faq .faq-left .btn {
+  padding: 10px 16px;
+  font-size: 0.8rem;
+}
+
+#faq .faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+  counter-reset: faq;
+}
+
+#faq .faq-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+#faq .faq-item {
+  border-radius: 15px;
+}
+
+#faq .faq-item summary {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  line-height: 1.36;
+}
+
+#faq .faq-item summary::before {
+  counter-increment: faq;
+  content: counter(faq, decimal-leading-zero);
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: rgba(21, 20, 15, 0.08);
+  color: #343127;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+#faq .faq-item summary > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+#faq .faq-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#faq .faq-icon::before,
+#faq .faq-icon::after {
+  width: 8px;
+  height: 1.5px;
+}
+
+#faq .faq-a {
+  padding: 0 11px 10px 42px;
+  font-size: 0.82rem;
+  line-height: 1.54;
+}
+
+#faq .faq-item[open] summary::before {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  #faq .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  #faq .faq-left {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 16px;
+  }
+
+  #faq .faq-left .eyebrow {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 6px;
+  }
+
+  #faq .faq-left .h2 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 4px 0 0;
+  }
+
+  #faq .faq-left-copy {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 8px 0 0;
+    max-width: 500px;
+  }
+
+  #faq .faq-left .btn {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: end;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 700px) {
+  #faq {
+    padding: 64px 0;
+  }
+
+  #faq .faq-grid {
+    gap: 16px;
+  }
+
+  #faq .faq-left {
+    display: block;
+  }
+
+  #faq .faq-left .h2 {
+    margin: 4px 0 0;
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
+
+  #faq .faq-left-copy {
+    margin: 8px 0 12px;
+    max-width: none;
+    font-size: 0.86rem;
+  }
+
+  #faq .faq-left .btn {
+    padding: 10px 15px;
+    font-size: 0.8rem;
+  }
+
+  #faq .faq-list {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  #faq .faq-col {
+    gap: 7px;
+  }
+
+  #faq .faq-item summary {
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
+
+  #faq .faq-a {
+    padding: 0 11px 10px 41px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ============================================================
+   PROJECT CTA — COMPACT STRIP (Dec 2026)
+   Pehle wale 792px poster ko halka compact horizontal CTA
+   banaya hai: copy left, buttons + note right. Phone/tablet par
+   centered stack, height aadhi se bhi kam.
+   ============================================================ */
+.project-cta {
+  padding: clamp(46px, 4.8vw, 70px) 0;
+  text-align: left;
+}
+
+.project-cta .cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+  align-items: center;
+  gap: clamp(18px, 2.8vw, 40px);
+}
+
+.project-cta .cta-kicker {
+  margin: 0 0 12px;
+  padding: 7px 12px;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+
+.project-cta .cta-title {
+  margin: 0 0 10px;
+  max-width: 760px;
+  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+  line-height: 0.98;
+}
+
+.project-cta .cta-sub {
+  max-width: 540px;
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.project-cta .hand-light {
+  margin-left: 2px;
+  font-size: 1.15rem;
+}
+
+.project-cta .cta-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.project-cta .cta-actions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
+}
+
+.project-cta .cta-actions .btn-lg {
+  padding: 11px 18px;
+  font-size: 0.86rem;
+}
+
+.project-cta .cta-small {
+  justify-content: flex-end;
+  gap: 3px 10px;
+  max-width: 100%;
+  margin: 0;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.project-cta .doodle-flower {
+  top: 4px;
+  left: 18px;
+  width: clamp(46px, 4.6vw, 60px);
+  opacity: 0.68;
+}
+
+.project-cta .cta-tape {
+  top: 4px;
+  right: 4%;
+  width: clamp(84px, 9vw, 128px);
+  height: clamp(16px, 1.4vw, 20px);
+  opacity: 0.85;
+}
+
+.project-cta .doodle-cursor {
+  top: 0;
+  right: 10.5%;
+  width: clamp(28px, 3vw, 42px);
+}
+
+.project-cta .doodle-stripes {
+  left: -122px;
+  bottom: -96px;
+  width: clamp(118px, 14vw, 184px);
+  opacity: 0.85;
+}
+
+.project-cta .doodle-rings {
+  right: -78px;
+  bottom: -62px;
+  width: clamp(126px, 15vw, 198px);
+  opacity: 0.5;
+}
+
+.project-cta .cta-spark {
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+}
+
+.project-cta .cs-1 { top: 20%; left: 8%; }
+.project-cta .cs-2 { bottom: 18%; left: 16%; }
+.project-cta .cs-3 { top: 20%; right: 3%; }
+
+@media (max-width: 960px) {
+  .project-cta {
+    padding: 52px 0;
+    text-align: center;
+  }
+
+  .project-cta .cta-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .project-cta .cta-title {
+    max-width: 640px;
+    margin: 0 auto 8px;
+    font-size: clamp(1.7rem, 5.4vw, 2.65rem);
+  }
+
+  .project-cta .cta-sub {
+    margin: 0 auto;
+    font-size: 0.9rem;
+  }
+
+  .project-cta .cta-side {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .project-cta .cta-actions {
+    justify-content: center;
+  }
+
+  .project-cta .cta-actions .btn-lg {
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+
+  .project-cta .cta-small {
+    justify-content: center;
+    max-width: 420px;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .project-cta .doodle-flower { top: 4px; left: 4%; opacity: 0.45; }
+  .project-cta .cta-tape { top: 8px; right: 5%; opacity: 0.55; }
+  .project-cta .doodle-stripes { left: -70px; bottom: -80px; }
+  .project-cta .doodle-rings { right: -46px; bottom: -48px; }
+  .project-cta .doodle-cursor { display: none; }
+  .project-cta .cs-2,
+  .project-cta .cs-3 { display: none; }
+}
+
+@media (max-width: 700px) {
+  .project-cta {
+    padding: 42px 0;
+  }
+
+  .project-cta .doodle-flower {
+    top: 6px;
+    left: 16px;
+    width: 44px;
+    opacity: 0.5;
+  }
+
+  .project-cta .cta-tape {
+    top: 6px;
+    right: 18px;
+    width: 86px;
+  }
+
+  .project-cta .doodle-stripes {
+    left: -58px;
+    bottom: -68px;
+    width: 118px;
+    opacity: 0.85;
+  }
+
+  .project-cta .doodle-rings {
+    right: -32px;
+    bottom: -38px;
+    width: 112px;
+    opacity: 0.45;
   }
 }
