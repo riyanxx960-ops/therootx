@@ -9,39 +9,39 @@
     badge.href = "../index.html#contact";
     badge.target = "_top";
     badge.rel = "noopener";
-    badge.setAttribute("aria-label", "Ye demo pasand aaya? Apni website Therootx se banao");
-    badge.innerHTML = '<span class="bw-badge-dot" aria-hidden="true"></span><span>Ye demo pasand aaya?</span><b>Apni website Therootx se banao ↗</b>';
+    badge.setAttribute("aria-label", "Like this demo? Build your website with Therootx");
+    badge.innerHTML = '<span class="bw-badge-dot" aria-hidden="true"></span><span>Like this demo?</span><b>Build your website with Therootx ↗</b>';
     document.body.appendChild(badge);
   }
 
-  /* Floating WhatsApp connect button — har demo website par */
+  /* Floating WhatsApp connect button — on every demo website */
   var WA_NUMBER = "919876543210";
   var WA_MESSAGES = {
-    agency: "Hi Pixelory! Mujhe apne brand ke liye website/project ke baare me baat karni hai.",
-    cafe: "Hi Brew & Co.! Mujhe menu aur table booking ke baare me jaanna hai.",
-    clinic: "Hi CareWell Clinic! Mujhe doctor se consultation ke baare me poochhna hai.",
-    coaching: "Hi BrightMinds! Mujhe classes aur demo ke baare me jaanna hai.",
-    events: "Hi Shubh Events! Mujhe event planning ke baare me baat karni hai.",
-    fashion: "Hi Threadly! Mujhe collection aur size ke baare me poochhna hai.",
-    gym: "Hi IronPulse! Mujhe membership aur trial ke baare me jaanna hai.",
-    portfolio: "Hi Aarav! Mujhe aapke saath ek project ke baare me baat karni hai.",
-    realestate: "Hi Keynest Realty! Mujhe property options ke baare me jaanna hai.",
-    restaurant: "Hi Tadka House! Mujhe table book karni hai / order karna hai.",
-    salon: "Hi Glow Room! Mujhe appointment book karni hai.",
-    travel: "Hi Wanderly! Mujhe trip packages ke baare me jaanna hai."
+    agency: "Hi Pixelory! I'd like to talk about a website or project for my brand.",
+    cafe: "Hi Brew & Co.! I'd like to know about the menu and table booking.",
+    clinic: "Hi CareWell Clinic! I'd like to ask about a doctor consultation.",
+    coaching: "Hi BrightMinds! I'd like to know about the classes and a demo.",
+    events: "Hi Shubh Events! I'd like to talk about event planning.",
+    fashion: "Hi Threadly! I'd like to ask about the collection and sizes.",
+    gym: "Hi IronPulse! I'd like to know about membership and a trial.",
+    portfolio: "Hi Aarav! I'd like to talk about a project with you.",
+    realestate: "Hi Keynest Realty! I'd like to know about property options.",
+    restaurant: "Hi Tadka House! I'd like to book a table or place an order.",
+    salon: "Hi Glow Room! I'd like to book an appointment.",
+    travel: "Hi Wanderly! I'd like to know about trip packages."
   };
   if (!document.querySelector(".wa-float")) {
     var body = document.body;
     var slug = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
     var waNum = (body && body.getAttribute("data-wa-number")) || WA_NUMBER;
-    var waMsg = (body && body.getAttribute("data-wa-message")) || WA_MESSAGES[slug] || "Hi! Mujhe aapki website par di gayi services ke baare me jaanna hai.";
+    var waMsg = (body && body.getAttribute("data-wa-message")) || WA_MESSAGES[slug] || "Hi! I'd like to know about the services on your website.";
     var wa = document.createElement("a");
     wa.className = "wa-float";
     wa.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(waMsg);
     wa.target = "_blank";
     wa.rel = "noopener";
-    wa.setAttribute("aria-label", "WhatsApp par message karo");
-    wa.innerHTML = '<span class="wa-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.83 14.15c-.25.7-1.45 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.31-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/></svg></span><span class="wa-float-txt">WhatsApp par baat karo</span>';
+    wa.setAttribute("aria-label", "Chat on WhatsApp");
+    wa.innerHTML = '<span class="wa-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.83 14.15c-.25.7-1.45 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.31-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/></svg></span><span class="wa-float-txt">Chat on WhatsApp</span>';
     body.appendChild(wa);
   }
 
@@ -54,7 +54,7 @@
         form.reportValidity();
         return;
       }
-      var msg = form.getAttribute("data-success") || "Dhanyavaad! Demo form submit ho gaya — asli website par ye details aapko seedha WhatsApp ya email par milengi.";
+      var msg = form.getAttribute("data-success") || "Thank you! Demo form submitted — on a real website these details reach you directly on WhatsApp or email.";
       var box = form.querySelector(".form-done");
       if (!box) {
         box = document.createElement("p");
@@ -125,7 +125,7 @@
     aiRoot.className = "tx-ai";
     aiRoot.id = "txAi";
     aiRoot.innerHTML =
-      '<button type="button" class="tx-ai-toggle" id="txAiToggle" aria-expanded="false" aria-controls="txAiPanel" aria-label="AI Assistant demo preview kholo">' +
+      '<button type="button" class="tx-ai-toggle" id="txAiToggle" aria-expanded="false" aria-controls="txAiPanel" aria-label="Open AI Assistant demo preview">' +
         '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
         '<span class="tx-ai-toggle-copy"><b>AI Assistant</b><small>Demo preview · Add-on ' + AI_ADDON_PRICE + '</small></span>' +
         '<span class="tx-ai-tag">Add-on</span>' +
@@ -134,7 +134,7 @@
         '<div class="tx-ai-head">' +
           '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
           '<span class="tx-ai-head-copy"><b>AI Assistant <i>preview</i></b><span><em aria-hidden="true"></em> ' + aiDemoName + ' · demo preview</span></span>' +
-          '<button type="button" class="tx-ai-close" id="txAiClose" aria-label="AI preview band karo">✕</button>' +
+          '<button type="button" class="tx-ai-close" id="txAiClose" aria-label="Close AI preview">✕</button>' +
         "</div>" +
         '<div class="tx-ai-log" id="txAiLog" aria-live="polite"></div>' +
         '<div class="tx-ai-chips" id="txAiChips" aria-label="Quick questions">' +
@@ -144,14 +144,14 @@
           '<button type="button" data-tx-ai-q="ai">AI add-on?</button>' +
         "</div>" +
         '<form class="tx-ai-form" id="txAiForm" autocomplete="off">' +
-          '<input type="text" id="txAiInput" placeholder="Apna sawaal likho… (demo preview)" aria-label="AI Assistant se sawaal poocho" maxlength="200" />' +
-          "<button type=\"submit\">Bhejo</button>" +
+          '<input type="text" id="txAiInput" placeholder="Type your question… (demo preview)" aria-label="Ask the AI Assistant a question" maxlength="200" />' +
+          "<button type=\"submit\">Send</button>" +
         "</form>" +
         '<div class="tx-ai-foot">' +
-          "<span>Free preview — har demo par AI option hai. Asli AI Assistant <b>paid add-on " + AI_ADDON_PRICE + "</b> (2–4 din extra); Signature plan me included.</span>" +
+          "<span>Free preview — every demo has an AI option. The real AI Assistant is a <b>paid add-on " + AI_ADDON_PRICE + "</b> (2–4 days extra); included in the Signature plan.</span>" +
           '<div class="tx-ai-cta">' +
-            '<a class="tx-ai-btn is-wa" id="txAiWa" href="#" target="_blank" rel="noopener">AI add-on WhatsApp par poocho ↗</a>' +
-            '<a class="tx-ai-btn is-lime" href="../index.html#pricing" target="_top">Plans dekho →</a>' +
+            '<a class="tx-ai-btn is-wa" id="txAiWa" href="#" target="_blank" rel="noopener">Ask about AI add-on on WhatsApp ↗</a>' +
+            '<a class="tx-ai-btn is-lime" href="../index.html#pricing" target="_top">See plans →</a>' +
           "</div>" +
         "</div>" +
       "</div>";
@@ -169,31 +169,31 @@
     var aiBusy = false;
 
     aiWa.href = "https://wa.me/" + AI_WA_NUMBER + "?text=" + encodeURIComponent(
-      "Hi Therootx! Mujhe " + aiDemoName + " jaisi website par AI Assistant add-on (" + AI_ADDON_PRICE + ") chahiye. Detail batao."
+      "Hi Therootx! I'd like an AI Assistant add-on (" + AI_ADDON_PRICE + ") for a website like " + aiDemoName + ". Please share the details."
     );
 
     function aiAnswer(raw) {
       var t = String(raw || "").toLowerCase();
       var has = function (re) { return re.test(t); };
       if (has(/\b(ai|addon|add-ons?|assistant|chatbot|signature)\b/)) {
-        return "AI Assistant paid add-on hai — " + AI_ADDON_PRICE + " (2–4 din extra). 24/7 AI chat + WhatsApp handoff, aapki website ke content se trained. Signature plan (₹25,000) me AI assistant included hai. Detail ke liye WhatsApp: +91 78288 54123.";
+        return "The AI Assistant is a paid add-on — " + AI_ADDON_PRICE + " (2–4 days extra). 24/7 AI chat + WhatsApp handoff, trained on your website content. It's included in the Signature plan (₹25,000). Details on WhatsApp: +91 78288 54123.";
       }
       if (has(/\b(hi|hello|hey|namaste|namaskar|hola)\b/) && t.split(/\s+/).length <= 4) {
-        return "Namaste! Main " + aiDemoName + " ka AI Assistant preview hoon. Services, pricing ya booking ke baare me poocho — ya 'AI add-on' likho.";
+        return "Hello! I'm the AI Assistant preview for " + aiDemoName + ". Ask me about services, pricing or booking — or type 'AI add-on'.";
       }
       if (has(/\b(price|pricing|cost|rate|rates|fees|budget|charge|kitna|kitne|paise)\b/)) {
-        return "Is demo page par pricing/rates section maujood hai. Asli website par AI Assistant aapki price list se exact rates batata hai aur ready customer ko WhatsApp par handoff kar deta hai.";
+        return "This demo page has a pricing/rates section. On a real website, the AI Assistant answers exact rates from your price list and hands ready customers over to WhatsApp.";
       }
       if (has(/\b(book|booking|appointment|order|reserve|table|enquir|enquiry|admission|class|consult|visit|apply)\b/)) {
-        return "Booking/enquiry form is page par ready hai — ya WhatsApp button dabao. AI Assistant add-on ke saath AI 24/7 customer se details leta hai aur seedha aapke WhatsApp par bhej deta hai.";
+        return "The booking/enquiry form is ready on this page — or tap the WhatsApp button. With the AI Assistant add-on, AI collects details from customers 24/7 and sends them straight to your WhatsApp.";
       }
       if (has(/\b(service|services|menu|treatment|course|program|package|product|collection|room|property|properties|plan)\b/)) {
-        return "Is demo me services/menu section hero ke neeche hai. Asli AI Assistant aapki poori website (services, prices, timings, FAQs) se trained hota hai, isliye har sawaal ka exact jawab deta hai.";
+        return "The services/menu section is just below the hero on this demo. On a real website, the AI Assistant is trained on your entire site (services, prices, timings, FAQs), so every question gets an exact answer.";
       }
       if (has(/\b(time|timing|timings|open|close|address|location|where|contact|phone)\b/)) {
-        return "Timings, address aur contact is page ke contact/footer section me hain. Real AI Assistant in sab ka jawab 24/7 deta hai — aur zarurat pade to WhatsApp par connect kar deta hai.";
+        return "Timings, address and contact details are in the contact/footer section of this page. The real AI Assistant answers all of this 24/7 — and connects to WhatsApp when needed.";
       }
-      return "Ye AI Assistant ka demo preview hai, isliye generic jawab deta hoon. Asli website par AI aapke business ke content se trained hota hai — AI Assistant add-on " + AI_ADDON_PRICE + " (2–4 din extra). Detail: WhatsApp +91 78288 54123.";
+      return "This is an AI Assistant demo preview, so I give generic answers. On a real website, AI is trained on your business content — AI Assistant add-on " + AI_ADDON_PRICE + " (2–4 days extra). Details: WhatsApp +91 78288 54123.";
     }
 
     function aiAddMsg(html, who, typing) {
@@ -211,7 +211,7 @@
     function aiGreeting() {
       if (aiGreeted) return;
       aiGreeted = true;
-      aiAddMsg("Namaste! Main <b>" + aiDemoName + "</b> ka <b>AI Assistant preview</b> hoon. Neeche chips dabao ya apna sawaal likho — asli website par AI aapke content se trained hota hai (paid add-on " + AI_ADDON_PRICE + ").", "bot");
+      aiAddMsg("Hello! I'm the <b>AI Assistant preview</b> for <b>" + aiDemoName + "</b>. Tap a chip below or type your question — on a real website, AI is trained on your content (paid add-on " + AI_ADDON_PRICE + ").", "bot");
     }
 
     function aiAsk(raw) {
@@ -224,7 +224,7 @@
       row.querySelector(".tx-ai-bubble").appendChild(userBubble);
       aiInput.value = "";
       aiBusy = true;
-      var typing = aiAddMsg("AI soch raha hai…", "bot", true);
+      var typing = aiAddMsg("AI is thinking…", "bot", true);
       window.setTimeout(function () {
         if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
         aiAddMsg(aiAnswer(q), "bot");
@@ -260,10 +260,10 @@
       var b = e.target.closest("[data-tx-ai-q]");
       if (!b) return;
       var map = {
-        services: "Services / menu kya hai?",
-        price: "Price kitna hai?",
-        book: "Book kaise karun?",
-        ai: "AI add-on kitne ka hai?"
+        services: "What services / menu do you offer?",
+        price: "What are your prices?",
+        book: "How do I book or order?",
+        ai: "How much is the AI add-on?"
       };
       aiAsk(map[b.getAttribute("data-tx-ai-q")] || b.textContent);
     });
