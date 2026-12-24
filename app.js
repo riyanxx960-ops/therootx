@@ -625,8 +625,8 @@
       }
       if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
         return L(
-          "<b>Complete E-commerce Setup — ₹14,999</b>\n• Store setup + product listing (up to 30 products)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →"),
-          "<b>Complete E-commerce Setup — ₹14,999</b>\n• Store setup + product listing (30 products tak)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
+          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Store setup + product listing (up to 30 products)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →"),
+          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Store setup + product listing (30 products tak)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
         );
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
@@ -685,8 +685,8 @@
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
         return L(
-          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant + 1-year Care Plan included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
-          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant + 1 saal Care Plan included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
+          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant + 1-year Care Plan included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
+          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant + 1 saal Care Plan included)\n• E-com Setup — ₹6,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
         );
       }
       return L(
