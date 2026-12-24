@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261224f" />
+  <link rel="stylesheet" href="styles.css?v=20261224g" />
 </head>
 <body class="landing">
   <a class="skip-link" href="#demos">Skip to demos</a>
@@ -191,7 +191,7 @@
     </section>
 
     <!-- ================= PROCESS ================= -->
-    <section class="section process scene scene-process" id="process" data-scene>
+    <section class="section process scene scene-process" id="process">
       <div class="scene-sticky">
         <div class="container">
         <div class="section-head">
@@ -202,52 +202,68 @@
           <p class="section-lede lede-light" data-en="First register, then send your brief. We handle the rest — you just keep giving approvals.">Pehle register karo, phir brief bhejo. Baaki ka kaam hum karte hain — aap sirf approvals dete jao.</p>
         </div>
 
-        <div class="steps-deck">
-          <div class="steps-grid">
-            <article class="step-card card-lime">
-            <span class="step-num">01 <span aria-hidden="true">→</span></span>
-            <span class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>
-            </span>
-            <h3 data-en="Share your idea">Apna idea bhejo</h3>
-            <p data-en="Tell us about your business and the style you like — our 12 samples are just for reference, or ask us on WhatsApp.">Apne business aur pasand ka style batao — hamare 12 samples sirf reference ke liye hain, ya WhatsApp par poocho.</p>
-            <span class="step-tag" data-en="2 min job">2 min ka kaam</span>
+        <div class="steps-deck" data-step-deck>
+          <div class="steps-viewport">
+            <div class="steps-grid" id="stepsGrid" role="region" aria-roledescription="carousel" aria-label="How it works — 4 steps" tabindex="0">
+            <article class="step-card card-lime is-active" data-step="0" role="group" aria-roledescription="slide" aria-label="Step 1 of 4">
+                <span class="step-num">01 <span aria-hidden="true">→</span></span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>
+                </span>
+                <h3 data-en="Share your idea">Apna idea bhejo</h3>
+                <p data-en="Tell us about your business and the style you like — our 12 samples are just for reference, or ask us on WhatsApp.">Apne business aur pasand ka style batao — hamare 12 samples sirf reference ke liye hain, ya WhatsApp par poocho.</p>
+                <span class="step-tag" data-en="2 min job">2 min ka kaam</span>
           </article>
 
-          <article class="step-card card-cream">
-            <span class="step-num">02 <span aria-hidden="true">→</span></span>
-            <span class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3-5.5 6.5-5.5s5.9 2.1 6.5 5.5M19 8v6M16 11h6"/></svg>
-            </span>
-            <h3 data-en="Register &amp; send brief">Register &amp; brief bhejo</h3>
-            <p data-en="Create a free account (name, WhatsApp, email) and fill the project brief in your dashboard.">Free account banao (naam, WhatsApp, email) aur dashboard me project brief fill karo.</p>
-            <span class="step-tag" data-en="5 min job">5 min ka kaam</span>
+            <article class="step-card card-cream" data-step="1" role="group" aria-roledescription="slide" aria-label="Step 2 of 4" aria-hidden="true" inert>
+                <span class="step-num">02 <span aria-hidden="true">→</span></span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3-5.5 6.5-5.5s5.9 2.1 6.5 5.5M19 8v6M16 11h6"/></svg>
+                </span>
+                <h3 data-en="Register &amp; send brief">Register &amp; brief bhejo</h3>
+                <p data-en="Create a free account (name, WhatsApp, email) and fill the project brief in your dashboard.">Free account banao (naam, WhatsApp, email) aur dashboard me project brief fill karo.</p>
+                <span class="step-tag" data-en="5 min job">5 min ka kaam</span>
           </article>
 
-          <article class="step-card card-coral">
-            <span class="step-num">03 <span aria-hidden="true">→</span></span>
-            <span class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1L20 7.5a2.1 2.1 0 00-3-3L5.5 16 4 20z"/><path d="M14.5 6.5l3 3M12 20h8"/></svg>
-            </span>
-            <h3 data-en="Customize &amp; review">Customize &amp; review</h3>
-            <p data-en="We build it with your logo, colours, photos and content. Revision rounds are included.">Aapke logo, colours, photos aur content ke saath site tayyar. Revision rounds included.</p>
-            <span class="step-tag" data-en="From 3 days">3 din se</span>
+            <article class="step-card card-coral" data-step="2" role="group" aria-roledescription="slide" aria-label="Step 3 of 4" aria-hidden="true" inert>
+                <span class="step-num">03 <span aria-hidden="true">→</span></span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1L20 7.5a2.1 2.1 0 00-3-3L5.5 16 4 20z"/><path d="M14.5 6.5l3 3M12 20h8"/></svg>
+                </span>
+                <h3 data-en="Customize &amp; review">Customize &amp; review</h3>
+                <p data-en="We build it with your logo, colours, photos and content. Revision rounds are included.">Aapke logo, colours, photos aur content ke saath site tayyar. Revision rounds included.</p>
+                <span class="step-tag" data-en="From 3 days">3 din se</span>
           </article>
 
-          <article class="step-card card-purple">
-            <span class="step-num">04 <span aria-hidden="true">✦</span></span>
-            <span class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.2 2.4 4.8 5.4 4.8 9.2 0 2.5-1.2 4.8-3.2 6.3l-.6 3.5h-2l-.6-3.5a9.2 9.2 0 01-3.2-6.3c0-3.8 1.6-6.8 4.8-9.2z"/><circle cx="12" cy="10.5" r="2"/><path d="M8.5 19.5h7"/></svg>
-            </span>
-            <h3 data-en="Live &amp; handover">Live &amp; handover</h3>
-            <p data-en="Domain connect, hosting + SSL setup, Google basics — site goes live. Full control stays with you.">Domain connect, hosting + SSL setup, Google basics — site live. Poora control aapko.</p>
-            <span class="step-tag" data-en="Done! 🎉">Done! 🎉</span>
+            <article class="step-card card-purple" data-step="3" role="group" aria-roledescription="slide" aria-label="Step 4 of 4" aria-hidden="true" inert>
+                <span class="step-num">04 <span aria-hidden="true">✦</span></span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.2 2.4 4.8 5.4 4.8 9.2 0 2.5-1.2 4.8-3.2 6.3l-.6 3.5h-2l-.6-3.5a9.2 9.2 0 01-3.2-6.3c0-3.8 1.6-6.8 4.8-9.2z"/><circle cx="12" cy="10.5" r="2"/><path d="M8.5 19.5h7"/></svg>
+                </span>
+                <h3 data-en="Live &amp; handover">Live &amp; handover</h3>
+                <p data-en="Domain connect, hosting + SSL setup, Google basics — site goes live. Full control stays with you.">Domain connect, hosting + SSL setup, Google basics — site live. Poora control aapko.</p>
+                <span class="step-tag" data-en="Done! 🎉">Done! 🎉</span>
             </article>
+            </div>
           </div>
-          <div class="deck-meter" aria-hidden="true"><span></span></div>
+          <button type="button" class="step-nav step-prev" data-step-prev aria-label="Previous step">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="step-nav step-next" data-step-next aria-label="Next step">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="steps-meta">
+            <div class="step-dots" role="tablist" aria-label="Choose a step">
+              <button type="button" class="step-dot is-active" data-step-to="0" role="tab" aria-selected="true" aria-current="true" aria-label="Step 1: Share your idea"></button>
+              <button type="button" class="step-dot" data-step-to="1" role="tab" aria-selected="false" aria-label="Step 2: Register and send brief"></button>
+              <button type="button" class="step-dot" data-step-to="2" role="tab" aria-selected="false" aria-label="Step 3: Customize and review"></button>
+              <button type="button" class="step-dot" data-step-to="3" role="tab" aria-selected="false" aria-label="Step 4: Live and handover"></button>
+            </div>
+            <span class="step-count" aria-live="polite"><b data-step-now>01</b> / <span data-step-total>04</span></span>
+          </div>
         </div>
 
-        <!-- CTA appears only after the horizontal deck finishes its last card -->
+        <!-- CTA stays visible under the manual step carousel -->
         <div class="process-cta" id="processCta">
           <a href="auth.html?mode=signup" class="btn btn-lime btn-lg"><span data-en="Register free">Register free me</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -776,10 +792,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261224f"></script>
+  <script src="config.js?v=20261224g"></script>
   <script src="vendor/sha256.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="store.js?v=20261224f"></script>
-  <script src="app.js?v=20261224f"></script>
+  <script src="store.js?v=20261224g"></script>
+  <script src="app.js?v=20261224g"></script>
 </body>
 </html>

@@ -5530,8 +5530,8 @@ body.modal-open .wa-float {
   }
 
   /* 6) Pinned cinematic scenes -> normal static sections.
-        (#why ka 190vh scroll track aur #process ka 285vh horizontal deck
-        hata kar simple stacked flow — page chhota, scroll halka.) */
+        (#why ka 190vh scroll track static flow me; #process ab manual
+        1-card carousel hai — page chhota, scroll halka.) */
   body.landing .scene,
   body.landing .scene-intro,
   body.landing .process.scene {
@@ -5568,47 +5568,339 @@ body.modal-open .wa-float {
     display: none !important;
   }
 
-  body.landing .process.scene .scene-sticky {
-    justify-content: flex-start !important;
-  }
-
-  body.landing .process.scene .steps-deck {
-    display: block !important;
-    flex: 0 0 auto !important;
-    overflow: visible !important;
-    padding: 0 !important;
-  }
-
-  body.landing .process.scene .steps-grid {
-    display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
-    gap: 14px !important;
-    width: auto !important;
-    left: auto !important;
-    translate: none !important;
-  }
-
-  body.landing .process.scene .step-card {
-    flex: none !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    translate: none !important;
-    rotate: none !important;
-    scale: none !important;
-    opacity: 1 !important;
-  }
-
-  body.landing .process.scene .deck-meter {
-    display: none !important;
-  }
-
   body.landing .process.scene .process-cta {
     opacity: 1 !important;
     translate: none !important;
     pointer-events: auto !important;
     margin-top: 16px !important;
     padding-left: 0 !important;
+  }
+}
+
+/* ============================================================
+   PROCESS — MANUAL 1-STEP CAROUSEL (Dec 2026)
+   #process is no longer scroll-pinned. Only 1 card is visible at
+   a time; move it manually with the left/right arrows, dots,
+   mouse drag/touch swipe, or keyboard ← → keys. No auto-play.
+   ============================================================ */
+.process.scene {
+  height: auto;
+  min-height: 0;
+  --step-index: 0;
+}
+
+.scene-process .scene-sticky {
+  position: static;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 96px 0 58px;
+  justify-content: flex-start;
+}
+
+.scene-process .container {
+  flex: none;
+  min-height: 0;
+}
+
+.scene-process .steps-deck {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 560px) 52px;
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: clamp(14px, 2.4vw, 30px);
+  row-gap: 20px;
+  width: 100%;
+  padding: 22px 0 0;
+  flex: none;
+  min-height: 0;
+}
+
+.scene-process .steps-viewport {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 26px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scene-process .steps-viewport:active {
+  cursor: grabbing;
+}
+
+.scene-process .steps-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  position: relative;
+  left: auto;
+  translate: none;
+  transform: translateX(calc(var(--step-index, 0) * -100%));
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: auto;
+}
+
+.scene-process .step-card {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  min-height: 336px;
+  margin: 0;
+  padding: clamp(22px, 2.4vw, 30px);
+  overflow: hidden;
+  border-radius: 26px;
+  translate: none;
+  rotate: none;
+  scale: none;
+  opacity: 1;
+  transition: none;
+  will-change: auto;
+  --o: 0;
+}
+
+.scene-process .step-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.scene-process .step-num {
+  font-size: 2.2rem;
+}
+
+.scene-process .step-icon {
+  width: 50px;
+  height: 50px;
+  margin-top: 22px;
+  border-radius: 14px;
+}
+
+.scene-process .step-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.scene-process .step-card h3 {
+  margin: 18px 0 8px;
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+}
+
+.scene-process .step-card p {
+  margin: 0 0 20px;
+  max-width: 46ch;
+  font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+  line-height: 1.58;
+}
+
+.scene-process .step-tag {
+  margin-top: auto;
+  padding: 6px 11px;
+  font-size: 0.68rem;
+}
+
+.scene-process .step-nav {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1.5px solid rgba(251, 248, 241, 0.28);
+  border-radius: 50%;
+  background: rgba(251, 248, 241, 0.07);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.scene-process .step-nav:hover:not(:disabled) {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+  transform: scale(1.05);
+}
+
+.scene-process .step-nav:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.scene-process .step-nav:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.scene-process .step-nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+.scene-process .step-prev {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.scene-process .step-next {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.scene-process .steps-meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 18px;
+}
+
+.scene-process .step-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.scene-process .step-dot {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.scene-process .step-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(251, 248, 241, 0.28);
+  transform: translate(-50%, -50%);
+  transition: width 0.28s ease, background 0.28s ease;
+}
+
+.scene-process .step-dot.is-active::after,
+.scene-process .step-dot[aria-current="true"]::after {
+  width: 24px;
+  background: var(--lime);
+}
+
+.scene-process .step-dot:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 1px;
+}
+
+.scene-process .step-count {
+  color: rgba(251, 248, 241, 0.62);
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-process .step-count b {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.scene-process .process-cta {
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+  justify-content: center;
+  padding-left: 0;
+  margin-top: 30px;
+}
+
+@media (max-width: 680px), (hover: none) and (pointer: coarse) {
+  .process.scene {
+    height: auto;
+    --card-w: auto;
+    --card-h: auto;
+  }
+
+  .scene-process .steps-deck {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 10px;
+    row-gap: 14px;
+    padding: 14px 0 0;
+  }
+
+  .scene-process .steps-viewport {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    border-radius: 22px;
+  }
+
+  .scene-process .steps-meta {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .scene-process .step-prev {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    width: 48px;
+    height: 48px;
+  }
+
+  .scene-process .step-next {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+    width: 48px;
+    height: 48px;
+  }
+
+  .scene-process .step-card {
+    min-height: 300px;
+    padding: 20px 18px;
+  }
+
+  .scene-process .step-num {
+    font-size: 1.9rem;
+  }
+
+  .scene-process .step-icon {
+    width: 44px;
+    height: 44px;
+    margin-top: 16px;
+  }
+
+  .scene-process .step-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .scene-process .step-card h3 {
+    margin: 14px 0 6px;
+    font-size: 1.12rem;
+  }
+
+  .scene-process .step-card p {
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    line-height: 1.52;
+  }
+
+  .scene-process .process-cta {
+    margin-top: 18px;
   }
 }

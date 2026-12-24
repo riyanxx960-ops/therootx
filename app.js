@@ -970,11 +970,145 @@
     update();
   }
 
+  /* ---------- Process steps: manual 1-card carousel ---------- */
+  // #process ab scroll-pinned nahi hai: ek time par sirf 1 card dikhta hai.
+  // Left/right arrow buttons, dots, keyboard ← → aur mouse drag/touch swipe se
+  // manually move hota hai. Koi auto-play nahi.
+  function initProcessSteps() {
+    var deck = $("[data-step-deck]");
+    if (!deck) return;
+    var grid = $(".steps-grid", deck);
+    var cards = $$(".step-card", deck);
+    if (!grid || !cards.length) return;
+
+    var prev = $("[data-step-prev]", deck);
+    var next = $("[data-step-next]", deck);
+    var dots = $$("[data-step-to]", deck);
+    var nowEl = $("[data-step-now]", deck);
+    var totalEl = $("[data-step-total]", deck);
+    var section = deck.closest(".scene-process") || deck;
+    var total = cards.length;
+    var idx = 0;
+
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+    function render() {
+      grid.style.setProperty("--step-index", String(idx));
+      grid.setAttribute("data-step-index", String(idx));
+      for (var i = 0; i < cards.length; i++) {
+        var active = i === idx;
+        cards[i].classList.toggle("is-active", active);
+        if (active) cards[i].setAttribute("aria-hidden", "false");
+        else cards[i].setAttribute("aria-hidden", "true");
+        if ("inert" in cards[i]) cards[i].inert = !active;
+        else if (active) cards[i].removeAttribute("inert");
+        else cards[i].setAttribute("inert", "");
+      }
+      for (var d = 0; d < dots.length; d++) {
+        var on = d === idx;
+        dots[d].classList.toggle("is-active", on);
+        dots[d].setAttribute("aria-selected", on ? "true" : "false");
+        if (on) dots[d].setAttribute("aria-current", "true");
+        else dots[d].removeAttribute("aria-current");
+      }
+      if (prev) {
+        prev.disabled = idx === 0;
+        prev.setAttribute("aria-disabled", String(idx === 0));
+      }
+      if (next) {
+        next.disabled = idx === total - 1;
+        next.setAttribute("aria-disabled", String(idx === total - 1));
+      }
+      if (nowEl) nowEl.textContent = pad2(idx + 1);
+      if (totalEl) totalEl.textContent = pad2(total);
+    }
+
+    function go(n) {
+      n = Math.max(0, Math.min(total - 1, n));
+      if (n === idx) return;
+      idx = n;
+      render();
+    }
+
+    if (prev) prev.addEventListener("click", function () { go(idx - 1); });
+    if (next) next.addEventListener("click", function () { go(idx + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { go(i); });
+    });
+
+    // Keyboard ← → (jab process section screen par ho aur user kisi input me na likh raha ho)
+    document.addEventListener("keydown", function (e) {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
+      var t = e.target;
+      if (t && t.closest && t.closest("input, textarea, select, [contenteditable='true'], .ai-chat, #demoModal, #siteNav")) return;
+      var modal = $("#demoModal");
+      if (modal && modal.classList.contains("is-open")) return;
+      var r = section.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      var overlap = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+      if (overlap < Math.min(220, r.height * 0.35)) return;
+      if (e.key === "ArrowLeft") go(idx - 1);
+      else if (e.key === "ArrowRight") go(idx + 1);
+      else if (e.key === "Home") go(0);
+      else go(total - 1);
+      e.preventDefault();
+    });
+
+    // Touch swipe (horizontal)
+    var touchX = null, touchY = null;
+    deck.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) { touchX = null; return; }
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    deck.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) { touchX = null; return; }
+      var dx = t.clientX - touchX;
+      var dy = t.clientY - touchY;
+      touchX = touchY = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.25) go(dx < 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+    deck.addEventListener("touchcancel", function () { touchX = touchY = null; }, { passive: true });
+
+    // Mouse / pen drag on card
+    var dragX = null, dragY = null, dragging = false;
+    var viewport = $(".steps-viewport", deck);
+    if (viewport) {
+      viewport.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || (e.pointerType === "mouse" && e.button !== 0)) return;
+        if (e.target.closest && e.target.closest("button, a, input, textarea, select")) return;
+        dragging = true;
+        dragX = e.clientX;
+        dragY = e.clientY;
+      });
+    }
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      if (e.cancelable && Math.abs(e.clientX - dragX) > 8) e.preventDefault();
+    }, { passive: false });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      var dx = e.clientX - dragX;
+      var dy = e.clientY - dragY;
+      dragX = dragY = null;
+      if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25) go(dx < 0 ? idx + 1 : idx - 1);
+    }
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", function () { dragging = false; dragX = dragY = null; });
+
+    render();
+  }
+
   /* ---------- Boot ---------- */
   function boot() {
     initCommon();
     initNav();
     initScrollFX();
+    initProcessSteps();
     initHeroThemes();
     initReveal();
     initGallery();
