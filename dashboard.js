@@ -207,188 +207,6 @@
     return Promise.resolve(fallback());
   }
 
-  /* ---------- Therootx Coins wallet + referrals ---------- */
-  var MIN_REDEEM = 200;
-  var REF_COINS = Number(cfg.referralCoins || 200);
-  var COIN_VALUE = Number(cfg.coinValue || 1);
-
-  function currentMe() {
-    return Store.currentUser() || user;
-  }
-
-  function refLinkFor(code) {
-    try {
-      return new URL("index.html?ref=" + encodeURIComponent(code), window.location.href).href;
-    } catch (e) {
-      return "index.html?ref=" + encodeURIComponent(code);
-    }
-  }
-
-  function refShareLink(link) {
-    var msg = "Hi! Main Therootx se apni website banwa raha hoon. Tumhare business ke liye bhi website chahiye to mera referral link use karo: " + link + " — 12 sample websites hain, Launch sirf 3 din me live!";
-    return "https://wa.me/?text=" + encodeURIComponent(msg);
-  }
-
-  function coinEntryHTML(h) {
-    var coins = Number(h.coins || 0);
-    var isRedeem = h.type === "redeem" || coins < 0;
-    return (
-      '<li class="coin-row' + (isRedeem ? " is-redeem" : " is-earn") + '">' +
-        '<span class="coin-row-ico" aria-hidden="true">' + (isRedeem ? "↑" : "✦") + "</span>" +
-        '<span class="coin-row-copy"><b>' + esc(h.note || (isRedeem ? "Redeem request" : "Therootx Coins")) + "</b>" +
-          "<span>" + esc(Store.formatDate(h.at)) + " · " + esc(isRedeem ? "Redeemed" : "Earned") + "</span></span>" +
-        '<span class="coin-row-amt">' + (coins > 0 ? "+" : "") + esc(String(coins)) + " <small>coins</small></span>" +
-      "</li>"
-    );
-  }
-
-  function referralRowHTML(r) {
-    return (
-      '<li class="ref-row">' +
-        '<span class="ref-row-ava" aria-hidden="true">' + esc(Store.initials(r.name || "?")) + "</span>" +
-        '<span class="ref-row-copy"><b>' + esc(r.name || "Friend") + "</b>" +
-          "<span>" + esc(r.business || "Website project") + (r.orderId ? " · " + esc(r.orderId) : "") + " · " + esc(Store.formatDate(r.at)) + "</span></span>" +
-        '<span class="ref-row-amt">+' + esc(String(Number(r.coins || REF_COINS))) + "</span>" +
-      "</li>"
-    );
-  }
-
-  function renderWallet() {
-    var me = currentMe();
-    if (!me) return;
-    var coins = Number(me.coins || 0);
-    var refs = Store.referralsForUser ? Store.referralsForUser(me.id) : [];
-    var history = Array.isArray(me.coinHistory) ? me.coinHistory : [];
-
-    var bal = $("#walletBalance");
-    if (bal) bal.textContent = coins.toLocaleString("en-IN");
-    var val = $("#walletValue");
-    if (val) val.textContent = "₹" + (coins * COIN_VALUE).toLocaleString("en-IN");
-    var statCoins = $("#statCoins");
-    if (statCoins) statCoins.textContent = coins.toLocaleString("en-IN");
-    var badge = $("#walletBadge");
-    if (badge) badge.textContent = refs.length + (refs.length === 1 ? " referral" : " referrals");
-    var perRef = $("#walletPerRef");
-    if (perRef) perRef.textContent = String(REF_COINS);
-    var minRedeem = $("#redeemMin");
-    if (minRedeem) minRedeem.textContent = String(MIN_REDEEM);
-
-    var amountEl = $("#redeemAmount");
-    if (amountEl) {
-      amountEl.max = String(Math.max(coins, MIN_REDEEM));
-      amountEl.placeholder = String(coins >= MIN_REDEEM ? Math.min(coins, MIN_REDEEM) : MIN_REDEEM);
-    }
-    var redeemBtn = $("#redeemBtn");
-    if (redeemBtn) {
-      var canRedeem = coins >= MIN_REDEEM;
-      redeemBtn.classList.toggle("is-locked", !canRedeem);
-      redeemBtn.setAttribute("aria-disabled", String(!canRedeem));
-      redeemBtn.title = canRedeem ? "Coins redeem karo" : "Redeem ke liye kam se kam " + MIN_REDEEM + " coins chahiye";
-    }
-
-    var code = (me && me.refCode) || (Store.getRefCode ? Store.getRefCode(me) : "");
-    var link = refLinkFor(code);
-    var input = $("#refLink");
-    if (input) input.value = link;
-    var codeEl = $("#refCodeText");
-    if (codeEl) codeEl.textContent = code || "—";
-    var shareWa = $("#refShareWa");
-    if (shareWa) shareWa.href = refShareLink(link);
-    var shareBtn = $("#refShare");
-    if (shareBtn) shareBtn.hidden = !navigator.share;
-
-    var historyList = $("#coinHistory");
-    var historyCount = $("#coinHistoryCount");
-    if (historyCount) historyCount.textContent = history.length ? "(" + history.length + ")" : "";
-    if (historyList) {
-      historyList.innerHTML = history.length
-        ? history.map(coinEntryHTML).join("")
-        : '<li class="wallet-empty">Abhi koi coin entry nahi hai. Apna referral link share karo — friend ke website order par <b>+' + esc(String(REF_COINS)) + " Coins</b> yahan dikhenge.</li>";
-    }
-
-    var refList = $("#referralList");
-    var refCount = $("#referralCount");
-    if (refCount) refCount.textContent = refs.length ? "(" + refs.length + ")" : "";
-    if (refList) {
-      var emptyRef = me.referredBy
-        ? "Aap <b>" + esc(me.referredBy) + "</b> ke referral se aaye ho. Aapka pehla website order aapke referrer ko " + esc(String(REF_COINS)) + " Coins dilayega."
-        : "Abhi tak koi referral reward nahi. Upar wala link apne business-owner friends ko bhejo — jab wo website order karenge, aapko <b>+" + esc(String(REF_COINS)) + " Coins</b> milenge.";
-      refList.innerHTML = refs.length ? refs.map(referralRowHTML).join("") : '<li class="wallet-empty">' + emptyRef + "</li>";
-    }
-  }
-
-  function initWallet() {
-    var me = currentMe();
-    if (!me) return;
-    var myLink = refLinkFor(me.refCode || "");
-
-    var refCopy = $("#refCopy");
-    if (refCopy) {
-      refCopy.addEventListener("click", function () {
-        copyText(($("#refLink") && $("#refLink").value) || myLink).then(function (ok) {
-          toast(ok ? "Referral link copy ho gaya — friend ko bhej do!" : "Copy nahi hua — link box se manually copy karo.");
-        });
-      });
-    }
-
-    var refShare = $("#refShare");
-    if (refShare) {
-      refShare.addEventListener("click", function () {
-        var link = ($("#refLink") && $("#refLink").value) || myLink;
-        if (navigator.share) {
-          navigator.share({
-            title: "Therootx Studio — apni website banao",
-            text: "Meri tarah tum bhi Therootx se apni business website banwao — 12 sample websites, Launch sirf 3 din me live.",
-            url: link
-          }).catch(function () {});
-        }
-      });
-    }
-
-    var redeemForm = $("#redeemForm");
-    if (redeemForm) {
-      redeemForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var errEl = $("#redeemError");
-        if (errEl) errEl.textContent = "";
-        var fresh = currentMe();
-        var balance = Number(fresh.coins || 0);
-        var raw = ($("#redeemAmount").value || "").trim();
-        var amount = Math.floor(Number(raw));
-        if (!raw || !isFinite(amount) || amount <= 0) {
-          if (errEl) errEl.textContent = "Kitne coins redeem karne hain, number likho (kam se kam " + MIN_REDEEM + ").";
-          if ($("#redeemAmount")) $("#redeemAmount").focus();
-          return;
-        }
-        if (amount < MIN_REDEEM) {
-          if (errEl) errEl.textContent = "Kam se kam " + MIN_REDEEM + " coins redeem kar sakte ho.";
-          if ($("#redeemAmount")) $("#redeemAmount").focus();
-          return;
-        }
-        if (amount > balance) {
-          if (errEl) errEl.textContent = "Aapke wallet me sirf " + balance + " Coins hain." + (balance < MIN_REDEEM ? " Redeem ke liye " + MIN_REDEEM + " Coins chahiye — referral link share karo." : "");
-          if ($("#redeemAmount")) $("#redeemAmount").focus();
-          return;
-        }
-        var res = Store.redeemCoins(fresh.id, amount, "Dashboard redeem request — ₹" + (amount * COIN_VALUE) + " (add-on / Care Plan / next project)");
-        if (!res || !res.ok) {
-          if (errEl) errEl.textContent = (res && res.error) || "Redeem nahi hua — dobara try karo.";
-          return;
-        }
-        if ($("#redeemAmount")) $("#redeemAmount").value = "";
-        renderWallet();
-        var waBtn = $("#redeemWa");
-        if (waBtn) {
-          waBtn.href = Store.waLink("Hi Therootx! Maine dashboard se " + amount + " Therootx Coins (₹" + (amount * COIN_VALUE) + ") redeem request ki hai. Abhi wallet balance: " + res.balance + " Coins. Please confirm karo.");
-          waBtn.classList.remove("hidden");
-        }
-        toast(amount + " Coins redeem request save ho gayi ✓");
-      });
-    }
-
-    renderWallet();
-  }
-
   /* ---------- Optional email endpoint (Formspree etc.) ---------- */
   function postToEndpoint(order) {
     if (!cfg.formEndpoint) return;
@@ -530,7 +348,6 @@
     $("#statActive").textContent = String(active);
     var latest = orders[0];
     $("#statLatest").textContent = latest ? (latest.businessName || latest.demoName || latest.id) : "—";
-    if (typeof renderWallet === "function") renderWallet();
   }
 
   /* ---------- Form helpers ---------- */
@@ -652,7 +469,6 @@
   initDomainToggle();
   initForm();
   renderOrders();
-  initWallet();
 
   try {
     var flash = sessionStorage.getItem("therootx_flash");

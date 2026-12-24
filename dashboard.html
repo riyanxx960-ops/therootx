@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal.css" />
+  <link rel="stylesheet" href="portal.css?v=20261224e" />
 </head>
 <body class="portal-body">
 
@@ -59,10 +59,6 @@
       <div class="mini-stat" data-reveal>
         <b id="statLatest" style="font-size:1.45rem;line-height:1.15">—</b>
         <span>Latest project</span>
-      </div>
-      <div class="mini-stat is-coins" data-reveal>
-        <b id="statCoins">0</b>
-        <span>Therootx Coins</span>
       </div>
     </div>
 
@@ -255,71 +251,13 @@
         </section>
       </div>
 
-      <!-- ============ RIGHT: MY PROJECTS + WALLET + PROMO ============ -->
+      <!-- ============ RIGHT: MY PROJECTS + PROMO ============ -->
       <aside class="side-stack">
         <section class="panel" data-reveal aria-labelledby="ordersTitle">
           <div class="panel-head">
             <h2 class="panel-title" id="ordersTitle"><b>▤</b> Mere projects <small id="ordersCount">0</small></h2>
           </div>
           <div class="orders-list" id="ordersList"></div>
-        </section>
-
-        <!-- ============ THEROOTX COINS WALLET + REFERRALS ============ -->
-        <section class="panel wallet-panel" id="walletPanel" data-reveal aria-labelledby="walletTitle">
-          <div class="panel-head">
-            <h2 class="panel-title" id="walletTitle"><b>◈</b> Therootx Coins <small>wallet</small></h2>
-            <p class="panel-note">1 Coin = ₹1</p>
-          </div>
-
-          <div class="wallet-balance">
-            <span class="wallet-coin" aria-hidden="true">₹</span>
-            <div class="wallet-balance-copy">
-              <b id="walletBalance">0</b>
-              <span>Coins · <em id="walletValue">₹0</em> redeemable</span>
-            </div>
-            <span class="wallet-badge" id="walletBadge" title="Referral rewards">0 referrals</span>
-          </div>
-
-          <p class="wallet-note">Har friend ke <b>website order / project brief</b> submit karne par aapko <b id="walletPerRef">200</b> Coins milte hain. Sirf signup karne par coins nahi milte — order hone par hi reward unlock hota hai.</p>
-
-          <div class="wallet-ref">
-            <label for="refLink">Aapka referral link</label>
-            <div class="wallet-ref-row">
-              <input class="input" type="text" id="refLink" readonly value="" aria-label="Aapka referral link" />
-              <button type="button" class="btn btn-sm btn-ink" id="refCopy">Copy</button>
-            </div>
-            <div class="wallet-ref-actions">
-              <a class="btn btn-sm btn-wa" id="refShareWa" href="#" target="_blank" rel="noopener">WhatsApp par share karo</a>
-              <button type="button" class="btn btn-sm btn-ghost" id="refShare" hidden>Share</button>
-            </div>
-            <p class="field-hint">Link me aapka code <b id="refCodeText">—</b> hai. Friend jab is link se register karke website brief/order place karega, tab aapko Coins milenge.</p>
-          </div>
-
-          <form class="wallet-redeem" id="redeemForm" novalidate>
-            <div class="wallet-redeem-head">
-              <b>Coins redeem karo</b>
-              <span>Min <span id="redeemMin">200</span> coins</span>
-            </div>
-            <div class="wallet-redeem-row">
-              <label class="sr-only" for="redeemAmount">Kitne coins redeem karne hain?</label>
-              <input class="input" type="number" id="redeemAmount" min="200" step="1" inputmode="numeric" placeholder="200" />
-              <button type="submit" class="btn btn-lime btn-sm" id="redeemBtn">Redeem</button>
-            </div>
-            <p class="field-hint">Coins add-ons, Care Plan ya agle project me adjust ho jayenge. Redeem request par owner WhatsApp par confirm karta hai.</p>
-            <p class="field-error" id="redeemError" role="alert"></p>
-            <a class="btn btn-sm btn-ghost btn-block hidden" id="redeemWa" href="#" target="_blank" rel="noopener">WhatsApp par redeem confirm karo ↗</a>
-          </form>
-
-          <div class="wallet-lists">
-            <div class="wallet-list-block">
-              <h3 class="wallet-sub">Coin history <small id="coinHistoryCount"></small></h3>
-              <ul class="coin-history" id="coinHistory"></ul>
-            </div>
-            <div class="wallet-list-block">
-              <h3 class="wallet-sub">Aapke referrals <small id="referralCount"></small></h3>
-              <ul class="referral-list" id="referralList"></ul>
-            </div>
-          </div>
         </section>
 
         <div class="promo-card" data-reveal>
@@ -348,10 +286,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js"></script>
+  <script src="config.js?v=20261224e"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js"></script>
+  <script src="store.js?v=20261224e"></script>
   <script src="portal.js"></script>
-  <script src="dashboard.js"></script>
+  <script src="dashboard.js?v=20261224e"></script>
 </body>
 </html>

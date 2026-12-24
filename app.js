@@ -12,19 +12,20 @@
   try {
     reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
+  // Phone / touch devices: STATIC zero-lag mode — koi scroll FX/parallax/pinned
+  // scene/reveal/auto-cycle nahi, sirf native touch scroll. (Desktop ka cinematic
+  // motion waise hi rehta hai.)
+  var phoneMQ = null;
+  try {
+    phoneMQ = window.matchMedia("(hover: none) and (pointer: coarse)");
+  } catch (e) {}
+  var phoneMode = !!(phoneMQ && phoneMQ.matches);
   var currentLang = "en";
   function L(en, hi) { return currentLang === "en" ? en : hi; }
 
   /* ---------- Shared links / year / account aware nav ---------- */
   function initCommon() {
     if (Store) {
-      // Referral link (?ref=CODE) ko yaad rakho — signup par referrer ko
-      // 200 Therootx Coins tabhi milte hain jab friend website order kare.
-      try {
-        var refFromUrl = new URLSearchParams(window.location.search).get("ref");
-        if (refFromUrl && Store.rememberRef) Store.rememberRef(refFromUrl);
-      } catch (e) {}
-
       $$("a.js-wa").forEach(function (a) {
         a.href = Store.waLink(a.getAttribute("data-wa-text") || "Hi Therootx! Mujhe website banwani hai.");
         a.target = "_blank";
@@ -83,8 +84,12 @@
       toggle.setAttribute("aria-label", "Open menu");
     }
 
+    var wasScrolled = null;
     function onScroll() {
-      nav.classList.toggle("is-scrolled", window.scrollY > 24);
+      var scrolled = (window.scrollY || window.pageYOffset || 0) > 24;
+      if (scrolled === wasScrolled) return;
+      wasScrolled = scrolled;
+      nav.classList.toggle("is-scrolled", scrolled);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -208,9 +213,29 @@
       applySite(name);
     }
 
+    apply(hero.getAttribute("data-theme") || "mango");
+
+    // Phone: hero ek hi theme par static — koi auto-cycle, image swap, preload
+    // ya fade animation nahi (scroll ke saath compete karne wala kaam zero).
+    if (phoneMode) return;
+
+    // Hero screen se bahar ho to auto-cycle pause — neeche scroll karte waqt
+    // har 4.2s me image swap/decode/animation ka kaam nahi hota.
+    var heroVisible = true;
+    if ("IntersectionObserver" in window) {
+      try {
+        new IntersectionObserver(function (entries) {
+          heroVisible = entries[entries.length - 1].isIntersecting;
+        }, { threshold: 0.01 }).observe(hero);
+      } catch (e) {}
+    }
+
     function preloadHeroSites() {
       if (typeof window.Image !== "function") return;
-      var showPhone = !window.matchMedia || !window.matchMedia("(max-width: 820px)").matches;
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.saveData) return;
+      var phoneFrame = $(".phone-frame", hero);
+      var showPhone = phoneFrame ? window.getComputedStyle(phoneFrame).display !== "none" : true;
       Object.keys(HERO_SITES).forEach(function (key) {
         var site = HERO_SITES[key];
         var shot = new window.Image();
@@ -222,8 +247,6 @@
       });
     }
 
-    apply(hero.getAttribute("data-theme") || "mango");
-
     // Baaki demo screenshots ko background me preload karo taaki switching turant lage.
     if (document.readyState === "complete") {
       window.setTimeout(preloadHeroSites, 900);
@@ -232,9 +255,9 @@
     }
 
     // Har 4.2s me agla demo + theme apne aap badalta hai — hover, click ya scroll se rukta nahi.
-    // (Sirf tab hidden hone par pause hota hai; reduced motion me bhi soft fade ke saath chalta hai.)
+    // (Tab hidden ya hero screen se bahar ho to pause; reduced motion me bhi soft fade ke saath chalta hai.)
     setInterval(function () {
-      if (document.hidden) return;
+      if (document.hidden || !heroVisible) return;
       apply(order[(index + 1) % order.length]);
     }, 4200);
   }
@@ -242,7 +265,8 @@
   /* ---------- Reveal on scroll ---------- */
   var revealObserver = null;
   function initReveal() {
-    if (!("IntersectionObserver" in window)) return;
+    // Phone: sab content turant visible, koi reveal transition nahi.
+    if (phoneMode || !("IntersectionObserver" in window)) return;
     revealObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -561,8 +585,8 @@
 
     function greetingHTML() {
       return L(
-        "Namaste! I'm <b>Rootx AI</b> — ask me about pricing, demos, process, e-commerce setup, domain, Therootx Coins or add-ons.<br>Try a quick chip below, or type your question.",
-        "Namaste! Main <b>Rootx AI</b> hoon — pricing, demos, process, e-commerce setup, domain, Therootx Coins ya add-ons ke baare me kuch bhi poocho.<br>Neeche quick chip dabao ya apna sawaal likho."
+        "Namaste! I'm <b>Rootx AI</b> — ask me about pricing, demos, process, e-commerce setup, domain, AI Assistant or add-ons.<br>Try a quick chip below, or type your question.",
+        "Namaste! Main <b>Rootx AI</b> hoon — pricing, demos, process, e-commerce setup, domain, AI Assistant ya add-ons ke baare me kuch bhi poocho.<br>Neeche quick chip dabao ya apna sawaal likho."
       );
     }
 
@@ -603,12 +627,6 @@
         return L(
           "<b>Complete E-commerce Setup — ₹14,999</b>\n• Store setup + product listing (up to 30 products)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →"),
           "<b>Complete E-commerce Setup — ₹14,999</b>\n• Store setup + product listing (30 products tak)\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
-        );
-      }
-      if (has(/\b(coin|coins|refer|referral|affiliate|invite|link share|wallet)\b/)) {
-        return L(
-          "<b>Therootx Coins — 1 Coin = ₹1</b>\nShare your referral link from the dashboard. You earn <b>200 Coins (₹200)</b> only when your friend actually places a website order / brief — <b>not on signup alone</b>. Coins are tracked in your dashboard wallet and can be redeemed against add-ons, Care Plan or your next project. " + link("#affiliate", "Affiliate program dekho →"),
-          "<b>Therootx Coins — 1 Coin = ₹1</b>\nDashboard se apna referral link share karo. Aapko <b>200 Coins (₹200)</b> tabhi milte hain jab aapke link se aaya friend sach me website order / brief place kare — <b>sirf signup par nahi</b>. Coins dashboard wallet me track hote hain aur add-ons, Care Plan ya agle project me redeem ho sakte hain. " + link("#affiliate", "Affiliate program dekho →")
         );
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
@@ -661,8 +679,8 @@
       }
       if (has(/\b(hi|hello|hey|namaste|namaskar|hola|salaam)\b/) && t.split(/\s+/).length <= 5) {
         return L(
-          "Hello! How can I help with your website? Ask about pricing, e-com setup, Therootx Coins, domain or AI add-on.",
-          "Namaste! Aapki website me kaise help karun? Pricing, e-com setup, Therootx Coins, domain ya AI add-on ke baare me poocho."
+          "Hello! How can I help with your website? Ask about pricing, e-com setup, domain or AI add-on.",
+          "Namaste! Aapki website me kaise help karun? Pricing, e-com setup, domain ya AI add-on ke baare me poocho."
         );
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
@@ -672,8 +690,8 @@
         );
       }
       return L(
-        "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, Therootx Coins, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, WhatsApp us: +91 78288 54123.",
-        "Ye sawaal mujhe clear nahi mila. Main <b>pricing, plans, e-com setup, Therootx Coins, domain, AI Assistant, animations, process aur payment</b> ke baare me answer kar sakta hoon. Koi keyword likho ya chip dabao. Baaki kisi cheez ke liye WhatsApp karo: +91 78288 54123."
+        "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, WhatsApp us: +91 78288 54123.",
+        "Ye sawaal mujhe clear nahi mila. Main <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process aur payment</b> ke baare me answer kar sakta hoon. Koi keyword likho ya chip dabao. Baaki kisi cheez ke liye WhatsApp karo: +91 78288 54123."
       );
     }
 
@@ -733,7 +751,6 @@
         if (!b) return;
         var map = {
           pricing: L("What are your plans and prices?", "Plans aur prices kya hain?"),
-          coins: L("How do Therootx Coins work?", "Therootx Coins kaise kaam karte hain?"),
           ecom: L("Tell me about e-commerce setup.", "E-commerce setup ke baare me batao."),
           ai: L("Tell me about the AI add-on.", "AI add-on ke baare me batao."),
           domain: L("What about domain and hosting?", "Domain aur hosting ka kya scene hai?"),
@@ -769,16 +786,68 @@
   }
 
   /* ---------- Smooth scroll (Lenis) + scroll-driven FX ---------- */
+  // Phone/touch par ye poora block skip: native touch scroll + static layout
+  // (CSS phone block scenes ko normal flow me kar deta hai).
+  function onAnchorClick(e, lenis) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href === "#" || href.indexOf("#demo-") === 0) return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    var offset = target.hasAttribute("data-scene") && !phoneMode ? 0 : 86;
+    if (lenis && !phoneMode) {
+      lenis.scrollTo(target, { offset: -offset, duration: 1.25 });
+    } else {
+      // Native scroll (phone par browser-composited smooth, zero JS per frame).
+      var top = Math.max(0, Math.round(target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset));
+      try {
+        window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
+      } catch (err) {
+        window.scrollTo(0, top);
+      }
+    }
+    try { history.replaceState(null, "", href); } catch (err) {}
+  }
+
   function initScrollFX() {
+    // Phone: zero scroll-linked JS. Lenis ke sirf modal lock ke liye chhota stub
+    // (wahi html classes jo asli Lenis lagata hai, taaki modal open par scroll lock ho).
+    if (phoneMode) {
+      if (!window.TherootxLenis) {
+        try { document.documentElement.classList.add("lenis", "lenis-smooth"); } catch (e) {}
+        window.TherootxLenis = {
+          options: { syncTouch: false },
+          isStopped: false,
+          stop: function () {
+            this.isStopped = true;
+            document.documentElement.classList.add("lenis-stopped");
+          },
+          start: function () {
+            this.isStopped = false;
+            document.documentElement.classList.remove("lenis-stopped");
+          }
+        };
+      }
+      document.addEventListener("click", function (e) { onAnchorClick(e, null); });
+      return;
+    }
+
     var hero = $(".hero");
     var nav = $("#siteNav");
     var parallaxEls = $$("[data-parallax]");
+    var parallaxSpeed = parallaxEls.map(function (el) { return parseFloat(el.getAttribute("data-parallax")) || 0; });
     var scenes = $$("[data-scene]").map(function (el) {
       return { el: el, cards: $$(".step-card", el), process: el.classList.contains("scene-process") };
     });
     var pinQuery = window.matchMedia ? window.matchMedia("(min-height: 541px)") : null;
     var pinOK = !pinQuery || pinQuery.matches;
     var cineEls = $$("[data-cine]");
+    // --hp inhi elements par consume hota hai (CSS @property inherits:false ke saath
+    // sirf ye chhote elements recalc hote hain, poora hero subtree nahi).
+    var hpEls = hero ? $$(".hero-title, .line-a, .line-b, .browser-frame, .phone-frame, .sticker-orbit, .sticker-from, .sticker-open, .hero-foot, .ticker-track", hero) : [];
     var lenis = null;
 
     if (typeof window.Lenis === "function") {
@@ -802,6 +871,9 @@
     var progress = nav ? $(".scroll-progress", nav) : null;
     var vh = window.innerHeight || 800;
     var lastY = -1;
+    var parallaxRects = new Array(parallaxEls.length);
+    var cineRects = new Array(cineEls.length);
+    var sceneRects = new Array(scenes.length);
 
     function clamp01(n) { return n < 0 ? 0 : n > 1 ? 1 : n; }
 
@@ -810,42 +882,46 @@
       if (y === lastY) return;
       lastY = y;
 
+      // ---- READ PHASE: pehle saare measurements, phir koi style write nahi ----
+      var docH = progress ? document.documentElement.scrollHeight : 0;
+      var hh = hero ? (hero.offsetHeight || vh) : 0;
+      var i;
+      for (i = 0; i < parallaxEls.length; i++) parallaxRects[i] = parallaxEls[i].getBoundingClientRect();
+      for (i = 0; i < cineEls.length; i++) cineRects[i] = cineEls[i].getBoundingClientRect();
+      for (i = 0; i < scenes.length; i++) sceneRects[i] = scenes[i].el.getBoundingClientRect();
+
+      // ---- WRITE PHASE ----
       if (progress) {
-        var max = Math.max(1, document.documentElement.scrollHeight - vh);
+        var max = Math.max(1, docH - vh);
         progress.style.transform = "scaleX(" + clamp01(y / max).toFixed(4) + ")";
       }
 
-      if (hero) {
-        var hh = hero.offsetHeight || vh;
-        if (y <= hh + vh) {
-          var p = clamp01(y / Math.max(hh * 0.82, 1));
-          hero.style.setProperty("--hp", p.toFixed(4));
-        }
+      if (hero && y <= hh + vh) {
+        var hp = clamp01(y / Math.max(hh * 0.82, 1)).toFixed(4);
+        hero.style.setProperty("--hp", hp);
+        for (i = 0; i < hpEls.length; i++) hpEls[i].style.setProperty("--hp", hp);
       }
 
-      for (var i = 0; i < parallaxEls.length; i++) {
-        var el = parallaxEls[i];
-        var r = el.getBoundingClientRect();
+      for (i = 0; i < parallaxEls.length; i++) {
+        var r = parallaxRects[i];
         if (r.bottom < -160 || r.top > vh + 160) continue;
-        var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
         var d = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
         if (d > 1) d = 1; else if (d < -1) d = -1;
-        el.style.translate = "0 " + (d * speed * 100).toFixed(1) + "px";
+        parallaxEls[i].style.translate = "0 " + (d * parallaxSpeed[i] * 100).toFixed(1) + "px";
       }
 
       // Cinematic transparent sections: --cp 0 -> 1 while the section crosses the viewport
-      for (var k = 0; k < cineEls.length; k++) {
-        var ce = cineEls[k];
-        var cr = ce.getBoundingClientRect();
+      for (i = 0; i < cineEls.length; i++) {
+        var cr = cineRects[i];
         if (cr.bottom < -200 || cr.top > vh + 200) continue;
-        var cp = clamp01((vh - cr.top) / Math.max(1, vh + cr.height));
-        ce.style.setProperty("--cp", cp.toFixed(4));
+        var cp = clamp01((vh - cr.top) / Math.max(1, vh + cr.height)).toFixed(4);
+        cineEls[i].style.setProperty("--cp", cp);
       }
 
       // Pinned cinematic scenes: sticky panel stays framed while --sp runs 0 -> 1
-      for (var s = 0; s < scenes.length; s++) {
-        var sc = scenes[s];
-        var sr = sc.el.getBoundingClientRect();
+      for (i = 0; i < scenes.length; i++) {
+        var sc = scenes[i];
+        var sr = sceneRects[i];
         var active = pinOK && sr.top < vh && sr.bottom > 0;
         if (sc.el.classList.contains("scene-anim") !== active) sc.el.classList.toggle("scene-anim", active);
         if (!active) continue;
@@ -853,7 +929,8 @@
         var sp = clamp01(-sr.top / range);
         sc.el.style.setProperty("--sp", sp.toFixed(4));
         if (sc.process) {
-          sc.el.classList.toggle("is-complete", sp > 0.86);
+          var done = sp > 0.86;
+          if (sc.el.classList.contains("is-complete") !== done) sc.el.classList.toggle("is-complete", done);
           var dp = sp * Math.max(0, sc.cards.length - 1);
           sc.el.style.setProperty("--dp", dp.toFixed(4));
           for (var c = 0; c < sc.cards.length; c++) {
@@ -879,28 +956,16 @@
     window.addEventListener("load", function () { lastY = -1; update(); });
     if (!lenis) window.addEventListener("scroll", update, { passive: true });
 
+    var rafId = 0;
     function raf(time) {
+      rafId = 0;
       if (lenis) lenis.raf(time);
       update();
-      window.requestAnimationFrame(raf);
+      rafId = window.requestAnimationFrame(raf);
     }
-    if (window.requestAnimationFrame) window.requestAnimationFrame(raf);
+    if (window.requestAnimationFrame) rafId = window.requestAnimationFrame(raf);
 
-    // Smooth in-page anchor scroll (nav, footer, CTAs)
-    document.addEventListener("click", function (e) {
-      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
-      if (!a) return;
-      var href = a.getAttribute("href");
-      if (!href || href === "#" || href.indexOf("#demo-") === 0) return;
-      var target = document.getElementById(href.slice(1));
-      if (!target) return;
-      e.preventDefault();
-      var offset = target.hasAttribute("data-scene") ? 0 : -86;
-      if (lenis) lenis.scrollTo(target, { offset: offset, duration: 1.25 });
-      else target.scrollIntoView({ behavior: "smooth", block: "start" });
-      try { history.replaceState(null, "", href); } catch (err) {}
-    });
+    document.addEventListener("click", function (e) { onAnchorClick(e, lenis); });
 
     update();
   }

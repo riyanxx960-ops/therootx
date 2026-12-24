@@ -141,8 +141,6 @@
     $("#aNew").textContent = String(count("new"));
     $("#aActive").textContent = String(count("review") + count("progress"));
     $("#aDelivered").textContent = String(count("delivered"));
-    var coinsEl = $("#aCoins");
-    if (coinsEl) coinsEl.textContent = Store.coinsIssued ? Number(Store.coinsIssued()).toLocaleString("en-IN") : "0";
     $("#tabOrdersCount").textContent = String(orders.length);
     $("#tabUsersCount").textContent = String(users.length);
     updateAutoTabCount();
@@ -199,10 +197,6 @@
     var orders = userProjects(u.id);
     var first = String(u.name || "").split(/\s+/)[0] || "ji";
     var wa = Store.waLink("Namaste " + first + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi.");
-    var coins = Number(u.coins || 0);
-    var value = coins * Number(cfg.coinValue || 1);
-    var refs = Store.referralsForUser ? Store.referralsForUser(u.id) : [];
-    var refBy = u.referredBy ? '<span class="col-sub">referrer: ' + esc(u.referredBy) + "</span>" : "";
     return (
       "<tr>" +
         '<td class="col-client">' +
@@ -213,9 +207,7 @@
               "<span>" + esc(u.id) + " · joined " + esc(Store.formatDate(u.createdAt)) + "</span></span>" +
           "</span>" +
         "</td>" +
-        "<td>+91 " + esc(u.phone) + '<span class="col-sub">' + esc(u.refCode || "—") + "</span></td>" +
-        '<td><b class="coin-num">' + esc(coins.toLocaleString("en-IN")) + '</b><span class="col-sub">coins · ₹' + esc(value.toLocaleString("en-IN")) + "</span></td>" +
-        '<td><b class="coin-num">' + esc(String(refs.length)) + "</b>" + refBy + "</td>" +
+        "<td>+91 " + esc(u.phone) + "</td>" +
         '<td><b class="coin-num">' + orders.length + "</b>" + (orders.length ? '<span class="col-sub">' + esc(orders[0].businessName || orders[0].demoName || orders[0].id) + "</span>" : "") + "</td>" +
         '<td class="col-actions">' +
           '<span class="row-actions">' +
@@ -232,19 +224,18 @@
     var all = Store.listUsers();
     var list = all.filter(function (u) {
       if (!q) return true;
-      return (u.name + " " + u.phone + " " + u.email + " " + (u.refCode || "") + " " + (u.referredBy || "")).toLowerCase().indexOf(q) !== -1;
+      return (u.name + " " + u.phone + " " + u.email).toLowerCase().indexOf(q) !== -1;
     });
     var body = $("#usersBody");
-    // Columns: Client | WhatsApp | Coins wallet | Referrals | Projects | Actions
+    // Columns: Client | WhatsApp | Projects | Actions
     if (!list.length) {
-      body.innerHTML = '<tr><td colspan="6" class="table-empty">' +
+      body.innerHTML = '<tr><td colspan="4" class="table-empty">' +
         (all.length ? "Is search se koi client nahi mila." : "Abhi tak koi client register nahi hua.") +
         "</td></tr>";
     } else {
       body.innerHTML = list.map(userRowHTML).join("");
     }
-    var issued = Store.coinsIssued ? Number(Store.coinsIssued()) : 0;
-    $("#usersFoot").textContent = list.length + " of " + all.length + " clients dikh rahe hain · " + issued.toLocaleString("en-IN") + " Therootx Coins issued (₹" + (issued * Number(cfg.coinValue || 1)).toLocaleString("en-IN") + " value)";
+    $("#usersFoot").textContent = list.length + " of " + all.length + " clients dikh rahe hain";
   }
 
   /* ---------- Tabs ---------- */

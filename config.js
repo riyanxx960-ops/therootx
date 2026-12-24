@@ -69,8 +69,6 @@ window.THEROOTX_CONFIG = {
   // Domain add-on: koi fixed price website par nahi dikhata — domain
   // client ke naam par, market/actual cost par book hota hai.
   domainAddon: "At actuals",
-  referralCoins: 200,
-  coinValue: 1,
 
   // Optional paid add-ons (plans se alag, extra price par)
   addons: {

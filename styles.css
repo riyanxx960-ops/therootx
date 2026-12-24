@@ -5428,3 +5428,187 @@ body.modal-open .wa-float {
     animation-duration: 0.001ms !important;
   }
 }
+
+/* ============================================================
+   PHONE / TOUCH DEVICES — STATIC ZERO-LAG MODE (Dec 2026)
+   Phone par scroll jank ke sources the: scroll-driven pinned scenes,
+   parallax, reveal transitions, hero auto-cycle aur bahut saare
+   backdrop blur layers. Yahan touch/coarse-pointer devices par ye
+   sab OFF hai — native touch scroll + normal flow = smooth scroll.
+   Desktop ka cinematic glass look waise hi rehta hai.
+   ============================================================ */
+
+/* --hp non-inherited: desktop par JS sirf animated elements par set karta hai,
+   isliye poora hero subtree har frame recalc nahi hota. */
+@property --hp {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* 1) Saari animations + transitions off (entrance, marquee, orbit, pulse,
+        chat orb, reveal, FAQ open, nav/hover transitions — sab). */
+  body.landing,
+  body.landing *,
+  body.landing *::before,
+  body.landing *::after,
+  body.landing::before,
+  body.landing::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* 2) Har backdrop-filter / will-change off — phone GPU par sabse bhaari layers.
+        Glass look translucent fill + white border + inset highlight se rehta hai. */
+  body.landing *,
+  body.landing *::before,
+  body.landing *::after,
+  body.landing::before,
+  body.landing::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    will-change: auto !important;
+  }
+
+  /* 3) Blur ke bina bhi cards/text crisp lage — thodi zyada opacity. */
+  .cine-glass .demo-card,
+  .pricing.cine-glass .price-card {
+    background: linear-gradient(158deg, rgba(255, 253, 249, 0.93), rgba(251, 248, 241, 0.8));
+  }
+
+  .cine-glass .demo-help,
+  .pricing.cine-glass .domain-addon,
+  #faq .faq-item {
+    background: linear-gradient(150deg, rgba(255, 253, 249, 0.93), rgba(251, 248, 241, 0.82));
+  }
+
+  .cine-glass .filter-btn {
+    background: rgba(255, 255, 255, 0.84);
+  }
+
+  .ai-chat-launcher {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(251, 248, 241, 0.88));
+  }
+
+  .site-nav .nav-links {
+    background: linear-gradient(160deg, rgba(255, 253, 249, 0.98), rgba(251, 248, 241, 0.96));
+  }
+
+  /* 4) Reveal elements turant visible — koi fade/slide/scale/blur nahi. */
+  body.landing .reveal-init,
+  body.landing [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  /* 5) Hero parallax / stickers / ticker / cine auras: sab static. */
+  body.landing .hero-title,
+  body.landing .line-a,
+  body.landing .line-b,
+  body.landing .browser-frame,
+  body.landing .phone-frame,
+  body.landing .sticker-orbit,
+  body.landing .sticker-from,
+  body.landing .sticker-open,
+  body.landing .hero-foot,
+  body.landing .ticker-track,
+  body.landing [data-parallax],
+  body.landing .cine-glass::before,
+  body.landing .cine-glass::after,
+  body.landing .cine-glass .section-head {
+    translate: none !important;
+    scale: none !important;
+    opacity: 1 !important;
+  }
+
+  /* 6) Pinned cinematic scenes -> normal static sections.
+        (#why ka 190vh scroll track aur #process ka 285vh horizontal deck
+        hata kar simple stacked flow — page chhota, scroll halka.) */
+  body.landing .scene,
+  body.landing .scene-intro,
+  body.landing .process.scene {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: clip !important;
+  }
+
+  body.landing .scene-sticky::before,
+  body.landing .scene-sticky::after {
+    display: none !important;
+  }
+
+  body.landing .scene .scene-sticky {
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 80px 0 32px !important;
+  }
+
+  body.landing .scene-intro .intro-grid,
+  body.landing .scene-intro .scene-head,
+  body.landing .scene-intro .scene-copy,
+  body.landing .scene-intro .stats-row,
+  body.landing .scene-intro .stat {
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    opacity: 1 !important;
+  }
+
+  body.landing .scene-intro .stats-row::after {
+    display: none !important;
+  }
+
+  body.landing .process.scene .scene-sticky {
+    justify-content: flex-start !important;
+  }
+
+  body.landing .process.scene .steps-deck {
+    display: block !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  body.landing .process.scene .steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 14px !important;
+    width: auto !important;
+    left: auto !important;
+    translate: none !important;
+  }
+
+  body.landing .process.scene .step-card {
+    flex: none !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+    opacity: 1 !important;
+  }
+
+  body.landing .process.scene .deck-meter {
+    display: none !important;
+  }
+
+  body.landing .process.scene .process-cta {
+    opacity: 1 !important;
+    translate: none !important;
+    pointer-events: auto !important;
+    margin-top: 16px !important;
+    padding-left: 0 !important;
+  }
+}
