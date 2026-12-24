@@ -29,8 +29,8 @@ window.THEROOTX_CONFIG = {
       name: "Launch",
       price: "₹10,000",
       priceShort: "10k",
-      note: "Naye businesses & local shops ke liye",
-      timeline: "7–10 days"
+      note: "Basic website — naye businesses & local shops ke liye",
+      timeline: "3 days"
     },
     growth: {
       id: "growth",

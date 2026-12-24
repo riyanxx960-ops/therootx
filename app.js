@@ -339,8 +339,8 @@
     var num = (i + 1 < 10 ? "0" : "") + (i + 1);
     return (
       '<article class="demo-card" data-slug="' + demo.slug + '">' +
-        '<button type="button" class="demo-thumb" data-preview="' + demo.slug + '" aria-label="Preview ' + demo.name + " live demo" + '" style="background:' + (demo.color || "#ece4d3") + '">' +
-          '<img src="assets/shots/' + demo.slug + '.jpg" alt="' + demo.name + ' — ' + demo.label + ' website demo" loading="lazy" width="1280" height="800" />' +
+        '<button type="button" class="demo-thumb" data-preview="' + demo.slug + '" aria-label="Preview ' + demo.name + " sample website" + '" style="background:' + (demo.color || "#ece4d3") + '">' +
+          '<img src="assets/shots/' + demo.slug + '.jpg" alt="' + demo.name + ' — ' + demo.label + ' sample website" loading="lazy" width="1280" height="800" />' +
           '<span class="thumb-chip">' + demo.label + "</span>" +
           '<span class="thumb-num">' + num + "</span>" +
           '<span class="demo-thumb-hover"><span>▶ Live preview</span></span>' +
@@ -348,12 +348,12 @@
         '<div class="demo-body">' +
           '<div class="demo-title-row">' +
             '<h3 class="demo-name">' + demo.name + "</h3>" +
-            '<span class="demo-cat">Demo ' + num + "</span>" +
+            '<span class="demo-cat">Sample ' + num + "</span>" +
           "</div>" +
           '<p class="demo-tagline">' + demo.tagline + "</p>" +
           '<div class="demo-foot">' +
             '<button type="button" class="demo-preview-btn" data-preview="' + demo.slug + '">Live preview ↗</button>' +
-            '<a class="btn btn-ink demo-use-btn" href="' + signupUrl({ demo: demo.slug }) + '">Use this demo →</a>' +
+            '<a class="btn btn-ink demo-use-btn" href="' + signupUrl({ demo: demo.slug }) + '">Build like this →</a>' +
           "</div>" +
         "</div>" +
       "</article>"
@@ -377,7 +377,7 @@
     if (!grid) return;
     var list = activeCategory === "all" ? demos : demos.filter(function (d) { return d.category === activeCategory; });
     if (!list.length) {
-      grid.innerHTML = '<div class="demo-empty">Is category me abhi koi demo nahi hai — WhatsApp par custom demo maango!</div>';
+      grid.innerHTML = '<div class="demo-empty">Is category me abhi koi sample nahi hai — WhatsApp par custom website ke liye poocho!</div>';
       return;
     }
     grid.innerHTML = list.map(demoCardHTML).join("");
@@ -433,7 +433,7 @@
     modalState.lastFocus = document.activeElement;
     modalState.closeBtn = els.closeBtn;
     els.title.textContent = demo.name;
-    els.label.textContent = demo.label + " · Live demo";
+    els.label.textContent = demo.label + " · Sample website";
     els.openTab.href = "demos/" + demo.slug + ".html";
     els.useBtn.href = signupUrl({ demo: demo.slug });
     els.loader.classList.remove("is-hidden");
@@ -637,8 +637,8 @@
       }
       if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
         return L(
-          "<b>How it works — 4 steps</b>\n1. Pick a demo (2 min)\n2. Register free & send your brief (5 min)\n3. We customize & you review (7–14 days depending on plan)\n4. Site goes live + full handover\nLaunch 7–10 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →"),
-          "<b>How it works — 4 steps</b>\n1. Demo chuno (2 min)\n2. Free register karo & brief bhejo (5 min)\n3. Hum customize karte hain, aap review karo (plan ke hisaab se 7–14 din)\n4. Site live + poora handover\nLaunch 7–10 din · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →")
+          "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →"),
+          "<b>How it works — 4 steps</b>\n1. Apna idea bhejo — koi demo zaroori nahi (2 min)\n2. Free register karo & brief bhejo (5 min)\n3. Hum custom design & build karte hain, aap review karo (plan ke hisaab se)\n4. Site live + poora handover\nLaunch 3 din · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →")
         );
       }
       if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
@@ -649,8 +649,8 @@
       }
       if (has(/\b(demo|demos|sample|portfolio|design|template|example)\b/)) {
         return L(
-          "There are <b>12 ready demos</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency and coaching. Every demo is customized with your logo, colours and content. " + link("#demos", "Demo gallery dekho →"),
-          "<b>12 ready demos</b> hain — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency aur coaching. Har demo aapke logo, colours aur content se customize hota hai. " + link("#demos", "Demo gallery dekho →")
+          "There are <b>12 sample websites</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency and coaching. They are only examples of our work — no demo or template is delivered in any plan; your website is custom-built from scratch with your logo, colours and content. " + link("#demos", "See samples →"),
+          "<b>12 sample websites</b> hain — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency aur coaching. Ye sirf hamare kaam ke examples hain — kisi bhi plan me demo ya template deliver nahi hota; aapki website aapke logo, colours aur content ke saath scratch se custom banti hai. " + link("#demos", "Samples dekho →")
         );
       }
       if (has(/\b(seo|google|ranking|search console|business profile|listing)\b/)) {
@@ -667,8 +667,8 @@
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
         return L(
-          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 pages, ideal for new businesses)\n• Growth — ₹18,000 (up to 8 pages + custom animations)\n• Signature — ₹25,000 (high-performance animated website + AI assistant included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
-          "<b>Plans</b>\n• Launch — ₹10,000 (5 pages tak, naye businesses ke liye)\n• Growth — ₹18,000 (8 pages tak + custom animations)\n• Signature — ₹25,000 (high-performance animated website + AI assistant included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
+          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹18,000 (up to 8 pages + custom animations)\n• Signature — ₹25,000 (high-performance animated website + AI assistant included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
+          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹18,000 (8 pages tak + custom animations)\n• Signature — ₹25,000 (high-performance animated website + AI assistant included)\n• E-com Setup — ₹14,999 (complete store setup, listing, logo, thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
         );
       }
       return L(

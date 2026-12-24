@@ -104,7 +104,7 @@
       link.href = "demos/" + demo.slug + ".html";
       link.hidden = false;
     } else {
-      txt.textContent = "Abhi koi demo select nahi hai — upar se ek chuno.";
+      txt.textContent = "Abhi koi sample select nahi hai — upar se ek chuno.";
       link.hidden = true;
     }
     $("#errDemo").textContent = "";
@@ -168,8 +168,8 @@
       "Mujhe website banwani hai. Ye raha mera project brief:",
       "",
       "🧾 Order ID: " + order.id,
-      "🎨 Demo: " + (order.demoName || "Custom / abhi decide nahi") + (order.demo ? " (" + order.demo + ")" : ""),
-      demoLink ? "🔗 Demo link: " + demoLink : "",
+      "🎨 Style reference: " + (order.demoName || "Custom / abhi decide nahi") + (order.demo ? " (" + order.demo + ")" : ""),
+      demoLink ? "🔗 Sample link: " + demoLink : "",
       "📦 Package: " + plan.name + " — " + plan.price,
       "🌐 Domain: " + domainLine,
       "🏪 Business: " + (order.businessName || "—") + (order.category ? " (" + order.category + ")" : ""),
@@ -225,7 +225,7 @@
   }
 
   function refShareLink(link) {
-    var msg = "Hi! Main Therootx se apni website banwa raha hoon. Tumhare business ke liye bhi website chahiye to mera referral link use karo: " + link + " — 12 ready demos hain, sirf 7–10 din me live!";
+    var msg = "Hi! Main Therootx se apni website banwa raha hoon. Tumhare business ke liye bhi website chahiye to mera referral link use karo: " + link + " — 12 sample websites hain, Launch sirf 3 din me live!";
     return "https://wa.me/?text=" + encodeURIComponent(msg);
   }
 
@@ -338,7 +338,7 @@
         if (navigator.share) {
           navigator.share({
             title: "Therootx Studio — apni website banao",
-            text: "Meri tarah tum bhi Therootx se apni business website banwao — 12 ready demos, 7–10 din me live.",
+            text: "Meri tarah tum bhi Therootx se apni business website banwao — 12 sample websites, Launch sirf 3 din me live.",
             url: link
           }).catch(function () {});
         }
@@ -444,7 +444,7 @@
 
     var cells = [
       ["Order ID", order.id],
-      ["Demo", order.demoName || "Custom project"],
+      ["Style reference", order.demoName || "Custom project"],
       ["Package", plan.name + " · " + plan.price],
       ["Domain", domainVal],
       ["Business", (order.businessName || "—") + (order.city ? ", " + order.city : "")],
@@ -503,7 +503,7 @@
         "</ul>" +
         '<div class="order-card-actions">' +
           '<a class="btn btn-sm btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp par bhejo</a>' +
-          (demo ? '<a class="btn btn-sm btn-ghost" href="demos/' + esc(demo.slug) + '.html" target="_blank" rel="noopener">Demo dekho ↗</a>' : "") +
+          (demo ? '<a class="btn btn-sm btn-ghost" href="demos/' + esc(demo.slug) + '.html" target="_blank" rel="noopener">Sample dekho ↗</a>' : "") +
         "</div>" +
       "</article>"
     );
@@ -581,7 +581,7 @@
       var firstBad = null;
 
       if (!demo) {
-        $("#errDemo").textContent = "Pehle ek demo select karo (ya custom demo ke liye WhatsApp karo).";
+        $("#errDemo").textContent = "Pehle ek style reference sample select karo (ya custom style ke liye WhatsApp karo).";
         firstBad = firstBad || $("#demoPicker");
       }
       if (businessName.length < 2) {
