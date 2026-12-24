@@ -12,7 +12,7 @@
   try {
     reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
-  var currentLang = "hi";
+  var currentLang = "en";
   function L(en, hi) { return currentLang === "en" ? en : hi; }
 
   /* ---------- Shared links / year / account aware nav ---------- */
@@ -277,7 +277,8 @@
       if (typeof el.__hiHTML !== "string") el.__hiHTML = el.innerHTML;
     });
 
-    var saved = "hi";
+    // Default site language is English; a saved user choice (EN / Hinglish) wins.
+    var saved = "en";
     try {
       var st = localStorage.getItem("therootx_lang_v1");
       if (st === "en" || st === "hi") saved = st;
@@ -907,7 +908,6 @@
   /* ---------- Boot ---------- */
   function boot() {
     initCommon();
-    initLangToggle();
     initNav();
     initScrollFX();
     initHeroThemes();
@@ -917,6 +917,10 @@
     initFaq();
     initChat();
   }
+
+  // app.js sits at the end of <body>, so the DOM is already parsed here — apply the
+  // language (English default) immediately so no Hinglish text flashes before boot.
+  initLangToggle();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

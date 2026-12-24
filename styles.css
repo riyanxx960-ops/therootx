@@ -4143,9 +4143,18 @@ body.modal-open .wa-float {
 .cine-glass .demo-help {
   border: 1px solid rgba(255, 255, 255, 0.66);
   background: linear-gradient(150deg, rgba(255, 253, 249, 0.74), rgba(251, 248, 241, 0.5));
+  color: var(--ink);
   -webkit-backdrop-filter: blur(20px) saturate(165%);
   backdrop-filter: blur(20px) saturate(165%);
   box-shadow: 0 18px 44px -28px rgba(21, 20, 15, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.cine-glass .demo-help h3 {
+  color: var(--ink);
+}
+
+.cine-glass .demo-help .hand {
+  color: #5b3fd6;
 }
 
 /* Features bento — glass functions */
