@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css" />
+  <link rel="stylesheet" href="assets/base.css?v=20261225b" />
   <style>
     :root {
       --navy: #101c2c;
@@ -235,6 +235,63 @@
       .why-card { top: 42%; padding: 11px 15px; }
       .foot-grid, .foot-bot { flex-direction: column; }
     }
+
+    /* ---------- WEBSITE PLANS (Therootx sample) ---------- */
+    .txp a { text-decoration: none; }
+    .txp .txp-foot a { text-decoration: underline; }
+    .txp .txp-foot a:hover { opacity: .78; }
+    .txp .txp-pop { position: absolute; top: -14px; right: 24px; z-index: 2; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; }
+.txp { background: var(--cream); border-top: 1px solid var(--line); }
+    .txp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 48px; flex-wrap: wrap; margin-bottom: clamp(40px, 4.6vw, 56px); }
+    .txp-head > div { max-width: 760px; }
+    .txp-lede { margin: 0; max-width: 44ch; font-size: .95rem; line-height: 1.72; color: var(--mute); }
+    .txp-lede b { color: var(--navy); font-weight: 600; }
+    .txp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .txp-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 30px 28px 28px; border-radius: 12px 12px 14px 14px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--gold); transition: transform .25s ease, box-shadow .25s ease; }
+    .txp-card:hover { transform: translateY(-5px); box-shadow: 0 26px 44px -30px rgba(16, 28, 44, .42); }
+    .txp-card.is-pop { background: linear-gradient(170deg, #fffdf8 0%, #f6ead4 100%); border-color: var(--gold); box-shadow: 0 22px 40px -28px rgba(16, 28, 44, .32); }
+    .txp-card.is-sig { background: linear-gradient(160deg, #16263c 0%, var(--navy) 55%, #0b1420 100%); color: #fff; border-color: var(--gold); }
+    .txp-card.is-sig:hover { box-shadow: 0 26px 44px -26px rgba(16, 28, 44, .55); }
+    .txp-pop { background: var(--navy); color: var(--gold-2); border-radius: 999px; padding: 6px 13px; font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .txp-tag { display: inline-flex; align-self: flex-start; padding: 5px 11px; margin-bottom: 18px; border-radius: 6px; background: rgba(196, 154, 84, .12); color: #7d5e2a; border: 1px solid var(--line-gold); font-size: .64rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .txp-card.is-sig .txp-tag { background: rgba(227, 193, 125, .14); color: var(--gold-2); border-color: rgba(227, 193, 125, .4); }
+    .txp-name { margin: 0 0 8px; font-family: var(--f-head); font-weight: 400; font-size: 2.05rem; line-height: 1.05; letter-spacing: -.005em; }
+    .txp-card.is-sig .txp-name { color: #fff; }
+    .txp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; font-family: var(--f-head); font-weight: 400; font-size: 2.15rem; line-height: 1; }
+    .txp-card.is-sig .txp-price { color: var(--gold-2); }
+    .txp-price small { font-family: var(--f-body); font-size: .64rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .64; }
+    .txp-note { margin: 0 0 20px; font-size: .88rem; line-height: 1.62; color: var(--mute); }
+    .txp-card.is-sig .txp-note { color: rgba(255, 255, 255, .76); }
+    .txp-list { list-style: none; margin: 0 0 24px; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 10px; flex: 1; align-content: start; }
+    .txp-list li { position: relative; padding-left: 24px; font-size: .88rem; line-height: 1.56; font-weight: 500; color: #2a3441; }
+    .txp-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: rgba(196, 154, 84, .18); color: #7d5e2a; font-size: .58rem; font-weight: 800; line-height: 1; }
+    .txp-card.is-sig .txp-list { border-top-color: rgba(255, 255, 255, .22); }
+    .txp-card.is-sig .txp-list li { color: rgba(255, 255, 255, .88); }
+    .txp-card.is-sig .txp-list li::before { background: rgba(227, 193, 125, .18); color: var(--gold-2); }
+    .txp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 22px; border-radius: 8px; border: 1.5px solid transparent; background: var(--navy); color: #fff; font-size: .88rem; font-weight: 600; line-height: 1; text-align: center; transition: transform .2s ease, background .2s ease, color .2s ease; }
+    .txp-btn i { font-style: normal; transition: transform .2s ease; }
+    .txp-btn:hover { background: var(--navy-2); transform: translateY(-2px); }
+    .txp-btn:hover i { transform: translateX(4px); }
+    .txp-card.is-pop .txp-btn, .txp-card.is-sig .txp-btn { background: var(--gold); color: var(--navy); }
+    .txp-card.is-pop .txp-btn:hover, .txp-card.is-sig .txp-btn:hover { background: var(--gold-2); }
+    .txp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap; margin-top: 24px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .txp-foot p { margin: 0; font-size: .84rem; line-height: 1.65; color: var(--mute); }
+    .txp-foot p b { color: var(--navy); font-weight: 600; }
+    .txp-foot a { font-size: .84rem; font-weight: 600; color: #7d5e2a; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 980px) {
+      .txp-head { margin-bottom: 40px; }
+      .txp-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 560px; margin-inline: auto; }
+    }
+    @media (max-width: 560px) {
+      .txp-card { padding: 26px 22px 24px; }
+      .txp-price { font-size: 2rem; }
+      .txp-pop { right: 18px; }
+      .txp-foot { padding: 16px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .txp-card, .txp-btn, .txp-btn i { transition: none; }
+      .txp-card:hover, .txp-btn:hover, .txp-btn:hover i { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -314,7 +371,7 @@
     </section>
 
     <!-- STATS -->
-    <section class="stats" aria-label="Keynest numbers">
+    <section class="stats" aria-label="Keynest numbers" data-launch-hide>
       <div class="wrap stats-grid">
         <div class="stat"><b>1,200+</b><span>Homes delivered</span></div>
         <div class="stat"><b>18</b><span>Localities covered</span></div>
@@ -400,7 +457,7 @@
     </section>
 
     <!-- WHY -->
-    <section class="sec why" id="why">
+    <section class="sec why" id="why" data-launch-hide>
       <div class="wrap why-grid">
         <div class="why-art">
           <img class="wa-a" src="assets/img/real-wood.jpg" alt="Warm wooden interiors of a Keynest-listed home" loading="lazy" width="900" height="600" />
@@ -504,6 +561,74 @@
     </section>
   </main>
 
+
+  <!-- ================= WEBSITE PLANS (Therootx sample) ================= -->
+  <section class="sec txp" id="website-plans" aria-labelledby="txpTitle">
+    <div class="wrap">
+      <div class="txp-head">
+        <div>
+          <p class="eyebrow">Website plans</p>
+          <h2 class="h2" id="txpTitle">Want a website like this <em>for your realty business?</em></h2>
+        </div>
+        <p class="txp-lede">This Keynest Realty demo is a sample by Therootx. Plans are tailored for property dealers and agencies — listings, locality pages, site-visit forms and local SEO. <b>50% advance to book, 50% before live. Domain at actual cost.</b></p>
+      </div>
+      <div class="txp-grid">
+          <article class="txp-card">
+            <span class="txp-tag">For new agencies</span>
+            <h3 class="txp-name">Launch</h3>
+            <p class="txp-price">₹10,000 <small>one-time</small></p>
+            <p class="txp-note">A trustworthy first site that captures buyer and seller enquiries.</p>
+            <ul class="txp-list">
+              <li>Up to 5 pages — Home, Buy/Rent, Sell, About, Contact</li>
+              <li>Basic custom design in your agency's logo &amp; colours</li>
+              <li>Mobile-first, fast-loading layout with no heavy animations</li>
+              <li>Property enquiry + callback form, click-to-call &amp; WhatsApp button</li>
+              <li>Basic SEO + Google Search Console setup</li>
+              <li>2 revision rounds · delivery in 3 days</li>
+            </ul>
+            <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dlaunch%26demo%3Drealestate" target="_top">Start with Launch <i aria-hidden="true">→</i></a>
+          </article>
+          <article class="txp-card is-pop">
+            <span class="txp-pop">★ Most popular</span>
+            <span class="txp-tag">For growing agencies</span>
+            <h3 class="txp-name">Growth</h3>
+            <p class="txp-price">₹20,000 <small>one-time</small></p>
+            <p class="txp-note">Structured listings and locality guides that qualify serious buyers.</p>
+            <ul class="txp-list">
+              <li>Everything in Launch + up to 8 custom pages</li>
+              <li>Property listing pages with Buy/Rent, BHK &amp; budget filters</li>
+              <li>Photo galleries, locality guides &amp; site-visit booking form</li>
+              <li>Custom animations &amp; interactions</li>
+              <li>Google Business Profile + Search Console setup</li>
+              <li>Content &amp; image polish for listings &amp; area guides</li>
+              <li>3 revision rounds · delivery in 10–14 days</li>
+            </ul>
+            <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dgrowth%26demo%3Drealestate" target="_top">Start with Growth <i aria-hidden="true">→</i></a>
+          </article>
+          <article class="txp-card is-sig">
+            <span class="txp-tag">For premium agencies</span>
+            <h3 class="txp-name">Signature</h3>
+            <p class="txp-price">₹30,000 <small>one-time</small></p>
+            <p class="txp-note">A high-performance property site with 24/7 AI answers on budget and locality.</p>
+            <ul class="txp-list">
+              <li>Everything in Growth + up to 12 pages, premium custom layouts</li>
+              <li>Dedicated project, locality, NRI/rental services &amp; FAQ pages</li>
+              <li>Advanced cinematic scroll animations &amp; premium micro-interactions</li>
+              <li>AI chat assistant included — answers budget, locality, possession &amp; site-visit questions 24/7</li>
+              <li>Speed tuning (90+ target) + technical SEO, schema &amp; local SEO</li>
+              <li>Copywriting + content polish for listings &amp; locality pages</li>
+              <li>4 revision rounds · priority delivery in 14–18 days</li>
+            </ul>
+            <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dsignature%26demo%3Drealestate" target="_top">Start with Signature <i aria-hidden="true">→</i></a>
+          </article>
+      </div>
+      <div class="txp-foot">
+        <p><b>Every plan:</b> 50% advance to book, 50% before live · hosting + SSL setup free · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
+        <a href="../index.html#pricing" target="_top">Compare full plans ↗</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="wrap">
       <div class="foot-grid">
@@ -521,6 +646,7 @@
             <a href="#why">Why Keynest</a>
             <a href="#sell">Sell / Rent</a>
             <a href="#sell">Talk to an advisor</a>
+            <a href="#website-plans">Website plans</a>
           </div>
           <div class="foot-col">
             <h5>Timings</h5>
@@ -543,7 +669,7 @@
     </div>
   </footer>
 
-  <script src="assets/demo.js?v=20261224d"></script>
+  <script src="assets/demo.js?v=20261225b"></script>
   <script>
     (function () {
       "use strict";
@@ -652,5 +778,6 @@
       });
     })();
   </script>
+  <script src="assets/demo-plans.js?v=20261225b"></script>
 </body>
 </html>

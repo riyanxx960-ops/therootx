@@ -544,3 +544,283 @@ button { cursor: pointer; }
   .tx-ai .tx-ai-toggle:hover,
   .tx-ai .tx-ai-btn:hover { transform: none; }
 }
+
+/* ============================================================
+   PLAN VERSIONS — Launch / Growth / Signature
+   One demo, three versions: simple landing (Launch), full site
+   with smooth animations (Growth), cinematic + AI (Signature).
+   (assets/demo-plans.js injects .tx-planbar, .tx-plan-toast, .tx-progress)
+   ============================================================ */
+:root { --tx-bar-h: calc(44px + env(safe-area-inset-top, 0px)); }
+
+html.tx-has-planbar { scroll-padding-top: calc(var(--tx-bar-h) + var(--tx-nav-h, 0px) + 14px); }
+html.tx-has-planbar body { padding-top: var(--tx-bar-h); }
+/* Realestate hero runs edge-to-edge in navy — keep the strip under the bar seamless */
+html.tx-has-planbar[data-demo="realestate"] body { background-color: #101c2c !important; }
+
+/* Launch: sections that only exist in Growth / Signature */
+html[data-plan="launch"] [data-launch-hide] { display: none !important; }
+html[data-plan="launch"] .tx-lh { display: none !important; }
+
+/* Launch: no heavy animations — static, fast-loading */
+html[data-plan="launch"] *,
+html[data-plan="launch"] *::before,
+html[data-plan="launch"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+
+/* AI Assistant is included in Signature only */
+html[data-plan="launch"] .tx-ai,
+html[data-plan="growth"] .tx-ai { display: none !important; }
+
+/* Fixed top switcher bar */
+.tx-planbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1005;
+  box-sizing: border-box;
+  height: var(--tx-bar-h);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: #15140f;
+  color: #fbf8f1;
+  border-bottom: 1px solid rgba(217, 242, 75, 0.22);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tx-planbar *,
+.tx-planbar *::before,
+.tx-planbar *::after { box-sizing: border-box; }
+
+.tx-planbar .tx-planbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.tx-planbar .tx-planbar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(251, 248, 241, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-planbar .tx-planbar-label i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #d9f24b;
+  box-shadow: 0 0 0 3px rgba(217, 242, 75, 0.18);
+}
+
+.tx-planbar .tx-planbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tx-planbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(251, 248, 241, 0.82);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tx-planbar button:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+
+.tx-planbar button[aria-pressed="true"] {
+  background: #d9f24b;
+  color: #15140f;
+  font-weight: 700;
+  box-shadow: 0 4px 14px -6px rgba(217, 242, 75, 0.65);
+}
+
+.tx-planbar button[data-plan-btn="signature"][aria-pressed="true"] {
+  background: linear-gradient(135deg, #f7e77e 0%, #d9f24b 72%);
+}
+
+.tx-planbar button:focus-visible { outline: 2px solid #fbf8f1; outline-offset: 2px; }
+
+.tx-planbar .tx-planbar-star { font-size: 0.7rem; line-height: 1; }
+.tx-planbar .tx-planbar-p { font-weight: 500; font-size: 0.68rem; opacity: 0.68; }
+.tx-planbar button[aria-pressed="true"] .tx-planbar-p { opacity: 0.75; }
+
+.tx-planbar .tx-planbar-link {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #d9f24b;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tx-planbar .tx-planbar-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.tx-planbar .tx-planbar-link:focus-visible { outline: 2px solid #fbf8f1; outline-offset: 3px; border-radius: 4px; }
+
+@media (max-width: 900px) {
+  .tx-planbar .tx-planbar-in { justify-content: center; padding: 0 10px; }
+  .tx-planbar .tx-planbar-label,
+  .tx-planbar .tx-planbar-link { display: none; }
+}
+
+@media (max-width: 420px) {
+  .tx-planbar .tx-planbar-p { display: none; }
+  .tx-planbar button { padding: 7px 11px; font-size: 0.73rem; }
+}
+
+@media (max-width: 340px) {
+  .tx-planbar button { padding: 7px 9px; font-size: 0.7rem; }
+}
+
+/* Version-switch toast (one tap feedback) */
+.tx-plan-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--tx-bar-h) + 14px);
+  z-index: 1004;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 16px;
+  border: 1px solid rgba(217, 242, 75, 0.45);
+  border-radius: 999px;
+  background: rgba(19, 18, 14, 0.95);
+  color: #fbf8f1;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: txToastIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.tx-plan-toast[hidden] { display: none !important; }
+
+@keyframes txToastIn {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 760px) {
+  .tx-plan-toast { top: calc(var(--tx-bar-h) + 10px); padding: 9px 13px; border-radius: 16px; font-size: 0.7rem; }
+}
+
+/* Signature scroll progress bar */
+.tx-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1006;
+  display: none;
+  background: linear-gradient(90deg, #d9f24b 0%, #f7e77e 55%, #d9f24b 100%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+html[data-plan="signature"] .tx-progress { display: block; }
+html.tx-reduced .tx-progress { display: none !important; }
+
+/* Scroll reveals: Growth (soft rise) / Signature (cinematic rise + zoom) */
+html.tx-motion {
+  --tx-rv-dur: 0.55s;
+  --tx-rv-y: 14px;
+  --tx-rv-scale: 1;
+  --tx-step: 50ms;
+  --tx-ease: cubic-bezier(0.22, 0.65, 0.26, 1);
+}
+
+html[data-plan="signature"].tx-motion {
+  --tx-rv-dur: 0.85s;
+  --tx-rv-y: 30px;
+  --tx-rv-scale: 0.975;
+  --tx-step: 85ms;
+  --tx-ease: cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+
+@media (max-width: 760px) {
+  html[data-plan="signature"].tx-motion { --tx-rv-y: 18px; --tx-rv-dur: 0.7s; --tx-step: 65ms; }
+}
+
+html.tx-motion .tx-rv {
+  opacity: 0;
+  translate: 0 var(--tx-rv-y);
+  scale: var(--tx-rv-scale);
+  animation: none !important;
+}
+
+html.tx-motion .tx-rv.tx-in {
+  opacity: 1;
+  animation: txReveal var(--tx-rv-dur) var(--tx-ease) calc(var(--tx-i, 0) * var(--tx-step)) both !important;
+}
+
+@keyframes txReveal {
+  from { opacity: 0; translate: 0 var(--tx-rv-y); scale: var(--tx-rv-scale); }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+/* Signature: slow zoom-out on images inside revealed cards */
+html[data-plan="signature"].tx-motion .tx-rv.tx-rv-media img { scale: 1.07; }
+
+html[data-plan="signature"].tx-motion .tx-rv.tx-rv-media.tx-in img {
+  animation: txImg 1.25s var(--tx-ease) calc(var(--tx-i, 0) * var(--tx-step)) both !important;
+}
+
+@keyframes txImg {
+  from { scale: 1.07; }
+  to { scale: 1; }
+}

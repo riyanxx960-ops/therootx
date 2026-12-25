@@ -40,8 +40,8 @@
     wa.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(waMsg);
     wa.target = "_blank";
     wa.rel = "noopener";
-    wa.setAttribute("aria-label", "Chat on WhatsApp");
-    wa.innerHTML = '<span class="wa-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.83 14.15c-.25.7-1.45 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.31-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/></svg></span><span class="wa-float-txt">Chat on WhatsApp</span>';
+    wa.setAttribute("aria-label", "Chat with us on WhatsApp");
+    wa.innerHTML = '<span class="wa-float-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.83 14.15c-.25.7-1.45 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.31-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/></svg></span><span class="wa-float-txt">Chat with us</span>';
     body.appendChild(wa);
   }
 
@@ -94,10 +94,11 @@
   });
 
   /* ============================================================
-     AI ASSISTANT — DEMO PREVIEW + PAID ADD-ON UPSELL
-     Har demo page par ek floating AI option. Ye ek free rule-based
-     preview hai (generic jawab); asli AI Assistant paid add-on hai
-     (₹6,999, 2–4 din extra) — Signature plan me included.
+     AI ASSISTANT — DEMO PREVIEW (INCLUDED IN SIGNATURE)
+     Every demo page gets a floating AI option. This is a free
+     rule-based preview (generic answers); the real AI Assistant is
+     included in the Signature plan, or a paid add-on (₹6,999,
+     2–4 days extra) on Launch / Growth.
      ============================================================ */
   if (!document.querySelector(".tx-ai")) {
     var AI_NAMES = {
@@ -127,8 +128,8 @@
     aiRoot.innerHTML =
       '<button type="button" class="tx-ai-toggle" id="txAiToggle" aria-expanded="false" aria-controls="txAiPanel" aria-label="Open AI Assistant demo preview">' +
         '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
-        '<span class="tx-ai-toggle-copy"><b>AI Assistant</b><small>Demo preview · Add-on ' + AI_ADDON_PRICE + '</small></span>' +
-        '<span class="tx-ai-tag">Add-on</span>' +
+        '<span class="tx-ai-toggle-copy"><b>AI Assistant</b><small>Included in Signature</small></span>' +
+        '<span class="tx-ai-tag">Included</span>' +
       "</button>" +
       '<div class="tx-ai-panel" id="txAiPanel" role="dialog" aria-modal="false" aria-label="AI Assistant demo preview" hidden>' +
         '<div class="tx-ai-head">' +
@@ -141,16 +142,16 @@
           '<button type="button" data-tx-ai-q="services">Services / menu</button>' +
           '<button type="button" data-tx-ai-q="price">Price / cost</button>' +
           '<button type="button" data-tx-ai-q="book">Book / order</button>' +
-          '<button type="button" data-tx-ai-q="ai">AI add-on?</button>' +
+          '<button type="button" data-tx-ai-q="ai">AI Assistant?</button>' +
         "</div>" +
         '<form class="tx-ai-form" id="txAiForm" autocomplete="off">' +
           '<input type="text" id="txAiInput" placeholder="Type your question… (demo preview)" aria-label="Ask the AI Assistant a question" maxlength="200" />' +
           "<button type=\"submit\">Send</button>" +
         "</form>" +
         '<div class="tx-ai-foot">' +
-          "<span>Free preview — every demo has an AI option. The real AI Assistant is a <b>paid add-on " + AI_ADDON_PRICE + "</b> (2–4 days extra); included in the Signature plan.</span>" +
+          "<span>Free preview — the real AI Assistant is included in the <b>Signature plan (₹30,000)</b>. On Launch or Growth it is a paid add-on of " + AI_ADDON_PRICE + " (2–4 days extra).</span>" +
           '<div class="tx-ai-cta">' +
-            '<a class="tx-ai-btn is-wa" id="txAiWa" href="#" target="_blank" rel="noopener">Ask about AI add-on on WhatsApp ↗</a>' +
+            '<a class="tx-ai-btn is-wa" id="txAiWa" href="#" target="_blank" rel="noopener">Chat with us about AI Assistant ↗</a>' +
             '<a class="tx-ai-btn is-lime" href="../index.html#pricing" target="_top">See plans →</a>' +
           "</div>" +
         "</div>" +
@@ -169,17 +170,17 @@
     var aiBusy = false;
 
     aiWa.href = "https://wa.me/" + AI_WA_NUMBER + "?text=" + encodeURIComponent(
-      "Hi Therootx! I'd like an AI Assistant add-on (" + AI_ADDON_PRICE + ") for a website like " + aiDemoName + ". Please share the details."
+      "Hi Therootx! I'd like to know more about the AI Assistant for a website like " + aiDemoName + " (included in Signature, or add-on " + AI_ADDON_PRICE + "). Please share the details."
     );
 
     function aiAnswer(raw) {
       var t = String(raw || "").toLowerCase();
       var has = function (re) { return re.test(t); };
       if (has(/\b(ai|addon|add-ons?|assistant|chatbot|signature)\b/)) {
-        return "The AI Assistant is a paid add-on — " + AI_ADDON_PRICE + " (2–4 days extra). 24/7 AI chat + WhatsApp handoff, trained on your website content. It's included in the Signature plan (₹30,000, with 1-year Care Plan). Details on WhatsApp: +91 78288 54123.";
+        return "The AI Assistant is included in the Signature plan (₹30,000). On Launch or Growth, it is a paid add-on — " + AI_ADDON_PRICE + " (2–4 days extra). 24/7 AI chat + WhatsApp handoff, trained on your website content. Tap Chat with us below for details.";
       }
       if (has(/\b(hi|hello|hey|namaste|namaskar|hola)\b/) && t.split(/\s+/).length <= 4) {
-        return "Hello! I'm the AI Assistant preview for " + aiDemoName + ". Ask me about services, pricing or booking — or type 'AI add-on'.";
+        return "Hello! I'm the AI Assistant preview for " + aiDemoName + ". Ask me about services, pricing, booking or the AI Assistant.";
       }
       if (has(/\b(price|pricing|cost|rate|rates|fees|budget|charge|kitna|kitne|paise)\b/)) {
         return "This demo page has a pricing/rates section. On a real website, the AI Assistant answers exact rates from your price list and hands ready customers over to WhatsApp.";
@@ -193,7 +194,7 @@
       if (has(/\b(time|timing|timings|open|close|address|location|where|contact|phone)\b/)) {
         return "Timings, address and contact details are in the contact/footer section of this page. The real AI Assistant answers all of this 24/7 — and connects to WhatsApp when needed.";
       }
-      return "This is an AI Assistant demo preview, so I give generic answers. On a real website, AI is trained on your business content — AI Assistant add-on " + AI_ADDON_PRICE + " (2–4 days extra). Details: WhatsApp +91 78288 54123.";
+      return "This is an AI Assistant demo preview, so I give generic answers. On a real website, AI is trained on your business content — included in Signature, or a paid add-on of " + AI_ADDON_PRICE + " (2–4 days extra). Tap Chat with us below for details.";
     }
 
     function aiAddMsg(html, who, typing) {
@@ -211,7 +212,7 @@
     function aiGreeting() {
       if (aiGreeted) return;
       aiGreeted = true;
-      aiAddMsg("Hello! I'm the <b>AI Assistant preview</b> for <b>" + aiDemoName + "</b>. Tap a chip below or type your question — on a real website, AI is trained on your content (paid add-on " + AI_ADDON_PRICE + ").", "bot");
+      aiAddMsg("Hello! I'm the <b>AI Assistant preview</b> for <b>" + aiDemoName + "</b>. Tap a chip below or type your question — on a real website, AI is trained on your content (included in Signature; add-on " + AI_ADDON_PRICE + " on other plans).", "bot");
     }
 
     function aiAsk(raw) {
@@ -263,7 +264,7 @@
         services: "What services / menu do you offer?",
         price: "What are your prices?",
         book: "How do I book or order?",
-        ai: "How much is the AI add-on?"
+        ai: "How does the AI Assistant work?"
       };
       aiAsk(map[b.getAttribute("data-tx-ai-q")] || b.textContent);
     });
@@ -271,7 +272,7 @@
       if (e.key === "Escape" && !aiPanel.hidden) aiCloseFn();
     });
 
-    // Demo pages ke andar links "_top" par khulte hain; widget ka CTA top window me jaye.
+    // Links with target="_top" open in the top window; route the widget CTA there too.
     aiRoot.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a[target='_top']") : null;
       if (a && window.top !== window.self) {

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css" />
+  <link rel="stylesheet" href="assets/base.css?v=20261225b" />
   <style>
     :root {
       --cream: #f7f4ec;
@@ -314,11 +314,73 @@
       .form-card { box-shadow: 6px 6px 0 var(--yellow); }
       .foot-grid, .foot-bot { flex-direction: column; }
     }
+
+    /* ---------- WEBSITE PLANS (Therootx sample) ---------- */
+    .txp a { text-decoration: none; }
+    .txp .txp-foot a { text-decoration: underline; }
+    .txp .txp-foot a:hover { opacity: .78; }
+    .txp .txp-pop { position: absolute; top: -14px; right: 24px; z-index: 2; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; }
+.txp { background: var(--cream); border-top: 2px solid var(--ink); }
+    .txp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 48px; flex-wrap: wrap; margin-bottom: clamp(40px, 4.6vw, 56px); }
+    .txp-head > div { max-width: 760px; }
+    .txp-lede { margin: 0; max-width: 44ch; font-size: .95rem; line-height: 1.72; color: var(--mute); }
+    .txp-lede b { color: var(--ink); font-weight: 700; }
+    .txp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .txp-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 30px 28px 28px; border-radius: 28px; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transition: transform .22s ease, box-shadow .22s ease; }
+    .txp-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+    .txp-card.is-pop { background: var(--blue); color: #fff; box-shadow: 5px 5px 0 var(--ink); }
+    .txp-card.is-pop:hover { box-shadow: 9px 9px 0 var(--ink); }
+    .txp-card.is-sig { background: var(--ink); color: var(--cream); box-shadow: 5px 5px 0 var(--blue); }
+    .txp-card.is-sig:hover { box-shadow: 9px 9px 0 var(--blue); }
+    .txp-pop { background: var(--yellow); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 999px; padding: 6px 13px; font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .txp-tag { display: inline-flex; align-self: flex-start; padding: 5px 11px; margin-bottom: 18px; border-radius: 999px; background: #e5ebff; color: var(--blue-deep); border: 1.5px solid var(--ink); font-size: .64rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .txp-card.is-pop .txp-tag { background: var(--yellow); color: var(--ink); }
+    .txp-card.is-sig .txp-tag { background: rgba(255, 210, 63, .16); color: var(--yellow); border-color: rgba(255, 210, 63, .5); }
+    .txp-name { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -.03em; }
+    .txp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; font-family: var(--f-disp); font-weight: 800; font-size: 2.3rem; line-height: 1; letter-spacing: -.035em; }
+    .txp-card.is-pop .txp-price, .txp-card.is-sig .txp-price { color: var(--yellow); }
+    .txp-price small { font-family: var(--f-disp); font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .68; }
+    .txp-note { margin: 0 0 20px; font-size: .88rem; line-height: 1.62; color: var(--mute); }
+    .txp-card.is-pop .txp-note { color: rgba(255, 255, 255, .84); }
+    .txp-card.is-sig .txp-note { color: rgba(247, 244, 236, .76); }
+    .txp-list { list-style: none; margin: 0 0 24px; padding: 18px 0 0; border-top: 1.5px dashed var(--line); display: grid; gap: 10px; flex: 1; align-content: start; }
+    .txp-list li { position: relative; padding-left: 24px; font-size: .88rem; line-height: 1.56; font-weight: 500; color: var(--ink); }
+    .txp-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #def3e8; color: #0f7a4d; font-size: .58rem; font-weight: 800; line-height: 1; }
+    .txp-card.is-pop .txp-list { border-top-color: rgba(255, 255, 255, .3); }
+    .txp-card.is-pop .txp-list li { color: #fff; }
+    .txp-card.is-pop .txp-list li::before { background: rgba(255, 210, 63, .24); color: var(--yellow); }
+    .txp-card.is-sig .txp-list { border-top-color: rgba(247, 244, 236, .24); }
+    .txp-card.is-sig .txp-list li { color: rgba(247, 244, 236, .9); }
+    .txp-card.is-sig .txp-list li::before { background: rgba(255, 210, 63, .18); color: var(--yellow); }
+    .txp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 22px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--yellow); color: var(--ink); font-family: var(--f-disp); font-size: .92rem; font-weight: 700; line-height: 1; text-align: center; box-shadow: 4px 4px 0 var(--ink); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .txp-btn i { font-style: normal; transition: transform .2s ease; }
+    .txp-btn:hover { background: var(--yellow-2); box-shadow: 6px 6px 0 var(--ink); transform: translate(-2px, -2px); }
+    .txp-btn:hover i { transform: translateX(4px); }
+    .txp-card.is-sig .txp-btn { box-shadow: 4px 4px 0 var(--blue); }
+    .txp-card.is-sig .txp-btn:hover { box-shadow: 6px 6px 0 var(--blue); }
+    .txp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap; margin-top: 24px; padding: 18px 22px; border: 1.5px dashed var(--ink); border-radius: 18px; background: var(--paper); }
+    .txp-foot p { margin: 0; font-size: .84rem; line-height: 1.65; color: var(--mute); }
+    .txp-foot p b { color: var(--ink); font-weight: 700; }
+    .txp-foot a { font-size: .84rem; font-weight: 700; color: var(--blue-deep); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 980px) {
+      .txp-head { margin-bottom: 40px; }
+      .txp-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 560px; margin-inline: auto; }
+    }
+    @media (max-width: 560px) {
+      .txp-card { padding: 26px 22px 24px; }
+      .txp-price { font-size: 2rem; }
+      .txp-pop { right: 18px; }
+      .txp-foot { padding: 16px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .txp-card, .txp-btn, .txp-btn i { transition: none; }
+      .txp-card:hover, .txp-btn:hover, .txp-btn:hover i { transform: none; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="strip"><b>Admissions open</b> · 2026–27 batches<i>✦</i>Limited seats per batch — book a free demo class</div>
+  <div class="strip" data-launch-hide><b>Admissions open</b> · 2026–27 batches<i>✦</i>Limited seats per batch — book a free demo class</div>
 
   <header class="nav" id="siteNav">
     <div class="wrap nav-in">
@@ -375,7 +437,7 @@
     </section>
 
     <!-- STATS -->
-    <section class="stats" aria-label="BrightMinds in numbers">
+    <section class="stats" aria-label="BrightMinds in numbers" data-launch-hide>
       <div class="wrap stats-grid">
         <div class="stat"><b>1,200+</b><span>Students mentored (demo)</span></div>
         <div class="stat"><b>15+</b><span>Experienced &amp; subject-expert faculty</span></div>
@@ -468,7 +530,7 @@
     </section>
 
     <!-- WHY -->
-    <section class="sec why" id="why">
+    <section class="sec why" id="why" data-launch-hide>
       <div class="wrap why-grid">
         <div class="why-art">
           <span class="why-note">asking questions is allowed here!</span>
@@ -507,7 +569,7 @@
     </section>
 
     <!-- FACULTY -->
-    <section class="sec faculty" id="faculty">
+    <section class="sec faculty" id="faculty" data-launch-hide>
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -580,7 +642,7 @@
     </section>
 
     <!-- RESULTS -->
-    <section class="results" id="results">
+    <section class="results" id="results" data-launch-hide>
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -706,6 +768,74 @@
     </section>
   </main>
 
+
+  <!-- ================= WEBSITE PLANS (Therootx sample) ================= -->
+  <section class="sec txp" id="website-plans" aria-labelledby="txpTitle">
+    <div class="wrap">
+      <div class="txp-head">
+        <div>
+          <p class="eyebrow">Website plans</p>
+          <h2 class="h2" id="txpTitle">Want a website like this <em>for your coaching classes?</em></h2>
+        </div>
+        <p class="txp-lede">This BrightMinds demo is a sample by Therootx. Plans are built for coaching centres — course pages, batch details, faculty profiles and admission enquiries. <b>50% advance to book, 50% before live. Domain at actual cost.</b></p>
+      </div>
+      <div class="txp-grid">
+          <article class="txp-card">
+            <span class="txp-tag">For new coaching classes</span>
+            <h3 class="txp-name">Launch</h3>
+            <p class="txp-price">₹10,000 <small>one-time</small></p>
+            <p class="txp-note">A clear, parent-friendly site that brings in demo-class enquiries.</p>
+            <ul class="txp-list">
+              <li>Up to 5 pages — Home, Programs, Faculty, Results, Contact</li>
+              <li>Basic custom design in your institute's logo &amp; colours</li>
+              <li>Mobile-first, fast-loading layout with no heavy animations</li>
+              <li>Demo-class enquiry form + WhatsApp button</li>
+              <li>Basic SEO + Google Search Console setup</li>
+              <li>2 revision rounds · delivery in 3 days</li>
+            </ul>
+            <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dlaunch%26demo%3Dcoaching" target="_top">Start with Launch <i aria-hidden="true">→</i></a>
+          </article>
+          <article class="txp-card is-pop">
+            <span class="txp-pop">★ Most popular</span>
+            <span class="txp-tag">For growing institutes</span>
+            <h3 class="txp-name">Growth</h3>
+            <p class="txp-price">₹20,000 <small>one-time</small></p>
+            <p class="txp-note">Batch details, faculty pages and toppers that build trust.</p>
+            <ul class="txp-list">
+              <li>Everything in Launch + up to 8 custom pages</li>
+              <li>Program pages for Class 6–12, JEE/NEET foundation with batch &amp; fee details</li>
+              <li>Faculty profiles, timetable section, toppers &amp; photo gallery</li>
+              <li>Custom animations &amp; interactions</li>
+              <li>Google Business Profile + Search Console setup</li>
+              <li>Content &amp; image polish for courses &amp; faculty</li>
+              <li>3 revision rounds · delivery in 10–14 days</li>
+            </ul>
+            <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dgrowth%26demo%3Dcoaching" target="_top">Start with Growth <i aria-hidden="true">→</i></a>
+          </article>
+          <article class="txp-card is-sig">
+            <span class="txp-tag">For coaching brands</span>
+            <h3 class="txp-name">Signature</h3>
+            <p class="txp-price">₹30,000 <small>one-time</small></p>
+            <p class="txp-note">A complete admission-focused site with cinematic design and 24/7 AI counselling.</p>
+            <ul class="txp-list">
+              <li>Everything in Growth + up to 12 pages, premium custom layouts</li>
+              <li>Admission, scholarship, test series &amp; study-resource pages</li>
+              <li>Advanced cinematic scroll animations &amp; premium micro-interactions</li>
+              <li>AI chat assistant included — answers course, batch, fee &amp; admission questions 24/7</li>
+              <li>Speed tuning (90+ target) + technical SEO, schema &amp; local SEO</li>
+              <li>Copywriting + content polish for every course page</li>
+              <li>4 revision rounds · priority delivery in 14–18 days</li>
+            </ul>
+            <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dsignature%26demo%3Dcoaching" target="_top">Start with Signature <i aria-hidden="true">→</i></a>
+          </article>
+      </div>
+      <div class="txp-foot">
+        <p><b>Every plan:</b> 50% advance to book, 50% before live · hosting + SSL setup free · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
+        <a href="../index.html#pricing" target="_top">Compare full plans ↗</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="wrap">
       <div class="foot-grid">
@@ -724,6 +854,7 @@
             <a href="#faculty">Faculty</a>
             <a href="#results">Sample results</a>
             <a href="#book">Book free demo class</a>
+            <a href="#website-plans">Website plans</a>
           </div>
           <div class="foot-col">
             <h5>Programs</h5>
@@ -748,7 +879,7 @@
     </div>
   </footer>
 
-  <script src="assets/demo.js?v=20261224d"></script>
+  <script src="assets/demo.js?v=20261225b"></script>
   <script>
     (function () {
       "use strict";
@@ -792,5 +923,6 @@
       });
     })();
   </script>
+  <script src="assets/demo-plans.js?v=20261225b"></script>
 </body>
 </html>
