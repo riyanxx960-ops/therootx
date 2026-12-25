@@ -100,8 +100,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 | Field | What it does |
 |---|---|
 | `brand`, `tagline` | Brand name / tagline |
-| `whatsapp` | WhatsApp number **with country code, no `+` or spaces** (default `917828854123`). Every WhatsApp button is built from this. |
-| `phoneDisplay` | The number shown on screen (default `+91 78288 54123`) |
+| `whatsapp` | WhatsApp number **with country code, no `+` or spaces** (default `917828854123`). Every WhatsApp button is built from this. The number is never printed as text on public pages — contact buttons say “Chat with us” / “Chat on WhatsApp” and open the chat directly. |
 | `email` | Optional. When filled, an email link appears in the footer. Leave blank to hide it. |
 | `instagram` | Optional. Enter the full URL (e.g. `https://instagram.com/therootx`). When filled, an Instagram link appears in the footer. |
 | `formEndpoint` | Optional. Formspree/Getform URL. When filled, brief details (with the brief code) are also emailed after submit. |
@@ -340,14 +339,14 @@ None of these three can be activated without the owner's own accounts/domain; th
   3. Add an entry to the `demos` array in `config.js`: `{ slug: "my-demo", name, category, label, tagline, color }` (category must be an id from `categories`).
   4. The landing page automatically shows the new card + filter count.
 - **Changing a plan / price:** update `plans` in `config.js` + the landing pricing section, CTA text and FAQ answers in `index.html` (all three places).
-- **Changing the WhatsApp number:** change only `whatsapp` (and `phoneDisplay`) in `config.js`. `admin.html`/`dashboard.js`/`index.html` all pull from it. The WhatsApp link in `404.html` is hardcoded — find and update it too (`wa.me/917828854123`).
+- **Changing the WhatsApp number:** change only `whatsapp` in `config.js`. `admin.html`/`dashboard.js`/`index.html` all pull from it. The WhatsApp link in `404.html` and `terms.html` is hardcoded — find and update it too (`wa.me/917828854123`). The number stays behind “Chat with us” / “Chat on WhatsApp” buttons; it is not printed as text on the site.
 - **Formspree:** fill `formEndpoint` in `config.js`. The endpoint must be live before you test it in local preview.
 
 ---
 
 ## 12. Pre-launch checklist
 
-- [ ] WhatsApp number, `phoneDisplay`, and (optional) email/instagram/formEndpoint are correct in `config.js`.
+- [ ] WhatsApp number and (optional) email/instagram/formEndpoint are correct in `config.js`.
 - [ ] Admin passcode has been changed (`tools/passcode.html` → hash → `config.js`), and the new passcode is noted somewhere safe.
 - [ ] **Clear all data** has been run in admin after testing (no dummy clients/orders left).
 - [ ] `index.html`'s `og:image` is a full URL.

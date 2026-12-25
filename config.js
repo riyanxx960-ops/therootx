@@ -16,7 +16,6 @@ window.THEROOTX_CONFIG = {
   brand: "therootx",
   tagline: "Websites that sell.",
   whatsapp: "917828854123",
-  phoneDisplay: "+91 78288 54123",
   email: "",
   instagram: "",
   formEndpoint: "",

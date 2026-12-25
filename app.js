@@ -44,9 +44,6 @@
       }
     }
 
-    $$("[data-phone-display]").forEach(function (el) {
-      if (cfg.phoneDisplay) el.textContent = cfg.phoneDisplay;
-    });
     if (cfg.email) {
       var fe = $("#footEmail");
       var fea = $("[data-email-link]");
@@ -583,7 +580,7 @@
         return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →");
       }
       if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
-        return "Want to talk directly? Message on WhatsApp: <b>+91 78288 54123</b> — replies usually within a few hours. Use the WhatsApp link below this chat.";
+        return "Want to talk directly? Tap <b>Chat with us</b> below this chat — replies usually within a few hours.";
       }
       if (has(/\b(demo|demos|sample|portfolio|design|template|example)\b/)) {
         return "There are <b>12 sample websites</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency and coaching. They are only examples of our work — no demo or template is delivered in any plan; your website is custom-built from scratch with your logo, colours and content. " + link("#demos", "See samples →");
@@ -597,7 +594,7 @@
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
         return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
       }
-      return "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, WhatsApp us: +91 78288 54123.";
+      return "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, tap <b>Chat with us</b> below this chat.";
     }
 
     function ensureGreeting() {
