@@ -1,8 +1,8 @@
 /* ============================================================
    THEROOTX STUDIO — OPTIONAL ANALYTICS + SEARCH CONSOLE HOOK
    ------------------------------------------------------------
-   config.js me IDs khali hain to ye file kuch bhi load nahi karti.
-   Bharne par hi script inject hoti hai:
+   If the IDs in config.js are blank, this file loads nothing.
+   Scripts are injected only when values are filled in:
      - googleSiteVerification : Search Console HTML-tag verification
      - analytics.ga4          : GA4 measurement ID (G-XXXXXXXXXX)
      - analytics.plausibleDomain : Plausible domain (e.g. therootx.in)

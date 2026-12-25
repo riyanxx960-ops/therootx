@@ -7,11 +7,6 @@
 
   var Store = window.TherootxStore;
   var $ = function (sel) { return document.querySelector(sel); };
-  var T = function (en, hi) {
-    var L = window.TxLang;
-    return L && typeof L.t === "function" ? L.t(en, hi) : en;
-  };
-
   var params = new URLSearchParams(window.location.search);
   var mode = params.get("mode") === "signup" ? "signup" : "login";
   var resetOpen = false;
@@ -95,11 +90,11 @@
   function updateTitle() {
     var text;
     if (resetOpen) {
-      text = T("Reset password — Therootx Studio", "Password reset — Therootx Studio");
+      text = "Reset password — Therootx Studio";
     } else if (mode === "signup") {
-      text = T("Create free account — Therootx Studio", "Free account banao — Therootx Studio");
+      text = "Create free account — Therootx Studio";
     } else {
-      text = T("Log in — Therootx Studio", "Log in — Therootx Studio");
+      text = "Log in — Therootx Studio";
     }
     document.title = text;
   }
@@ -166,8 +161,8 @@
     if (chip && txt) {
       if (next !== "dashboard.html") {
         txt.textContent = next.indexOf("demo=") !== -1
-          ? T("After login/signup, your chosen demo will be pre-selected in the brief.", "Login/register ke baad aapka chuna hua demo brief me pehle se selected milega.")
-          : T("After login/signup, your project dashboard will open.", "Login/register ke baad aapka project dashboard khulega.");
+          ? "After login/signup, your chosen demo will be pre-selected in the brief."
+          : "After login/signup, your project dashboard will open.";
         chip.hidden = false;
       } else {
         chip.hidden = true;
@@ -179,7 +174,7 @@
       var btext = $("#loggedBannerText");
       var cont = $("#loggedContinue");
       if (banner && btext && cont) {
-        btext.textContent = T("You're already logged in as " + user.name + ".", "Aap " + user.name + " ke roop me pehle se logged in hain.");
+        btext.textContent = "You're already logged in as " + user.name + ".";
         cont.href = next;
         cont.textContent = "Continue →";
         if (!$("#loggedLogout")) {
@@ -191,12 +186,12 @@
           out.addEventListener("click", function () {
             Store.logout();
             banner.hidden = true;
-            toast(T("Logged out. You can log in with another account now.", "Logout ho gaya. Ab dusre account se login kar sakte ho."));
+            toast("Logged out. You can log in with another account now.");
           });
           banner.appendChild(out);
         }
         var logoutBtn = $("#loggedLogout");
-        if (logoutBtn) logoutBtn.textContent = T("Logout", "Logout");
+        if (logoutBtn) logoutBtn.textContent = "Logout";
         banner.hidden = false;
       }
     }
@@ -210,7 +205,7 @@
       var show = input.type === "password";
       input.type = show ? "text" : "password";
       btn.setAttribute("aria-pressed", String(show));
-      btn.setAttribute("aria-label", show ? T("Hide password", "Password chhupao") : T("Show password", "Password dikhao"));
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
     });
   });
 
@@ -229,9 +224,7 @@
     if (/\d/.test(v) || /[^A-Za-z0-9]/.test(v)) score++;
     if (!v) score = 0;
     for (var i = 0; i < meterBars.length; i++) meterBars[i].classList.toggle("is-on", i < score);
-    var labelsEn = ["Password strength", "Very weak", "Okay", "Good", "Strong 💪"];
-    var labelsHi = ["Password strength", "Bahut kamzor", "Theek hai", "Achha", "Mazboot 💪"];
-    var labels = window.TxLang && window.TxLang.isHi() ? labelsHi : labelsEn;
+    var labels = ["Password strength", "Very weak", "Okay", "Good", "Strong 💪"];
     if (meterLabel) meterLabel.textContent = labels[score] || labels[0];
   }
   if (suPass) suPass.addEventListener("input", function () {
@@ -266,11 +259,11 @@
     var ok = true;
 
     if (!identifier) {
-      setError("fieldLoginId", "errLoginId", T("Enter your email or WhatsApp number.", "Email ya WhatsApp number daalein."));
+      setError("fieldLoginId", "errLoginId", "Enter your email or WhatsApp number.");
       ok = false;
     }
     if (!password) {
-      setError("fieldLoginPass", "errLoginPass", T("Enter your password.", "Password daalein."));
+      setError("fieldLoginPass", "errLoginPass", "Enter your password.");
       ok = false;
     }
     if (!ok) return focusInvalid(loginForm);
@@ -279,20 +272,20 @@
     try {
       res = Store.login(identifier, password);
     } catch (err) {
-      showBanner(T("Something went wrong: ", "Kuch technical dikkat aayi: ") + (err && err.message ? err.message : T("please try again.", "dobara try karein.")));
+      showBanner("Something went wrong: " + (err && err.message ? err.message : "please try again."));
       return;
     }
 
     if (!res.ok) {
       if (res.field === "identifier") setError("fieldLoginId", "errLoginId", res.error);
       else if (res.field === "password") setError("fieldLoginPass", "errLoginPass", res.error);
-      else showBanner(res.error || T("Could not log in.", "Login nahi ho paya."));
+      else showBanner(res.error || "Could not log in.");
       return focusInvalid(loginForm);
     }
 
     var btn = loginForm.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.textContent = T("Logging in…", "Login ho raha hai…"); }
-    try { sessionStorage.setItem("therootx_flash", T("Welcome back, ", "Welcome back, ") + res.user.name.split(" ")[0] + "! 👋"); } catch (err2) {}
+    if (btn) { btn.disabled = true; btn.textContent = "Logging in…"; }
+    try { sessionStorage.setItem("therootx_flash", "Welcome back, " + res.user.name.split(" ")[0] + "! 👋"); } catch (err2) {}
     window.location.href = next;
   });
 
@@ -316,19 +309,19 @@
     var ok = true;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setError("fieldResetEmail", "errResetEmail", email ? T("Enter a valid email address.", "Sahi email address daalein.") : T("Enter the email you signed up with.", "Account wala email daalein."));
+      setError("fieldResetEmail", "errResetEmail", email ? "Enter a valid email address." : "Enter the email you signed up with.");
       ok = false;
     }
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      setError("fieldResetPhone", "errResetPhone", T("Enter the 10-digit WhatsApp number linked to your account.", "Account se juda 10-digit WhatsApp number daalein."));
+      setError("fieldResetPhone", "errResetPhone", "Enter the 10-digit WhatsApp number linked to your account.");
       ok = false;
     }
     if (pass.length < 6) {
-      setError("fieldResetPass", "errResetPass", T("New password must be at least 6 characters.", "Naya password kam se kam 6 characters ka rakhein."));
+      setError("fieldResetPass", "errResetPass", "New password must be at least 6 characters.");
       ok = false;
     }
     if (confirm !== pass || !confirm) {
-      setError("fieldResetConfirm", "errResetConfirm", T("Both passwords do not match.", "Dono passwords match nahi kar rahe."));
+      setError("fieldResetConfirm", "errResetConfirm", "Both passwords do not match.");
       ok = false;
     }
     if (!ok) {
@@ -341,7 +334,7 @@
     try {
       res = Store.resetPassword({ email: email, phone: phone, password: pass });
     } catch (err) {
-      showBanner(T("Something went wrong: ", "Kuch technical dikkat aayi: ") + (err && err.message ? err.message : T("please try again.", "dobara try karein.")));
+      showBanner("Something went wrong: " + (err && err.message ? err.message : "please try again."));
       return;
     }
 
@@ -349,7 +342,7 @@
       if (res.field === "email") setError("fieldResetEmail", "errResetEmail", res.error);
       else if (res.field === "phone") setError("fieldResetPhone", "errResetPhone", res.error);
       else if (res.field === "password") setError("fieldResetPass", "errResetPass", res.error);
-      else showBanner(res.error || T("Could not reset the password.", "Password reset nahi ho paya."));
+      else showBanner(res.error || "Could not reset the password.");
       var bad = resetForm.querySelector(".field.has-error .input");
       if (bad) bad.focus();
       return;
@@ -359,7 +352,7 @@
     setMode("login", true);
     $("#loginId").value = email;
     $("#loginPass").value = "";
-    toast(T("Password updated — log in with your new password.", "Password update ho gaya — naye password se log in karo."));
+    toast("Password updated — log in with your new password.");
     $("#loginPass").focus();
   });
 
@@ -377,18 +370,18 @@
     var terms = $("#suTerms").checked;
     var ok = true;
 
-    if (name.length < 2) { setError("fieldName", "errName", T("Please enter your full name (at least 2 letters).", "Poora naam likhein (kam se kam 2 letters).")); ok = false; }
+    if (name.length < 2) { setError("fieldName", "errName", "Please enter your full name (at least 2 letters)."); ok = false; }
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      setError("fieldPhone", "errPhone", suPhone.value ? T("Enter a valid 10-digit WhatsApp number (starts with 6–9).", "10-digit ka sahi WhatsApp number daalein (6–9 se shuru).") : T("Enter your WhatsApp number.", "WhatsApp number daalein."));
+      setError("fieldPhone", "errPhone", suPhone.value ? "Enter a valid 10-digit WhatsApp number (starts with 6–9)." : "Enter your WhatsApp number.");
       ok = false;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      setError("fieldEmail", "errEmail", email ? T("Enter a valid email address.", "Sahi email address daalein.") : T("Enter your email.", "Email daalein."));
+      setError("fieldEmail", "errEmail", email ? "Enter a valid email address." : "Enter your email.");
       ok = false;
     }
-    if (pass.length < 6) { setError("fieldPass", "errPass", T("Password must be at least 6 characters.", "Password kam se kam 6 characters ka rakhein.")); ok = false; }
-    if (confirm !== pass || !confirm) { setError("fieldConfirm", "errConfirm", T("Both passwords do not match.", "Dono passwords match nahi kar rahe.")); ok = false; }
-    if (!terms) { $("#errTerms").textContent = T("Please accept the terms to continue.", "Aage badhne ke liye terms accept karein."); ok = false; }
+    if (pass.length < 6) { setError("fieldPass", "errPass", "Password must be at least 6 characters."); ok = false; }
+    if (confirm !== pass || !confirm) { setError("fieldConfirm", "errConfirm", "Both passwords do not match."); ok = false; }
+    if (!terms) { $("#errTerms").textContent = "Please accept the terms to continue."; ok = false; }
     if (!ok) {
       var bad = signupForm.querySelector(".field.has-error .input");
       if (bad) bad.focus(); else $("#suTerms").focus();
@@ -399,7 +392,7 @@
     try {
       res = Store.signup({ name: name, phone: phone, email: email, password: pass });
     } catch (err) {
-      showBanner(T("Something went wrong: ", "Kuch technical dikkat aayi: ") + (err && err.message ? err.message : T("please try again.", "dobara try karein.")));
+      showBanner("Something went wrong: " + (err && err.message ? err.message : "please try again."));
       return;
     }
 
@@ -408,14 +401,14 @@
       else if (res.field === "phone") setError("fieldPhone", "errPhone", res.error);
       else if (res.field === "email") setError("fieldEmail", "errEmail", res.error);
       else if (res.field === "password") setError("fieldPass", "errPass", res.error);
-      else showBanner(res.error || T("Could not create the account.", "Account nahi ban paya."));
+      else showBanner(res.error || "Could not create the account.");
       return focusInvalid(signupForm);
     }
 
     var btn = signupForm.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.textContent = T("Creating account…", "Account ban raha hai…"); }
+    if (btn) { btn.disabled = true; btn.textContent = "Creating account…"; }
     try {
-      sessionStorage.setItem("therootx_flash", T("Account created, ", "Account ban gaya, ") + res.user.name.split(" ")[0] + "! " + T("Now send your project brief. 🎉", "Ab apna project brief bhejo. 🎉"));
+      sessionStorage.setItem("therootx_flash", "Account created, " + res.user.name.split(" ")[0] + "! Now send your project brief. 🎉");
     } catch (err3) {}
     window.location.href = next;
   });
@@ -435,15 +428,6 @@
     if (el) el.addEventListener("input", function () { clearError(row[1], row[2]); });
   });
   $("#suTerms").addEventListener("change", function () { $("#errTerms").textContent = ""; });
-
-  /* ---------- Language change ---------- */
-  if (window.TxLang && typeof window.TxLang.onChange === "function") {
-    window.TxLang.onChange(function () {
-      updateTitle();
-      refreshSessionUI();
-      updateMeter();
-    });
-  }
 
   /* ---------- Boot ---------- */
   var yearEl = $("#authYear");

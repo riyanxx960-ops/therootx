@@ -31,35 +31,35 @@
     </div>
 
     <p class="tool-eyebrow">Owner tool · Private</p>
-    <h1 class="h-display" style="color:var(--cream);font-size:clamp(2.2rem,5vw,3.6rem)">Admin passcode <em style="font-family:var(--font-serif);font-style:italic;text-transform:none;font-weight:400">hash</em> banao</h1>
-    <p class="tool-lead">Naya admin passcode socho, yahan likho, aur neeche mila SHA-256 hash <code>config.js</code> ke <code>adminPassHash</code> me daal do. Passcode khud kahin save nahi hota — sirf hash store hota hai.</p>
+    <h1 class="h-display" style="color:var(--cream);font-size:clamp(2.2rem,5vw,3.6rem)">Admin passcode <em style="font-family:var(--font-serif);font-style:italic;text-transform:none;font-weight:400">hash</em> generator</h1>
+    <p class="tool-lead">Choose a new admin passcode, type it here, and paste the SHA-256 hash below into <code>adminPassHash</code> in <code>config.js</code>. The passcode itself is never saved anywhere — only the hash is stored.</p>
 
     <div class="tool-card">
       <div class="field">
-        <label for="passInput">Naya passcode <span>kam se kam 8 characters</span></label>
+        <label for="passInput">New passcode <span>at least 8 characters</span></label>
         <div class="input-wrap">
-          <input class="input" type="text" id="passInput" placeholder="Jaise: MeraNaya@Pass2026" autocomplete="off" spellcheck="false" />
-          <button type="button" class="input-icon-btn" id="genBtn" aria-label="Hash banao" title="Hash banao">
+          <input class="input" type="text" id="passInput" placeholder="e.g. MyNew@Pass2026" autocomplete="off" spellcheck="false" />
+          <button type="button" class="input-icon-btn" id="genBtn" aria-label="Generate hash" title="Generate hash">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </div>
-        <p class="field-hint">Passcode yaad rakhna — ye reset nahi ho sakta, sirf naya hash bana sakte ho.</p>
+        <p class="field-hint">Remember this passcode — it cannot be reset, you can only generate a new hash.</p>
       </div>
 
-      <button type="button" class="btn btn-lime btn-block" id="hashBtn" style="padding:13px 18px">SHA-256 hash generate karo</button>
+      <button type="button" class="btn btn-lime btn-block" id="hashBtn" style="padding:13px 18px">Generate SHA-256 hash</button>
 
       <div id="hashOut" hidden style="margin-top:18px">
-        <p class="field-label" style="margin-bottom:4px">Ye lines <code>config.js</code> me replace karo:</p>
+        <p class="field-label" style="margin-bottom:4px">Replace these lines in <code>config.js</code>:</p>
         <code class="code-out" id="hashCode"></code>
         <div class="tool-actions">
           <button type="button" class="btn btn-sm btn-ink" id="copyHash">Copy hash</button>
-          <button type="button" class="btn btn-sm btn-ghost" id="copyLine">Copy poori line</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="copyLine">Copy full line</button>
         </div>
-        <p class="field-hint" style="margin-top:12px">Save karke page refresh karo — purana passcode turant band, naya passcode chalega. Naya passcode kisi ko bhi publicly mat batao.</p>
+        <p class="field-hint" style="margin-top:12px">Save the file and refresh the page — the old passcode stops working immediately and the new passcode takes effect. Never share the new passcode publicly.</p>
       </div>
     </div>
 
-    <p style="margin:22px 0 0;color:rgba(251,248,241,0.42);font-size:0.78rem;line-height:1.55">Security note: ye pure client-side static site hai. Admin gate sirf casual protection ke liye hai — asli business data ke liye README me diya Firebase/Supabase setup use karo.</p>
+    <p style="margin:22px 0 0;color:rgba(251,248,241,0.42);font-size:0.78rem;line-height:1.55">Security note: this is a purely client-side static site. The admin gate is only casual protection — for real business data, use the Firebase/Supabase setup described in the README.</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -97,17 +97,17 @@
         }
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(function () { toast(okMsg); }).catch(function () {
-            toast(fallback() ? okMsg : "Copy nahi hua — manually select karo.");
+            toast(fallback() ? okMsg : "Copy failed — select it manually.");
           });
         } else {
-          toast(fallback() ? okMsg : "Copy nahi hua — manually select karo.");
+          toast(fallback() ? okMsg : "Copy failed — select it manually.");
         }
       }
 
       function generate() {
         var val = input.value;
         if (val.length < 8) {
-          toast("Passcode kam se kam 8 characters ka rakho.");
+          toast("Passcode must be at least 8 characters.");
           input.focus();
           return;
         }
@@ -115,7 +115,7 @@
         current = hash;
         code.textContent = 'adminPassHash: "' + hash + '",';
         out.hidden = false;
-        toast("Hash ban gaya — copy karke config.js me daalo.");
+        toast("Hash generated — copy it into config.js.");
       }
 
       document.getElementById("hashBtn").addEventListener("click", generate);
@@ -124,10 +124,10 @@
         if (e.key === "Enter") { e.preventDefault(); generate(); }
       });
       document.getElementById("copyHash").addEventListener("click", function () {
-        if (current) copy(current, "Hash copy ho gaya ✓");
+        if (current) copy(current, "Hash copied ✓");
       });
       document.getElementById("copyLine").addEventListener("click", function () {
-        if (code.textContent) copy(code.textContent, "config.js wali line copy ho gayi ✓");
+        if (code.textContent) copy(code.textContent, "config.js line copied ✓");
       });
     })();
   </script>

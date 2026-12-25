@@ -2,7 +2,6 @@
    THEROOTX STUDIO — ADMIN PANEL
    Passcode gate (SHA-256), orders, clients, CSV, WhatsApp reply,
    cross-device brief import (TXB1… code from WhatsApp / email)
-   Bilingual: English default + Hinglish toggle
    ============================================================ */
 (function () {
   "use strict";
@@ -14,10 +13,6 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = Store.escapeHTML;
-  var T = function (en, hi) {
-    var L = window.TxLang;
-    return L && typeof L.t === "function" ? L.t(en, hi) : en;
-  };
 
   var state = {
     tab: "orders",
@@ -67,7 +62,7 @@
     var tg = $("#gateToggle");
     if (tg) {
       tg.setAttribute("aria-pressed", "false");
-      tg.setAttribute("aria-label", T("Show passcode", "Passcode dikhao"));
+      tg.setAttribute("aria-label", "Show passcode");
     }
     closeModal();
     setTimeout(function () { gatePass.focus(); }, 60);
@@ -77,8 +72,8 @@
     gate.hidden = true;
     app.hidden = false;
     renderAll();
-    // Automation: abhi jo latest order hai wo "purana" mana jaye — sirf naya
-    // aane wala order auto-digest trigger karega.
+    // Automation: treat the current latest order as "old" — only a newly
+    // arriving order should trigger an auto-digest.
     var latest = Store.listOrders()[0];
     autoState.lastKnownTopOrderId = latest ? latest.id : "";
     fillAutoOrderSelect();
@@ -90,28 +85,28 @@
     e.preventDefault();
     var pass = gatePass.value;
     if (!pass) {
-      gateError(T("Enter the passcode first.", "Pehle passcode daalo."));
+      gateError("Enter the passcode first.");
       gatePass.focus();
       return;
     }
     var ok = false;
     try { ok = Store.adminLogin(pass); } catch (err) { ok = false; }
     if (!ok) {
-      gateError(T("Incorrect passcode. Please try again.", "Passcode galat hai. Dobara try karo."));
+      gateError("Incorrect passcode. Please try again.");
       gatePass.select();
       return;
     }
     gateError("");
     gatePass.value = "";
     showApp();
-    toast(T("Welcome back, boss! 👋", "Welcome back, boss! 👋"));
+    toast("Welcome back, boss! 👋");
   });
 
   $("#gateToggle").addEventListener("click", function () {
     var show = gatePass.type === "password";
     gatePass.type = show ? "text" : "password";
     this.setAttribute("aria-pressed", String(show));
-    this.setAttribute("aria-label", show ? T("Hide passcode", "Passcode chhupao") : T("Show passcode", "Passcode dikhao"));
+    this.setAttribute("aria-label", show ? "Hide passcode" : "Show passcode");
     gatePass.focus();
   });
 
@@ -120,31 +115,30 @@
   $("#adminLogout").addEventListener("click", function () {
     Store.adminLogout();
     showGate();
-    toast(T("Admin panel locked.", "Admin panel lock ho gaya."));
+    toast("Admin panel locked.");
   });
 
   /* ---------- Helpers ---------- */
   function domainLabel(o) {
     return o.domainChoice === "have"
-      ? (T("Own domain", "Mera domain") + (o.domainName ? ": " + o.domainName : T(" (name later)", " (naam baad me)")))
-      : T("New domain (at actuals)", "Naya domain (at actuals)");
+      ? ("Own domain" + (o.domainName ? ": " + o.domainName : " (name later)"))
+      : "New domain (at actuals)";
   }
 
   function planOf(o) {
-    return Store.planById(o.plan) || { name: o.plan || "—", price: "", timeline: "", noteEn: "", note: "" };
+    return Store.planById(o.plan) || { name: o.plan || "—", price: "", timeline: "", note: "" };
   }
   function planDisplayName(plan) {
-    return T(plan.nameEn || plan.name || "—", plan.nameHi || plan.name || plan.nameEn || "—");
+    return plan.name || "—";
   }
   function deadlineText(value) {
     var map = {
-      "flexible": ["Flexible — you suggest", "Flexible — aap suggest karo"],
-      "7-10-days": ["Urgent (7–10 days)", "Jaldi chahiye (7–10 days)"],
-      "2-3-weeks": ["2–3 weeks is fine", "2–3 hafte me theek hai"],
-      "1-month-plus": ["More than a month", "1 mahine se zyada"]
+      "flexible": "Flexible — you suggest",
+      "7-10-days": "Urgent (7–10 days)",
+      "2-3-weeks": "2–3 weeks is fine",
+      "1-month-plus": "More than a month"
     };
-    var pair = map[value];
-    return pair ? T(pair[0], pair[1]) : (value || T("Flexible", "Flexible"));
+    return map[value] || value || "Flexible";
   }
 
   function orderSearchText(o) {
@@ -178,13 +172,13 @@
       "<tr>" +
         '<td class="col-id"><b>' + esc(o.id) + "</b><span class=\"col-sub\">" + esc(Store.formatDate(o.createdAt)) + "</span></td>" +
         '<td class="col-client"><b>' + esc(o.userName || "—") + "</b><span>+91 " + esc(o.userPhone || "") + "</span></td>" +
-        '<td><b style="font-weight:600">' + esc(o.demoName || T("Custom", "Custom")) + '</b><span class="col-sub">' + esc(planDisplayName(plan)) + (plan.price ? " · " + esc(plan.price) : "") + "</span></td>" +
-        "<td>" + esc(o.domainChoice === "have" ? (o.domainName || T("Own domain", "Mera domain")) : T("New domain", "Naya domain")) + '<span class="col-sub">' + esc(o.businessName || "") + (o.city ? " · " + esc(o.city) : "") + "</span></td>" +
+        '<td><b style="font-weight:600">' + esc(o.demoName || "Custom") + '</b><span class="col-sub">' + esc(planDisplayName(plan)) + (plan.price ? " · " + esc(plan.price) : "") + "</span></td>" +
+        "<td>" + esc(o.domainChoice === "have" ? (o.domainName || "Own domain") : "New domain") + '<span class="col-sub">' + esc(o.businessName || "") + (o.city ? " · " + esc(o.city) : "") + "</span></td>" +
         '<td><span class="badge badge-' + esc(status) + '">' + esc(Store.orderStatusLabel(status)) + "</span></td>" +
         '<td class="col-actions">' +
           '<span class="row-actions">' +
             '<button type="button" class="btn btn-sm btn-ink" data-view="' + esc(o.id) + '">View</button>' +
-            '<a class="btn btn-sm btn-ghost" href="' + esc(wa) + '" target="_blank" rel="noopener" title="' + esc(T("Send WhatsApp message", "WhatsApp message bhejo")) + '">WA ↗</a>' +
+            '<a class="btn btn-sm btn-ghost" href="' + esc(wa) + '" target="_blank" rel="noopener" title="Send WhatsApp message">WA ↗</a>' +
           "</span>" +
         "</td>" +
       "</tr>"
@@ -208,26 +202,20 @@
     if (!list.length) {
       body.innerHTML = '<tr><td colspan="6" class="table-empty">' +
         esc(all.length
-          ? T("No projects match this search/filter.", "Is search/filter se koi project nahi mila.")
-          : T("No project briefs yet. As soon as a client sends a brief from their dashboard, it shows up here.", "Abhi tak koi project brief nahi aaya. Client dashboard se brief bhejte hi yahan dikhega.")) +
+          ? "No projects match this search/filter."
+          : "No project briefs yet. As soon as a client sends a brief from their dashboard, it shows up here.") +
         "</td></tr>";
     } else {
       body.innerHTML = list.map(orderRowHTML).join("");
     }
-    $("#ordersFoot").textContent = T(
-      list.length + " of " + all.length + " projects shown",
-      list.length + " of " + all.length + " projects dikh rahe hain"
-    );
+    $("#ordersFoot").textContent = list.length + " of " + all.length + " projects shown";
   }
 
   /* ---------- Users table ---------- */
   function userRowHTML(u) {
     var orders = userProjects(u.id);
-    var first = String(u.name || "").split(/\s+/)[0] || "ji";
-    var greeting = T(
-      "Hello " + first + "! This is Therootx. I wanted to talk about your website project.",
-      "Namaste " + first + "! Therootx se baat kar rahe hain. Aapke website project ke baare me baat karni thi."
-    );
+    var first = String(u.name || "").split(/\s+/)[0] || "there";
+    var greeting = "Hello " + first + "! This is Therootx. I wanted to talk about your website project.";
     var wa = Store.waLink(greeting);
     return (
       "<tr>" +
@@ -236,14 +224,14 @@
             '<span class="user-avatar" style="width:30px;height:30px;font-size:0.74rem" aria-hidden="true">' + esc(Store.initials(u.name)) + "</span>" +
             '<span class="user-cell-copy"><b>' + esc(u.name) + "</b>" +
               "<span>" + esc(u.email || "—") + "</span>" +
-              "<span>" + esc(u.id) + " · " + esc(T("joined", "joined")) + " " + esc(Store.formatDate(u.createdAt)) + "</span></span>" +
+              "<span>" + esc(u.id) + " · joined " + esc(Store.formatDate(u.createdAt)) + "</span></span>" +
           "</span>" +
         "</td>" +
         "<td>+91 " + esc(u.phone) + "</td>" +
         '<td><b class="coin-num">' + orders.length + "</b>" + (orders.length ? '<span class="col-sub">' + esc(orders[0].businessName || orders[0].demoName || orders[0].id) + "</span>" : "") + "</td>" +
         '<td class="col-actions">' +
           '<span class="row-actions">' +
-            '<button type="button" class="btn btn-sm btn-ghost" data-copy-phone="' + esc(u.phone) + '">' + esc(T("Copy no.", "Copy no.")) + "</button>" +
+            '<button type="button" class="btn btn-sm btn-ghost" data-copy-phone="' + esc(u.phone) + '">Copy no.</button>' +
             '<a class="btn btn-sm btn-wa" href="' + esc(wa) + '" target="_blank" rel="noopener">WhatsApp ↗</a>' +
           "</span>" +
         "</td>" +
@@ -263,16 +251,13 @@
     if (!list.length) {
       body.innerHTML = '<tr><td colspan="4" class="table-empty">' +
         esc(all.length
-          ? T("No clients match this search.", "Is search se koi client nahi mila.")
-          : T("No clients have registered yet.", "Abhi tak koi client register nahi hua.")) +
+          ? "No clients match this search."
+          : "No clients have registered yet.") +
         "</td></tr>";
     } else {
       body.innerHTML = list.map(userRowHTML).join("");
     }
-    $("#usersFoot").textContent = T(
-      list.length + " of " + all.length + " clients shown",
-      list.length + " of " + all.length + " clients dikh rahe hain"
-    );
+    $("#usersFoot").textContent = list.length + " of " + all.length + " clients shown";
   }
 
   /* ---------- Tabs ---------- */
@@ -335,7 +320,7 @@
     if (errEl) errEl.textContent = "";
     var raw = ta ? ta.value.trim() : "";
     if (!raw) {
-      if (errEl) errEl.textContent = T("Paste the WhatsApp message or TXB1… brief code first.", "Pehle WhatsApp message ya TXB1… brief code paste karo.");
+      if (errEl) errEl.textContent = "Paste the WhatsApp message or TXB1… brief code first.";
       if (ta) ta.focus();
       return;
     }
@@ -382,16 +367,13 @@
     }
 
     if (!handled) {
-      if (errEl) errEl.textContent = T(
-        "No valid TXB1… brief code found in the pasted text. Copy the full WhatsApp message or code and try again.",
-        "Pasted text me koi valid TXB1… brief code nahi mila. Poora WhatsApp message ya code copy karke dobara try karo."
-      );
+      if (errEl) errEl.textContent = "No valid TXB1… brief code found in the pasted text. Copy the full WhatsApp message or code and try again.";
       if (ta) ta.focus();
       return;
     }
 
     if (imported === 0 && duplicates === 0) {
-      if (errEl) errEl.textContent = lastError || T("Could not import this brief code. Check the code and try again.", "Ye brief code import nahi ho paya. Code check karke dobara try karo.");
+      if (errEl) errEl.textContent = lastError || "Could not import this brief code. Check the code and try again.";
       if (ta) ta.focus();
       return;
     }
@@ -406,10 +388,10 @@
     closeImport();
 
     var parts = [];
-    if (imported) parts.push(T(imported + " brief" + (imported === 1 ? "" : "s") + " imported", imported + " brief import ho gaya"));
-    if (duplicates) parts.push(T(duplicates + " duplicate skipped", duplicates + " duplicate skip hua"));
-    if (failed) parts.push(T(failed + " failed", failed + " fail hue"));
-    toast(parts.join(" · ") || T("Brief imported ✓", "Brief import ho gaya ✓"));
+    if (imported) parts.push(imported + " brief" + (imported === 1 ? "" : "s") + " imported");
+    if (duplicates) parts.push(duplicates + " duplicate skipped");
+    if (failed) parts.push(failed + " failed");
+    toast(parts.join(" · ") || "Brief imported ✓");
   }
 
   if ($("#importBriefBtn")) $("#importBriefBtn").addEventListener("click", function () {
@@ -429,14 +411,14 @@
           if (errEl) errEl.textContent = "";
           ta.focus();
         } else {
-          toast(T("Clipboard is empty — copy the WhatsApp message first.", "Clipboard khaali hai — pehle WhatsApp message copy karo."));
+          toast("Clipboard is empty — copy the WhatsApp message first.");
         }
       }).catch(function () {
-        toast(T("Couldn't read the clipboard — paste manually with Ctrl/Cmd+V.", "Clipboard read nahi hua — Ctrl/Cmd+V se manually paste karo."));
+        toast("Couldn't read the clipboard — paste manually with Ctrl/Cmd+V.");
         ta.focus();
       });
     } else {
-      toast(T("Clipboard button isn't available here — paste manually with Ctrl/Cmd+V.", "Clipboard button yahan available nahi hai — Ctrl/Cmd+V se manually paste karo."));
+      toast("Clipboard button isn't available here — paste manually with Ctrl/Cmd+V.");
       ta.focus();
     }
   });
@@ -447,31 +429,13 @@
 
   /* ============================================================
      WHATSAPP DETAIL AUTOMATION
-     Har naye brief/order ki poori detail ka ready-made WhatsApp
-     digest. Settings Store.KEYS.automation me save hote hain;
-     doosre tab me order aane par "storage" event se digest
-     turant taiyaar ho jata hai (client-side, koi server nahi).
+     A ready-made WhatsApp digest with the full details of every new
+     brief/order. Settings are saved in Store.KEYS.automation; when an
+     order arrives in another tab, the "storage" event builds the
+     digest instantly (client-side, no server).
      ============================================================ */
   var AUTO_PRESET_FULL_EN = [
     "🏪 *Therootx — New website brief*",
-    "🧾 Order: {orderId}",
-    "👤 Client: {client} · +91 {phone}",
-    "✉️ Email: {email}",
-    "🎨 Demo: {demo}",
-    "🔗 Demo link: {demoLink}",
-    "📦 Package: {plan} — {price} ({timeline})",
-    "🌐 Domain: {domain}",
-    "🏢 Business: {business} ({category})",
-    "📍 City: {city}",
-    "📄 Pages: {pages}",
-    "✨ Features: {features}",
-    "⏳ Timeline: {deadline}",
-    "📝 Notes: {notes}",
-    "🕒 Submitted: {date}"
-  ].join("\n");
-
-  var AUTO_PRESET_FULL_HI = [
-    "🏪 *Therootx — Naya website brief*",
     "🧾 Order: {orderId}",
     "👤 Client: {client} · +91 {phone}",
     "✉️ Email: {email}",
@@ -496,41 +460,17 @@
     "📝 {notes}"
   ].join("\n");
 
-  var AUTO_PRESET_COMPACT_HI = [
-    "🏪 *{orderId}* · {client} · {phone}",
-    "🏢 {business} ({category}), {city}",
-    "📦 {plan} — {price} · 🎨 {demo}",
-    "🌐 {domain}",
-    "📝 {notes}"
-  ].join("\n");
-
-  // Legacy default used "full detail preset" wording — kept for matching old saved templates.
-  var AUTO_PRESET_FULL_OLD = [
-    "🏪 *Therootx — Naya website brief*",
-    "🧾 Order: {orderId}",
-    "👤 Client: {client} · +91 {phone}",
-    "✉️ Email: {email}",
-    "🎨 Demo: {demo}",
-    "🔗 Demo link: {demoLink}",
-    "📦 Package: {plan} — {price} ({timeline})",
-    "🌐 Domain: {domain}",
-    "🏢 Business: {business} ({category})",
-    "📍 City: {city}",
-    "📄 Pages: {pages}",
-    "✨ Features: {features}",
-    "⏳ Timeline: {deadline}",
-    "📝 Notes: {notes}",
-    "🕒 Submitted: {date}"
-  ].join("\n");
-  var AUTO_PRESET_COMPACT_OLD = AUTO_PRESET_COMPACT_HI;
-
-  function fullPreset() { return T(AUTO_PRESET_FULL_EN, AUTO_PRESET_FULL_HI); }
-  function compactPreset() { return T(AUTO_PRESET_COMPACT_EN, AUTO_PRESET_COMPACT_HI); }
+  function fullPreset() { return AUTO_PRESET_FULL_EN; }
+  function compactPreset() { return AUTO_PRESET_COMPACT_EN; }
 
   function localizePreset(value) {
     var v = String(value || "");
-    if (v === AUTO_PRESET_FULL_EN || v === AUTO_PRESET_FULL_HI || v === AUTO_PRESET_FULL_OLD) return fullPreset();
-    if (v === AUTO_PRESET_COMPACT_EN || v === AUTO_PRESET_COMPACT_HI || v === AUTO_PRESET_COMPACT_OLD) return compactPreset();
+    if (!v) return v;
+    if (v === AUTO_PRESET_COMPACT_EN) return compactPreset();
+    var enLines = AUTO_PRESET_FULL_EN.split("\n");
+    var vLines = v.split("\n");
+    // Normalize the default full-detail preset (including the earlier default wording) to the current English preset.
+    if (vLines.length === enLines.length && vLines.slice(1).join("\n") === enLines.slice(1).join("\n")) return fullPreset();
     return value;
   }
 
@@ -582,8 +522,8 @@
 
   function digestDomain(o) {
     return o.domainChoice === "have"
-      ? (T("Client's own domain", "Mera domain hai") + (o.domainName ? ": " + o.domainName : T(" (name later)", " (naam baad me)")))
-      : T("Needs a new domain (at actuals)", "Naya domain chahiye (at actuals)");
+      ? ("Client's own domain" + (o.domainName ? ": " + o.domainName : " (name later)"))
+      : "Needs a new domain (at actuals)";
   }
 
   function digestTokens(o) {
@@ -612,11 +552,11 @@
       business: o.businessName || "—",
       category: o.category || "—",
       city: o.city || "—",
-      demo: (o.demoName || T("Custom", "Custom")) + (o.demo ? " (" + o.demo + ")" : ""),
+      demo: (o.demoName || "Custom") + (o.demo ? " (" + o.demo + ")" : ""),
       demoLink: link || "—",
       plan: planDisplayName(plan),
       price: plan.price || "—",
-      timeline: T(plan.timeline || "—", plan.timelineHi || plan.timeline || "—"),
+      timeline: plan.timeline || "—",
       domain: digestDomain(o),
       pages: pages,
       features: features,
@@ -674,7 +614,7 @@
     if (!sel) return;
     var orders = Store.listOrders();
     if (!orders.length) {
-      sel.innerHTML = '<option value="">' + esc(T("No orders yet", "Abhi koi order nahi")) + "</option>";
+      sel.innerHTML = '<option value="">No orders yet</option>';
       sel.disabled = true;
       return;
     }
@@ -682,7 +622,7 @@
     sel.disabled = false;
     sel.innerHTML = orders.map(function (o, i) {
       return '<option value="' + esc(o.id) + '"' + (current && o.id === current.id ? " selected" : "") + ">" +
-        esc(o.id) + " — " + esc(o.businessName || o.userName || "Order") + (i === 0 ? " " + esc(T("(latest)", "(latest)")) : "") +
+        esc(o.id) + " — " + esc(o.businessName || o.userName || "Order") + (i === 0 ? " (latest)" : "") +
         "</option>";
     }).join("");
   }
@@ -703,19 +643,16 @@
     if (count) count.textContent = log.length ? "(" + log.length + ")" : "";
     if (!list) return;
     if (!log.length) {
-      list.innerHTML = '<li class="auto-empty">' + esc(T(
-        "No digests sent yet. When a new brief arrives or you create a digest for any order and send it on WhatsApp, its history will show here.",
-        "Abhi koi digest nahi bheja. Naya brief aane par ya kisi bhi order ka digest bana kar WhatsApp par bhejo — yahan history dikhegi."
-      )) + "</li>";
+      list.innerHTML = '<li class="auto-empty">No digests sent yet. When a new brief arrives or you create a digest for any order and send it on WhatsApp, its history will show here.</li>';
       return;
     }
     list.innerHTML = log.map(function (item) {
       var link = digestWaLink(item.digest || "", autoState.settings && autoState.settings.number);
       return (
         '<li class="auto-log-row">' +
-          '<span class="auto-log-copy"><b>' + esc(item.orderId || "Order") + " · " + esc(item.business || T("Website brief", "Website brief")) + "</b>" +
+          '<span class="auto-log-copy"><b>' + esc(item.orderId || "Order") + " · " + esc(item.business || "Website brief") + "</b>" +
             "<span>" + esc(item.client || "") + (item.at ? " · " + esc(Store.formatDateTime(item.at)) : "") + "</span></span>" +
-          '<a class="btn btn-sm btn-ghost" href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(T("Resend ↗", "Dubara bhejo ↗")) + "</a>" +
+          '<a class="btn btn-sm btn-ghost" href="' + esc(link) + '" target="_blank" rel="noopener">Resend ↗</a>' +
         "</li>"
       );
     }).join("");
@@ -727,10 +664,7 @@
     var order = currentAutoOrder();
     var waBtn = $("#autoWa");
     if (!order) {
-      preview.textContent = T(
-        "No brief/order yet. When a client sends a brief from the dashboard, their full WhatsApp digest will be ready here.",
-        "Abhi koi brief/order nahi hai. Client jab dashboard se brief bhejega, yahan uska poora WhatsApp digest taiyaar ho jayega."
-      );
+      preview.textContent = "No brief/order yet. When a client sends a brief from the dashboard, their full WhatsApp digest will be ready here.";
       autoState.currentDigest = "";
       if (waBtn) { waBtn.href = "#"; waBtn.classList.add("is-off"); waBtn.setAttribute("aria-disabled", "true"); }
     } else {
@@ -751,7 +685,7 @@
       pend.hidden = !show;
       if (show) {
         var pt = $("#autoPendingText");
-        if (pt) pt.textContent = autoState.pending.orderId + " · " + (autoState.pending.business || T("New brief", "Naya brief")) + T(" — digest is ready below. Send it on WhatsApp!", " — digest neeche taiyaar hai. WhatsApp par bhej do!");
+        if (pt) pt.textContent = autoState.pending.orderId + " · " + (autoState.pending.business || "New brief") + " — digest is ready below. Send it on WhatsApp!";
       }
     }
 
@@ -759,7 +693,7 @@
     var stt = $("#autoStatusText");
     var enabled = autoState.settings ? autoState.settings.enabled !== false : true;
     if (st) st.classList.toggle("is-off", !enabled);
-    if (stt) stt.textContent = enabled ? T("Active", "Active") : T("Paused", "Paused");
+    if (stt) stt.textContent = enabled ? "Active" : "Paused";
 
     renderAutoLog();
     updateAutoTabCount();
@@ -812,7 +746,7 @@
         if (!tpl) return;
         tpl.value = b.getAttribute("data-auto-preset") === "compact" ? compactPreset() : fullPreset();
         renderAutoPreview();
-        toast(T("Preset applied — don't forget to save.", "Preset lag gaya — save karna na bhoolo."));
+        toast("Preset applied — don't forget to save.");
       });
     });
 
@@ -826,10 +760,7 @@
     if (saveBtn) saveBtn.addEventListener("click", function () {
       var num = Store.digitsOnly((numEl && numEl.value) || "") || Store.digitsOnly(cfg.whatsapp || "");
       if (num.length < 10 || num.length > 15) {
-        toast(T(
-          "Enter a valid owner WhatsApp number — with country code, without + (e.g. 917828854123).",
-          "Owner WhatsApp number sahi daalo — country code ke saath, bina + (jaise 917828854123)."
-        ));
+        toast("Enter a valid owner WhatsApp number — with country code, without + (e.g. 917828854123).");
         if (numEl) numEl.focus();
         return;
       }
@@ -845,9 +776,9 @@
       if (saveAutoSettings(next)) {
         if (numEl) numEl.value = num;
         renderAutoPreview();
-        toast(T("Automation settings saved ✓", "Automation settings save ho gayi ✓"));
+        toast("Automation settings saved ✓");
       } else {
-        toast(T("Settings not saved — browser storage is full/blocked.", "Settings save nahi hui — browser storage full/blocked hai."));
+        toast("Settings not saved — browser storage is full/blocked.");
       }
     });
 
@@ -857,22 +788,22 @@
       var digest = order ? buildDigest(order, autoTemplateValue()) : "";
       if (!order || !digest) {
         e.preventDefault();
-        toast(T("Create a digest for an order first.", "Pehle koi order ka digest banao."));
+        toast("Create a digest for an order first.");
         return;
       }
-      // Link khud khulta hai (wa.me); yahan hum history + pending clear karte hain.
+      // The link opens on its own (wa.me); here we only update history + clear pending.
       logDigestSent(order, digest);
       renderAutoPreview();
-      toast(T("Digest is opening on WhatsApp — just press send!", "Digest WhatsApp par khul raha hai — send dabana bas!"));
+      toast("Digest is opening on WhatsApp — just press send!");
     });
 
     var copyBtn = $("#autoCopy");
     if (copyBtn) copyBtn.addEventListener("click", function () {
       var order = currentAutoOrder();
       var digest = order ? buildDigest(order, autoTemplateValue()) : "";
-      if (!digest) { toast(T("There is no digest to copy.", "Copy karne ke liye koi digest nahi hai.")); return; }
+      if (!digest) { toast("There is no digest to copy."); return; }
       copyText(digest).then(function (ok) {
-        toast(ok ? T("WhatsApp digest copied.", "WhatsApp digest copy ho gaya.") : T("Copy failed — copy it manually from the preview.", "Copy nahi hua — preview se manually copy karo."));
+        toast(ok ? "WhatsApp digest copied." : "Copy failed — copy it manually from the preview.");
       });
     });
 
@@ -880,7 +811,7 @@
     if (refreshBtn) refreshBtn.addEventListener("click", function () {
       fillAutoOrderSelect();
       renderAutoPreview();
-      toast(T("Digest refreshed.", "Digest refresh ho gaya."));
+      toast("Digest refreshed.");
     });
   }
 
@@ -901,7 +832,7 @@
     var digest = buildDigest(latest, settings.template);
     autoState.pending = {
       orderId: latestId,
-      business: latest.businessName || latest.userName || T("New brief", "Naya brief"),
+      business: latest.businessName || latest.userName || "New brief",
       at: Date.now(),
       digest: digest
     };
@@ -915,11 +846,11 @@
       } else {
         updateAutoTabCount();
       }
-      toast(T("New brief arrived — WhatsApp digest is ready! (See the Automation tab)", "Naya brief aaya — WhatsApp digest taiyaar hai! (Automation tab dekho)"));
+      toast("New brief arrived — WhatsApp digest is ready! (See the Automation tab)");
       if (settings.autoOpen) {
         var win = null;
         try { win = window.open(digestWaLink(digest, settings.number), "_blank", "noopener"); } catch (e) { win = null; }
-        if (!win) toast(T("Popup blocked — tap 'Send digest on WhatsApp' in the Automation tab.", "Popup block hua — Automation tab me 'WhatsApp par digest bhejo' dabao."));
+        if (!win) toast("Popup blocked — tap 'Send digest on WhatsApp' in the Automation tab.");
       }
     }
   }
@@ -932,33 +863,18 @@
   /* ---------- WhatsApp reply builder ---------- */
   function statusReplyText(status) {
     switch (status) {
-      case "new": return T(
-        "We're reviewing your brief and will confirm the scope + timeline shortly.",
-        "Hum aapka brief review kar rahe hain aur jaldi hi scope + timeline confirm karenge."
-      );
-      case "review": return T(
-        "We've gone through your brief. A few small details need confirming — please wait a bit, we'll update you shortly.",
-        "Humne aapka brief dekh liya hai. Kuch chhoti details confirm karni hain — bas thoda wait karo, hum jaldi update denge."
-      );
-      case "progress": return T(
-        "Work on your website has started. We'll send the first design draft on WhatsApp soon.",
-        "Aapki website ka kaam shuru ho chuka hai. Pehla design draft jaldi hi aapko WhatsApp par bhejenge."
-      );
-      case "delivered": return T(
-        "Your website is live! The link and handover details have been sent to you. Message here if you have any questions.",
-        "Aapki website live ho chuki hai! Link aur handover details aapko bhej di gayi hain. Koi bhi doubt ho to yahin message karo."
-      );
-      case "cancelled": return T(
-        "Your project has been marked as cancelled for now. If you'd like to start again, we can talk.",
-        "Aapka project abhi cancel mark kiya gaya hai. Agar dobara shuru karna ho to humse baat kar sakte ho."
-      );
-      default: return T("We're working on your brief.", "Hum aapke brief par kaam kar rahe hain.");
+      case "new": return "We're reviewing your brief and will confirm the scope + timeline shortly.";
+      case "review": return "We've gone through your brief. A few small details need confirming — please wait a bit, we'll update you shortly.";
+      case "progress": return "Work on your website has started. We'll send the first design draft on WhatsApp soon.";
+      case "delivered": return "Your website is live! The link and handover details have been sent to you. Message here if you have any questions.";
+      case "cancelled": return "Your project has been marked as cancelled for now. If you'd like to start again, we can talk.";
+      default: return "We're working on your brief.";
     }
   }
 
   function buildReply(o, adminNote) {
     var plan = planOf(o);
-    var first = String(o.userName || "").split(/\s+/)[0] || "ji";
+    var first = String(o.userName || "").split(/\s+/)[0] || "there";
     var noteLine = String(adminNote || "").trim() || statusReplyText(o.status || "new");
     var linesEn = [
       "Hello " + first + "! 👋",
@@ -972,20 +888,7 @@
       "",
       "— Team Therootx"
     ];
-    var linesHi = [
-      "Namaste " + first + "! 👋",
-      "Therootx se baat kar rahe hain — aapka project brief " + o.id + " mil gaya hai.",
-      "",
-      "📦 Package: " + planDisplayName(plan) + (plan.price ? " — " + plan.price : ""),
-      "🎨 Demo: " + (o.demoName || "Custom project"),
-      "📌 Status: " + Store.orderStatusLabel(o.status || "new"),
-      "",
-      noteLine,
-      "",
-      "— Team Therootx"
-    ];
-    var lines = T(linesEn, linesHi);
-    return lines.filter(function (l, i, arr) { return !(l === "" && arr[i - 1] === ""); }).join("\n");
+    return linesEn.filter(function (l, i, arr) { return !(l === "" && arr[i - 1] === ""); }).join("\n");
   }
 
   /* ---------- Order modal ---------- */
@@ -1013,38 +916,38 @@
     return (
       '<div class="detail-grid">' +
         detailCell("Client", (o.userName || "—") + " · +91 " + (o.userPhone || "") + " · " + (o.userEmail || ""), true) +
-        detailCell(T("Business", "Business"), o.businessName || "—") +
-        detailCell(T("Category", "Category"), o.category || "—") +
-        detailCell(T("City", "City"), o.city || "—") +
-        detailCell(T("Demo", "Demo"), (o.demoName || T("Custom", "Custom")) + (o.demo ? " (" + o.demo + ")" : "")) +
-        detailCell(T("Package", "Package"), planDisplayName(plan) + (plan.price ? " · " + plan.price : "") + (plan.timeline ? " · " + T(plan.timeline, plan.timelineHi || plan.timeline) : "")) +
-        detailCell(T("Domain", "Domain"), domainLabel(o)) +
-        detailCell(T("Pages", "Pages"), (o.pages || []).join(", ") || "—", true) +
-        detailCell(T("Features", "Features"), (o.features || []).join(", ") || "—", true) +
-        detailCell(T("Timeline", "Timeline"), deadlineText(o.deadline)) +
-        detailCell(T("Created", "Created"), Store.formatDateTime(o.createdAt)) +
-        detailCell(T("Order ID", "Order ID"), o.id) +
-        detailCell(T("Client notes", "Client ke notes"), o.notes || "—", true) +
+        detailCell("Business", o.businessName || "—") +
+        detailCell("Category", o.category || "—") +
+        detailCell("City", o.city || "—") +
+        detailCell("Demo", (o.demoName || "Custom") + (o.demo ? " (" + o.demo + ")" : "")) +
+        detailCell("Package", planDisplayName(plan) + (plan.price ? " · " + plan.price : "") + (plan.timeline ? " · " + plan.timeline : "")) +
+        detailCell("Domain", domainLabel(o)) +
+        detailCell("Pages", (o.pages || []).join(", ") || "—", true) +
+        detailCell("Features", (o.features || []).join(", ") || "—", true) +
+        detailCell("Timeline", deadlineText(o.deadline)) +
+        detailCell("Created", Store.formatDateTime(o.createdAt)) +
+        detailCell("Order ID", o.id) +
+        detailCell("Client notes", o.notes || "—", true) +
       "</div>" +
 
       '<div class="admin-edit">' +
         '<div class="field">' +
-          '<label for="omStatus">' + esc(T("Project status", "Project status")) + "</label>" +
+          '<label for="omStatus">Project status</label>' +
           '<select class="select" id="omStatus">' + opts + "</select>" +
         "</div>" +
         '<div class="field">' +
-          "<label>" + esc(T("Quick reply hint", "Quick reply hint")) + "</label>" +
+          "<label>Quick reply hint</label>" +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px">' +
-            '<button type="button" class="btn btn-sm btn-ghost" data-fill-note="price">' + esc(T("Price + advance", "Price + advance")) + "</button>" +
-            '<button type="button" class="btn btn-sm btn-ghost" data-fill-note="content">' + esc(T("Ask for content", "Content maango")) + "</button>" +
+            '<button type="button" class="btn btn-sm btn-ghost" data-fill-note="price">Price + advance</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-fill-note="content">Ask for content</button>' +
           "</div>" +
         "</div>" +
         '<div class="field span-2">' +
-          '<label for="omNotes">' + esc(T("What should the admin note / WhatsApp reply say?", "Admin note / WhatsApp reply me kya likhna hai")) + ' <span>' + esc(T("max 500 characters · optional", "max 500 characters · optional")) + "</span></label>" +
-          '<textarea class="textarea" id="omNotes" maxlength="500" placeholder="' + esc(T("Leave blank to use the ready-made message for the selected status. Or write your own message here.", "Khaali chhodne par status ke hisaab se ready-made message jayega. Yahan apna message likh sakte ho.")) + '">' + esc(o.adminNotes || "") + "</textarea>" +
+          '<label for="omNotes">What should the admin note / WhatsApp reply say? <span>max 500 characters · optional</span></label>' +
+          '<textarea class="textarea" id="omNotes" maxlength="500" placeholder="Leave blank to use the ready-made message for the selected status. Or write your own message here.">' + esc(o.adminNotes || "") + "</textarea>" +
           '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">' +
-            '<button type="button" class="btn btn-sm btn-ink" id="omSave">' + esc(T("Save status & note", "Save status & note")) + "</button>" +
-            '<span style="font-size:0.75rem;color:var(--muted)">' + esc(T("This note is saved only in the admin panel.", "Ye note sirf admin panel me save hota hai.")) + "</span>" +
+            '<button type="button" class="btn btn-sm btn-ink" id="omSave">Save status & note</button>' +
+            '<span style="font-size:0.75rem;color:var(--muted)">This note is saved only in the admin panel.</span>' +
           "</div>" +
         "</div>" +
       "</div>"
@@ -1082,15 +985,9 @@
         var type = b.getAttribute("data-fill-note");
         if (type === "price") {
           var plan = planOf(o);
-          notesEl.value = T(
-            "You liked the " + (o.demoName || "demo") + " design — the " + planDisplayName(plan) + " package is " + plan.price + ". We'll start work on a 50% advance (" + advanceText(plan.price) + "), with the balance before the website goes live. Shall I send the payment details?",
-            "Aapne " + (o.demoName || "demo") + " design pasand kiya hai — " + planDisplayName(plan) + " package " + plan.price + " ka hai. 50% advance (" + advanceText(plan.price) + ") par hum kaam shuru kar denge, baaki website live hone se pehle. Bhej doon payment details?"
-          );
+          notesEl.value = "You liked the " + (o.demoName || "demo") + " design — the " + planDisplayName(plan) + " package is " + plan.price + ". We'll start work on a 50% advance (" + advanceText(plan.price) + "), with the balance before the website goes live. Shall I send the payment details?";
         } else {
-          notesEl.value = T(
-            "Your website base is ready! Now send us your business logo, 4–6 photos, services/menu list and address/timings on WhatsApp. As soon as we get them, we'll add them to your site.",
-            "Aapki website ka base taiyaar hai! Ab hume aapke business ka logo, 4–6 photos, services/menu list aur address/timings WhatsApp par bhej do. Milte hi hum aapki site par laga denge."
-          );
+          notesEl.value = "Your website base is ready! Now send us your business logo, 4–6 photos, services/menu list and address/timings on WhatsApp. As soon as we get them, we'll add them to your site.";
         }
         updateReplyLink();
         notesEl.focus();
@@ -1114,21 +1011,6 @@
     setTimeout(function () { var x = $("#omClose"); if (x) x.focus(); }, 50);
   }
 
-  function refreshOpenModalLanguage() {
-    if (!state.openOrderId || !modal || !modal.classList.contains("is-open")) return;
-    var o = findOrder(state.openOrderId);
-    if (!o) return;
-    var statusEl = $("#omStatus");
-    var notesEl = $("#omNotes");
-    var keepStatus = statusEl ? statusEl.value : null;
-    var keepNotes = notesEl ? notesEl.value : null;
-    $("#omBody").innerHTML = modalBodyHTML(o);
-    if (keepStatus !== null) { var s2 = $("#omStatus"); if (s2) s2.value = keepStatus; }
-    if (keepNotes !== null) { var n2 = $("#omNotes"); if (n2) n2.value = keepNotes; }
-    updateReplyLink();
-    bindModalBody(o);
-  }
-
   function advanceText(price) {
     var m = String(price || "").replace(/[^\d]/g, "");
     if (!m) return "50%";
@@ -1144,12 +1026,12 @@
       status: statusEl ? statusEl.value : "new",
       adminNotes: notesEl ? notesEl.value.trim() : ""
     });
-    if (!updated) { toast(T("Order was not saved.", "Order save nahi hua.")); return; }
+    if (!updated) { toast("Order was not saved."); return; }
     renderStats();
     renderOrders();
     renderUsers();
     updateReplyLink();
-    toast(T("Order updated ✓", "Order update ho gaya ✓"));
+    toast("Order updated ✓");
   }
 
   function closeModal() {
@@ -1178,23 +1060,20 @@
     var text = buildReply(o2, notesEl ? notesEl.value : "");
     copyText(text).then(function (ok) {
       toast(ok
-        ? T("WhatsApp reply copied — paste it anywhere.", "WhatsApp reply copy ho gaya — kahin bhi paste karo.")
-        : T("Copy failed — copy it manually from the textarea.", "Copy nahi hua — textarea se manually copy karo."));
+        ? "WhatsApp reply copied — paste it anywhere."
+        : "Copy failed — copy it manually from the textarea.");
     });
   });
 
   $("#omDelete").addEventListener("click", function () {
     if (!state.openOrderId) return;
     var id = state.openOrderId;
-    var sure = window.confirm(T(
-      "Delete order " + id + " permanently? This cannot be undone.",
-      "Order " + id + " ko hamesha ke liye delete karna hai? Ye wapas nahi aayega."
-    ));
+    var sure = window.confirm("Delete order " + id + " permanently? This cannot be undone.");
     if (!sure) return;
     Store.deleteOrder(id);
     closeModal();
     renderAll();
-    toast(T("Order deleted.", "Order delete ho gaya."));
+    toast("Order deleted.");
   });
 
   /* ---------- Copy text helper ---------- */
@@ -1250,7 +1129,7 @@
     if (!btn) return;
     var phone = btn.getAttribute("data-copy-phone");
     copyText("+91 " + phone).then(function (ok) {
-      toast(ok ? T("Phone copied: +91 " + phone, "Phone copy ho gaya: +91 " + phone) : T("Copy failed.", "Copy nahi hua."));
+      toast(ok ? "Phone copied: +91 " + phone : "Copy failed.");
     });
   });
 
@@ -1262,7 +1141,7 @@
   $("#exportCsv").addEventListener("click", function () {
     var orders = Store.listOrders();
     if (!orders.length) {
-      toast(T("There are no orders to export yet.", "Abhi export karne ke liye koi order nahi hai."));
+      toast("There are no orders to export yet.");
       return;
     }
     var rows = [["Order ID", "Created At", "Status", "Client Name", "WhatsApp", "Email", "Business", "Category", "City", "Demo", "Package", "Domain Choice", "Domain Name", "Pages", "Features", "Timeline", "Client Notes", "Admin Notes"]];
@@ -1292,22 +1171,16 @@
     var d = new Date();
     var stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     Store.downloadCSV("therootx-projects-" + stamp + ".csv", rows);
-    toast(T(orders.length + " projects exported to CSV ✓", orders.length + " projects CSV me export ho gaye ✓"));
+    toast(orders.length + " projects exported to CSV ✓");
   });
 
   /* ---------- Clear all data ---------- */
   $("#clearData").addEventListener("click", function () {
     var orders = Store.listOrders().length;
     var users = Store.listUsers().length;
-    var sure = window.confirm(T(
-      "Clear all data?\n\n" + orders + " projects and " + users + " registered clients will be permanently deleted from this browser. Export a CSV first!\n\nContinue?",
-      "Clear all data?\n\n" + orders + " projects aur " + users + " registered clients is browser se hamesha ke liye delete ho jayenge. Pehle CSV export kar lo!\n\nAage badhna hai?"
-    ));
+    var sure = window.confirm("Clear all data?\n\n" + orders + " projects and " + users + " registered clients will be permanently deleted from this browser. Export a CSV first!\n\nContinue?");
     if (!sure) return;
-    var really = window.confirm(T(
-      "Asking one last time — are you sure you want to delete everything?",
-      "Aakhri baar poochh rahe hain — pakka delete karna hai?"
-    ));
+    var really = window.confirm("Asking one last time — are you sure you want to delete everything?");
     if (!really) return;
     try {
       localStorage.removeItem(Store.KEYS.orders);
@@ -1319,7 +1192,7 @@
     state.selectedId = "";
     renderAll();
     if (state.tab === "automation") { fillAutoOrderSelect(); renderAutoPreview(); }
-    toast(T("All demo data cleared.", "Saara demo data clear ho gaya."));
+    toast("All demo data cleared.");
   });
 
   /* ---------- Render all ---------- */
@@ -1328,33 +1201,6 @@
     renderOrders();
     renderUsers();
     setTab(state.tab);
-  }
-
-  /* ---------- Language change ---------- */
-  if (window.TxLang && typeof window.TxLang.onChange === "function") {
-    window.TxLang.onChange(function () {
-      gateError("");
-      var tpl = $("#autoTemplate");
-      if (tpl) {
-        var next = localizePreset(tpl.value);
-        if (next !== tpl.value) tpl.value = next;
-        if (autoState.settings) autoState.settings.template = tpl.value || fullPreset();
-      }
-      if (autoState.settings && autoState.settings.template) {
-        autoState.settings.template = localizePreset(autoState.settings.template);
-      }
-      if (app && !app.hidden) {
-        renderAll();
-        fillAutoOrderSelect();
-        renderAutoPreview();
-        refreshOpenModalLanguage();
-      }
-      var tg = $("#gateToggle");
-      if (tg) {
-        var isShown = gatePass.type === "text";
-        tg.setAttribute("aria-label", isShown ? T("Hide passcode", "Passcode chhupao") : T("Show passcode", "Passcode dikhao"));
-      }
-    });
   }
 
   /* ---------- Boot ---------- */

@@ -1,15 +1,15 @@
 /* ============================================================
    THEROOTX STUDIO — SITE CONFIG
    ------------------------------------------------------------
-   Yahan apni details badlo, poori website update ho jayegi.
-   1) whatsapp  -> country code ke saath, bina + ya space
-   2) email     -> optional (khali chhodne par WhatsApp hi dikhega)
-   3) instagram -> optional poora URL
+   Change your details here and the whole website updates.
+   1) whatsapp  -> country code included, no + or spaces
+   2) email     -> optional (leave blank to show WhatsApp only)
+   3) instagram -> optional full URL
    4) formEndpoint -> optional Formspree/Getform URL (email copy of briefs)
-   5) adminPassHash -> admin.html ka SHA-256 hash
-      (naya hash tools/passcode.html se banao)
-   6) analytics  -> optional GA4 / Plausible IDs (khali = koi tracking nahi)
-   7) demos -> demo gallery ka data (cards isi se bante hain)
+   5) adminPassHash -> SHA-256 hash for admin.html
+      (generate a new hash with tools/passcode.html)
+   6) analytics  -> optional GA4 / Plausible IDs (blank = no tracking)
+   7) demos -> demo gallery data (cards are built from this)
    ============================================================ */
 
 window.THEROOTX_CONFIG = {
@@ -21,19 +21,19 @@ window.THEROOTX_CONFIG = {
   instagram: "",
   formEndpoint: "",
 
-  // Google Search Console verification (optional). Search Console me
-  // "HTML tag" method chuno aur content="..." ki value yahan paste karo.
-  // Khali = koi meta tag nahi.
+  // Google Search Console verification (optional). Choose the
+  // "HTML tag" method in Search Console and paste the content="..." value here.
+  // Blank = no meta tag.
   googleSiteVerification: "",
 
-  // Optional analytics (README me setup steps hain). Khali chhodne par koi
-  // analytics script load nahi hoti — privacy-friendly default.
+  // Optional analytics (setup steps are in the README). When left blank,
+  // no analytics script loads — privacy-friendly default.
   analytics: {
-    ga4: "",              // jaise "G-XXXXXXXXXX"
-    plausibleDomain: ""   // jaise "therootx.in" (Plausible script)
+    ga4: "",              // e.g. "G-XXXXXXXXXX"
+    plausibleDomain: ""   // e.g. "therootx.in" (Plausible script)
   },
 
-  // admin.html login (SHA-256 of passcode). Passcode user ke paas private hai.
+  // admin.html login (SHA-256 of passcode). Keep the passcode private.
   adminPassHash: "6ff48ec9ddb6cc88917e3574e43c578581a116b7b907de5cbc3d777c099ed058",
 
   plans: {
@@ -42,30 +42,24 @@ window.THEROOTX_CONFIG = {
       name: "Launch",
       price: "₹10,000",
       priceShort: "10k",
-      note: "Basic website — naye businesses & local shops ke liye",
-      noteEn: "Basic website for new businesses & local shops",
-      timeline: "3 days",
-      timelineHi: "3 din"
+      note: "Basic website for new businesses & local shops",
+      timeline: "3 days"
     },
     growth: {
       id: "growth",
       name: "Growth",
       price: "₹20,000",
       priceShort: "20k",
-      note: "Growing brands ke liye — 8 custom pages tak + animations & content polish",
-      noteEn: "For growing brands — up to 8 custom pages + animations & content polish",
-      timeline: "10–14 days",
-      timelineHi: "10–14 din"
+      note: "For growing brands — up to 8 custom pages + animations & content polish",
+      timeline: "10–14 days"
     },
     signature: {
       id: "signature",
       name: "Signature",
       price: "₹30,000",
       priceShort: "30k",
-      note: "12 pages tak, high-performance animated website + AI assistant included",
-      noteEn: "Up to 12 pages, high-performance animated website + AI assistant included",
-      timeline: "14–18 days",
-      timelineHi: "14–18 din"
+      note: "Up to 12 pages, high-performance animated website + AI assistant included",
+      timeline: "14–18 days"
     },
     ecom: {
       id: "ecom",
@@ -73,35 +67,30 @@ window.THEROOTX_CONFIG = {
       price: "₹6,999",
       priceShort: "7k",
       note: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails",
-      noteEn: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails",
-      timeline: "10–14 days",
-      timelineHi: "10–14 din"
+      timeline: "10–14 days"
     },
     custom: {
       id: "custom",
       name: "Not sure yet",
-      nameHi: "Abhi pakka nahi",
       price: "Let's talk",
       priceShort: "custom",
-      note: "Pehle baat karte hain, phir decide karenge",
-      noteEn: "Let's talk first, then decide",
-      timeline: "Flexible",
-      timelineHi: "Flexible"
+      note: "Let's talk first, then decide",
+      timeline: "Flexible"
     }
   },
 
-  // Domain add-on: koi fixed price website par nahi dikhata — domain
-  // client ke naam par, market/actual cost par book hota hai.
+  // Domain add-on: no fixed price is shown on the website — domains are
+  // booked in the client's name at market/actual cost.
   domainAddon: "At actuals",
 
-  // Optional paid add-ons (plans se alag, extra price par)
+  // Optional paid add-ons (separate from plans, at extra cost)
   addons: {
     animation: {
       id: "animation",
       name: "Animation Pack",
       price: "₹7,999",
       priceShort: "8k",
-      note: "Premium scroll scenes, parallax, reveal FX aur micro-interactions",
+      note: "Premium scroll scenes, parallax, reveal FX and micro-interactions",
       timeline: "3–5 days extra"
     },
     ai: {
@@ -109,7 +98,7 @@ window.THEROOTX_CONFIG = {
       name: "AI Assistant",
       price: "₹6,999",
       priceShort: "7k",
-      note: "24/7 AI chat widget + WhatsApp handoff, aapki site ke content se trained",
+      note: "24/7 AI chat widget + WhatsApp handoff, trained on your site content",
       timeline: "2–4 days extra"
     }
   },
@@ -119,7 +108,7 @@ window.THEROOTX_CONFIG = {
     name: "Care Plan",
     price: "₹2,500",
     period: "/ year",
-    note: "Website live hone ke baad updates, backup, uptime aur priority support"
+    note: "Updates, backups, uptime checks and priority support after your website goes live"
   },
 
   categories: [

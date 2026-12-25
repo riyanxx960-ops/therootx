@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# Custom domain lagane ke baad niche wali line update karein (README ka "Domain" section dekhein).
+# After connecting a custom domain, update the line below (see the "Domain" section in README.md).
 Sitemap: https://riyanxx960-ops.github.io/therootx/sitemap.xml

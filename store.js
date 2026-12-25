@@ -1,9 +1,9 @@
 /* ============================================================
    THEROOTX STUDIO — SHARED STORE (no dependencies)
    ------------------------------------------------------------
-   Accounts, session, orders aur admin login sab yahin se chalte
-   hain. Data browser ke localStorage me save hota hai (is device
-   par). Har page pe config.js ke baad load karein.
+   Accounts, session, orders and admin login all run here.
+   Data is saved in the browser's localStorage (on this device).
+   Load this after config.js on every page.
    ============================================================ */
 (function () {
   "use strict";
@@ -19,7 +19,7 @@
   /* ---------- SHA-256 (vendor/sha256.min.js — MIT, js-sha256) ---------- */
   function hashText(text) {
     var fn = typeof sha256 === "function" ? sha256 : window.sha256;
-    if (!fn) throw new Error("sha256 library missing: vendor/sha256.min.js load karein.");
+    if (!fn) throw new Error("sha256 library missing: load vendor/sha256.min.js.");
     return fn(String(text));
   }
 
@@ -46,13 +46,7 @@
     return window.THEROOTX_CONFIG || {};
   }
 
-  function T(en, hi) {
-    var L = window.TxLang;
-    return L && typeof L.t === "function" ? L.t(en, hi) : en;
-  }
-
   var STORAGE_ERROR = "Browser storage is full/blocked. Close the private window or free up space and try again.";
-  var STORAGE_ERROR_HI = "Browser storage full/blocked hai. Private window band karke ya jagah khaali karke dobara try karein.";
 
   /* ---------- Tiny utilities ---------- */
   function escapeHTML(str) {
@@ -168,15 +162,15 @@
     var email = normalizeEmail(data.email);
     var password = String(data.password || "");
 
-    if (name.length < 2) return { ok: false, field: "name", error: T("Please enter your full name (at least 2 letters).", "Poora naam likhein (kam se kam 2 letters).") };
-    if (!/^[6-9]\d{9}$/.test(phone)) return { ok: false, field: "phone", error: T("Enter a valid 10-digit WhatsApp number.", "10-digit ka sahi WhatsApp number daalein.") };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, field: "email", error: T("Enter a valid email address.", "Sahi email address daalein.") };
-    if (password.length < 6) return { ok: false, field: "password", error: T("Password must be at least 6 characters.", "Password kam se kam 6 characters ka rakhein.") };
+    if (name.length < 2) return { ok: false, field: "name", error: "Please enter your full name (at least 2 letters)." };
+    if (!/^[6-9]\d{9}$/.test(phone)) return { ok: false, field: "phone", error: "Enter a valid 10-digit WhatsApp number." };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, field: "email", error: "Enter a valid email address." };
+    if (password.length < 6) return { ok: false, field: "password", error: "Password must be at least 6 characters." };
 
     var users = rawUsers();
     for (var i = 0; i < users.length; i++) {
-      if (users[i].email === email) return { ok: false, field: "email", error: T("This email is already registered. Please log in.", "Ye email pehle se registered hai. Login karein.") };
-      if (users[i].phone === phone) return { ok: false, field: "phone", error: T("This WhatsApp number is already registered. Please log in.", "Ye WhatsApp number pehle se registered hai. Login karein.") };
+      if (users[i].email === email) return { ok: false, field: "email", error: "This email is already registered. Please log in." };
+      if (users[i].phone === phone) return { ok: false, field: "phone", error: "This WhatsApp number is already registered. Please log in." };
     }
 
     var salt = randomHex(24);
@@ -190,7 +184,7 @@
       createdAt: new Date().toISOString()
     };
     users.push(user);
-    if (!write(KEYS.users, users)) return { ok: false, field: "form", error: T(STORAGE_ERROR, STORAGE_ERROR_HI) };
+    if (!write(KEYS.users, users)) return { ok: false, field: "form", error: STORAGE_ERROR };
     setSession(user.id);
     return { ok: true, user: publicUser(user) };
   }
@@ -198,8 +192,8 @@
   function login(identifier, password) {
     identifier = String(identifier || "").trim();
     password = String(password || "");
-    if (!identifier) return { ok: false, field: "identifier", error: T("Enter your email or WhatsApp number.", "Email ya WhatsApp number daalein.") };
-    if (!password) return { ok: false, field: "password", error: T("Enter your password.", "Password daalein.") };
+    if (!identifier) return { ok: false, field: "identifier", error: "Enter your email or WhatsApp number." };
+    if (!password) return { ok: false, field: "password", error: "Enter your password." };
 
     var users = rawUsers();
     var found = null;
@@ -211,9 +205,9 @@
         break;
       }
     }
-    if (!found) return { ok: false, field: "identifier", error: T("No account found with this email/number. Please register first.", "Is email/number se koi account nahi mila. Pehle register karein.") };
+    if (!found) return { ok: false, field: "identifier", error: "No account found with this email/number. Please register first." };
     var check = hashText(found.salt + ":" + password);
-    if (check !== found.passHash) return { ok: false, field: "password", error: T("Incorrect password. Please try again.", "Password galat hai. Dobara try karein.") };
+    if (check !== found.passHash) return { ok: false, field: "password", error: "Incorrect password. Please try again." };
     setSession(found.id);
     return { ok: true, user: publicUser(found) };
   }
@@ -242,13 +236,13 @@
     var password = String(data.password || "");
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return { ok: false, field: "email", error: T("Enter the email address you signed up with.", "Jis email se account banaya tha wo daalein.") };
+      return { ok: false, field: "email", error: "Enter the email address you signed up with." };
     }
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      return { ok: false, field: "phone", error: T("Enter the 10-digit WhatsApp number linked to your account.", "Account se juda 10-digit WhatsApp number daalein.") };
+      return { ok: false, field: "phone", error: "Enter the 10-digit WhatsApp number linked to your account." };
     }
     if (password.length < 6) {
-      return { ok: false, field: "password", error: T("Password must be at least 6 characters.", "Password kam se kam 6 characters ka rakhein.") };
+      return { ok: false, field: "password", error: "Password must be at least 6 characters." };
     }
 
     var users = rawUsers();
@@ -260,20 +254,20 @@
       }
     }
     if (!found) {
-      return { ok: false, field: "form", error: T("No account matches this email + WhatsApp number. Check both details or create a new account.", "Is email + WhatsApp number se koi account match nahi hua. Dono details check karein ya naya account banayein.") };
+      return { ok: false, field: "form", error: "No account matches this email + WhatsApp number. Check both details or create a new account." };
     }
 
     var salt = randomHex(24);
     found.salt = salt;
     found.passHash = hashText(salt + ":" + password);
     found.updatedAt = new Date().toISOString();
-    if (!write(KEYS.users, users)) return { ok: false, field: "form", error: T(STORAGE_ERROR, STORAGE_ERROR_HI) };
+    if (!write(KEYS.users, users)) return { ok: false, field: "form", error: STORAGE_ERROR };
     return { ok: true, user: publicUser(found) };
   }
 
   /* ---------- WhatsApp Brief code (cross-device handoff, no server) ----------
-     Client dashboard WhatsApp message me ek compact `TXB1.…` code judta hai.
-     Admin kisi bhi device par us message/code ko paste karke brief import kar sakta hai. */
+     The client dashboard adds a compact `TXB1.…` code to the WhatsApp message.
+     The admin can paste that message/code on any device to import the brief. */
   var BRIEF_PREFIX = "TXB1.";
 
   function utf8ToB64Url(str) {
@@ -428,10 +422,10 @@
       }
     }
     if (!order || !order.userName || !order.userPhone || !order.businessName) {
-      return { ok: false, error: T("This brief code is missing required details (name, WhatsApp number or business name).", "Is brief code me zaroori details (naam, WhatsApp number ya business naam) missing hain.") };
+      return { ok: false, error: "This brief code is missing required details (name, WhatsApp number or business name)." };
     }
     if (!/^[6-9]\d{9}$/.test(order.userPhone)) {
-      return { ok: false, error: T("The WhatsApp number in this brief code is not a valid 10-digit Indian number.", "Is brief code ka WhatsApp number sahi 10-digit Indian number nahi hai.") };
+      return { ok: false, error: "The WhatsApp number in this brief code is not a valid 10-digit Indian number." };
     }
 
     var orders = rawOrders();
@@ -490,7 +484,7 @@
     orders.push(finalOrder);
 
     if ((usersChanged && !write(KEYS.users, users)) || !write(KEYS.orders, orders)) {
-      return { ok: false, error: T(STORAGE_ERROR, STORAGE_ERROR_HI) };
+      return { ok: false, error: STORAGE_ERROR };
     }
     return { ok: true, duplicate: false, order: finalOrder, user: publicUser(user) };
   }
@@ -548,7 +542,7 @@
       createdAt: new Date().toISOString()
     };
     orders.push(order);
-    if (!write(KEYS.orders, orders)) return { ok: false, error: T("Storage is full/blocked — data was not saved.", "Storage full/blocked hai — data save nahi hua.") };
+    if (!write(KEYS.orders, orders)) return { ok: false, error: "Storage is full/blocked — data was not saved." };
 
     return { ok: true, order: order };
   }

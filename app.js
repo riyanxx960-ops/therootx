@@ -12,22 +12,20 @@
   try {
     reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   } catch (e) {}
-  // Phone / touch devices: STATIC zero-lag mode — koi scroll FX/parallax/pinned
-  // scene/reveal/auto-cycle nahi, sirf native touch scroll. (Desktop ka cinematic
-  // motion waise hi rehta hai.)
+  // Phone / touch devices: STATIC zero-lag mode — no scroll FX, parallax, pinned
+  // scenes, reveals or auto-cycle; only native touch scroll. (Desktop keeps the
+  // cinematic motion.)
   var phoneMQ = null;
   try {
     phoneMQ = window.matchMedia("(hover: none) and (pointer: coarse)");
   } catch (e) {}
   var phoneMode = !!(phoneMQ && phoneMQ.matches);
-  var currentLang = "en";
-  function L(en, hi) { return currentLang === "en" ? en : hi; }
 
   /* ---------- Shared links / year / account aware nav ---------- */
   function initCommon() {
     if (Store) {
       $$("a.js-wa").forEach(function (a) {
-        a.href = Store.waLink(a.getAttribute("data-wa-text") || "Hi Therootx! Mujhe website banwani hai.");
+        a.href = Store.waLink(a.getAttribute("data-wa-text") || "Hi Therootx! I want to get a website built. Let's talk.");
         a.target = "_blank";
         a.rel = "noopener";
       });
@@ -121,8 +119,8 @@
   }
 
   /* ---------- Hero theme + featured website switcher ---------- */
-  // Har colour theme ke saath ek poora real demo website preview jodta hai.
-  // Browser frame me demo ka desktop screenshot, phone frame me uska mobile screenshot.
+  // Each colour theme is paired with a full real demo website preview.
+  // The browser frame shows the demo's desktop screenshot, the phone frame its mobile screenshot.
   var HERO_SITES = {
     mango: {
       slug: "cafe",
@@ -178,7 +176,7 @@
 
     function pulsePreview() {
       if (typeof Element.prototype.animate !== "function") return;
-      // Reduced Motion me bhi soft fade chalta hai (koi scale/move nahi).
+      // Even with Reduced Motion, a soft fade runs (no scale/move).
       var frames = reduceMotion
         ? [{ opacity: 0.25 }, { opacity: 1 }]
         : [{ opacity: 0.35, transform: "scale(1.015)" }, { opacity: 1, transform: "scale(1)" }];
@@ -215,12 +213,12 @@
 
     apply(hero.getAttribute("data-theme") || "mango");
 
-    // Phone: hero ek hi theme par static — koi auto-cycle, image swap, preload
-    // ya fade animation nahi (scroll ke saath compete karne wala kaam zero).
+    // Phone: the hero stays static on a single theme — no auto-cycle, image swap,
+    // preload or fade animation (nothing competing with scroll).
     if (phoneMode) return;
 
-    // Hero screen se bahar ho to auto-cycle pause — neeche scroll karte waqt
-    // har 4.2s me image swap/decode/animation ka kaam nahi hota.
+    // Pause auto-cycle when the hero is off-screen — while scrolling down,
+    // there is no image swap/decode/animation work every 4.2s.
     var heroVisible = true;
     if ("IntersectionObserver" in window) {
       try {
@@ -247,15 +245,15 @@
       });
     }
 
-    // Baaki demo screenshots ko background me preload karo taaki switching turant lage.
+    // Preload the remaining demo screenshots in the background so switching feels instant.
     if (document.readyState === "complete") {
       window.setTimeout(preloadHeroSites, 900);
     } else {
       window.addEventListener("load", function () { window.setTimeout(preloadHeroSites, 900); });
     }
 
-    // Har 4.2s me agla demo + theme apne aap badalta hai — hover, click ya scroll se rukta nahi.
-    // (Tab hidden ya hero screen se bahar ho to pause; reduced motion me bhi soft fade ke saath chalta hai.)
+    // Every 4.2s the next demo + theme changes automatically — it does not stop on hover, click or scroll.
+    // (Pauses when the tab is hidden or the hero is off-screen; still runs with a soft fade under reduced motion.)
     setInterval(function () {
       if (document.hidden || !heroVisible) return;
       apply(order[(index + 1) % order.length]);
@@ -265,7 +263,7 @@
   /* ---------- Reveal on scroll ---------- */
   var revealObserver = null;
   function initReveal() {
-    // Phone: sab content turant visible, koi reveal transition nahi.
+    // Phone: all content is visible immediately, no reveal transition.
     if (phoneMode || !("IntersectionObserver" in window)) return;
     revealObserver = new IntersectionObserver(function (entries, obs) {
       entries.forEach(function (entry) {
@@ -292,57 +290,6 @@
       el.classList.add("reveal-init");
       revealObserver.observe(el);
     });
-  }
-
-  /* ---------- English / Hinglish toggle ---------- */
-  function initLangToggle() {
-    var els = $$("[data-en]");
-    els.forEach(function (el) {
-      if (typeof el.__hiHTML !== "string") el.__hiHTML = el.innerHTML;
-    });
-
-    // Default site language is English; a saved user choice (EN / Hinglish) wins.
-    var saved = "en";
-    try {
-      var st = localStorage.getItem("therootx_lang_v1");
-      if (st === "en" || st === "hi") saved = st;
-    } catch (e) {}
-
-    function apply(mode, persist) {
-      currentLang = mode === "en" ? "en" : "hi";
-      els.forEach(function (el) {
-        var en = el.getAttribute("data-en");
-        var html = currentLang === "en" && en !== null ? en : el.__hiHTML;
-        if (typeof html === "string" && el.innerHTML !== html) el.innerHTML = html;
-      });
-      $$("[data-en-placeholder]").forEach(function (el) {
-        var en = el.getAttribute("data-en-placeholder");
-        var hi = el.getAttribute("data-hi-placeholder") || el.getAttribute("placeholder") || "";
-        if (!el.hasAttribute("data-hi-placeholder")) el.setAttribute("data-hi-placeholder", hi);
-        el.setAttribute("placeholder", currentLang === "en" ? en : hi);
-      });
-      $$("[data-lang-toggle]").forEach(function (btn) {
-        btn.textContent = currentLang === "en" ? "हिं" : "EN";
-        btn.classList.toggle("is-en", currentLang === "en");
-        btn.setAttribute("aria-label", currentLang === "en" ? "Hinglish me dekho" : "Switch to English");
-        btn.setAttribute("title", currentLang === "en" ? "Hinglish me dekho" : "Switch to English");
-      });
-      document.documentElement.setAttribute("lang", currentLang === "en" ? "en" : "hi");
-      if (persist) {
-        try { localStorage.setItem("therootx_lang_v1", currentLang); } catch (e2) {}
-      }
-      window.dispatchEvent(new CustomEvent("therootx:lang", { detail: { lang: currentLang } }));
-      // Section heights badalte hain — scroll-driven values ko turant refresh karo.
-      window.setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 0);
-    }
-
-    $$("[data-lang-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        apply(currentLang === "en" ? "hi" : "en", true);
-      });
-    });
-
-    apply(saved, false);
   }
 
   /* ---------- Demo gallery ---------- */
@@ -401,7 +348,7 @@
     if (!grid) return;
     var list = activeCategory === "all" ? demos : demos.filter(function (d) { return d.category === activeCategory; });
     if (!list.length) {
-      grid.innerHTML = '<div class="demo-empty">Is category me abhi koi sample nahi hai — WhatsApp par custom website ke liye poocho!</div>';
+      grid.innerHTML = '<div class="demo-empty">No samples in this category yet — message us on WhatsApp for a custom website!</div>';
       return;
     }
     grid.innerHTML = list.map(demoCardHTML).join("");
@@ -584,10 +531,7 @@
     }
 
     function greetingHTML() {
-      return L(
-        "Namaste! I'm <b>Rootx AI</b> — ask me about pricing, demos, process, e-commerce setup, domain, AI Assistant or add-ons.<br>Try a quick chip below, or type your question.",
-        "Namaste! Main <b>Rootx AI</b> hoon — pricing, demos, process, e-commerce setup, domain, AI Assistant ya add-ons ke baare me kuch bhi poocho.<br>Neeche quick chip dabao ya apna sawaal likho."
-      );
+      return "Hi! I'm <b>Rootx AI</b> — ask me about pricing, demos, process, e-commerce setup, domain, AI Assistant or add-ons.<br>Try a quick chip below, or type your question.";
     }
 
     function addMsg(html, who, extraClass) {
@@ -602,7 +546,7 @@
     function setTyping() {
       var el = document.createElement("div");
       el.className = "ai-msg is-bot is-typing";
-      el.setAttribute("aria-label", L("Typing…", "Type kar raha hoon…"));
+      el.setAttribute("aria-label", "Typing…");
       el.innerHTML = "<i></i><i></i><i></i>";
       log.appendChild(el);
       log.scrollTop = log.scrollHeight;
@@ -618,81 +562,42 @@
       var has = function (re) { return re.test(t); };
 
       if (has(/\b(domain|url|website name|\.com|\.in|dns|hosting)\b/)) {
-        return L(
-          "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nStatic hosting + SSL setup is <b>FREE</b> (GitHub Pages / Cloudflare Pages).",
-          "<b>Domain & hosting</b>\nDomain aapke naam par <b>actual / market cost</b> par book hota hai — site par koi fixed domain price nahi dikhaya jata. Apna domain hai? Connect karna free hai.\nStatic hosting + SSL setup <b>FREE</b> hai (GitHub Pages / Cloudflare Pages)."
-        );
+        return "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nStatic hosting + SSL setup is <b>FREE</b> (GitHub Pages / Cloudflare Pages).";
       }
       if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
-        return L(
-          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →"),
-          "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• 30 products tak listing\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "E-com section dekho →")
-        );
+        return "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →");
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
-        return L(
-          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹30,000</b> plan. All 12 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "Pricing dekho →"),
-          "<b>AI Assistant (paid add-on) — ₹6,999</b>\nAapki website par 24/7 AI chat widget: customer ke sawaal answer kare, leads capture kare aur WhatsApp par handover kare. <b>Signature ₹30,000</b> plan me free included hai. Saare 12 demos par AI preview option hai.\nTherootx par ye chat free hai — aapki site ke liye ye paid add-on hai. " + link("#pricing", "Pricing dekho →")
-        );
+        return "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹30,000</b> plan. All 12 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "See pricing →");
       }
       if (has(/\b(animation|motion|scroll effect|scroll scene|parallax|add-?on|addon|extra)\b/)) {
-        return L(
-          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, parallax, reveals and micro-interactions on any plan. Signature already includes advanced animation and AI Assistant. Care Plan is optional at ₹2,500/year. " + link("#pricing", "Add-ons dekho →"),
-          "<b>Animation Pack (paid add-on) — ₹7,999</b>\nKisi bhi plan par premium cinematic scroll scenes, parallax, reveals aur micro-interactions. Signature me advanced animation aur AI Assistant already included hai. Care Plan optional ₹2,500/saal hai. " + link("#pricing", "Add-ons dekho →")
-        );
+        return "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, parallax, reveals and micro-interactions on any plan. Signature already includes advanced animation and AI Assistant. Care Plan is optional at ₹2,500/year. " + link("#pricing", "See add-ons →");
       }
       if (has(/\b(care|maintenance|support|update|backup|uptime)\b/)) {
-        return L(
-          "<b>Care Plan — ₹2,500/year (optional)</b>\nAfter launch: 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "Pricing dekho →"),
-          "<b>Care Plan — ₹2,500/saal (optional)</b>\nSite live hone ke baad: har month 1–2 chhote updates, backup + uptime check, domain renewal reminder aur hosting/SSL issue fix. " + link("#pricing", "Pricing dekho →")
-        );
+        return "<b>Care Plan — ₹2,500/year (optional)</b>\nAfter launch: 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "See pricing →");
       }
       if (has(/\b(payment|advance|upi|bank|emi|instal?ment|refund|token)\b/)) {
-        return L(
-          "<b>Payment</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Hosting + SSL setup is free; domain is at actual cost.",
-          "<b>Payment</b>\nBrief bhejne ke liye koi payment nahi. Scope confirm hone par: shuru karne ke liye <b>50% advance</b>, <b>live hone se pehle 50%</b> — UPI / bank transfer se. Hosting + SSL setup free; domain actual cost par."
-        );
+        return "<b>Payment</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Hosting + SSL setup is free; domain is at actual cost.";
       }
       if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
-        return L(
-          "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →"),
-          "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →")
-        );
+        return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →");
       }
       if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
-        return L(
-          "Want to talk directly? Message on WhatsApp: <b>+91 78288 54123</b> — replies usually within a few hours. Use the WhatsApp link below this chat.",
-          "Seedha baat karni hai? WhatsApp par message karo: <b>+91 78288 54123</b> — reply usually kuch hi ghanton me. Is chat ke neeche WhatsApp link hai."
-        );
+        return "Want to talk directly? Message on WhatsApp: <b>+91 78288 54123</b> — replies usually within a few hours. Use the WhatsApp link below this chat.";
       }
       if (has(/\b(demo|demos|sample|portfolio|design|template|example)\b/)) {
-        return L(
-          "There are <b>12 sample websites</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency and coaching. They are only examples of our work — no demo or template is delivered in any plan; your website is custom-built from scratch with your logo, colours and content. " + link("#demos", "See samples →"),
-          "<b>12 sample websites</b> hain — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency aur coaching. Ye sirf hamare kaam ke examples hain — kisi bhi plan me demo ya template deliver nahi hota; aapki website aapke logo, colours aur content ke saath scratch se custom banti hai. " + link("#demos", "Samples dekho →")
-        );
+        return "There are <b>12 sample websites</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency and coaching. They are only examples of our work — no demo or template is delivered in any plan; your website is custom-built from scratch with your logo, colours and content. " + link("#demos", "See samples →");
       }
       if (has(/\b(seo|google|ranking|search console|business profile|listing)\b/)) {
-        return L(
-          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup is included. Growth adds Google Business Profile setup; Signature adds technical SEO + schema + local SEO. " + link("#pricing", "Plans dekho →"),
-          "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup included hai. Growth me Google Business Profile setup; Signature me technical SEO + schema + local SEO. " + link("#pricing", "Plans dekho →")
-        );
+        return "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup is included. Growth adds Google Business Profile setup; Signature adds technical SEO + schema + local SEO. " + link("#pricing", "See plans →");
       }
       if (has(/\b(hi|hello|hey|namaste|namaskar|hola|salaam)\b/) && t.split(/\s+/).length <= 5) {
-        return L(
-          "Hello! How can I help with your website? Ask about pricing, e-com setup, domain or AI add-on.",
-          "Namaste! Aapki website me kaise help karun? Pricing, e-com setup, domain ya AI add-on ke baare me poocho."
-        );
+        return "Hello! How can I help with your website? Ask about pricing, e-com setup, domain or AI add-on.";
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
-        return L(
-          "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "Full pricing dekho →"),
-          "<b>Plans</b>\n• Launch — ₹10,000 (5 basic pages tak, koi heavy animations nahi, 3 din me delivery)\n• Growth — ₹20,000 (8 custom pages tak + custom animations + content polish)\n• Signature — ₹30,000 (12 pages tak, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, 30 listings tak, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/saal. Domain actual cost par alag. " + link("#pricing", "Full pricing dekho →")
-        );
+        return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + custom animations + content polish)\n• Signature — ₹30,000 (up to 12 pages, high-performance animated website + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
       }
-      return L(
-        "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, WhatsApp us: +91 78288 54123.",
-        "Ye sawaal mujhe clear nahi mila. Main <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process aur payment</b> ke baare me answer kar sakta hoon. Koi keyword likho ya chip dabao. Baaki kisi cheez ke liye WhatsApp karo: +91 78288 54123."
-      );
+      return "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, WhatsApp us: +91 78288 54123.";
     }
 
     function ensureGreeting() {
@@ -750,11 +655,11 @@
         var b = e.target.closest("[data-chat-q]");
         if (!b) return;
         var map = {
-          pricing: L("What are your plans and prices?", "Plans aur prices kya hain?"),
-          ecom: L("Tell me about e-commerce setup.", "E-commerce setup ke baare me batao."),
-          ai: L("Tell me about the AI add-on.", "AI add-on ke baare me batao."),
-          domain: L("What about domain and hosting?", "Domain aur hosting ka kya scene hai?"),
-          process: L("How does the process work?", "Process kaise kaam karta hai?")
+          pricing: "What are your plans and prices?",
+          ecom: "Tell me about e-commerce setup.",
+          ai: "Tell me about the AI add-on.",
+          domain: "What about domain and hosting?",
+          process: "How does the process work?"
         };
         ask(map[b.getAttribute("data-chat-q")] || b.textContent);
       });
@@ -768,26 +673,12 @@
       if (e.key === "Escape" && !panel.hidden) closeChat();
     });
 
-    // Language badalne par chat UI strings + greeting update karo
-    window.addEventListener("therootx:lang", function () {
-      var sub = root.querySelector("[data-chat-sub]");
-      var online = root.querySelector("[data-chat-online]");
-      input.placeholder = L("Type your question…", "Apna sawaal likho…");
-      input.setAttribute("aria-label", L("Type your question", "Apna sawaal likho"));
-      toggle.setAttribute("aria-label", L("Ask Rootx AI a question", "Rootx AI se apna sawaal poocho"));
-      if (sub) sub.textContent = L("Ask, get instant answers", "Poocho, turant jawab");
-      if (online) online.textContent = L("Online · free help, 24/7", "Online · free help, 24/7");
-      if (greetEl && log.children.length === 1) greetEl.innerHTML = greetingHTML();
-    });
-    // Fire once so placeholder matches the initial language state
-    window.dispatchEvent(new CustomEvent("therootx:lang", { detail: { lang: currentLang } }));
-
     window.TherootxChat = { open: openChat, close: closeChat, ask: ask };
   }
 
   /* ---------- Smooth scroll (Lenis) + scroll-driven FX ---------- */
-  // Phone/touch par ye poora block skip: native touch scroll + static layout
-  // (CSS phone block scenes ko normal flow me kar deta hai).
+  // On phone/touch this whole block is skipped: native touch scroll + static layout
+  // (the CSS phone block puts scenes back into normal flow).
   function onAnchorClick(e, lenis) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
@@ -801,7 +692,7 @@
     if (lenis && !phoneMode) {
       lenis.scrollTo(target, { offset: -offset, duration: 1.25 });
     } else {
-      // Native scroll (phone par browser-composited smooth, zero JS per frame).
+      // Native scroll (browser-composited smooth on phone, zero JS per frame).
       var top = Math.max(0, Math.round(target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset));
       try {
         window.scrollTo({ top: top, behavior: reduceMotion ? "auto" : "smooth" });
@@ -813,8 +704,8 @@
   }
 
   function initScrollFX() {
-    // Phone: zero scroll-linked JS. Lenis ke sirf modal lock ke liye chhota stub
-    // (wahi html classes jo asli Lenis lagata hai, taaki modal open par scroll lock ho).
+    // Phone: zero scroll-linked JS. A small Lenis stub only for the modal lock
+    // (the same html classes real Lenis applies, so scroll locks when a modal is open).
     if (phoneMode) {
       if (!window.TherootxLenis) {
         try { document.documentElement.classList.add("lenis", "lenis-smooth"); } catch (e) {}
@@ -845,8 +736,8 @@
     var pinQuery = window.matchMedia ? window.matchMedia("(min-height: 541px)") : null;
     var pinOK = !pinQuery || pinQuery.matches;
     var cineEls = $$("[data-cine]");
-    // --hp inhi elements par consume hota hai (CSS @property inherits:false ke saath
-    // sirf ye chhote elements recalc hote hain, poora hero subtree nahi).
+    // --hp is consumed only on these elements (with CSS @property inherits:false,
+    // only these small elements recalculate, not the whole hero subtree).
     var hpEls = hero ? $$(".hero-title, .line-a, .line-b, .browser-frame, .phone-frame, .sticker-orbit, .sticker-from, .sticker-open, .hero-foot, .ticker-track", hero) : [];
     var lenis = null;
 
@@ -882,7 +773,7 @@
       if (y === lastY) return;
       lastY = y;
 
-      // ---- READ PHASE: pehle saare measurements, phir koi style write nahi ----
+      // ---- READ PHASE: all measurements first, then style writes ----
       var docH = progress ? document.documentElement.scrollHeight : 0;
       var hh = hero ? (hero.offsetHeight || vh) : 0;
       var i;
@@ -971,9 +862,9 @@
   }
 
   /* ---------- Process steps: manual 1-card carousel ---------- */
-  // #process ab scroll-pinned nahi hai: ek time par sirf 1 card dikhta hai.
-  // Left/right arrow buttons, dots, keyboard ← → aur mouse drag/touch swipe se
-  // manually move hota hai. Koi auto-play nahi.
+  // #process is no longer scroll-pinned: only 1 card shows at a time.
+  // It moves manually via the left/right arrow buttons, dots, keyboard ← → and
+  // mouse drag/touch swipe. No auto-play.
   function initProcessSteps() {
     var deck = $("[data-step-deck]");
     if (!deck) return;
@@ -1036,7 +927,7 @@
       dot.addEventListener("click", function () { go(i); });
     });
 
-    // Keyboard ← → (jab process section screen par ho aur user kisi input me na likh raha ho)
+    // Keyboard ← → (when the process section is on screen and the user is not typing in an input)
     document.addEventListener("keydown", function (e) {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
@@ -1116,10 +1007,6 @@
     initFaq();
     initChat();
   }
-
-  // app.js sits at the end of <body>, so the DOM is already parsed here — apply the
-  // language (English default) immediately so no Hinglish text flashes before boot.
-  initLangToggle();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title data-hi="My Dashboard — Therootx Studio">My Dashboard — Therootx Studio</title>
-  <meta name="description" content="Send your website project brief and track your projects with Therootx." data-hi-content="Apna website project brief bhejo aur Therootx ke saath projects track karo." />
+  <title>My Dashboard — Therootx Studio</title>
+  <meta name="description" content="Send your website project brief and track your projects with Therootx." />
   <meta name="theme-color" content="#f4eee2" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal.css?v=20261224j" />
+  <link rel="stylesheet" href="portal.css?v=20261225a" />
 </head>
 <body class="portal-body">
 
@@ -20,10 +20,9 @@
     <div class="container portal-nav-inner">
       <div class="portal-nav-left">
         <a href="index.html" class="brand" aria-label="Therootx — home"><span class="brand-word">theroot</span><svg class="brand-x" viewBox="0 0 60 64" aria-hidden="true" focusable="false"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg></a>
-        <a href="index.html#demos" class="nav-pill-link" data-hi="← Demos dekho">← View demos</a>
+        <a href="index.html#demos" class="nav-pill-link">← View demos</a>
       </div>
       <div class="portal-nav-right">
-        <button type="button" class="portal-lang-toggle" data-lang-toggle aria-label="Hinglish me dekho" title="Hinglish me dekho">हिं</button>
         <span class="user-chip" id="userChip">
           <span class="user-avatar" id="userAvatar" aria-hidden="true">B</span>
           <span class="user-chip-copy">
@@ -41,25 +40,25 @@
     <div class="dash-head" data-reveal>
       <div>
         <p class="dash-hello" id="helloLine">Client dashboard</p>
-        <h1 class="h-display"><span data-hi="Namaste,">Hello</span>, <em id="helloName">friend</em>.</h1>
-        <p class="dash-sub" data-hi="Yahan se apna website project brief bhejo aur apne saare projects ka status dekho. Koi confusion ho to WhatsApp button hamesha ready hai.">Send your website project brief from here and track the status of all your projects. If anything is unclear, the WhatsApp button is always ready.</p>
+        <h1 class="h-display"><span>Hello</span>, <em id="helloName">friend</em>.</h1>
+        <p class="dash-sub">Send your website project brief from here and track the status of all your projects. If anything is unclear, the WhatsApp button is always ready.</p>
       </div>
-      <span class="dash-head-art" data-hi="2 min ka kaam, promise ✦">A 2-min job, promise ✦</span>
+      <span class="dash-head-art">A 2-min job, promise ✦</span>
     </div>
 
     <!-- ============ MINI STATS ============ -->
-    <div class="mini-stats" aria-label="Summary of your projects" data-hi-aria-label="Aapke projects ka summary">
+    <div class="mini-stats" aria-label="Summary of your projects">
       <div class="mini-stat" data-reveal>
         <b id="statTotal">0</b>
-        <span data-hi="Projects bheje">Projects sent</span>
+        <span>Projects sent</span>
       </div>
       <div class="mini-stat" data-reveal>
         <b id="statActive">0</b>
-        <span data-hi="In progress / review">In progress / review</span>
+        <span>In progress / review</span>
       </div>
       <div class="mini-stat" data-reveal>
         <b id="statLatest" style="font-size:1.45rem;line-height:1.15">—</b>
-        <span data-hi="Latest project">Latest project</span>
+        <span>Latest project</span>
       </div>
     </div>
 
@@ -69,8 +68,8 @@
         <!-- BRIEF FORM -->
         <section class="panel" id="formPanel" data-reveal aria-labelledby="briefTitle">
           <div class="panel-head">
-            <h2 class="panel-title" id="briefTitle"><b>✦</b> <span data-hi="Naya project brief">New project brief</span> <small data-hi="2 minute me">in 2 minutes</small></h2>
-            <p class="panel-note"><span style="color:#b3261a">*</span> <span data-hi="wale fields zaroori hain">fields are required</span></p>
+            <h2 class="panel-title" id="briefTitle"><b>✦</b> <span>New project brief</span> <small>in 2 minutes</small></h2>
+            <p class="panel-note"><span style="color:#b3261a">*</span> <span>fields are required</span></p>
           </div>
 
           <form id="briefForm" class="brief-form" novalidate>
@@ -78,15 +77,15 @@
             <div class="form-section">
               <div class="form-section-head">
                 <span class="num">01</span>
-                <h3><span data-hi="Kis style jaisi website chahiye?">Which style of website do you want?</span> <span style="color:#b3261a">*</span></h3>
-                <p data-hi="Ek sample chuno (sirf style reference) — website aapke business ke hisaab se custom banegi, koi demo/template deliver nahi hota">Pick one sample (style reference only) — your website is built custom for your business, no demo/template is delivered</p>
+                <h3><span>Which style of website do you want?</span> <span style="color:#b3261a">*</span></h3>
+                <p>Pick one sample (style reference only) — your website is built custom for your business, no demo/template is delivered</p>
               </div>
-              <div class="demo-picker" id="demoPicker" role="radiogroup" aria-label="Choose a style reference" data-hi-aria-label="Style reference chuno"></div>
+              <div class="demo-picker" id="demoPicker" role="radiogroup" aria-label="Choose a style reference"></div>
               <p class="field-error" id="errDemo" style="margin:-4px 0 10px"></p>
               <p class="demo-picker-meta">
                 <span id="demoSelectedText">No sample selected yet.</span>
-                <a href="#" id="demoPreviewLink" target="_blank" rel="noopener" hidden data-hi="Preview kholo ↗">Open preview ↗</a>
-                <a href="#" class="js-wa-custom" target="_blank" rel="noopener" style="margin-left:auto" data-hi="List me nahi mila? Custom style maango →">Not in the list? Ask for a custom style →</a>
+                <a href="#" id="demoPreviewLink" target="_blank" rel="noopener" hidden>Open preview ↗</a>
+                <a href="#" class="js-wa-custom" target="_blank" rel="noopener" style="margin-left:auto">Not in the list? Ask for a custom style →</a>
               </p>
             </div>
 
@@ -94,81 +93,81 @@
             <div class="form-section">
               <div class="form-section-head">
                 <span class="num">02</span>
-                <h3 data-hi="Aapke business ke baare me">About your business</h3>
-                <p data-hi="Sirf basics — detail baad me WhatsApp par">Just the basics — details later on WhatsApp</p>
+                <h3>About your business</h3>
+                <p>Just the basics — details later on WhatsApp</p>
               </div>
 
               <div class="form-grid">
                 <div class="field" id="fieldBusinessName">
-                  <label for="businessName"><span data-hi="Business / brand ka naam">Business / brand name</span> <span style="color:#b3261a">*</span></label>
-                  <input class="input" type="text" id="businessName" name="businessName" placeholder="e.g. Sharma Ji Tea Stall" data-hi-placeholder="Jaise: Sharma Ji Tea Stall" maxlength="80" autocomplete="organization" />
+                  <label for="businessName"><span>Business / brand name</span> <span style="color:#b3261a">*</span></label>
+                  <input class="input" type="text" id="businessName" name="businessName" placeholder="e.g. Sharma Ji Tea Stall" maxlength="80" autocomplete="organization" />
                   <p class="field-error" id="errBusinessName"></p>
                 </div>
 
                 <div class="field" id="fieldCategory">
-                  <label for="businessCategory"><span data-hi="Business kya hai?">What is your business?</span> <span style="color:#b3261a">*</span></label>
+                  <label for="businessCategory"><span>What is your business?</span> <span style="color:#b3261a">*</span></label>
                   <select class="select" id="businessCategory" name="category">
-                    <option value="" data-hi="Category chuno…">Choose a category…</option>
-                    <option value="Café / Bakery" data-hi="Café / Bakery">Café / Bakery</option>
-                    <option value="Restaurant / Cloud kitchen" data-hi="Restaurant / Cloud kitchen">Restaurant / Cloud kitchen</option>
-                    <option value="Salon / Spa" data-hi="Salon / Spa">Salon / Spa</option>
-                    <option value="Gym / Fitness studio" data-hi="Gym / Fitness studio">Gym / Fitness studio</option>
-                    <option value="Clinic / Healthcare" data-hi="Clinic / Healthcare">Clinic / Healthcare</option>
-                    <option value="Real estate / Property" data-hi="Real estate / Property">Real estate / Property</option>
-                    <option value="Fashion / Boutique" data-hi="Fashion / Boutique">Fashion / Boutique</option>
-                    <option value="Travel / Tours &amp; taxi" data-hi="Travel / Tours &amp; taxi">Travel / Tours &amp; taxi</option>
-                    <option value="Events / Wedding planner" data-hi="Events / Wedding planner">Events / Wedding planner</option>
-                    <option value="Coaching / School / Tuition" data-hi="Coaching / School / Tuition">Coaching / School / Tuition</option>
-                    <option value="Agency / Professional services" data-hi="Agency / Professional services">Agency / Professional services</option>
-                    <option value="Personal / Portfolio" data-hi="Personal / Portfolio">Personal / Portfolio</option>
-                    <option value="Other" data-hi="Other (WhatsApp par batayenge)">Other (we'll discuss on WhatsApp)</option>
+                    <option value="">Choose a category…</option>
+                    <option value="Café / Bakery">Café / Bakery</option>
+                    <option value="Restaurant / Cloud kitchen">Restaurant / Cloud kitchen</option>
+                    <option value="Salon / Spa">Salon / Spa</option>
+                    <option value="Gym / Fitness studio">Gym / Fitness studio</option>
+                    <option value="Clinic / Healthcare">Clinic / Healthcare</option>
+                    <option value="Real estate / Property">Real estate / Property</option>
+                    <option value="Fashion / Boutique">Fashion / Boutique</option>
+                    <option value="Travel / Tours &amp; taxi">Travel / Tours &amp; taxi</option>
+                    <option value="Events / Wedding planner">Events / Wedding planner</option>
+                    <option value="Coaching / School / Tuition">Coaching / School / Tuition</option>
+                    <option value="Agency / Professional services">Agency / Professional services</option>
+                    <option value="Personal / Portfolio">Personal / Portfolio</option>
+                    <option value="Other">Other (we'll discuss on WhatsApp)</option>
                   </select>
                   <p class="field-error" id="errCategory"></p>
                 </div>
 
                 <div class="field" id="fieldCity">
-                  <label for="city"><span data-hi="City / area">City / area</span> <span style="color:#b3261a">*</span></label>
-                  <input class="input" type="text" id="city" name="city" placeholder="e.g. Patna, Bihar" data-hi-placeholder="Jaise: Patna, Bihar" maxlength="60" autocomplete="address-level2" />
+                  <label for="city"><span>City / area</span> <span style="color:#b3261a">*</span></label>
+                  <input class="input" type="text" id="city" name="city" placeholder="e.g. Patna, Bihar" maxlength="60" autocomplete="address-level2" />
                   <p class="field-error" id="errCity"></p>
                 </div>
 
                 <div class="field">
-                  <label for="deadline" data-hi="Kab tak website chahiye?">When do you need the website?</label>
+                  <label for="deadline">When do you need the website?</label>
                   <select class="select" id="deadline" name="deadline">
-                    <option value="flexible" data-hi="Flexible — aap suggest karo">Flexible — you suggest</option>
-                    <option value="7-10-days" data-hi="Jaldi chahiye (7–10 din)">Urgent (7–10 days)</option>
-                    <option value="2-3-weeks" data-hi="2–3 hafte me theek hai">2–3 weeks is fine</option>
-                    <option value="1-month-plus" data-hi="1 mahine se zyada, abhi plan kar rahe hain">More than a month — just planning</option>
+                    <option value="flexible">Flexible — you suggest</option>
+                    <option value="7-10-days">Urgent (7–10 days)</option>
+                    <option value="2-3-weeks">2–3 weeks is fine</option>
+                    <option value="1-month-plus">More than a month — just planning</option>
                   </select>
                 </div>
 
                 <div class="span-2">
-                  <p class="field-label" id="planLabel" style="margin-top:4px"><span data-hi="Package chuno">Choose a package</span> <span data-hi="50% advance par booking, baaki live hone se pehle">50% advance to book, balance before going live</span></p>
+                  <p class="field-label" id="planLabel" style="margin-top:4px"><span>Choose a package</span> <span>50% advance to book, balance before going live</span></p>
                   <div class="plan-options" id="planOptions" role="radiogroup" aria-labelledby="planLabel"></div>
                 </div>
 
                 <div class="span-2">
-                  <p class="field-label" style="margin-top:6px"><span data-hi="Domain (website ka naam) — kya chahiye?">Domain (website name) — do you need one?</span> <span data-hi="Hosting + SSL setup free">Hosting + SSL setup free</span></p>
-                  <div class="radio-cards" role="radiogroup" aria-label="Domain choice" data-hi-aria-label="Domain choice">
+                  <p class="field-label" style="margin-top:6px"><span>Domain (website name) — do you need one?</span> <span>Hosting + SSL setup free</span></p>
+                  <div class="radio-cards" role="radiogroup" aria-label="Domain choice">
                     <label class="radio-card">
                       <input type="radio" name="domainChoice" value="need" checked />
                       <span>
-                        <b><span data-hi="Naya domain chahiye">Need a new domain</span> <span style="display:inline;color:#1a6b3a" data-hi="(at actuals)">(at actuals)</span></b>
-                        <span data-hi="Hum aapke business naam se .com / .in book karke DNS + SSL connect kar denge. Domain market/actual cost par, aur hamesha aapke hi naam par register hota hai.">We book .com / .in in your business name and connect DNS + SSL. The domain is billed at market/actual cost and is always registered in your name.</span>
+                        <b><span>Need a new domain</span> <span style="display:inline;color:#1a6b3a">(at actuals)</span></b>
+                        <span>We book .com / .in in your business name and connect DNS + SSL. The domain is billed at market/actual cost and is always registered in your name.</span>
                       </span>
                     </label>
                     <label class="radio-card">
                       <input type="radio" name="domainChoice" value="have" />
                       <span>
-                        <b data-hi="Mera apna domain hai">I already have a domain</b>
-                        <span data-hi="Bilkul! Connect karna free hai. Neeche domain naam likh do (agar yaad ho).">Great! Connecting it is free. Add your domain name below if you remember it.</span>
+                        <b>I already have a domain</b>
+                        <span>Great! Connecting it is free. Add your domain name below if you remember it.</span>
                       </span>
                     </label>
                   </div>
                   <div class="field hidden" id="existingDomainWrap" style="margin-top:-4px">
-                    <label for="existingDomain" data-hi="Aapka domain naam">Your domain name</label>
-                    <input class="input" type="text" id="existingDomain" name="domainName" placeholder="e.g. myshop.in" data-hi-placeholder="jaise: myshop.in" inputmode="url" maxlength="80" />
-                    <p class="field-hint" data-hi="Abhi final nahi hai? Koi baat nahi — khaali chhod do, baad me connect kar lenge.">Not final yet? No worries — leave it blank, we'll connect it later.</p>
+                    <label for="existingDomain">Your domain name</label>
+                    <input class="input" type="text" id="existingDomain" name="domainName" placeholder="e.g. myshop.in" inputmode="url" maxlength="80" />
+                    <p class="field-hint">Not final yet? No worries — leave it blank, we'll connect it later.</p>
                   </div>
                 </div>
               </div>
@@ -178,34 +177,34 @@
             <div class="form-section">
               <div class="form-section-head">
                 <span class="num">03</span>
-                <h3 data-hi="Pages aur features">Pages &amp; features</h3>
-                <p data-hi="Jo chahiye woh tick karo">Tick whatever you need</p>
+                <h3>Pages &amp; features</h3>
+                <p>Tick whatever you need</p>
               </div>
 
-              <p class="field-label"><span data-hi="Website me kaunse pages chahiye?">Which pages do you need?</span> <span data-hi="* kam se kam ek">* at least one</span></p>
+              <p class="field-label"><span>Which pages do you need?</span> <span>* at least one</span></p>
               <div class="choice-grid" id="pagesGroup" role="group" aria-label="Pages">
                 <label class="choice"><input type="checkbox" name="pages" value="Home" checked /><span>Home</span></label>
-                <label class="choice"><input type="checkbox" name="pages" value="About / Our story" checked /><span data-hi="About / Hamari kahani">About / Our story</span></label>
+                <label class="choice"><input type="checkbox" name="pages" value="About / Our story" checked /><span>About / Our story</span></label>
                 <label class="choice"><input type="checkbox" name="pages" value="Services / Menu" checked /><span>Services / Menu</span></label>
                 <label class="choice"><input type="checkbox" name="pages" value="Gallery" /><span>Gallery</span></label>
-                <label class="choice"><input type="checkbox" name="pages" value="Testimonials / Reviews" /><span data-hi="Reviews">Reviews</span></label>
-                <label class="choice"><input type="checkbox" name="pages" value="Pricing / Packages" /><span data-hi="Pricing">Pricing</span></label>
+                <label class="choice"><input type="checkbox" name="pages" value="Testimonials / Reviews" /><span>Reviews</span></label>
+                <label class="choice"><input type="checkbox" name="pages" value="Pricing / Packages" /><span>Pricing</span></label>
                 <label class="choice"><input type="checkbox" name="pages" value="Contact" checked /><span>Contact</span></label>
-                <label class="choice"><input type="checkbox" name="pages" value="Booking / Enquiry form" /><span data-hi="Booking form">Booking form</span></label>
+                <label class="choice"><input type="checkbox" name="pages" value="Booking / Enquiry form" /><span>Booking form</span></label>
                 <label class="choice"><input type="checkbox" name="pages" value="FAQ" /><span>FAQ</span></label>
               </div>
               <p class="field-error" id="errPages" style="margin:-6px 0 12px"></p>
 
-              <p class="field-label" style="margin-top:10px"><span data-hi="Koi extra feature chahiye?">Any extra features?</span> <span data-hi="optional">optional</span></p>
+              <p class="field-label" style="margin-top:10px"><span>Any extra features?</span> <span>optional</span></p>
               <div class="choice-grid" id="featuresGroup" role="group" aria-label="Features">
                 <label class="choice"><input type="checkbox" name="features" value="WhatsApp button" checked /><span>WhatsApp button</span></label>
                 <label class="choice"><input type="checkbox" name="features" value="Click-to-call" checked /><span>Click-to-call</span></label>
                 <label class="choice"><input type="checkbox" name="features" value="Google Maps location" /><span>Google Maps</span></label>
-                <label class="choice"><input type="checkbox" name="features" value="Instagram feed / gallery" /><span data-hi="Instagram link">Instagram link</span></label>
-                <label class="choice"><input type="checkbox" name="features" value="Custom animations" /><span data-hi="Animations">Animations</span></label>
-                <label class="choice"><input type="checkbox" name="features" value="Online payment / UPI" /><span data-hi="Payment / UPI">Payment / UPI</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Instagram feed / gallery" /><span>Instagram link</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Custom animations" /><span>Animations</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Online payment / UPI" /><span>Payment / UPI</span></label>
                 <label class="choice"><input type="checkbox" name="features" value="Hindi + English content" /><span>Hindi + English</span></label>
-                <label class="choice"><input type="checkbox" name="features" value="Discount / offer banner" /><span data-hi="Offer banner">Offer banner</span></label>
+                <label class="choice"><input type="checkbox" name="features" value="Discount / offer banner" /><span>Offer banner</span></label>
               </div>
             </div>
 
@@ -213,48 +212,48 @@
             <div class="form-section">
               <div class="form-section-head">
                 <span class="num">04</span>
-                <h3 data-hi="Kuch aur batana hai?">Anything else we should know?</h3>
-                <p data-hi="Optional par helpful">Optional but helpful</p>
+                <h3>Anything else we should know?</h3>
+                <p>Optional but helpful</p>
               </div>
               <div class="field" style="margin-bottom:16px">
-                <label for="notes"><span data-hi="Business ke baare me ya koi khaas request">Anything about your business or special requests</span> <span data-hi="max 600 characters">max 600 characters</span></label>
-                <textarea class="textarea" id="notes" name="notes" maxlength="600" placeholder="e.g. We've had the shop since 2018, 3 outlets, we'll send menu photos on WhatsApp… or share any colour/style idea." data-hi-placeholder="Jaise: humne 2018 se shop chalayi hai, 3 outlets hain, menu photo WhatsApp par bhejenge… ya colours/style ka koi idea ho to likho."></textarea>
-                <p class="field-hint" data-hi="Logo, photos, menu ya content baad me WhatsApp par bhej dena — pehle brief se hum shuruaat kar lenge.">Send your logo, photos, menu or content later on WhatsApp — we'll get started with this brief first.</p>
+                <label for="notes"><span>Anything about your business or special requests</span> <span>max 600 characters</span></label>
+                <textarea class="textarea" id="notes" name="notes" maxlength="600" placeholder="e.g. We've had the shop since 2018, 3 outlets, we'll send menu photos on WhatsApp… or share any colour/style idea."></textarea>
+                <p class="field-hint">Send your logo, photos, menu or content later on WhatsApp — we'll get started with this brief first.</p>
               </div>
             </div>
 
             <div class="form-submit-bar">
-              <button type="submit" class="btn btn-ink" id="submitBriefBtn"><span data-hi="Project brief bhejo">Send project brief</span>
+              <button type="submit" class="btn btn-ink" id="submitBriefBtn"><span>Send project brief</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
-              <p data-hi="<strong>Abhi koi payment nahi.</strong> Pehle hum brief dekh kar scope confirm karenge, phir 50% advance par kaam shuru."><strong>No payment now.</strong> First we review your brief and confirm the scope, then work starts on 50% advance.</p>
+              <p><strong>No payment now.</strong> First we review your brief and confirm the scope, then work starts on 50% advance.</p>
             </div>
           </form>
         </section>
 
         <!-- SUCCESS PANEL -->
         <section class="panel success-panel" id="successPanel" hidden data-reveal aria-live="polite">
-          <p class="success-kicker"><span aria-hidden="true">●</span> <span data-hi="Brief mil gaya">Brief received</span></p>
-          <h2 class="success-title" data-hi="Ab bas <em>shuru</em> hone ki baari.">Now it's time to <em>start</em>.</h2>
+          <p class="success-kicker"><span aria-hidden="true">●</span> <span>Brief received</span></p>
+          <h2 class="success-title">Now it's time to <em>start</em>.</h2>
           <p class="success-sub" id="successSub">Send the brief to Therootx on WhatsApp using the button below. We'll reply quickly to confirm scope, design and timeline.</p>
 
           <div class="order-ticket" id="successTicket"></div>
 
           <div class="brief-code-box" id="successCodeBox" hidden>
             <div class="brief-code-copy">
-              <span data-hi="Brief code (admin import ke liye)">Brief code (for admin import)</span>
+              <span>Brief code (for admin import)</span>
               <code id="successCode"></code>
             </div>
-            <button type="button" class="btn btn-sm btn-ghost" id="successCodeCopy" data-hi="Code copy karo">Copy code</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="successCodeCopy">Copy code</button>
           </div>
 
           <div class="success-actions">
             <a class="btn btn-wa" id="successWa" href="#" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.83 14.15c-.25.7-1.45 1.33-2 1.4-.51.07-1.16.1-1.87-.12-.43-.13-.98-.31-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.35.07.12.07.72-.18 1.42z"/></svg>
-              <span data-hi="WhatsApp par brief bhejo">Send brief on WhatsApp</span>
+              <span>Send brief on WhatsApp</span>
             </a>
-            <button type="button" class="btn btn-ghost" id="successCopy" data-hi="Brief copy karo">Copy brief</button>
-            <button type="button" class="btn btn-lime" id="successNew" data-hi="+ Naya project add karo">+ Add another project</button>
+            <button type="button" class="btn btn-ghost" id="successCopy">Copy brief</button>
+            <button type="button" class="btn btn-lime" id="successNew">+ Add another project</button>
           </div>
           <p class="success-fine" id="successFine">Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. The optional email form also carries the same code.</p>
         </section>
@@ -264,25 +263,25 @@
       <aside class="side-stack">
         <section class="panel" data-reveal aria-labelledby="ordersTitle">
           <div class="panel-head">
-            <h2 class="panel-title" id="ordersTitle"><b>▤</b> <span data-hi="Mere projects">My projects</span> <small id="ordersCount">0</small></h2>
+            <h2 class="panel-title" id="ordersTitle"><b>▤</b> <span>My projects</span> <small id="ordersCount">0</small></h2>
           </div>
           <div class="orders-list" id="ordersList"></div>
         </section>
 
         <div class="promo-card" data-reveal>
-          <span class="hand" data-hi="Confused ho?">Confused?</span>
-          <h3 data-hi="Humse seedha poocho.">Ask us directly.</h3>
-          <p data-hi="Kaunsa demo aapke business ke liye best hai? Domain kahan se lena hai? Budget kya rahega? WhatsApp par message karo — simple Hindi me samjhayenge, bina jargon ke.">Which demo suits your business best? Where should you buy a domain? What should the budget be? Message us on WhatsApp — we'll explain in simple words, without jargon.</p>
-          <a class="btn btn-sm" id="promoWa" href="#" target="_blank" rel="noopener" data-hi="WhatsApp par baat karo →">Chat on WhatsApp →</a>
+          <span class="hand">Confused?</span>
+          <h3>Ask us directly.</h3>
+          <p>Which demo suits your business best? Where should you buy a domain? What should the budget be? Message us on WhatsApp — we'll explain in simple words, without jargon.</p>
+          <a class="btn btn-sm" id="promoWa" href="#" target="_blank" rel="noopener">Chat on WhatsApp →</a>
         </div>
 
         <div class="promo-card is-purple" data-reveal>
-          <span class="hand" data-hi="Aage kya hoga?">What happens next?</span>
+          <span class="hand">What happens next?</span>
           <ol class="promo-steps">
-            <li><b>1</b> <span data-hi="Aapka brief hum padhenge aur scope confirm karenge">We read your brief and confirm the scope</span></li>
-            <li><b>2</b> <span data-hi="50% advance par design shuru — 1–2 din me pehla draft">Design starts on 50% advance — first draft in 1–2 days</span></li>
-            <li><b>3</b> <span data-hi="2 revision rounds, phir domain + hosting par live">2 revision rounds, then live on your domain + hosting</span></li>
-            <li><b>4</b> <span data-hi="Final 50% aur poora handover aapke naam">Final 50% and full handover in your name</span></li>
+            <li><b>1</b> <span>We read your brief and confirm the scope</span></li>
+            <li><b>2</b> <span>Design starts on 50% advance — first draft in 1–2 days</span></li>
+            <li><b>3</b> <span>2 revision rounds, then live on your domain + hosting</span></li>
+            <li><b>4</b> <span>Final 50% and full handover in your name</span></li>
           </ol>
         </div>
       </aside>
@@ -295,11 +294,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261224j"></script>
-  <script src="portal-lang.js?v=20261224j"></script>
+  <script src="config.js?v=20261225a"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js?v=20261224j"></script>
+  <script src="store.js?v=20261225a"></script>
   <script src="portal.js"></script>
-  <script src="dashboard.js?v=20261224j"></script>
+  <script src="dashboard.js?v=20261225a"></script>
 </body>
 </html>

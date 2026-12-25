@@ -3948,9 +3948,9 @@ body.modal-open .wa-float {
     animation: none !important;
   }
 
-  /* Scroll reveal (fade + slide-up) ko Reduce Motion par bhi full chalne do —
-     ye one-time, chhota reveal hai; infinite loops (ticker/orbit/spark/WA ping)
-     reduced-motion par off hi rehte hain. */
+  /* Let scroll reveals (fade + slide-up) still play fully under Reduce Motion —
+     this is a one-time, short reveal; infinite loops (ticker/orbit/spark/WA ping)
+     stay off under reduced motion. */
   .reveal-init {
     transition: opacity 0.8s ease, transform 0.9s var(--ease-out) !important;
   }
@@ -3967,8 +3967,7 @@ body.modal-open .wa-float {
 
 /* ============================================================
    DEC 2026 UPGRADE — iPhone-style transparent glass UI,
-   cinematic sections, add-ons, e-com, affiliate, FAQ compact,
-   AI chat widget + language toggle.
+   cinematic sections, add-ons, e-com, FAQ compact, AI chat widget.
    ============================================================ */
 
 /* ---------- iPhone-style glass nav ---------- */
@@ -4008,53 +4007,6 @@ body.modal-open .wa-float {
 
 .nav-actions {
   gap: 9px;
-}
-
-.lang-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  min-width: 44px;
-  height: 34px;
-  padding: 0 11px;
-  border: 1px solid rgba(21, 20, 15, 0.16);
-  border-radius: 999px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.5));
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  line-height: 1;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 10px -8px rgba(21, 20, 15, 0.55);
-  transition: background 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-out), border-color 0.22s ease;
-}
-
-.lang-toggle:hover {
-  background: var(--lime);
-  border-color: rgba(21, 20, 15, 0.35);
-  transform: translateY(-1px);
-}
-
-.lang-toggle.is-en {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--lime);
-}
-
-.lang-toggle.is-en:hover {
-  background: var(--purple);
-  border-color: var(--purple);
-  color: #fff;
-}
-
-.nav-mobile-actions .lang-toggle {
-  height: auto;
-  min-height: 42px;
-  padding: 0 15px;
 }
 
 .nav-mobile-actions .btn {
@@ -5515,15 +5467,15 @@ body.modal-open .wa-float {
 
 /* ============================================================
    PHONE / TOUCH DEVICES — STATIC ZERO-LAG MODE (Dec 2026)
-   Phone par scroll jank ke sources the: scroll-driven pinned scenes,
-   parallax, reveal transitions, hero auto-cycle aur bahut saare
-   backdrop blur layers. Yahan touch/coarse-pointer devices par ye
-   sab OFF hai — native touch scroll + normal flow = smooth scroll.
-   Desktop ka cinematic glass look waise hi rehta hai.
+   Sources of scroll jank on phones were: scroll-driven pinned scenes,
+   parallax, reveal transitions, hero auto-cycle and many backdrop
+   blur layers. Here, on touch/coarse-pointer devices, all of these are
+   OFF — native touch scroll + normal flow = smooth scroll.
+   Desktop keeps its cinematic glass look as before.
    ============================================================ */
 
-/* --hp non-inherited: desktop par JS sirf animated elements par set karta hai,
-   isliye poora hero subtree har frame recalc nahi hota. */
+/* --hp non-inherited: on desktop JS sets it only on animated elements,
+   so the whole hero subtree does not recalculate every frame. */
 @property --hp {
   syntax: "<number>";
   inherits: false;
@@ -5535,8 +5487,8 @@ body.modal-open .wa-float {
     scroll-behavior: auto;
   }
 
-  /* 1) Saari animations + transitions off (entrance, marquee, orbit, pulse,
-        chat orb, reveal, FAQ open, nav/hover transitions — sab). */
+  /* 1) All animations + transitions off (entrance, marquee, orbit, pulse,
+        chat orb, reveal, FAQ open, nav/hover transitions — everything). */
   body.landing,
   body.landing *,
   body.landing *::before,
@@ -5547,8 +5499,8 @@ body.modal-open .wa-float {
     transition: none !important;
   }
 
-  /* 2) Har backdrop-filter / will-change off — phone GPU par sabse bhaari layers.
-        Glass look translucent fill + white border + inset highlight se rehta hai. */
+  /* 2) Every backdrop-filter / will-change off — the heaviest layers on a phone GPU.
+        The glass look stays via translucent fill + white border + inset highlight. */
   body.landing *,
   body.landing *::before,
   body.landing *::after,
@@ -5559,7 +5511,7 @@ body.modal-open .wa-float {
     will-change: auto !important;
   }
 
-  /* 3) Blur ke bina bhi cards/text crisp lage — thodi zyada opacity. */
+  /* 3) Cards/text still look crisp without blur — slightly higher opacity. */
   .cine-glass .demo-card,
   .pricing.cine-glass .price-card {
     background: linear-gradient(158deg, rgba(255, 253, 249, 0.93), rgba(251, 248, 241, 0.8));
@@ -5583,7 +5535,7 @@ body.modal-open .wa-float {
     background: linear-gradient(160deg, rgba(255, 253, 249, 0.98), rgba(251, 248, 241, 0.96));
   }
 
-  /* 4) Reveal elements turant visible — koi fade/slide/scale/blur nahi. */
+  /* 4) Reveal elements are visible immediately — no fade/slide/scale/blur. */
   body.landing .reveal-init,
   body.landing [data-reveal] {
     opacity: 1 !important;
@@ -5593,7 +5545,7 @@ body.modal-open .wa-float {
     filter: none !important;
   }
 
-  /* 5) Hero parallax / stickers / ticker / cine auras: sab static. */
+  /* 5) Hero parallax / stickers / ticker / cine auras: all static. */
   body.landing .hero-title,
   body.landing .line-a,
   body.landing .line-b,
@@ -5614,8 +5566,8 @@ body.modal-open .wa-float {
   }
 
   /* 6) Pinned cinematic scenes -> normal static sections.
-        (#why ka 190vh scroll track static flow me; #process ab manual
-        1-card carousel hai — page chhota, scroll halka.) */
+        (#why's 190vh scroll track becomes static flow; #process is now a
+        manual 1-card carousel — shorter page, lighter scroll.) */
   body.landing .scene,
   body.landing .scene-intro,
   body.landing .process.scene {
@@ -5991,8 +5943,8 @@ body.modal-open .wa-float {
 
 /* ============================================================
    FAQ — COMPACT 2-COLUMN NUMBERED ACCORDION (Dec 2026)
-   Questions ko 2 halke columns me numbered cards ki tarah set
-   kiya hai — pehle se aadhi height, kam scroll, zyada readable.
+   Questions are laid out as numbered cards in 2 light columns —
+   half the height, less scrolling, more readable.
    ============================================================ */
 #faq {
   padding: clamp(58px, 5.4vw, 82px) 0;
@@ -6192,9 +6144,9 @@ body.modal-open .wa-float {
 
 /* ============================================================
    PROJECT CTA — COMPACT STRIP (Dec 2026)
-   Pehle wale 792px poster ko halka compact horizontal CTA
-   banaya hai: copy left, buttons + note right. Phone/tablet par
-   centered stack, height aadhi se bhi kam.
+   The earlier 792px poster is now a light, compact horizontal CTA:
+   copy on the left, buttons + note on the right. On phone/tablet it
+   stacks centered, with even less height.
    ============================================================ */
 .project-cta {
   padding: clamp(46px, 4.8vw, 70px) 0;
