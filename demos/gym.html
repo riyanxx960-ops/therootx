@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css?v=20261225b" />
+  <link rel="stylesheet" href="assets/base.css?v=20261226b" />
   <style>
     :root {
       --bg: #0b0c0b;
@@ -45,9 +45,12 @@
     .nav-cta:hover { transform: skewX(-8deg) translateY(-2px); box-shadow: 4px 4px 0 var(--orange); }
     .menu-btn { display: none; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--white); font-size: 1.15rem; }
 
-    /* ---------- HERO ---------- */
-    .hero { position: relative; overflow: hidden; padding: clamp(40px, 5vw, 74px) 0 clamp(54px, 7vw, 96px); }
-    .hero-bg-text { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-family: var(--f-disp); font-size: clamp(12rem, 34vw, 34rem); line-height: .8; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1px rgba(246, 247, 242, .06); pointer-events: none; user-select: none; white-space: nowrap; }
+    /* ---------- HERO (video background) ---------- */
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(52px, 6vw, 92px) 0 clamp(62px, 8vw, 108px); background: #0b0c0b url("assets/img/gym-hero-poster.jpg") center / cover no-repeat; }
+    .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .64; filter: saturate(.82) contrast(1.06); pointer-events: none; }
+    .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(11, 12, 11, .96) 0%, rgba(11, 12, 11, .88) 34%, rgba(11, 12, 11, .56) 68%, rgba(11, 12, 11, .44) 100%), linear-gradient(180deg, rgba(11, 12, 11, .84) 0%, rgba(11, 12, 11, 0) 26%, rgba(11, 12, 11, 0) 60%, #0b0c0b 100%); }
+    html[data-plan="launch"] .hero-video, html.tx-reduced .hero-video { display: none; }
+    .hero-bg-text { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-family: var(--f-disp); font-size: clamp(12rem, 34vw, 34rem); line-height: .8; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1px rgba(246, 247, 242, .07); pointer-events: none; user-select: none; white-space: nowrap; }
     .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(26px, 4vw, 56px); align-items: center; }
     .tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 6px; border-radius: 6px; background: rgba(217, 255, 63, .1); border: 1px solid rgba(217, 255, 63, .35); color: var(--lime); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 22px; }
     .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(217, 255, 63, .22); }
@@ -68,26 +71,24 @@
     .hero-stats b { display: block; font-family: var(--f-disp); font-weight: 400; font-size: 2.5rem; line-height: .95; color: var(--lime); letter-spacing: .04em; }
     .hero-stats span { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-top: 5px; }
 
-    .hero-art { position: relative; }
-    .hero-frame { position: relative; border-radius: 26px; overflow: hidden; border: 1.5px solid rgba(217, 255, 63, .3); box-shadow: 12px 12px 0 rgba(217, 255, 63, .14); }
-    .hero-frame img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; display: block; filter: saturate(.92) contrast(1.06); }
-    .hero-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 46%, rgba(11, 12, 11, .88)); pointer-events: none; }
-    .hero-frame-cap { position: absolute; z-index: 3; left: 22px; right: 22px; bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
-    .hero-frame-cap b { font-family: var(--f-disp); font-weight: 400; font-size: 2rem; letter-spacing: .05em; line-height: .95; color: var(--white); }
-    .hero-frame-cap span { display: inline-block; padding: 6px 11px; border-radius: 6px; background: var(--orange); color: #0b0c0b; font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-    .sticker { position: absolute; z-index: 5; display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: var(--lime); color: #0b0c0b; text-align: center; font-family: var(--f-disp); font-size: 1.28rem; line-height: .95; letter-spacing: .05em; transform: rotate(10deg); box-shadow: 0 0 0 6px var(--bg); }
-    .sticker-a { top: -16px; left: -20px; }
+    .hero-art { position: relative; z-index: 1; min-height: 430px; pointer-events: none; }
+    .sticker { position: absolute; z-index: 5; display: grid; place-items: center; width: 126px; height: 126px; border-radius: 50%; background: var(--lime); color: #0b0c0b; text-align: center; font-family: var(--f-disp); font-size: 1.34rem; line-height: .95; letter-spacing: .05em; transform: rotate(10deg); box-shadow: 0 0 0 6px var(--bg), 0 22px 40px -18px rgba(0, 0, 0, .75); }
+    .sticker-a { top: 8px; right: 26px; }
     .sticker-a span { display: block; font-family: var(--f-body); font-size: .58rem; font-weight: 800; letter-spacing: .16em; }
-    .float-pill { position: absolute; z-index: 5; right: -14px; bottom: 16%; display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border-radius: 999px; background: #f6f7f2; color: #0b0c0b; font-size: .76rem; font-weight: 800; letter-spacing: .06em; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .7); white-space: nowrap; }
+    .hero-live { position: absolute; z-index: 5; top: 47%; right: 0; display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; border-radius: 999px; background: rgba(11, 12, 11, .58); border: 1px solid rgba(246, 247, 242, .22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--white); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .hero-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: livePulse 2.2s ease-out infinite; }
+    @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(255, 92, 43, .55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255, 92, 43, 0); } }
+    .float-pill { position: absolute; z-index: 5; right: auto; left: 10px; bottom: 26px; display: inline-flex; align-items: center; gap: 9px; padding: 11px 16px; border-radius: 999px; background: #f6f7f2; color: #0b0c0b; font-size: .76rem; font-weight: 800; letter-spacing: .06em; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .7); white-space: nowrap; }
     .float-pill i { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .22); }
 
     /* ---------- TICKER ---------- */
     .ticker-wrap { overflow: hidden; padding: 14px 0 12px; margin-top: 2px; }
     .ticker { overflow: hidden; background: var(--lime); color: #0b0c0b; padding: 13px 0; border-top: 2px solid #0b0c0b; border-bottom: 2px solid #0b0c0b; transform: rotate(-1deg) scale(1.03); }
-    .ticker-track { display: flex; width: max-content; animation: tick 28s linear infinite; }
+    .ticker-track { display: flex; width: max-content; animation: tick 30s linear infinite; will-change: transform; }
     .ticker-grp { display: flex; align-items: center; gap: 26px; padding-right: 26px; font-family: var(--f-disp); font-size: clamp(1.3rem, 2.2vw, 1.9rem); letter-spacing: .07em; white-space: nowrap; line-height: 1; }
     .ticker-grp i { font-style: normal; font-family: var(--f-body); font-weight: 900; font-size: .9rem; }
-    @keyframes tick { to { transform: translateX(-50%); } }
+    /* Track starts at -50% and glides to 0 → ticker text runs left → right */
+    @keyframes tick { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
     /* ---------- SHARED ---------- */
     .sec { padding: clamp(74px, 9vw, 122px) 0; }
@@ -101,11 +102,25 @@
 
     /* ---------- PROGRAMS ---------- */
     .programs { background: var(--bg); }
+    .prog-shell { position: relative; }
+    .prog-ui { display: none; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-bottom: 18px; }
+    .programs.is-carousel .prog-ui { display: flex; }
+    .prog-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .prog-tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--line); background: rgba(246, 247, 242, .04); color: var(--mute); font-family: var(--f-body); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+    .prog-tab b { font-family: var(--f-disp); font-weight: 400; font-size: 1.05rem; letter-spacing: .06em; line-height: 1; color: var(--lime); transition: color .25s ease; }
+    .prog-tab:hover { color: var(--white); border-color: rgba(217, 255, 63, .4); }
+    .prog-tab.is-active { background: var(--lime); border-color: var(--lime); color: #0b0c0b; }
+    .prog-tab.is-active b { color: #0b0c0b; }
+    .prog-arrows { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .prog-count { margin-right: 6px; font-family: var(--f-disp); font-size: 1.3rem; letter-spacing: .08em; line-height: 1; color: var(--mute); }
+    .prog-count b { color: var(--lime); font-weight: 400; }
+    .prog-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--white); font-size: 1.05rem; line-height: 1; cursor: pointer; transition: background .22s ease, color .22s ease, border-color .22s ease; }
+    .prog-arrow:hover { background: var(--lime); border-color: var(--lime); color: #0b0c0b; }
     .prog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .prog-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
     .prog-card:hover { transform: translateY(-6px); border-color: rgba(217, 255, 63, .5); background: var(--panel-2); }
     .prog-img { position: relative; overflow: hidden; }
-    .prog-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); filter: saturate(.9); }
+    .prog-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .6s ease; filter: saturate(.9); }
     .prog-card:hover .prog-img img { transform: scale(1.06); }
     .prog-num { position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 7px; background: rgba(11, 12, 11, .82); color: var(--lime); font-family: var(--f-disp); font-size: 1.15rem; letter-spacing: .08em; line-height: 1; }
     .prog-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
@@ -114,6 +129,24 @@
     .prog-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .prog-meta span { color: var(--mute); }
     .prog-meta b { color: var(--lime); }
+    .prog-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+    .prog-more span { transition: transform .22s ease; }
+    .prog-more:hover span { transform: translateX(4px); }
+
+    /* Growth + Signature: one program scene at a time (carousel) */
+    .programs.is-carousel .prog-grid { grid-template-columns: 1fr; gap: 0; }
+    .programs.is-carousel .prog-card { grid-area: 1 / 1; display: grid; grid-template-columns: 1.12fr .88fr; align-items: stretch; min-width: 0; opacity: 0; visibility: hidden; pointer-events: none; border-radius: 28px; background: var(--panel); }
+    .programs.is-carousel .prog-card.is-active { opacity: 1; visibility: visible; pointer-events: auto; z-index: 2; }
+    .programs.is-carousel .prog-card:hover { transform: none; }
+    .programs.is-carousel .prog-img { min-height: 440px; height: 100%; }
+    .programs.is-carousel .prog-img img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+    .programs.is-carousel .prog-num { top: 18px; left: 18px; z-index: 2; padding: 8px 13px; font-size: 1.45rem; }
+    .programs.is-carousel .prog-body { justify-content: center; padding: clamp(26px, 3.6vw, 52px); }
+    .programs.is-carousel .prog-body h3 { font-size: clamp(2.5rem, 4.6vw, 4.1rem); line-height: .92; margin-bottom: 16px; }
+    .programs.is-carousel .prog-body p { flex: 0 0 auto; font-size: 1rem; line-height: 1.72; margin-bottom: 22px; }
+    .programs.is-carousel .prog-meta { padding-top: 16px; }
+    .programs.is-carousel .prog-more { align-self: flex-start; margin-top: 20px; padding: 13px 20px; border-radius: 10px; background: var(--lime); color: #0b0c0b; font-family: var(--f-disp); font-size: 1.24rem; font-weight: 400; letter-spacing: .08em; transition: transform .2s ease, box-shadow .2s ease; }
+    .programs.is-carousel .prog-more:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 var(--orange); }
 
     /* ---------- SPLIT BAND ---------- */
     .split { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -124,9 +157,14 @@
     .split-col h3 { margin: 0 0 8px; font-family: var(--f-disp); font-weight: 400; font-size: clamp(2.2rem, 3.8vw, 3.2rem); line-height: .95; letter-spacing: .03em; text-transform: uppercase; }
     .split-col > p { margin: 0 0 22px; font-size: .95rem; line-height: 1.7; color: var(--mute); max-width: 46ch; }
     .time-table { list-style: none; margin: 0; padding: 0; }
-    .time-table li { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
-    .time-table li b { font-family: var(--f-disp); font-weight: 400; font-size: 1.22rem; letter-spacing: .06em; color: var(--lime); }
+    .time-table li { position: relative; overflow: hidden; display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 12px; padding: 13px 10px; border-bottom: 1px solid var(--line); border-radius: 10px; font-size: .9rem; transition: background .35s ease; }
+    .time-table li b { font-family: var(--f-disp); font-weight: 400; font-size: 1.22rem; letter-spacing: .06em; color: var(--lime); transition: color .3s ease; }
     .time-table li span { color: var(--mute); font-size: .78rem; letter-spacing: .04em; }
+    .time-table li.is-today { background: linear-gradient(90deg, rgba(217, 255, 63, .14), rgba(217, 255, 63, .02) 72%, transparent); box-shadow: inset 3px 0 0 var(--lime); }
+    .time-table li.is-today b { color: var(--white); }
+    .time-table li .today-pill { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: var(--lime); color: #0b0c0b; font-style: normal; font-size: .56rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.25; vertical-align: 1px; }
+    html.tx-motion .time-table li.is-today::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 32%, rgba(217, 255, 63, .16) 50%, transparent 68%); transform: translateX(-110%); animation: todaySweep 3.8s cubic-bezier(.4, 0, .2, 1) infinite; }
+    @keyframes todaySweep { 0%, 55% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
     .perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .perks li { display: flex; align-items: flex-start; gap: 10px; padding: 14px 15px; border-radius: 14px; background: rgba(246, 247, 242, .04); border: 1px solid var(--line); font-size: .88rem; font-weight: 500; line-height: 1.45; }
     .perks li::before { content: "✓"; display: grid; place-items: center; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; background: var(--lime); color: #0b0c0b; font-size: .72rem; font-weight: 900; margin-top: 1px; }
@@ -193,8 +231,11 @@
 
     @media (max-width: 1060px) {
       .prog-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-      .hero-art { max-width: 520px; width: 100%; margin: 0 auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      .hero-shade { background: linear-gradient(180deg, rgba(11, 12, 11, .9) 0%, rgba(11, 12, 11, .8) 58%, #0b0c0b 100%); }
+      .hero-art { min-height: 0; max-width: none; width: auto; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; pointer-events: auto; }
+      .hero-art .sticker, .hero-art .hero-live, .hero-art .float-pill { position: static; }
+      .hero-art .sticker { width: 94px; height: 94px; font-size: 1.02rem; transform: rotate(-6deg); box-shadow: 0 0 0 5px var(--bg), 0 16px 28px -16px rgba(0, 0, 0, .7); }
       .plans-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
       .plan.is-pop { order: -1; }
       .split-grid { grid-template-columns: 1fr; gap: 0; }
@@ -211,6 +252,10 @@
       .nav-links > a:not(.nav-cta) { padding: 13px 2px; border-bottom: 1px solid var(--line); }
       .nav-links > a:not(.nav-cta)::after { display: none; }
       .nav-cta { margin-top: 14px; text-align: center; }
+      .programs.is-carousel .prog-card { grid-template-columns: 1fr; }
+      .programs.is-carousel .prog-img { min-height: 0; height: auto; width: 100%; aspect-ratio: 16 / 9; }
+      .programs.is-carousel .prog-body { padding: 24px 22px 26px; }
+      .programs.is-carousel .prog-body h3 { font-size: clamp(2rem, 6.6vw, 2.9rem); }
     }
     @media (max-width: 640px) {
       .wrap { width: calc(100% - 32px); }
@@ -218,15 +263,22 @@
       .hero h1 { font-size: clamp(3.7rem, 18vw, 5.4rem); }
       .hero-stats div { padding-right: 18px; margin-right: 18px; }
       .hero-stats b { font-size: 2rem; }
-      .sticker { width: 92px; height: 92px; font-size: 1.02rem; left: -6px; top: -12px; }
-      .float-pill { right: 0; bottom: 20%; }
+      .hero-art { gap: 10px; }
+      .hero-art .sticker { width: 84px; height: 84px; font-size: .94rem; }
+      .hero-live, .float-pill { padding: 9px 13px; font-size: .68rem; }
+      .prog-tab { padding: 9px 12px; }
+      .prog-tab span { display: none; }
+      .prog-arrow { width: 40px; height: 40px; }
       .perks { grid-template-columns: 1fr; }
       .time-table li { grid-template-columns: 86px 1fr; }
-      .time-table li span { display: none; }
+      .time-table li span:last-child { display: none; }
       .frow { grid-template-columns: 1fr; gap: 0; }
       .join-info { grid-template-columns: 1fr; }
       .join-stamp { right: 6px; top: 14px; }
       .foot-grid, .foot-bot { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track, .hero-live i, .time-table li.is-today::after { animation: none !important; }
     }
 
     /* ---------- WEBSITE PLANS (Therootx sample) ---------- */
@@ -316,6 +368,10 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
+      <video class="hero-video" id="gymHeroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/gym-hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/gym-hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-bg-text" aria-hidden="true">IRONPULSE</div>
       <div class="wrap hero-grid">
         <div>
@@ -335,13 +391,7 @@
 
         <div class="hero-art">
           <div class="sticker sticker-a">NO EXCUSES<span>Just work</span></div>
-          <div class="hero-frame">
-            <img src="assets/img/gym-hero.jpg" alt="Athlete training with battle ropes inside IronPulse gym" width="900" height="600" />
-            <div class="hero-frame-cap">
-              <b>BUILT<br />DIFFERENT.</b>
-              <span>Strength floor</span>
-            </div>
-          </div>
+          <span class="hero-live"><i aria-hidden="true"></i> Live from the floor</span>
           <span class="float-pill"><i aria-hidden="true"></i> Today's slots are open</span>
         </div>
       </div>
@@ -375,6 +425,7 @@
               <h3>Strength &amp; powerlifting</h3>
               <p>Compound lifts, progressive overload and proper form — expert guidance on the squat, deadlift and press.</p>
               <div class="prog-meta"><span>60–75 min</span><b>Beginner → Pro</b></div>
+              <a class="prog-more" href="#join">Start free trial <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="prog-card">
@@ -383,6 +434,7 @@
               <h3>HIIT &amp; functional</h3>
               <p>Short, intense sessions — bodyweight, kettlebells, rowing and sprints that boost both stamina and fat-burn.</p>
               <div class="prog-meta"><span>45 min</span><b>All levels</b></div>
+              <a class="prog-more" href="#join">Start free trial <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="prog-card">
@@ -391,6 +443,7 @@
               <h3>1-on-1 personal training</h3>
               <p>A plan made just for you: body assessment, custom workout split, nutrition guidance and a weekly progress check-in.</p>
               <div class="prog-meta"><span>60 min</span><b>By appointment</b></div>
+              <a class="prog-more" href="#join">Start free trial <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="prog-card">
@@ -399,6 +452,7 @@
               <h3>Group classes</h3>
               <p>Zumba, yoga, core camp and boxing — loud music, high energy, and a friendship that lasts well after class.</p>
               <div class="prog-meta"><span>45–60 min</span><b>Daily batch</b></div>
+              <a class="prog-more" href="#join">Start free trial <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
@@ -413,11 +467,11 @@
           <h3>Group class <span style="color:var(--lime)">timings</span></h3>
           <p>Morning and evening batches every day. Arrive 15 minutes before your session; first-timers get a coach-led warm-up.</p>
           <ul class="time-table">
-            <li><b>6:00 AM</b><span>HIIT Blast</span><span>Mon · Wed · Fri</span></li>
-            <li><b>7:30 AM</b><span>Yoga Flow</span><span>Tue · Thu · Sat</span></li>
-            <li><b>6:30 PM</b><span>CrossFit WOD</span><span>Mon – Sat</span></li>
-            <li><b>7:30 PM</b><span>Boxing Basics</span><span>Mon · Wed · Fri</span></li>
-            <li><b>8:15 PM</b><span>Zumba Night</span><span>Tue · Thu · Sat</span></li>
+            <li data-days="1,3,5"><b>6:00 AM</b><span>HIIT Blast</span><span>Mon · Wed · Fri</span></li>
+            <li data-days="2,4,6"><b>7:30 AM</b><span>Yoga Flow</span><span>Tue · Thu · Sat</span></li>
+            <li data-days="1,2,3,4,5,6"><b>6:30 PM</b><span>CrossFit WOD</span><span>Mon – Sat</span></li>
+            <li data-days="1,3,5"><b>7:30 PM</b><span>Boxing Basics</span><span>Mon · Wed · Fri</span></li>
+            <li data-days="2,4,6"><b>8:15 PM</b><span>Zumba Night</span><span>Tue · Thu · Sat</span></li>
           </ul>
         </div>
         <div class="split-col">
@@ -608,13 +662,14 @@
             <p class="txp-price">₹20,000 <small>one-time</small></p>
             <p class="txp-note">Membership cards, timetables and trainer profiles that sell the gym.</p>
             <ul class="txp-list">
-              <li>Everything in Launch + up to 8 custom pages</li>
-              <li>Membership &amp; pricing cards, class timetable &amp; trainer profiles</li>
-              <li>Before/after gallery &amp; day-pass enquiry section</li>
-              <li>Custom animations &amp; bold hover interactions</li>
+              <li>Everything in Launch</li>
+              <li>Up to 8 custom pages</li>
+              <li>Custom animations &amp; interactions (spring reveals, animated counters, hover zoom, press feedback)</li>
+              <li>Gallery / menu / booking sections</li>
               <li>Google Business Profile + Search Console setup</li>
-              <li>Content &amp; image polish for classes &amp; trainers</li>
-              <li>3 revision rounds · delivery in 10–14 days</li>
+              <li>Content &amp; image polish included</li>
+              <li>3 revision rounds</li>
+              <li>Delivery in 10–14 days</li>
             </ul>
             <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dgrowth%26demo%3Dgym" target="_top">Start with Growth <i aria-hidden="true">→</i></a>
           </article>
@@ -626,7 +681,7 @@
             <ul class="txp-list">
               <li>Everything in Growth + up to 12 pages, premium custom layouts</li>
               <li>Pages for every program, personal training, transformations &amp; FAQs</li>
-              <li>Advanced cinematic scroll animations &amp; premium micro-interactions</li>
+              <li>Advanced cinematic scroll animations &amp; premium micro-interactions (word-by-word titles, parallax, scroll progress, frosted nav)</li>
               <li>AI chat assistant included — answers membership, timings, trial &amp; pricing questions 24/7</li>
               <li>Speed tuning (90+ target) + technical SEO, schema &amp; local SEO</li>
               <li>Copywriting + content polish for programs &amp; trainers</li>
@@ -673,13 +728,260 @@
         </div>
       </div>
       <div class="foot-bot">
-        <span>© <span data-year>2026</span> IronPulse Gym — sample demo website. Fictional business, sample content &amp; Unsplash photos.</span>
+        <span>© <span data-year>2026</span> IronPulse Gym — sample demo website. Fictional business, sample content, Unsplash photos &amp; Mixkit video.</span>
         <span>Website demo by Therootx ✦ therootx</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/demo.js?v=20261225b"></script>
-  <script src="assets/demo-plans.js?v=20261225b"></script>
+  <script>
+    /* IronPulse: hero background video, today's schedule highlight + one-scene programs carousel */
+    (function () {
+      "use strict";
+      var root = document.documentElement;
+      var programs = document.getElementById("programs");
+      var grid = programs ? programs.querySelector(".prog-grid") : null;
+      var heroVideo = document.getElementById("gymHeroVideo");
+      var reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      /* Today's classes: highlight matching rows + add a small Today pill */
+      var today = new Date().getDay();
+      Array.prototype.forEach.call(document.querySelectorAll("#schedule .time-table li"), function (li) {
+        var days = (li.getAttribute("data-days") || "").split(",");
+        if (days.indexOf(String(today)) === -1) return;
+        li.classList.add("is-today");
+        var name = li.querySelector("span");
+        if (name && !name.querySelector(".today-pill")) {
+          var pill = document.createElement("em");
+          pill.className = "today-pill";
+          pill.textContent = "Today";
+          name.appendChild(pill);
+        }
+      });
+
+      /* Hero background video: plays on Growth + Signature with motion, static poster on Launch / Reduce Motion */
+      function syncVideo(mode) {
+        if (!heroVideo) return;
+        var allow = mode !== "launch" && !reducedMq.matches;
+        if (allow) {
+          var p = heroVideo.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          try { heroVideo.pause(); } catch (e) {}
+        }
+      }
+
+      if (programs && grid) {
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(".prog-card"));
+        var shortNames = ["Strength", "HIIT", "Personal", "Group"];
+        var shell = document.createElement("div");
+        shell.className = "prog-shell";
+        shell.setAttribute("data-tx-plain", "");
+        grid.parentNode.insertBefore(shell, grid);
+
+        var ui = document.createElement("div");
+        ui.className = "prog-ui";
+        var tabsHtml = cards.map(function (card, i) {
+          var label = shortNames[i] || ("0" + (i + 1));
+          var title = ((card.querySelector("h3") || {}).textContent || "Program").trim();
+          return '<button type="button" class="prog-tab" role="tab" data-prog-tab="' + i + '" aria-label="Show program ' + (i + 1) + ": " + title + '"><b>' + ("0" + (i + 1)) + "</b><span>" + label + "</span></button>";
+        }).join("");
+        ui.innerHTML =
+          '<div class="prog-tabs" role="tablist" aria-label="Programs">' + tabsHtml + "</div>" +
+          '<div class="prog-arrows">' +
+            '<span class="prog-count" aria-hidden="true"><b data-prog-cur>01</b> / ' + ("0" + cards.length) + "</span>" +
+            '<button type="button" class="prog-arrow" data-prog-prev aria-label="Previous program">←</button>' +
+            '<button type="button" class="prog-arrow" data-prog-next aria-label="Next program">→</button>' +
+          "</div>";
+        shell.appendChild(ui);
+        shell.appendChild(grid);
+
+        var tabs = Array.prototype.slice.call(ui.querySelectorAll("[data-prog-tab]"));
+        var curEl = ui.querySelector("[data-prog-cur]");
+        var prevBtn = ui.querySelector("[data-prog-prev]");
+        var nextBtn = ui.querySelector("[data-prog-next]");
+        var activeIdx = 0;
+        var carouselOn = false;
+        var motionOn = false;
+        var inView = false;
+        var paused = false;
+        var autoTimer = 0;
+        var playTimer = 0;
+
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function isSig() { return root.getAttribute("data-plan") === "signature"; }
+
+        function playScene(card, sig) {
+          if (!card || !motionOn || typeof card.animate !== "function") return;
+          var img = card.querySelector(".prog-img img");
+          var num = card.querySelector(".prog-num");
+          var body = Array.prototype.slice.call(card.querySelectorAll(".prog-body > *"));
+          var ease = sig ? "cubic-bezier(0.16, 1, 0.3, 1)" : "cubic-bezier(0.32, 0.72, 0, 1)";
+          try {
+            if (img) {
+              img.animate([
+                { scale: sig ? 1.24 : 1.13, filter: "saturate(.72) brightness(.82)" },
+                { scale: 1, filter: "saturate(.9) brightness(1)" }
+              ], { duration: sig ? 1500 : 950, easing: ease });
+            }
+            if (num) {
+              num.animate([
+                { opacity: 0, transform: sig ? "translateY(18px) scale(.82)" : "translateY(12px) scale(.9)" },
+                { opacity: 1, transform: "none" }
+              ], { duration: sig ? 720 : 480, delay: sig ? 180 : 100, easing: ease, fill: "backwards" });
+            }
+            body.forEach(function (el, i) {
+              el.animate([
+                { opacity: 0, transform: "translateY(" + (sig ? 42 : 24) + "px)" + (sig ? " scale(.97)" : "") },
+                { opacity: 1, transform: "none" }
+              ], {
+                duration: sig ? 880 : 540,
+                delay: (sig ? 150 : 80) + i * (sig ? 85 : 55),
+                easing: ease,
+                fill: "backwards"
+              });
+            });
+          } catch (e) {}
+        }
+
+        function scheduleAuto() {
+          window.clearTimeout(autoTimer);
+          if (!carouselOn || !motionOn || !inView || paused || document.hidden) return;
+          autoTimer = window.setTimeout(function () {
+            if (!carouselOn || !motionOn || !inView || paused || document.hidden) return;
+            setActive(activeIdx + 1, true);
+          }, 6200);
+        }
+
+        function setActive(idx, animate) {
+          if (!cards.length) return;
+          idx = ((idx % cards.length) + cards.length) % cards.length;
+          activeIdx = idx;
+          cards.forEach(function (card, i) {
+            var on = i === idx;
+            card.classList.toggle("is-active", on);
+            if (carouselOn) card.setAttribute("aria-hidden", on ? "false" : "true");
+            else card.removeAttribute("aria-hidden");
+          });
+          tabs.forEach(function (t, i) {
+            var on = i === idx;
+            t.classList.toggle("is-active", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.setAttribute("tabindex", on ? "0" : "-1");
+          });
+          if (curEl) {
+            curEl.textContent = pad(idx + 1);
+            if (animate && motionOn && curEl.parentNode && curEl.parentNode.animate) {
+              try {
+                curEl.parentNode.animate([
+                  { opacity: .35, transform: "translateY(6px)" },
+                  { opacity: 1, transform: "none" }
+                ], { duration: 420, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+              } catch (e) {}
+            }
+          }
+          if (animate) playScene(cards[idx], isSig());
+          scheduleAuto();
+        }
+
+        function enableCarousel(on) {
+          var was = carouselOn;
+          carouselOn = on;
+          programs.classList.toggle("is-carousel", on);
+          window.clearTimeout(playTimer);
+          if (!on) {
+            window.clearTimeout(autoTimer);
+            cards.forEach(function (card) {
+              card.classList.remove("is-active");
+              card.removeAttribute("aria-hidden");
+            });
+            return;
+          }
+          setActive(activeIdx, false);
+          if (inView) {
+            /* Let the section reveal start, then animate the first scene */
+            playTimer = window.setTimeout(function () {
+              if (carouselOn && inView) playScene(cards[activeIdx], isSig());
+            }, was ? 320 : 300);
+          }
+          scheduleAuto();
+        }
+
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { setActive(i, true); });
+        });
+        if (prevBtn) prevBtn.addEventListener("click", function () { setActive(activeIdx - 1, true); });
+        if (nextBtn) nextBtn.addEventListener("click", function () { setActive(activeIdx + 1, true); });
+
+        shell.addEventListener("keydown", function (e) {
+          if (!carouselOn) return;
+          if (e.key === "ArrowRight") { e.preventDefault(); setActive(activeIdx + 1, true); }
+          if (e.key === "ArrowLeft") { e.preventDefault(); setActive(activeIdx - 1, true); }
+        });
+        shell.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "mouse") { paused = true; window.clearTimeout(autoTimer); }
+        });
+        shell.addEventListener("pointerleave", function (e) {
+          if (e.pointerType === "mouse") { paused = false; scheduleAuto(); }
+        });
+        shell.addEventListener("focusin", function () { paused = true; window.clearTimeout(autoTimer); });
+        shell.addEventListener("focusout", function (e) {
+          if (!shell.contains(e.relatedTarget)) { paused = false; scheduleAuto(); }
+        });
+        document.addEventListener("visibilitychange", function () { scheduleAuto(); });
+
+        /* Swipe left / right on touch screens */
+        var touchX = 0, touchY = 0, touching = false;
+        grid.addEventListener("touchstart", function (e) {
+          if (!carouselOn || !e.touches.length) return;
+          touching = true;
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+        }, { passive: true });
+        grid.addEventListener("touchend", function (e) {
+          if (!carouselOn || !touching || !e.changedTouches.length) return;
+          touching = false;
+          var dx = e.changedTouches[0].clientX - touchX;
+          var dy = e.changedTouches[0].clientY - touchY;
+          if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            setActive(activeIdx + (dx < 0 ? 1 : -1), true);
+          }
+        }, { passive: true });
+
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              var now = entry.isIntersecting;
+              var first = now && !inView;
+              inView = now;
+              if (first && carouselOn) {
+                window.clearTimeout(playTimer);
+                playTimer = window.setTimeout(function () {
+                  if (carouselOn && inView) playScene(cards[activeIdx], isSig());
+                }, 280);
+              }
+              scheduleAuto();
+            });
+          }, { threshold: 0.18 });
+          io.observe(shell);
+        } else {
+          inView = true;
+        }
+
+        document.addEventListener("txplanchange", function (e) {
+          var d = e.detail || {};
+          motionOn = !!d.motion;
+          syncVideo(d.mode);
+          enableCarousel(motionOn && d.mode !== "launch");
+        });
+      } else {
+        document.addEventListener("txplanchange", function (e) {
+          syncVideo((e.detail || {}).mode);
+        });
+      }
+    })();
+  </script>
+  <script src="assets/demo.js?v=20261226b"></script>
+  <script src="assets/demo-plans.js?v=20261226b"></script>
 </body>
 </html>

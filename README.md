@@ -1,9 +1,9 @@
-# Therootx Studio — Website + 12 Live Demos + Client Portal
+# Therootx Studio — Website + 13 Live Demos + Client Portal
 
 This is a **100% static website** (HTML + CSS + JS, no build step). It contains 4 things in one place:
 
-1. **Landing page** (`index.html`) — a theme-switching hero, a gallery of 12 ready demos (filters + live preview modal), process, pricing, FAQ and a black "Open for your website project" CTA.
-2. **12 separate demo websites** (`demos/*.html`) — each demo has its own design, colours, fonts and content.
+1. **Landing page** (`index.html`) — a theme-switching hero, a gallery of 13 ready demos (filters + live preview modal), process, pricing, FAQ and a black "Open for your website project" CTA.
+2. **13 separate demo websites** (`demos/*.html`) — each demo has its own design, colours, fonts and content.
 3. **Client portal** (`auth.html` + `dashboard.html`) — register/login, pick a demo and send a project brief.
 4. **Admin panel** (`admin.html`) — opens with a passcode; view all briefs and clients, update status/notes and export CSV.
 
@@ -32,7 +32,7 @@ therootx/
 ├── tools/passcode.html   # Tool to generate a new admin passcode hash
 ├── assets/
 │   ├── og-image.jpg      # Social share image (shown when the link is shared on WhatsApp)
-│   └── shots/            # 12 demo thumbnails ({slug}.jpg)
+│   └── shots/            # 13 demo thumbnails ({slug}.jpg)
 ├── demos/
 │   ├── assets/
 │   │   ├── base.css      # Small shared CSS for demo pages (reset + floating demo badge)
@@ -49,7 +49,8 @@ therootx/
 │   ├── events.html       # Shubh Events — Weddings & Events
 │   ├── portfolio.html    # Aarav Mehta — Personal Portfolio
 │   ├── agency.html       # Pixelory — Digital Agency
-│   └── coaching.html     # BrightMinds — Coaching / Tuition
+│   ├── coaching.html     # BrightMinds — Coaching / Tuition
+│   └── advocate.html     # Niti Legal — Law Firm / Advocate (fictional demo)
 ├── robots.txt            # (Update the sitemap URL after connecting a custom domain)
 ├── sitemap.xml           # (Update the URLs after connecting a custom domain)
 ├── .nojekyll             # For GitHub Pages — do not delete
@@ -109,7 +110,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 | `adminPassHash` | SHA-256 hash of the admin passcode (see section 3 above). |
 | `domainAddon` | Domain pricing note (default `"At actuals"` — no fixed domain price is shown on the site). |
 | `plans` | Plan names / prices / notes — used in the dashboard and WhatsApp ticket. |
-| `categories`, `demos` | Gallery filters and 12 demo cards. To add a new demo, add an entry here, add an `assets/shots/{slug}.jpg` thumbnail, and create `demos/{slug}.html`. |
+| `categories`, `demos` | Gallery filters and 13 demo cards. To add a new demo, add an entry here, add an `assets/shots/{slug}.jpg` thumbnail, and create `demos/{slug}.html`. |
 
 **Pricing note:** `plans` in `config.js` (Launch ₹10,000, Growth ₹20,000, Signature ₹30,000, E-com Setup ₹6,999, Not sure yet) are used in the dashboard/brief. The landing page pricing grid has only **3 cards** — Launch, Growth, Signature; **E-com Setup (`₹6,999`) has its own separate A-to-Z section in `#ecom`** (no duplicate card in the pricing grid), and the E-com offer is also in JSON-LD, FAQ, chat, config and the dashboard plan selector. The landing page pricing cards, FAQ answers and WhatsApp plan text are written directly in `index.html`. If you change a price, **check both places** (`config.js` + `index.html` pricing/FAQ/ecom sections + JSON-LD).
 
@@ -126,7 +127,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 1. The client views a demo on `index.html` → clicks **"Use this demo →"** → `auth.html?mode=signup&next=dashboard.html?demo=cafe` opens.
 2. On signup they fill in **name, WhatsApp number, email, password (confirm) and the terms checkbox**. (After signup, login uses the same details — email or phone + password.)
 3. The dashboard opens with the chosen demo + plan pre-selected. In the brief form:
-   - Demo (any of the 12), business name, category, city, deadline
+   - Demo (any of the 13), business name, category, city, deadline
    - Package (Launch / Growth / Signature / E-com Setup / Not sure yet)
    - Domain: "I need a new domain (at actuals)" or "I already have a domain" (with a domain name input)
    - Pages (Home, About, Services/Menu, Gallery, Reviews, Pricing, Contact, Booking form, FAQ…)
@@ -200,7 +201,7 @@ If the repo already exists on GitHub:
 cd "/Users/noxbornhurt/Documents/Default Project/therootx"
 git init
 git add .
-git commit -m "Therootx studio website + 12 demos + client portal"
+git commit -m "Therootx studio website + 13 demos + client portal"
 git branch -M main
 git remote add origin https://github.com/<username>/<repo-name>.git
 git push -u origin main
@@ -318,7 +319,7 @@ None of these three can be activated without the owner's own accounts/domain; th
 
 ## 10. Why this site looks trustworthy
 
-- **Every demo has a different design** — not just a recolour: food, wellness, real estate, fashion, travel, events, portfolio, agency and coaching each have their own layout, typography and content tone.
+- **Every demo has a different design** — not just a recolour: food, wellness, real estate, fashion, travel, events, portfolio, agency, coaching and law firm / advocate each have their own layout, typography and content tone.
 - **Landing hero has 4 themes** (mango → coral → mocha → matcha) that auto-change every 4.2 seconds, pause on hover, and lock when a dot is clicked.
 - **Demo gallery modal** has an iframe preview + "Open in new tab" + "Use this demo".
 - **Signup/login validation:** name, phone (10 digits), email, password (min 6), confirm password, terms checkbox; duplicate email/phone blocked; password stored as a salted SHA-256 hash — no plaintext password goes into localStorage.

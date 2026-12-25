@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Niti Legal — Advocates &amp; Legal Consultants, Patna | Sample Demo</title>
+  <meta name="description" content="Niti Legal — clear counsel for civil, criminal, family, property, corporate and consumer matters in Patna. Practice areas, FAQs and consultation booking. Sample law-firm website demo by Therootx." />
+  <meta name="theme-color" content="#14231e" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/base.css?v=20261226b" />
+  <style>
+    :root {
+      --ink: #13201c;
+      --ink-2: #1b2d27;
+      --ink-3: #243a32;
+      --paper: #f8f4eb;
+      --paper-2: #eee7d8;
+      --white: #fffdf8;
+      --wine: #7a2331;
+      --wine-deep: #561621;
+      --brass: #c9a35b;
+      --brass-soft: #e7cf9d;
+      --sage: #dfe7df;
+      --mute: #5d655f;
+      --line: rgba(19, 32, 28, .14);
+      --f-head: "Newsreader", Georgia, "Times New Roman", serif;
+      --f-body: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: var(--f-body); line-height: 1.65; }
+    a { text-decoration: none; }
+    .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+    ::selection { background: var(--wine); color: #fff; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    /* ---------- INFO BAR + NAV ---------- */
+    .topbar { background: var(--wine-deep); color: rgba(248, 244, 235, .9); font-size: .77rem; }
+    .topbar-in { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; flex-wrap: wrap; padding: 8px 0; }
+    .topbar-in span { display: inline-flex; align-items: center; gap: 7px; }
+    .topbar-in svg { width: 14px; height: 14px; color: var(--brass-soft); flex: 0 0 auto; }
+    .nav { position: sticky; top: 0; z-index: 60; background: rgba(248, 244, 235, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); }
+    .logo-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--ink); color: var(--brass-soft); box-shadow: 3px 3px 0 var(--brass); flex: 0 0 auto; }
+    .logo-mark svg { width: 23px; height: 23px; }
+    .logo-copy { display: flex; flex-direction: column; line-height: 1.05; }
+    .logo-copy b { font-family: var(--f-head); font-size: 1.48rem; font-weight: 600; letter-spacing: -.015em; }
+    .logo-copy small { font-size: .56rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--wine); margin-top: 3px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(15px, 2vw, 27px); font-size: .88rem; font-weight: 600; }
+    .nav-links > a:not(.btn-nav) { color: var(--ink); position: relative; padding: 4px 0; }
+    .nav-links > a:not(.btn-nav)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--wine); transform: scaleX(0); transform-origin: left; transition: transform .22s ease; }
+    .nav-links > a:not(.btn-nav):hover::after { transform: scaleX(1); }
+    .btn-nav { display: inline-flex; align-items: center; gap: 8px; padding: 12px 21px; border-radius: 999px; background: var(--wine); color: #fff; font-size: .85rem; font-weight: 700; line-height: 1; box-shadow: 0 12px 22px -12px rgba(122, 35, 49, .7); transition: background .2s ease, transform .2s ease; }
+    .btn-nav:hover { background: var(--wine-deep); transform: translateY(-2px); }
+    .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1.15rem; cursor: pointer; }
+
+    /* ---------- HERO ---------- */
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(42px, 5.6vw, 84px) 0 clamp(64px, 7vw, 108px); background: radial-gradient(115% 95% at 90% 4%, rgba(201, 163, 91, .22) 0%, transparent 46%), linear-gradient(135deg, #12201c 0%, #1a2b26 56%, #271b1f 100%); color: var(--paper); }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(248, 244, 235, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(248, 244, 235, .028) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(90% 85% at 50% 35%, #000 25%, transparent 100%); mask-image: radial-gradient(90% 85% at 50% 35%, #000 25%, transparent 100%); pointer-events: none; }
+    .hero-watermark { position: absolute; left: 50%; bottom: -3%; z-index: -1; transform: translateX(-50%); font-family: var(--f-head); font-weight: 600; font-size: clamp(5rem, 17vw, 14rem); line-height: .8; letter-spacing: .05em; color: transparent; -webkit-text-stroke: 1px rgba(248, 244, 235, .06); white-space: nowrap; pointer-events: none; user-select: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(30px, 5vw, 72px); align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 10px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(201, 163, 91, .42); color: #ecd9b2; font-size: .72rem; font-weight: 700; letter-spacing: .05em; margin-bottom: 22px; }
+    .badge i { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; border-radius: 50%; background: rgba(201, 163, 91, .18); color: var(--brass-soft); font-style: normal; font-size: .76rem; }
+    .hero h1 { margin: 0; font-family: var(--f-head); font-weight: 500; font-size: clamp(3.1rem, 6.4vw, 5.3rem); line-height: .98; letter-spacing: -.022em; }
+    .hero h1 em { font-style: italic; font-weight: 500; color: var(--brass-soft); }
+    .hero-sub { margin: 22px 0 0; max-width: 50ch; font-size: 1.02rem; line-height: 1.78; color: rgba(248, 244, 235, .76); }
+    .hero-sub b { color: var(--paper); font-weight: 700; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 27px; border-radius: 999px; font-family: var(--f-body); font-size: .93rem; font-weight: 700; line-height: 1; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+    .btn-brass { background: var(--brass); color: #1a130a; box-shadow: 0 18px 34px -16px rgba(0, 0, 0, .65); }
+    .btn-brass:hover { background: var(--brass-soft); transform: translateY(-2px); }
+    .btn-ghost { border-color: rgba(248, 244, 235, .28); color: var(--paper); background: rgba(255, 255, 255, .04); }
+    .btn-ghost:hover { border-color: var(--brass); color: var(--brass-soft); transform: translateY(-2px); }
+    .btn-wine { background: var(--wine); color: #fff; box-shadow: 0 14px 28px -14px rgba(122, 35, 49, .65); }
+    .btn-wine:hover { background: var(--wine-deep); transform: translateY(-2px); }
+    .hero-stats { display: flex; flex-wrap: wrap; margin-top: 34px; padding-top: 25px; border-top: 1px solid rgba(248, 244, 235, .14); }
+    .hero-stats div { padding-right: clamp(18px, 2.6vw, 34px); margin-right: clamp(18px, 2.6vw, 34px); border-right: 1px solid rgba(248, 244, 235, .14); }
+    .hero-stats div:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+    .hero-stats b { display: block; font-family: var(--f-head); font-weight: 600; font-size: clamp(2rem, 3vw, 2.55rem); line-height: 1; color: var(--brass-soft); letter-spacing: -.01em; }
+    .hero-stats span { display: block; margin-top: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: rgba(248, 244, 235, .54); }
+    .hero-fine { margin: 12px 0 0; font-size: .64rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: rgba(248, 244, 235, .38); }
+
+    .hero-art { position: relative; width: 100%; max-width: 450px; margin-left: auto; padding: 14px 18px 30px 8px; }
+    .hero-ring { position: absolute; z-index: -1; inset: 34px 0 0 32px; border-radius: 220px 220px 28px 28px; background: repeating-linear-gradient(-45deg, rgba(201, 163, 91, .26) 0 2px, transparent 2px 12px); pointer-events: none; }
+    .hero-portrait { position: relative; margin: 0; overflow: hidden; border-radius: 240px 240px 30px 30px; border: 1px solid rgba(201, 163, 91, .55); background: #1c2a25; box-shadow: 0 42px 74px -34px rgba(0, 0, 0, .82); }
+    .hero-portrait img { width: 100%; height: auto; aspect-ratio: 5 / 5.55; object-fit: cover; object-position: 50% 22%; display: block; filter: saturate(.86) contrast(1.03); }
+    .hero-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(19, 32, 28, 0) 40%, rgba(13, 22, 19, .95) 100%); pointer-events: none; }
+    .portrait-cap { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 24px; }
+    .portrait-cap small { display: block; margin-bottom: 4px; font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+    .portrait-cap b { display: block; font-family: var(--f-head); font-weight: 500; font-size: 1.82rem; line-height: 1.05; color: var(--paper); }
+    .portrait-cap span { display: block; margin-top: 4px; font-size: .75rem; line-height: 1.45; color: rgba(248, 244, 235, .68); }
+    .hero-seal { position: absolute; z-index: 4; top: -4px; right: -8px; display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: var(--brass); color: #1a130a; text-align: center; transform: rotate(8deg); box-shadow: 0 0 0 6px #17251f, 0 22px 38px -18px rgba(0, 0, 0, .8); }
+    .hero-seal b { display: block; font-family: var(--f-head); font-size: 1.75rem; line-height: .95; font-weight: 600; }
+    .hero-seal span { display: block; margin-top: 3px; padding: 0 12px; font-size: .49rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; line-height: 1.35; }
+    .hero-float { position: absolute; z-index: 4; left: -20px; bottom: 158px; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(248, 244, 235, .97); color: var(--ink); box-shadow: 0 20px 36px -18px rgba(0, 0, 0, .75); }
+    .hero-float i { width: 9px; height: 9px; border-radius: 50%; background: #2f9e6b; box-shadow: 0 0 0 4px rgba(47, 158, 107, .18); flex: 0 0 auto; }
+    .hero-float small { display: block; font-size: .56rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+    .hero-float b { display: block; font-size: .82rem; font-weight: 700; white-space: nowrap; }
+    .hero-inset { position: absolute; z-index: 3; right: -24px; bottom: 16px; width: 146px; margin: 0; overflow: hidden; border-radius: 18px; border: 4px solid var(--paper); box-shadow: 0 22px 38px -20px rgba(0, 0, 0, .8); background: var(--ink); }
+    .hero-inset img { width: 100%; height: auto; aspect-ratio: 1 / 1.05; object-fit: cover; display: block; }
+
+    /* ---------- TRUST STRIP ---------- */
+    .trust { background: var(--white); border-bottom: 1px solid var(--line); }
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .trust-item { display: flex; align-items: flex-start; gap: 14px; padding: 24px 26px; border-right: 1px solid var(--line); }
+    .trust-item:first-child { padding-left: 0; }
+    .trust-item:last-child { border-right: 0; padding-right: 0; }
+    .trust-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--paper-2); color: var(--wine); flex: 0 0 auto; }
+    .trust-ico svg { width: 21px; height: 21px; }
+    .trust-item b { display: block; font-size: .93rem; font-weight: 700; margin-bottom: 2px; }
+    .trust-item span { display: block; font-size: .82rem; line-height: 1.55; color: var(--mute); }
+
+    /* ---------- SHARED ---------- */
+    .sec { padding: clamp(74px, 9vw, 120px) 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: .72rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; color: var(--wine); }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
+    .h2 { margin: 0; font-family: var(--f-head); font-weight: 500; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1.04; letter-spacing: -.022em; }
+    .h2 em { font-style: italic; font-weight: 500; color: var(--wine); }
+    .lead { margin: 16px 0 0; max-width: 54ch; font-size: 1rem; line-height: 1.78; color: var(--mute); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 52px; flex-wrap: wrap; margin-bottom: clamp(34px, 4.5vw, 56px); }
+    .sec-head > div { max-width: 720px; }
+
+    /* ---------- PRACTICE AREAS ---------- */
+    .practice { background: var(--paper); }
+    .prac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .prac-card { position: relative; display: flex; flex-direction: column; padding: 28px 26px 24px; border-radius: 22px; background: var(--white); border: 1px solid var(--line); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+    .prac-card:hover { transform: translateY(-6px); border-color: rgba(122, 35, 49, .4); box-shadow: 0 28px 46px -30px rgba(19, 32, 28, .5); }
+    .prac-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .prac-num { font-family: var(--f-head); font-size: 1.3rem; font-weight: 500; color: var(--wine); letter-spacing: .02em; }
+    .prac-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--paper-2); color: var(--wine); }
+    .prac-ico svg { width: 23px; height: 23px; }
+    .prac-card h3 { margin: 0 0 9px; font-family: var(--f-head); font-weight: 500; font-size: 1.6rem; line-height: 1.14; letter-spacing: -.012em; }
+    .prac-card p { margin: 0 0 18px; color: var(--mute); font-size: .9rem; line-height: 1.68; flex: 1; }
+    .prac-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; }
+    .prac-tags li { padding: 5px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: .65rem; font-weight: 700; letter-spacing: .04em; color: var(--ink-2); }
+    .prac-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--wine); }
+    .prac-link span { transition: transform .22s ease; }
+    .prac-link:hover span { transform: translateX(5px); }
+
+    /* ---------- ABOUT ---------- */
+    .about { background: linear-gradient(180deg, var(--paper-2) 0%, #f1ece0 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(32px, 5.5vw, 78px); align-items: center; }
+    .about-art { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+    .about-img-a { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 16 / 9.6; object-fit: cover; border-radius: 24px; border: 5px solid var(--white); box-shadow: 0 26px 48px -30px rgba(19, 32, 28, .55); }
+    .about-img-b { width: 100%; height: 100%; min-height: 150px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; border: 5px solid var(--white); box-shadow: 0 22px 38px -24px rgba(19, 32, 28, .5); }
+    .about-quote { display: flex; flex-direction: column; justify-content: space-between; padding: 18px 17px 15px; border-radius: 20px; background: var(--ink); color: var(--paper); font-family: var(--f-head); font-style: italic; font-size: 1.12rem; line-height: 1.32; box-shadow: 0 18px 32px -22px rgba(19, 32, 28, .6); }
+    .about-quote span { display: block; margin-top: 12px; font-family: var(--f-body); font-style: normal; font-size: .6rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+    .checks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 11px 20px; }
+    .checks li { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+    .checks li i { display: grid; place-items: center; flex: 0 0 auto; width: 21px; height: 21px; margin-top: 2px; border-radius: 50%; background: var(--wine); color: #fff; font-style: normal; font-size: .64rem; }
+    .team-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .team-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--white); border: 1px solid var(--line); }
+    .team-card img { width: 52px; height: 52px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid var(--brass-soft); }
+    .team-card b { display: block; font-family: var(--f-head); font-weight: 500; font-size: 1.12rem; line-height: 1.15; }
+    .team-card span { display: block; margin-top: 3px; font-size: .7rem; line-height: 1.45; color: var(--mute); }
+    .about-note { margin: 14px 0 0; font-size: .72rem; line-height: 1.55; color: var(--mute); }
+
+    /* ---------- PROCESS ---------- */
+    .process { background: radial-gradient(90% 80% at 10% 0%, rgba(201, 163, 91, .13), transparent 55%), linear-gradient(145deg, #14231e 0%, #1a2c26 60%, #231a1d 100%); color: var(--paper); }
+    .process .eyebrow { color: var(--brass); }
+    .process .h2 { color: var(--paper); }
+    .process .h2 em { color: var(--brass-soft); }
+    .process .lead { color: rgba(248, 244, 235, .72); }
+    .proc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .proc-card { position: relative; padding: 28px 24px 26px; border-radius: 22px; background: rgba(255, 255, 255, .055); border: 1px solid rgba(248, 244, 235, .13); transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+    .proc-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, .085); border-color: rgba(201, 163, 91, .45); }
+    .proc-card b { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 20px; border-radius: 50%; border: 1px solid rgba(201, 163, 91, .5); background: rgba(201, 163, 91, .12); color: var(--brass-soft); font-family: var(--f-head); font-size: 1.25rem; font-weight: 500; }
+    .proc-card h3 { margin: 0 0 8px; font-family: var(--f-head); font-weight: 500; font-size: 1.5rem; line-height: 1.15; }
+    .proc-card p { margin: 0 0 18px; font-size: .87rem; line-height: 1.68; color: rgba(248, 244, 235, .68); }
+    .proc-card small { display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(201, 163, 91, .14); color: var(--brass-soft); font-size: .61rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+    /* ---------- FAQ ---------- */
+    .faq { background: var(--paper); }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; align-items: start; }
+    .faq-item { border-radius: 18px; border: 1px solid var(--line); background: var(--white); padding: 0 22px; transition: border-color .22s ease, box-shadow .22s ease; }
+    .faq-item[open] { border-color: rgba(122, 35, 49, .35); box-shadow: 0 22px 40px -32px rgba(19, 32, 28, .55); }
+    .faq-item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 0; cursor: pointer; font-family: var(--f-head); font-weight: 500; font-size: 1.2rem; line-height: 1.25; color: var(--ink); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary i { position: relative; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); transition: background .22s ease, border-color .22s ease; }
+    .faq-item summary i::before, .faq-item summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.8px; border-radius: 2px; background: var(--wine); transform: translate(-50%, -50%); transition: transform .25s ease, background .22s ease; }
+    .faq-item summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] summary i { background: var(--wine); border-color: var(--wine); }
+    .faq-item[open] summary i::before, .faq-item[open] summary i::after { background: #fff; }
+    .faq-item[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-a { padding: 0 0 20px; }
+    .faq-a p { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .89rem; line-height: 1.72; color: var(--mute); }
+    .faq-a b { color: var(--ink); }
+
+    /* ---------- CONSULTATION ---------- */
+    .consult { background: linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%); border-top: 1px solid var(--line); }
+    .consult-grid { display: grid; grid-template-columns: .96fr 1.04fr; gap: 20px; align-items: stretch; }
+    .consult-grid > * { min-width: 0; }
+    .consult-info { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: clamp(28px, 3.4vw, 44px); border-radius: 28px; background: radial-gradient(110% 80% at 100% 0%, rgba(201, 163, 91, .22), transparent 50%), linear-gradient(150deg, #1d2f29 0%, #14231e 55%, #26161b 100%); color: var(--paper); box-shadow: 0 34px 60px -36px rgba(19, 32, 28, .7); }
+    .consult-info::before { content: ""; position: absolute; right: -80px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(201, 163, 91, .25); pointer-events: none; }
+    .consult-info > * { position: relative; }
+    .consult-info .eyebrow { color: var(--brass); }
+    .consult-info .h2 { color: var(--paper); font-size: clamp(2.15rem, 3.8vw, 3.1rem); }
+    .consult-info .h2 em { color: var(--brass-soft); }
+    .consult-info .lead { color: rgba(248, 244, 235, .74); font-size: .95rem; }
+    .consult-fee { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 24px 0 0; padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(201, 163, 91, .28); }
+    .consult-fee b { font-family: var(--f-head); font-weight: 600; font-size: 2.2rem; line-height: 1; color: var(--brass-soft); }
+    .consult-fee span { flex: 1 1 180px; font-size: .77rem; line-height: 1.5; color: rgba(248, 244, 235, .7); }
+    .consult-points { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+    .consult-points li { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; line-height: 1.55; color: rgba(248, 244, 235, .82); }
+    .consult-points i { color: var(--brass); font-style: normal; font-weight: 800; }
+    .consult-meta { display: grid; gap: 12px; margin-top: auto; padding-top: 26px; }
+    .consult-meta div { padding-top: 12px; border-top: 1px solid rgba(248, 244, 235, .13); }
+    .consult-meta small { display: block; margin-bottom: 3px; font-size: .59rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+    .consult-meta b { display: block; font-size: .86rem; line-height: 1.5; font-weight: 600; color: var(--paper); }
+    .consult-meta a { color: var(--brass-soft); text-decoration: underline; text-underline-offset: 3px; }
+    .form-card { padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 30px 54px -38px rgba(19, 32, 28, .45); }
+    .form-card h3 { margin: 0 0 5px; font-family: var(--f-head); font-weight: 500; font-size: 2rem; line-height: 1.1; }
+    .form-card > p { margin: 0 0 22px; font-size: .86rem; line-height: 1.6; color: var(--mute); }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .fld.full { grid-column: 1 / -1; }
+    .fld label { font-size: .65rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--mute); }
+    .fld input, .fld select, .fld textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(19, 32, 28, .17); background: #fbf9f4; color: var(--ink); font-family: inherit; font-size: .93rem; outline: none; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; }
+    .fld textarea { min-height: 88px; resize: vertical; }
+    .fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--wine); box-shadow: 0 0 0 3px rgba(122, 35, 49, .13); background: #fff; }
+    .form-card .btn-wine { width: 100%; padding: 16px 26px; }
+    .form-note { margin: 12px 0 0; font-size: .73rem; line-height: 1.55; color: var(--mute); text-align: center; }
+    .wa-alt { display: flex; justify-content: center; margin-top: 12px; }
+    .wa-alt a { font-size: .8rem; font-weight: 700; color: var(--wine); text-decoration: underline; text-underline-offset: 3px; text-align: center; }
+
+    /* ---------- WEBSITE PLANS (Therootx sample) ---------- */
+    .txp { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); border-top: 1px solid var(--line); }
+    .txp::before { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(122, 35, 49, .12), transparent 68%); pointer-events: none; }
+    .txp .wrap { position: relative; z-index: 1; }
+    .txp .txp-head { display: block; margin-bottom: clamp(36px, 4vw, 50px); }
+    .txp .txp-head > div { max-width: 780px; }
+    .txp-lede { margin: 18px 0 0; max-width: 64ch; font-size: .95rem; line-height: 1.72; color: var(--mute); }
+    .txp-lede b { color: var(--ink); font-weight: 700; }
+    .txp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .txp-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 30px 28px 28px; border-radius: 24px; background: var(--white); color: var(--ink); border: 1.5px solid var(--line); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .txp-card:hover { transform: translateY(-5px); border-color: rgba(122, 35, 49, .42); box-shadow: 0 26px 44px -30px rgba(19, 32, 28, .45); }
+    .txp-card.is-pop { border-color: var(--wine); box-shadow: 0 24px 44px -28px rgba(122, 35, 49, .38); }
+    .txp-card.is-sig { background: linear-gradient(155deg, #1f352d 0%, #15251f 55%, #21161a 100%); color: var(--paper); border-color: transparent; }
+    .txp-card.is-sig:hover { box-shadow: 0 28px 48px -26px rgba(10, 18, 15, .7); }
+    .txp .txp-pop { position: absolute; top: -14px; right: 24px; z-index: 2; display: inline-flex; align-items: center; white-space: nowrap; line-height: 1.2; background: var(--wine); color: #fff; border-radius: 999px; padding: 6px 13px; font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 10px 20px -12px rgba(122, 35, 49, .7); }
+    .txp-tag { display: inline-flex; align-self: flex-start; padding: 5px 11px; margin-bottom: 18px; border-radius: 999px; background: var(--paper-2); color: var(--wine-deep); border: 1px solid rgba(122, 35, 49, .18); font-size: .64rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .txp-card.is-sig .txp-tag { background: rgba(255, 255, 255, .11); color: var(--brass-soft); border-color: rgba(255, 255, 255, .18); }
+    .txp-name { margin: 0 0 8px; font-family: var(--f-head); font-weight: 600; font-size: 1.95rem; line-height: 1.08; letter-spacing: -.015em; }
+    .txp-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; font-family: var(--f-head); font-weight: 600; font-size: 2.2rem; line-height: 1; letter-spacing: -.02em; }
+    .txp-card.is-sig .txp-price { color: var(--brass-soft); }
+    .txp-price small { font-family: var(--f-body); font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .65; }
+    .txp-note { margin: 0 0 20px; font-size: .88rem; line-height: 1.62; color: var(--mute); }
+    .txp-card.is-sig .txp-note { color: rgba(248, 244, 235, .8); }
+    .txp-list { list-style: none; margin: 0 0 24px; padding: 18px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 10px; flex: 1; align-content: start; }
+    .txp-list li { position: relative; padding-left: 24px; font-size: .88rem; line-height: 1.56; font-weight: 500; color: #1c3532; }
+    .txp-list li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--paper-2); color: var(--wine); font-size: .58rem; font-weight: 800; line-height: 1; }
+    .txp-card.is-sig .txp-list { border-top-color: rgba(248, 244, 235, .22); }
+    .txp-card.is-sig .txp-list li { color: rgba(248, 244, 235, .9); }
+    .txp-card.is-sig .txp-list li::before { background: rgba(201, 163, 91, .2); color: var(--brass-soft); }
+    .txp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 22px; border-radius: 999px; border: 1.5px solid transparent; background: var(--wine); color: #fff; font-size: .9rem; font-weight: 700; line-height: 1; text-align: center; box-shadow: 0 12px 24px -14px rgba(122, 35, 49, .65); transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+    .txp-btn i { font-style: normal; transition: transform .2s ease; }
+    .txp-btn:hover { background: var(--wine-deep); transform: translateY(-2px); }
+    .txp-btn:hover i { transform: translateX(4px); }
+    .txp-card.is-sig .txp-btn { background: var(--brass); color: #1a130a; box-shadow: none; }
+    .txp-card.is-sig .txp-btn:hover { background: var(--brass-soft); }
+    .txp a { text-decoration: none; }
+    .txp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 30px; flex-wrap: wrap; margin-top: 22px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 253, 248, .72); }
+    .txp-foot p { margin: 0; font-size: .84rem; line-height: 1.65; color: var(--mute); }
+    .txp-foot p b { color: var(--ink); font-weight: 700; }
+    .txp .txp-foot a { font-size: .84rem; font-weight: 700; color: var(--wine-deep); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+    .txp .txp-foot a:hover { opacity: .78; }
+
+    /* ---------- FOOTER ---------- */
+    footer { background: #101c18; color: rgba(248, 244, 235, .78); padding: 58px 0 92px; }
+    .disclaimer { margin: 0 0 26px; padding: 16px 18px; border-radius: 14px; background: rgba(255, 255, 255, .055); border: 1px solid rgba(201, 163, 91, .18); font-size: .76rem; line-height: 1.65; color: rgba(248, 244, 235, .68); }
+    .disclaimer strong { color: var(--brass-soft); }
+    .foot-grid { display: flex; justify-content: space-between; gap: 34px; flex-wrap: wrap; padding-bottom: 30px; border-bottom: 1px solid rgba(248, 244, 235, .12); }
+    .foot-brand { max-width: 340px; }
+    .foot-brand .logo { color: #fff; }
+    .foot-brand .logo-copy small { color: var(--brass); }
+    .foot-brand .logo-mark { background: rgba(255, 255, 255, .09); box-shadow: none; }
+    .foot-brand p { margin: 14px 0 0; font-size: .9rem; line-height: 1.75; color: rgba(248, 244, 235, .62); }
+    .foot-cols { display: flex; gap: clamp(34px, 6vw, 82px); flex-wrap: wrap; }
+    .foot-col h5 { margin: 0 0 13px; font-size: .62rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); }
+    .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .88rem; color: rgba(248, 244, 235, .75); }
+    .foot-col a:hover { color: var(--brass-soft); }
+    .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .74rem; color: rgba(248, 244, 235, .42); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1060px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 46px; }
+      .hero-art { max-width: 430px; margin: 0 auto; }
+      .hero-inset { display: none; }
+      .hero-seal { right: 4px; }
+      .hero-float { left: -4px; }
+      .prac-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-art { max-width: 580px; }
+      .proc-grid { grid-template-columns: repeat(2, 1fr); }
+      .consult-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .trust-item { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 0; }
+      .trust-item:last-child { border-bottom: 0; }
+    }
+    @media (max-width: 980px) {
+      .txp .txp-head { margin-bottom: 40px; }
+      .txp-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 560px; margin-inline: auto; }
+    }
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-grid; place-items: center; }
+      .nav-in { position: relative; }
+      .nav-links { position: absolute; top: calc(100% + 12px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); box-shadow: 0 28px 44px -22px rgba(19, 32, 28, .4); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .22s ease, visibility .2s; }
+      .nav-links.is-open { opacity: 1; visibility: visible; transform: none; }
+      .nav-links > a:not(.btn-nav) { padding: 13px 2px; border-bottom: 1px solid var(--line); }
+      .nav-links > a:not(.btn-nav)::after { display: none; }
+      .btn-nav { margin-top: 14px; justify-content: center; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar-in { justify-content: center; text-align: center; }
+      .hero h1 { font-size: clamp(2.85rem, 13vw, 4.05rem); }
+      .hero-stats { gap: 14px 0; margin-top: 30px; padding-top: 22px; }
+      .hero-stats div { padding-right: 14px; margin-right: 14px; }
+      .hero-stats b { font-size: 1.78rem; }
+      .hero-stats span { font-size: .56rem; letter-spacing: .08em; }
+      .hero-art { max-width: 360px; padding: 8px 6px 26px 0; }
+      .hero-seal { width: 94px; height: 94px; top: -6px; right: -2px; }
+      .hero-seal b { font-size: 1.4rem; }
+      .hero-seal span { font-size: .43rem; padding: 0 8px; }
+      .hero-float { left: -2px; bottom: 128px; padding: 10px 13px; }
+      .hero-float b { font-size: .76rem; }
+      .portrait-cap { left: 20px; right: 20px; bottom: 18px; }
+      .portrait-cap b { font-size: 1.55rem; }
+      .prac-grid { grid-template-columns: 1fr; }
+      .checks { grid-template-columns: 1fr; }
+      .team-row { grid-template-columns: 1fr; }
+      .proc-grid { grid-template-columns: 1fr; }
+      .about-art { grid-template-columns: 1fr; }
+      .about-img-a { grid-column: auto; aspect-ratio: 16 / 10; }
+      .about-img-b { width: 86%; margin-left: auto; min-height: 0; }
+      .frow { grid-template-columns: 1fr; gap: 0; }
+      .faq-item { padding: 0 18px; }
+      .faq-item summary { font-size: 1.1rem; }
+      .txp-card { padding: 26px 22px 24px; }
+      .txp-price { font-size: 2rem; }
+      .txp .txp-pop { right: 18px; }
+      .txp-foot { padding: 16px 18px; }
+      .foot-grid, .foot-bot { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .txp-card, .txp-btn, .txp-btn i, .prac-card, .proc-card { transition: none; }
+      .txp-card:hover, .txp-btn:hover, .txp-btn:hover i, .prac-card:hover, .proc-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Mon–Sat: 10:00 am – 7:00 pm &nbsp;·&nbsp; Consultations by appointment</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.4c1 .3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg> Advocate line: +91 98765 43210 (demo)</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a href="#top" class="logo" aria-label="Niti Legal home">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M8 21h8M7 7l-3 6a3 3 0 006 0L7 7zm10 0l-3 6a3 3 0 006 0l-3-6z"/></svg></span>
+        <span class="logo-copy"><b>Niti Legal</b><small>Advocates &amp; legal consultants</small></span>
+      </a>
+      <nav class="nav-links" id="advNav" data-menu aria-label="Main navigation">
+        <a href="#practice">Practice areas</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQs</a>
+        <a href="#consult" class="btn-nav">Book consultation ↗</a>
+      </nav>
+      <button type="button" class="menu-btn" data-menu-btn="advNav" aria-label="Open menu" aria-expanded="false" aria-controls="advNav">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true">NITI LEGAL</div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="badge"><i aria-hidden="true">✦</i> Advocates &amp; legal consultants · Patna</span>
+          <h1>Clear counsel.<br /><em>Stronger</em> outcomes.</h1>
+          <p class="hero-sub">Niti Legal is a modern chamber led by <b>Adv. Ananya Verma</b> — offering clear, practical representation in civil, criminal, family, property and commercial matters across Patna and Bihar.</p>
+          <div class="hero-ctas">
+            <a href="#consult" class="btn btn-brass">Book a consultation →</a>
+            <a href="#practice" class="btn btn-ghost">Explore practice areas</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>13+</b><span>Years at the bar</span></div>
+            <div><b>450+</b><span>Matters advised</span></div>
+            <div><b>6</b><span>Practice areas</span></div>
+          </div>
+          <p class="hero-fine">Sample figures for this fictional demo chamber.</p>
+        </div>
+
+        <div class="hero-art">
+          <span class="hero-ring" aria-hidden="true"></span>
+          <figure class="hero-portrait">
+            <img src="assets/img/advocate-ananya.jpg" alt="Portrait of Adv. Ananya Verma, founder of Niti Legal" width="900" height="1080" />
+            <figcaption class="portrait-cap">
+              <small>Founder &amp; Managing Partner</small>
+              <b>Adv. Ananya Verma</b>
+              <span>LL.B., LL.M. · Civil, Property &amp; Family Law (demo)</span>
+            </figcaption>
+          </figure>
+          <div class="hero-seal" aria-hidden="true"><div><b>13+</b><span>years at the bar</span></div></div>
+          <div class="hero-float" aria-hidden="true">
+            <i></i>
+            <div><small>Chamber (demo)</small><b>Fraser Road, Patna</b></div>
+          </div>
+          <figure class="hero-inset">
+            <img src="assets/img/advocate-justice.jpg" alt="Statue of Lady Justice in a law chamber" width="900" height="1012" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="trust" aria-label="How Niti Legal works with clients">
+      <div class="wrap trust-grid">
+        <div class="trust-item">
+          <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H5l-2 1 1-4a9 9 0 1117-5z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg></span>
+          <div><b>Straight-talking advice</b><span>Every consultation ends with clear next steps — in plain language, not legal jargon.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span>
+          <div><b>Prepared from day one</b><span>Written notes, a documented strategy and realistic timelines before anything is filed.</span></div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-3.6 3.4-5.6 7.5-5.6s6.8 2 7.5 5.6"/></svg></span>
+          <div><b>One point of contact</b><span>You speak directly with the advocate handling your matter — never a call queue.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE AREAS -->
+    <section class="sec practice" id="practice">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Practice areas</p>
+            <h2 class="h2">Guidance for life's <em>defining</em> matters.</h2>
+          </div>
+          <p class="lead">From a property dispute to a family decision or a business contract — choose the area closest to your situation and we'll tell you honestly whether we can help.</p>
+        </div>
+
+        <div class="prac-grid">
+          <article class="prac-card">
+            <div class="prac-top">
+              <span class="prac-num">01</span>
+              <span class="prac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M8 21h8M7 7l-3 6a3 3 0 006 0L7 7zm10 0l-3 6a3 3 0 006 0l-3-6z"/></svg></span>
+            </div>
+            <h3>Civil &amp; Property Disputes</h3>
+            <p>Title verification, partition suits, possession and boundary issues, injunctions and specific performance of contracts.</p>
+            <ul class="prac-tags"><li>Title suits</li><li>Partition</li><li>Injunctions</li></ul>
+            <a class="prac-link" href="#consult" data-topic="Civil &amp; Property Disputes">Discuss this matter <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="prac-card">
+            <div class="prac-top">
+              <span class="prac-num">02</span>
+              <span class="prac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.4-2.8 7.8-7 10-4.2-2.2-7-5.6-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
+            </div>
+            <h3>Criminal Defence</h3>
+            <p>Bail and anticipatory bail, trial representation, cheque-bounce complaints and white-collar allegations — with a calm, prepared defence.</p>
+            <ul class="prac-tags"><li>Bail</li><li>Trial defence</li><li>NI Act</li></ul>
+            <a class="prac-link" href="#consult" data-topic="Criminal Defence">Discuss this matter <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="prac-card">
+            <div class="prac-top">
+              <span class="prac-num">03</span>
+              <span class="prac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.5A3.9 3.9 0 0112 8a3.9 3.9 0 017 2.5C19 15.7 12 20 12 20z"/></svg></span>
+            </div>
+            <h3>Family &amp; Matrimonial</h3>
+            <p>Mutual divorce, contested proceedings, maintenance, child custody and mediation — handled with discretion and empathy.</p>
+            <ul class="prac-tags"><li>Divorce</li><li>Maintenance</li><li>Custody</li></ul>
+            <a class="prac-link" href="#consult" data-topic="Family &amp; Matrimonial">Discuss this matter <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="prac-card">
+            <div class="prac-top">
+              <span class="prac-num">04</span>
+              <span class="prac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12h18M10.5 12v2h3v-2"/></svg></span>
+            </div>
+            <h3>Corporate &amp; Contracts</h3>
+            <p>Employment contracts, vendor and franchise agreements, shareholder disputes, legal notices and commercial recovery.</p>
+            <ul class="prac-tags"><li>Drafting</li><li>Notices</li><li>Disputes</li></ul>
+            <a class="prac-link" href="#consult" data-topic="Corporate &amp; Contracts">Discuss this matter <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="prac-card">
+            <div class="prac-top">
+              <span class="prac-num">05</span>
+              <span class="prac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8 21h8M12 17v4M8.5 9.5h.01M15.5 9.5h.01M9 13c.8.7 1.8 1 3 1s2.2-.3 3-1"/></svg></span>
+            </div>
+            <h3>Consumer &amp; Cyber Matters</h3>
+            <p>Consumer complaints, refund and service disputes, online fraud, defamation and data-privacy concerns.</p>
+            <ul class="prac-tags"><li>Consumer forum</li><li>Online fraud</li><li>Notices</li></ul>
+            <a class="prac-link" href="#consult" data-topic="Consumer &amp; Cyber Matters">Discuss this matter <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="prac-card">
+            <div class="prac-top">
+              <span class="prac-num">06</span>
+              <span class="prac-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M15 3v4h4M9 12h6M9 16h4M9 8h2"/></svg></span>
+            </div>
+            <h3>Wills, Trusts &amp; Succession</h3>
+            <p>Clear wills, probate, succession certificates, estate planning and family settlements that prevent future disputes.</p>
+            <ul class="prac-tags"><li>Wills</li><li>Probate</li><li>Succession</li></ul>
+            <a class="prac-link" href="#consult" data-topic="Wills, Trusts &amp; Succession">Discuss this matter <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec about" id="about" data-launch-hide>
+      <div class="wrap about-grid">
+        <div class="about-art">
+          <img class="about-img-a" src="assets/img/advocate-library.jpg" alt="Historic law library with leather-bound volumes and marble busts" loading="lazy" width="900" height="600" />
+          <img class="about-img-b" src="assets/img/advocate-signing.jpg" alt="Advocate signing legal documents at a desk" loading="lazy" width="900" height="600" />
+          <div class="about-quote">“A good outcome starts with being heard properly.”<span>— Adv. Ananya Verma</span></div>
+        </div>
+
+        <div class="about-copy" data-tx-plain>
+          <p class="eyebrow">About the chamber</p>
+          <h2 class="h2">Serious law. <em>Straight answers.</em></h2>
+          <p class="lead">We started Niti Legal with a simple belief: people deserve a lawyer who explains the law without intimidating them. The chamber advises families, founders and professionals on decisions that shape their future.</p>
+          <ul class="checks">
+            <li><i>✓</i> Written case strategy after the first consultation</li>
+            <li><i>✓</i> Transparent fees, shared before work begins</li>
+            <li><i>✓</i> Regular updates after every hearing</li>
+            <li><i>✓</i> Appearances across Patna &amp; Bihar (demo)</li>
+            <li><i>✓</i> Mediation-first approach where it fits</li>
+            <li><i>✓</i> Strict confidentiality at every step</li>
+          </ul>
+          <div class="team-row">
+            <div class="team-card">
+              <img src="assets/img/advocate-ananya.jpg" alt="Adv. Ananya Verma" loading="lazy" width="900" height="1080" />
+              <div><b>Adv. Ananya Verma</b><span>Founder &amp; Managing Partner · Civil, Property &amp; Family</span></div>
+            </div>
+            <div class="team-card">
+              <img src="assets/img/advocate-rohan.jpg" alt="Adv. Rohan Srivastava" loading="lazy" width="900" height="1080" />
+              <div><b>Adv. Rohan Srivastava</b><span>Partner · Criminal Defence &amp; Commercial Disputes</span></div>
+            </div>
+          </div>
+          <p class="about-note">This is a fictional chamber for a website demo — names, profiles, enrolment details and figures are illustrative.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="sec process" id="process" data-launch-hide>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">How we work</p>
+            <h2 class="h2">From first call to <em>closing arguments.</em></h2>
+          </div>
+          <p class="lead">A clear four-step process, so you always know what is happening with your matter — and what comes next.</p>
+        </div>
+        <div class="proc-grid">
+          <article class="proc-card">
+            <b>01</b>
+            <h3>Share the matter</h3>
+            <p>Send a short summary through the form or WhatsApp. We'll confirm if the matter is one we handle and share the consultation fee.</p>
+            <small>Within 1 working day</small>
+          </article>
+          <article class="proc-card">
+            <b>02</b>
+            <h3>Consultation</h3>
+            <p>A focused 30-minute meeting — in office, by phone or video. Bring notices, agreements and any court papers you have.</p>
+            <small>30 minutes</small>
+          </article>
+          <article class="proc-card">
+            <b>03</b>
+            <h3>Strategy in writing</h3>
+            <p>You receive a clear note: options, risks, timelines and an estimate of costs. You decide before anything is filed.</p>
+            <small>Step by step</small>
+          </article>
+          <article class="proc-card">
+            <b>04</b>
+            <h3>Representation &amp; updates</h3>
+            <p>Drafting, filing and appearances — with a status update after every hearing, so you're never left guessing.</p>
+            <small>Until closure</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec faq" id="faq" data-launch-hide>
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Common questions</p>
+            <h2 class="h2">Before you <em>book.</em></h2>
+          </div>
+          <p class="lead">Straight answers to the questions we hear most often. If yours isn't here, send it with your consultation request.</p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary><span>What should I bring to the first consultation?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>Any notices, agreements, court orders, messages or photographs connected to the matter, plus a valid ID. If you don't have everything yet, come as you are — we'll make a list of what's missing.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How are your fees decided?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>After the first consultation, you receive a <b>written estimate</b> based on the nature of the matter, the forum involved and the work required. We never start chargeable work without your written approval.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Do you take matters outside Patna?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>Yes. The chamber appears before courts and forums in Patna and across Bihar, and can assist with documentation and virtual consultations for clients in other cities (demo).</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Is my information kept private?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>Absolutely. Everything you share is treated as privileged and confidential, whether or not you decide to engage the chamber.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>How quickly will I hear back?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>Enquiries sent during chamber hours are usually answered within a few working hours, and always within <b>one working day</b>. Urgent matters can be mentioned clearly in your message.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span>Can you guarantee a result?</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>No ethical lawyer can promise a particular outcome. What we can promise is honest advice, thorough preparation, clear communication and a strategy built around your interests.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSULTATION -->
+    <section class="sec consult" id="consult">
+      <div class="wrap consult-grid">
+        <div class="consult-info">
+          <p class="eyebrow">Book a consultation</p>
+          <h2 class="h2">Tell us what happened. <em>We'll guide the next step.</em></h2>
+          <p class="lead">Share a short summary of the matter. The chamber team will review it, confirm whether we can help, and suggest the earliest available slot.</p>
+          <div class="consult-fee">
+            <b>₹1,500</b>
+            <span>30-minute first consultation (sample fee) · adjusted against the retainer if you choose to engage us.</span>
+          </div>
+          <ul class="consult-points">
+            <li><i>✦</i> Confirmation and slot details on WhatsApp</li>
+            <li><i>✦</i> Bring or upload relevant notices, agreements and orders</li>
+            <li><i>✦</i> Meetings in office, by phone or video — your choice</li>
+            <li><i>✦</i> Everything discussed stays strictly confidential</li>
+          </ul>
+          <div class="consult-meta">
+            <div><small>Chamber (demo)</small><b>Chamber 402, Nyaya Bhawan, Fraser Road, Patna — 800001</b></div>
+            <div><small>Hours</small><b>Mon–Sat · 10:00 am – 7:00 pm · Sunday closed</b></div>
+            <div><small>Prefer to message first?</small><b><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp the chamber (demo) ↗</a></b></div>
+          </div>
+        </div>
+
+        <form class="form-card" id="consultForm" data-demo-form data-success="Consultation request received! On the real website, this brief would reach the chamber's WhatsApp or inbox. No data is saved in this demo.">
+          <h3>Request a consultation</h3>
+          <p>Fill in a few details and we'll get back with the next available slot. This demo form doesn't send or save data.</p>
+          <div class="frow">
+            <div class="fld">
+              <label for="c-name">Full name</label>
+              <input id="c-name" name="name" type="text" placeholder="e.g. Meera Sharma" required />
+            </div>
+            <div class="fld">
+              <label for="c-phone">WhatsApp number</label>
+              <input id="c-phone" name="phone" type="tel" placeholder="98765 43210" required />
+            </div>
+            <div class="fld">
+              <label for="matter">Matter type</label>
+              <select id="matter" name="matter" required>
+                <option value="">Select a matter</option>
+                <option value="Civil &amp; Property Disputes">Civil &amp; Property Disputes</option>
+                <option value="Criminal Defence">Criminal Defence</option>
+                <option value="Family &amp; Matrimonial">Family &amp; Matrimonial</option>
+                <option value="Corporate &amp; Contracts">Corporate &amp; Contracts</option>
+                <option value="Consumer &amp; Cyber Matters">Consumer &amp; Cyber Matters</option>
+                <option value="Wills, Trusts &amp; Succession">Wills, Trusts &amp; Succession</option>
+                <option value="Other / not sure yet">Other / not sure yet</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="mode">Consultation mode</label>
+              <select id="mode" name="mode" required>
+                <option value="">Select an option</option>
+                <option>In office</option>
+                <option>Phone call</option>
+                <option>Video call</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label for="c-date">Preferred date</label>
+              <input id="c-date" name="date" type="date" required />
+            </div>
+            <div class="fld">
+              <label for="c-time">Preferred time</label>
+              <select id="c-time" name="time" required>
+                <option value="">Select an option</option>
+                <option>Morning · 10am – 1pm</option>
+                <option>Afternoon · 1pm – 4pm</option>
+                <option>Evening · 4pm – 7pm</option>
+              </select>
+            </div>
+            <div class="fld full">
+              <label for="c-brief">Brief summary</label>
+              <textarea id="c-brief" name="summary" placeholder="Share what happened, key dates and any notice or case number (if you have one)." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-wine">Request consultation →</button>
+          <p class="form-note">Demo form only · no data is saved or sent · sample fee ₹1,500</p>
+          <div class="wa-alt"><a id="consultWa" href="https://wa.me/919876543210?text=Hi%20Niti%20Legal!%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Or message the chamber on WhatsApp (demo) ↗</a></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= WEBSITE PLANS (Therootx sample) ================= -->
+  <section class="sec txp" id="website-plans" aria-labelledby="txpTitle">
+    <div class="wrap">
+      <div class="txp-head">
+        <div>
+          <p class="eyebrow">Website plans</p>
+          <h2 class="h2" id="txpTitle">Want a website like this <em>for your law practice?</em></h2>
+        </div>
+        <p class="txp-lede">This Niti Legal demo is a sample by Therootx. Plans are tailored for advocates and law firms — practice-area pages, advocate profiles, consultation forms and local SEO. <b>50% advance to book, 50% before live. Domain at actual cost.</b></p>
+      </div>
+      <div class="txp-grid">
+        <article class="txp-card">
+          <span class="txp-tag">For new chambers</span>
+          <h3 class="txp-name">Launch</h3>
+          <p class="txp-price">₹10,000 <small>one-time</small></p>
+          <p class="txp-note">A clean, credible website so clients can find your practice and request a consultation.</p>
+          <ul class="txp-list">
+            <li>Up to 5 pages — Home, Practice Areas, About, Contact, Consultation</li>
+            <li>Clean custom design in your chamber's logo &amp; colours</li>
+            <li>Mobile-first, fast-loading layout with no heavy animations</li>
+            <li>Consultation-request form, click-to-call &amp; WhatsApp button</li>
+            <li>Basic SEO + Google Search Console setup</li>
+            <li>2 revision rounds · delivery in 3 days</li>
+          </ul>
+          <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dlaunch%26demo%3Dadvocate" target="_top">Start with Launch <i aria-hidden="true">→</i></a>
+        </article>
+        <article class="txp-card is-pop">
+          <span class="txp-pop">★ Most popular</span>
+          <span class="txp-tag">For growing practices</span>
+          <h3 class="txp-name">Growth</h3>
+          <p class="txp-price">₹20,000 <small>one-time</small></p>
+          <p class="txp-note">Practice-area pages, advocate profiles and consultation booking with polished motion.</p>
+          <ul class="txp-list">
+            <li>Everything in Launch</li>
+            <li>Up to 8 custom pages</li>
+            <li>Custom animations &amp; interactions (spring reveals, animated counters, hover zoom, press feedback)</li>
+            <li>Gallery / menu / booking sections</li>
+            <li>Google Business Profile + Search Console setup</li>
+            <li>Content &amp; image polish included</li>
+            <li>3 revision rounds</li>
+            <li>Delivery in 10–14 days</li>
+          </ul>
+          <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dgrowth%26demo%3Dadvocate" target="_top">Start with Growth <i aria-hidden="true">→</i></a>
+        </article>
+        <article class="txp-card is-sig">
+          <span class="txp-tag">For established law firms</span>
+          <h3 class="txp-name">Signature</h3>
+          <p class="txp-price">₹30,000 <small>one-time</small></p>
+          <p class="txp-note">A premium client experience with cinematic motion and an AI assistant for common questions.</p>
+          <ul class="txp-list">
+            <li>Everything in Growth + up to 12 pages, premium custom layouts</li>
+            <li>Pages for every practice area, case-process explainers &amp; FAQ library</li>
+            <li>Advanced cinematic scroll animations &amp; premium micro-interactions (word-by-word titles, parallax, scroll progress, frosted nav)</li>
+            <li>AI chat assistant included — answers practice-area, fee &amp; consultation questions 24/7</li>
+            <li>Speed tuning (90+ target) + technical SEO, schema &amp; local SEO</li>
+            <li>Copywriting + content polish (final legal content approved by your chamber)</li>
+            <li>4 revision rounds · priority delivery in 14–18 days</li>
+          </ul>
+          <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dsignature%26demo%3Dadvocate" target="_top">Start with Signature <i aria-hidden="true">→</i></a>
+        </article>
+      </div>
+      <div class="txp-foot">
+        <p><b>Every plan:</b> 50% advance to book, 50% before live · hosting + SSL setup free · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
+        <a href="../index.html#pricing" target="_top">Compare full plans ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="disclaimer"><strong>Demo disclaimer:</strong> Niti Legal is a fictional law chamber shown for design showcase only. Nothing on this page is legal advice, an advertisement or a solicitation for legal work. Names, figures, fees, addresses and contact numbers are fictional; photos are from Unsplash. For a real law-firm website, all content and professional claims must be verified by the advocates and comply with Bar Council of India rules.</p>
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a href="#top" class="logo">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M8 21h8M7 7l-3 6a3 3 0 006 0L7 7zm10 0l-3 6a3 3 0 006 0l-3-6z"/></svg></span>
+            <span class="logo-copy"><b>Niti Legal</b><small>Advocates &amp; legal consultants</small></span>
+          </a>
+          <p>A fictional Patna chamber built around clear advice, careful preparation and direct communication — with a modern website to match.</p>
+        </div>
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5>Explore</h5>
+            <a href="#practice">Practice areas</a>
+            <a href="#about">About the chamber</a>
+            <a href="#process">How we work</a>
+            <a href="#faq">FAQs</a>
+            <a href="#consult">Book a consultation</a>
+            <a href="#website-plans">Website plans</a>
+          </div>
+          <div class="foot-col">
+            <h5>Chamber hours</h5>
+            <span>Mon–Sat · 10am – 7pm</span>
+            <span>Sunday · Closed</span>
+            <span>Appointments preferred</span>
+          </div>
+          <div class="foot-col">
+            <h5>Contact (demo)</h5>
+            <span>+91 98765 43210</span>
+            <span>hello@nitilegal.in</span>
+            <span>Fraser Road, Patna — 800001</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span>© <span data-year>2026</span> Niti Legal — sample demo website. Fictional chamber, sample content &amp; Unsplash photos.</span>
+        <span>Website demo by Therootx ✦ therootx</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/demo.js?v=20261226b"></script>
+  <script>
+    (function () {
+      "use strict";
+      var matter = document.getElementById("matter");
+      var wa = document.getElementById("consultWa");
+      var number = "919876543210";
+      var base = "https://wa.me/" + number + "?text=";
+      function syncWa() {
+        if (!wa) return;
+        var topic = matter && matter.value ? matter.value : "a legal matter";
+        wa.href = base + encodeURIComponent("Hi Niti Legal! I'd like to book a consultation about " + topic + ". Please share the next steps and fee details.");
+      }
+      if (matter) {
+        matter.addEventListener("change", syncWa);
+        var links = document.querySelectorAll(".prac-link[data-topic]");
+        Array.prototype.forEach.call(links, function (a) {
+          a.addEventListener("click", function () {
+            var topic = a.getAttribute("data-topic");
+            if (!matter) return;
+            for (var i = 0; i < matter.options.length; i++) {
+              if (matter.options[i].value === topic) { matter.value = topic; break; }
+            }
+            syncWa();
+          });
+        });
+      }
+      syncWa();
+    })();
+  </script>
+  <script src="assets/demo-plans.js?v=20261226b"></script>
+</body>
+</html>

@@ -642,6 +642,7 @@ html[data-plan="growth"] .tx-ai { display: none !important; }
 }
 
 .tx-planbar .tx-planbar-tabs {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -652,7 +653,32 @@ html[data-plan="growth"] .tx-ai { display: none !important; }
   background: rgba(255, 255, 255, 0.06);
 }
 
+/* Sliding iOS-style segmented-control thumb (position set by demo-plans.js) */
+.tx-planbar .tx-planbar-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  z-index: 0;
+  width: var(--tx-thumb-w, 0px);
+  border-radius: 999px;
+  background: #d9f24b;
+  box-shadow: 0 4px 14px -6px rgba(217, 242, 75, 0.65);
+  transform: translateX(var(--tx-thumb-x, 0px));
+  pointer-events: none;
+}
+
+.tx-planbar .tx-planbar-tabs.tx-thumb-ready .tx-planbar-thumb {
+  transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), width 0.42s cubic-bezier(0.32, 0.72, 0, 1), background 0.3s ease;
+}
+
+html[data-plan="signature"] .tx-planbar .tx-planbar-thumb {
+  background: linear-gradient(135deg, #f7e77e 0%, #d9f24b 72%);
+}
+
 .tx-planbar button {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -670,20 +696,17 @@ html[data-plan="growth"] .tx-ai { display: none !important; }
   text-transform: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .tx-planbar button:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
 
-.tx-planbar button[aria-pressed="true"] {
-  background: #d9f24b;
+.tx-planbar button[aria-pressed="true"],
+.tx-planbar button[aria-pressed="true"]:hover {
+  background: transparent;
   color: #15140f;
   font-weight: 700;
-  box-shadow: 0 4px 14px -6px rgba(217, 242, 75, 0.65);
-}
-
-.tx-planbar button[data-plan-btn="signature"][aria-pressed="true"] {
-  background: linear-gradient(135deg, #f7e77e 0%, #d9f24b 72%);
+  box-shadow: none;
 }
 
 .tx-planbar button:focus-visible { outline: 2px solid #fbf8f1; outline-offset: 2px; }
@@ -775,25 +798,52 @@ html[data-plan="growth"] .tx-ai { display: none !important; }
 html[data-plan="signature"] .tx-progress { display: block; }
 html.tx-reduced .tx-progress { display: none !important; }
 
-/* Scroll reveals: Growth (soft rise) / Signature (cinematic rise + zoom) */
-html.tx-motion {
-  --tx-rv-dur: 0.55s;
-  --tx-rv-y: 14px;
-  --tx-rv-scale: 1;
-  --tx-step: 50ms;
-  --tx-ease: cubic-bezier(0.22, 0.65, 0.26, 1);
+/* ============================================================
+   MOTION TIERS
+   Growth (₹20,000): smooth iOS-style spring reveals, gentle image
+   settle, counters, press feedback, frosted nav + hover zoom.
+   Signature (₹30,000): world-class cinematic layer — dramatic
+   reveals, word-by-word hero titles, slow image zoom, desktop image
+   drift, progress bar, counters + AI Assistant.
+   ============================================================ */
+
+/* Frosted-glass nav gains depth while scrolling (fixed/sticky headers) */
+html.tx-motion .tx-glass-nav {
+  transition: box-shadow 0.45s ease, -webkit-backdrop-filter 0.45s ease, backdrop-filter 0.45s ease;
+}
+html.tx-motion.tx-scrolled .tx-glass-nav {
+  -webkit-backdrop-filter: blur(22px) saturate(1.75) !important;
+  backdrop-filter: blur(22px) saturate(1.75) !important;
+  box-shadow: 0 16px 38px -26px rgba(0, 0, 0, 0.55);
 }
 
+/* Scroll reveals — Growth: iOS-like spring rise + subtle settle */
+html.tx-motion {
+  --tx-rv-dur: 0.7s;
+  --tx-rv-y: 22px;
+  --tx-rv-scale: 0.985;
+  --tx-step: 65ms;
+  --tx-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --tx-img-from: 1.035;
+  --tx-img-dur: 0.9s;
+  --tx-img-step: 65ms;
+}
+
+/* Scroll reveals — Signature: dramatic cinematic rise + scale */
 html[data-plan="signature"].tx-motion {
-  --tx-rv-dur: 0.85s;
-  --tx-rv-y: 30px;
-  --tx-rv-scale: 0.975;
-  --tx-step: 85ms;
-  --tx-ease: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --tx-rv-dur: 1.05s;
+  --tx-rv-y: 40px;
+  --tx-rv-scale: 0.955;
+  --tx-step: 100ms;
+  --tx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tx-img-from: 1.08;
+  --tx-img-dur: 1.5s;
+  --tx-img-step: 100ms;
 }
 
 @media (max-width: 760px) {
-  html[data-plan="signature"].tx-motion { --tx-rv-y: 18px; --tx-rv-dur: 0.7s; --tx-step: 65ms; }
+  html.tx-motion { --tx-rv-y: 16px; --tx-rv-dur: 0.62s; --tx-step: 55ms; }
+  html[data-plan="signature"].tx-motion { --tx-rv-y: 22px; --tx-rv-dur: 0.85s; --tx-step: 70ms; --tx-img-dur: 1.15s; }
 }
 
 html.tx-motion .tx-rv {
@@ -805,7 +855,9 @@ html.tx-motion .tx-rv {
 
 html.tx-motion .tx-rv.tx-in {
   opacity: 1;
-  animation: txReveal var(--tx-rv-dur) var(--tx-ease) calc(var(--tx-i, 0) * var(--tx-step)) both !important;
+  translate: 0 0;
+  scale: 1;
+  animation: txReveal var(--tx-rv-dur) var(--tx-ease) calc(var(--tx-i, 0) * var(--tx-step)) backwards !important;
 }
 
 @keyframes txReveal {
@@ -813,14 +865,46 @@ html.tx-motion .tx-rv.tx-in {
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-/* Signature: slow zoom-out on images inside revealed cards */
-html[data-plan="signature"].tx-motion .tx-rv.tx-rv-media img { scale: 1.07; }
+/* Slow image zoom-out on revealed media (both tiers, stronger in Signature) */
+html.tx-motion .tx-rv.tx-rv-media:not(.tx-in) img { scale: var(--tx-img-from); }
 
-html[data-plan="signature"].tx-motion .tx-rv.tx-rv-media.tx-in img {
-  animation: txImg 1.25s var(--tx-ease) calc(var(--tx-i, 0) * var(--tx-step)) both !important;
+html.tx-motion .tx-rv.tx-rv-media.tx-in img {
+  animation: txImg var(--tx-img-dur) var(--tx-ease) calc(var(--tx-i, 0) * var(--tx-img-step)) backwards !important;
 }
 
 @keyframes txImg {
-  from { scale: 1.07; }
+  from { scale: var(--tx-img-from); }
   to { scale: 1; }
 }
+
+/* Signature: word-by-word hero headline reveal */
+html[data-plan="signature"].tx-motion .tx-split .tx-word {
+  display: inline-block;
+  opacity: 0;
+}
+
+html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word {
+  animation: txWord 0.95s var(--tx-ease) calc(var(--tx-wi, 0) * 42ms + 70ms) both;
+}
+
+@keyframes txWord {
+  from { opacity: 0; translate: 0 0.55em; scale: 0.94; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@media (max-width: 760px) {
+  html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word { animation-duration: 0.7s; }
+}
+
+/* Hover zoom for clipped media cards that have no built-in hover zoom */
+@media (hover: hover) and (pointer: fine) {
+  html.tx-motion .tx-zoom img {
+    transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.tx-motion .tx-rv-media.tx-zoom:hover img,
+  html.tx-motion .tx-zoom:hover img { scale: 1.055; }
+}
+
+/* Reduced motion: instant state, no decorative transitions */
+html.tx-reduced .tx-planbar .tx-planbar-thumb { transition: none !important; }
+html.tx-reduced .tx-glass-nav { box-shadow: none !important; }

@@ -1,9 +1,11 @@
 /* Therootx demo plan versions — Launch / Growth / Signature.
    One demo, three versions:
    - Launch: simple landing page (fewer sections, no heavy animations)
-   - Growth: full site with smooth scroll reveals (light on phones)
-   - Signature (default): cinematic reveals, image zoom, hero parallax,
-     animated counters, scroll progress + AI Assistant. */
+   - Growth: full site with smooth iOS-style spring reveals, gentle image
+     settle, counters, press feedback, frosted nav + hover zoom
+   - Signature (default): world-class cinematic layer — dramatic reveals,
+     word-by-word hero titles, slow image zoom, desktop hero parallax,
+     progress bar, counters + AI Assistant. */
 (function () {
   "use strict";
 
@@ -25,13 +27,13 @@
     growth: {
       label: "Growth",
       price: "₹20k",
-      title: "Growth — full site with smooth scroll animations (₹20,000)",
-      toast: "Growth view · full site with smooth scroll animations"
+      title: "Growth — full site with smooth spring animations & polished UI (₹20,000)",
+      toast: "Growth view · smooth spring animations, polished UI & counters"
     },
     signature: {
       label: "Signature",
       price: "₹30k",
-      title: "Signature — cinematic scroll animations + AI Assistant (₹30,000)",
+      title: "Signature — world-class cinematic animations + AI Assistant (₹30,000)",
       toast: "Signature view · cinematic scroll animations + AI Assistant"
     }
   };
@@ -40,6 +42,7 @@
   var CONFIG = {
     agency: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       count: ".hero-stats b",
       items: [
@@ -61,6 +64,7 @@
     },
     clinic: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       items: [
         ".quick .quick-item",
@@ -73,6 +77,7 @@
     },
     coaching: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       count: ".stats .stat b",
       items: [
@@ -86,6 +91,7 @@
     },
     events: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       count: ".hero-meta b",
       items: [
@@ -97,6 +103,7 @@
     },
     fashion: {
       hero: ".hero .hero-copy > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       items: [
         "#new .sec-head", "#new .filters", "#new .prod-grid > *", "#new .wrap > p",
@@ -106,18 +113,21 @@
       ]
     },
     gym: {
-      hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      hero: ".hero .hero-grid > div:first-child > *, .hero-art > *",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       count: ".hero-stats b",
       items: [
-        "#programs .sec-head", "#programs .prog-grid > *",
-        "#schedule .split-grid > *",
+        "#programs .sec-head", "#programs .prog-shell",
+        "#schedule .split-col > .eyebrow", "#schedule .split-col > h3", "#schedule .split-col > p",
+        "#schedule .time-table li", "#schedule .perks li",
         "#plans .sec-head", "#plans .plans-grid > *", "#plans .plans-note",
         "#join .join-grid > *"
       ]
     },
     portfolio: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       count: ".hero-meta b",
       items: [
@@ -129,6 +139,7 @@
     },
     realestate: {
       hero: ".hero .hero-in > *",
+      title: ".hero h1",
       parallax: ".hero .hero-bg",
       count: ".stats .stat b",
       items: [
@@ -140,6 +151,7 @@
     },
     restaurant: {
       hero: ".hero .hero-copy > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       count: ".hero-meta b",
       items: [
@@ -151,6 +163,7 @@
     },
     salon: {
       hero: ".hero .hero-copy > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       items: [
         "#services .sec-head", "#services .svc-grid > *",
@@ -161,12 +174,27 @@
     },
     travel: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
       parallax: ".hero .hero-art",
       items: [
         "#destinations .sec-head", "#destinations .dest-grid > *",
         "#why .why-grid > *",
         "#included .sec-head", "#included .inc-grid > *", "#included .inc-note",
         "#enquire .enq-grid > *"
+      ]
+    },
+    advocate: {
+      hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
+      title: ".hero h1",
+      parallax: ".hero .hero-art",
+      count: ".hero-stats b",
+      items: [
+        ".trust .trust-item",
+        "#practice .sec-head", "#practice .prac-grid > *",
+        "#about .about-grid > *",
+        "#process .sec-head", "#process .proc-grid > *",
+        "#faq .sec-head", "#faq .faq-grid > *",
+        "#consult .consult-grid > *"
       ]
     }
   };
@@ -221,12 +249,34 @@
   bar.innerHTML =
     '<div class="tx-planbar-in">' +
       '<span class="tx-planbar-label"><i aria-hidden="true"></i>Therootx demo · 3 versions</span>' +
-      '<div class="tx-planbar-tabs" role="group" aria-label="Choose a plan version">' + tabsHtml + "</div>" +
+      '<div class="tx-planbar-tabs" role="group" aria-label="Choose a plan version">' +
+        '<span class="tx-planbar-thumb" aria-hidden="true"></span>' + tabsHtml +
+      "</div>" +
       '<a class="tx-planbar-link" href="#website-plans">See plan prices ↓</a>' +
     "</div>";
   body.insertBefore(bar, body.firstChild);
 
   var buttons = bar.querySelectorAll("[data-plan-btn]");
+  var tabsEl = bar.querySelector(".tx-planbar-tabs");
+  var thumbEl = bar.querySelector(".tx-planbar-thumb");
+  var thumbReady = false;
+
+  function positionThumb(mode) {
+    if (!tabsEl || !thumbEl) return;
+    var active = null;
+    Array.prototype.forEach.call(buttons, function (b) {
+      if (b.getAttribute("data-plan-btn") === mode) active = b;
+    });
+    if (!active) return;
+    tabsEl.style.setProperty("--tx-thumb-x", active.offsetLeft + "px");
+    tabsEl.style.setProperty("--tx-thumb-w", active.offsetWidth + "px");
+    if (!thumbReady) {
+      void thumbEl.offsetWidth;
+      tabsEl.classList.add("tx-thumb-ready");
+      thumbReady = true;
+    }
+  }
+
   Array.prototype.forEach.call(buttons, function (btn) {
     btn.addEventListener("click", function () {
       applyMode(btn.getAttribute("data-plan-btn"), { announce: true, updateUrl: true });
@@ -240,6 +290,7 @@
     e.preventDefault();
     var n = (i + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length;
     list[n].focus();
+    applyMode(list[n].getAttribute("data-plan-btn"), { announce: false, updateUrl: true });
   });
 
   var toast = document.createElement("div");
@@ -290,6 +341,8 @@
         el.style.removeProperty("top");
         el.removeAttribute("data-tx-top");
       }
+      if (isHeader && (pos === "fixed" || pos === "sticky")) el.classList.add("tx-glass-nav");
+      else el.classList.remove("tx-glass-nav");
     });
     root.style.setProperty("--tx-nav-h", navH + "px");
   }
@@ -298,8 +351,10 @@
      Reveal animations (Growth + Signature, motion allowed)
      ------------------------------------------------------------ */
   var rvEls = [];
+  var heroEls = [];
   var rvObserver = null;
   var revealActive = false;
+  var splitOriginals = [];
 
   function revealGroupSelectors() {
     var groups = [];
@@ -311,26 +366,145 @@
     return groups;
   }
 
+  /* Signature: split hero headline into word spans for a cinematic rise */
+  function splitTitle(el) {
+    if (!el || el.getAttribute("data-tx-split") === "1") return;
+    splitOriginals.push({ el: el, html: el.innerHTML });
+    var wordIdx = 0;
+    function addWordsToFragment(text) {
+      var frag = document.createDocumentFragment();
+      var parts = String(text || "").split(/(\s+)/);
+      parts.forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement("span");
+        w.className = "tx-word";
+        w.style.setProperty("--tx-wi", String(Math.min(wordIdx, 12)));
+        wordIdx++;
+        w.textContent = part;
+        frag.appendChild(w);
+      });
+      return frag;
+    }
+    function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 3) {
+          if (!/\S/.test(child.nodeValue || "")) return;
+          node.replaceChild(addWordsToFragment(child.nodeValue), child);
+        } else if (child.nodeType === 1) {
+          var tag = child.tagName;
+          if (tag === "BR" || tag === "SVG" || tag === "SCRIPT" || tag === "STYLE") return;
+          var cs = window.getComputedStyle(child);
+          var bg = cs.backgroundColor || "";
+          var atomic = cs.backgroundImage !== "none" ||
+            cs.backgroundClip === "text" || cs.webkitBackgroundClip === "text" ||
+            (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent");
+          if (atomic) {
+            var w = document.createElement("span");
+            w.className = "tx-word";
+            w.style.setProperty("--tx-wi", String(Math.min(wordIdx, 12)));
+            wordIdx++;
+            var parent = child.parentNode;
+            parent.insertBefore(w, child);
+            w.appendChild(child);
+          } else {
+            walk(child);
+          }
+        }
+      });
+    }
+    walk(el);
+    if (!wordIdx) {
+      splitOriginals.pop();
+      return;
+    }
+    el.setAttribute("data-tx-split", "1");
+    el.classList.add("tx-split");
+  }
+
+  function restoreTitles() {
+    splitOriginals.forEach(function (item) {
+      try {
+        item.el.innerHTML = item.html;
+        item.el.classList.remove("tx-split", "tx-words-in");
+        item.el.removeAttribute("data-tx-split");
+      } catch (e) {}
+    });
+    splitOriginals = [];
+  }
+
   function setupReveals() {
     if (revealActive) return;
     revealActive = true;
     var seen = [];
+    var titleEls = [];
+    if (currentMode === "signature" && cfg.title) {
+      Array.prototype.forEach.call(document.querySelectorAll(cfg.title), function (el) {
+        if (el.closest(".tx-planbar, .tx-ai")) return;
+        titleEls.push(el);
+        splitTitle(el);
+      });
+    }
+    var heroMatch = [];
+    if (cfg.hero) {
+      Array.prototype.forEach.call(document.querySelectorAll(cfg.hero), function (el) {
+        heroMatch.push(el);
+      });
+    }
     revealGroupSelectors().forEach(function (sel) {
       var els = document.querySelectorAll(sel);
       Array.prototype.forEach.call(els, function (el, i) {
         if (!el || el.nodeType !== 1 || seen.indexOf(el) !== -1) return;
         if (el.closest(".tx-planbar, .tx-ai")) return;
+        /* Signature titles are animated word-by-word instead of as one block */
+        if (titleEls.indexOf(el) !== -1) return;
         seen.push(el);
         el.classList.add("tx-rv");
         if (i > 0) el.style.setProperty("--tx-i", String(Math.min(i, 5)));
         rvEls.push(el);
+        if (heroMatch.indexOf(el) !== -1) heroEls.push(el);
       });
     });
     rvEls.forEach(function (el) {
-      if (el.tagName !== "IMG" && el.querySelector("img")) el.classList.add("tx-rv-media");
+      if (el.tagName !== "IMG" && el.querySelector("img") && !el.hasAttribute("data-tx-plain")) el.classList.add("tx-rv-media");
+    });
+    /* Clipped media without a built-in hover zoom gets a soft Growth/Signature zoom */
+    function imgHasHoverTransition(img) {
+      var cs = window.getComputedStyle(img);
+      var props = (cs.transitionProperty || "all").split(",");
+      var durs = (cs.transitionDuration || "0s").split(",");
+      for (var i = 0; i < durs.length; i++) {
+        if (parseFloat(durs[i]) > 0) {
+          var prop = props[Math.min(i, props.length - 1)] || "all";
+          if (/transform|scale|all/.test(prop)) return true;
+        }
+      }
+      return false;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".tx-rv-media"), function (root) {
+      var imgs = Array.prototype.slice.call(root.querySelectorAll("img"));
+      Array.prototype.forEach.call(imgs, function (img) {
+        if (img.closest(".tx-planbar, .tx-ai")) return;
+        if (imgHasHoverTransition(img)) return;
+        /* Nearest clipped ancestor inside the revealed media group */
+        var box = img.parentElement;
+        while (box && box !== root.parentElement) {
+          var cs = window.getComputedStyle(box);
+          if (/hidden|clip/.test(cs.overflow + " " + cs.overflowY)) break;
+          if (box === root) { box = null; break; }
+          box = box.parentElement;
+        }
+        if (!box || box === document.body || box === document.documentElement) return;
+        var boxImgs = box.querySelectorAll("img");
+        for (var i = 0; i < boxImgs.length; i++) {
+          if (imgHasHoverTransition(boxImgs[i])) return;
+        }
+        box.classList.add("tx-zoom");
+      });
     });
     if (!("IntersectionObserver" in window)) {
       rvEls.forEach(function (el) { el.classList.add("tx-in"); });
+      titleEls.forEach(function (el) { el.classList.add("tx-words-in"); });
       return;
     }
     rvObserver = new IntersectionObserver(function (entries) {
@@ -342,21 +516,37 @@
         el.classList.add("tx-in");
       });
     }, { rootMargin: "0px 0px -7% 0px", threshold: 0.05 });
-    rvEls.forEach(function (el) { rvObserver.observe(el); });
+    rvEls.forEach(function (el) {
+      if (heroEls.indexOf(el) === -1) rvObserver.observe(el);
+    });
+    /* Hero entrance plays immediately on load (never waits for scroll) */
+    window.requestAnimationFrame(function () {
+      heroEls.forEach(function (el) {
+        if (el.classList.contains("tx-rv")) el.classList.add("tx-in");
+      });
+      titleEls.forEach(function (el) {
+        if (el.classList.contains("tx-split")) el.classList.add("tx-words-in");
+      });
+    });
   }
 
   function teardownReveals() {
     if (rvObserver) { rvObserver.disconnect(); rvObserver = null; }
+    restoreTitles();
     rvEls.forEach(function (el) {
-      el.classList.remove("tx-rv", "tx-rv-media", "tx-in");
+      el.classList.remove("tx-rv", "tx-rv-media", "tx-in", "tx-zoom");
       el.style.removeProperty("--tx-i");
     });
+    Array.prototype.forEach.call(document.querySelectorAll(".tx-zoom"), function (el) {
+      el.classList.remove("tx-zoom");
+    });
     rvEls = [];
+    heroEls = [];
     revealActive = false;
   }
 
   /* ------------------------------------------------------------
-     Signature: animated number counters (stats)
+     Animated number counters (Growth + Signature)
      ------------------------------------------------------------ */
   var countRecords = [];
   var countObserver = null;
@@ -424,12 +614,12 @@
     if (rec.done) return;
     rec.done = true;
     var start = 0;
-    var dur = 900;
+    var dur = currentMode === "signature" ? 1200 : 750;
     function step(ts) {
       if (!start) start = ts;
       var t = Math.min(1, (ts - start) / dur);
       var e = 1 - Math.pow(1 - t, 3);
-      if (t >= 1 || currentMode !== "signature" || !motionOK) {
+      if (t >= 1 || currentMode === "launch" || !motionOK) {
         rec.node.nodeValue = rec.prefix + rec.num + rec.suffix;
         return;
       }
@@ -449,7 +639,7 @@
   }
 
   /* ------------------------------------------------------------
-     Signature: scroll progress bar + hero parallax
+     Signature: scroll progress bar + desktop hero parallax
      ------------------------------------------------------------ */
   var parallaxEls = cfg.parallax ? Array.prototype.slice.call(document.querySelectorAll(cfg.parallax)) : [];
   var scrollTicking = false;
@@ -463,6 +653,7 @@
 
   function updateScrollUI() {
     var y = window.scrollY || window.pageYOffset || 0;
+    root.classList.toggle("tx-scrolled", y > 28);
     if (currentMode === "signature") {
       var doc = document.documentElement;
       var max = Math.max(0, doc.scrollHeight - window.innerHeight);
@@ -492,6 +683,56 @@
   }
 
   /* ------------------------------------------------------------
+     Press feedback: iOS-style spring press on buttons & CTAs
+     (Web Animations API — does not clash with demo CSS transitions)
+     ------------------------------------------------------------ */
+  var PRESS_SEL = ".btn, .txp-btn, .nav-cta, .btn-nav, .prog-btn, .prop-cta, .submit-btn, .hc-btn, .why-cta, .pill, .radio-pill, .prog-arrow, .prog-dot, button[type='submit']";
+  var pressEl = null;
+  var pressAnim = null;
+
+  function pressTarget(e) {
+    if (!motionOK || currentMode === "launch") return null;
+    if (e.pointerType === "mouse" && e.button !== 0) return null;
+    var t = e.target && e.target.closest ? e.target.closest(PRESS_SEL) : null;
+    if (!t || t.closest(".tx-planbar, .tx-ai") || t.disabled) return null;
+    if (!/^(A|BUTTON|LABEL)$/.test(t.tagName) && t.getAttribute("role") !== "button") return null;
+    return t;
+  }
+
+  function releasePress(spring) {
+    if (!pressEl) return;
+    var el = pressEl;
+    pressEl = null;
+    if (pressAnim) {
+      try { pressAnim.cancel(); } catch (e) {}
+      pressAnim = null;
+    }
+    if (!spring || !motionOK || typeof el.animate !== "function" || !el.isConnected) return;
+    try {
+      el.animate(
+        [{ scale: 0.955 }, { scale: 1 }],
+        { duration: 360, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" }
+      );
+    } catch (e) {}
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    var t = pressTarget(e);
+    if (!t || typeof t.animate !== "function") return;
+    releasePress(false);
+    pressEl = t;
+    try {
+      pressAnim = t.animate(
+        [{ scale: 1 }, { scale: 0.955 }],
+        { duration: 110, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }
+      );
+    } catch (err) { pressAnim = null; }
+  }, { passive: true });
+  window.addEventListener("pointerup", function () { releasePress(true); }, { passive: true });
+  window.addEventListener("pointercancel", function () { releasePress(true); }, { passive: true });
+  window.addEventListener("blur", function () { releasePress(false); });
+
+  /* ------------------------------------------------------------
      Mode switching
      ------------------------------------------------------------ */
   var currentMode = "signature";
@@ -508,14 +749,18 @@
     Array.prototype.forEach.call(buttons, function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-plan-btn") === mode ? "true" : "false");
     });
+    positionThumb(mode);
     if (mode !== "signature" && panelEl && !panelEl.hidden && aiCloseBtn) aiCloseBtn.click();
     var hideLinks = mode === "launch";
     launchHiddenLinks.forEach(function (el) { el.classList.toggle("tx-lh", hideLinks); });
     var motion = motionOK && mode !== "launch";
     if (motion) {
+      /* Replay reveals/counters so each switch previews that tier's motion */
+      if (revealActive) teardownReveals();
+      if (countRecords.length || countObserver) teardownCount();
       root.classList.add("tx-motion");
       setupReveals();
-      if (mode === "signature") setupCount(); else teardownCount();
+      setupCount();
     } else {
       teardownReveals();
       teardownCount();
@@ -525,6 +770,9 @@
     updateScrollUI();
     if (opts.updateUrl) setUrlPlan(mode);
     if (opts.announce) showToast(mode);
+    try {
+      document.dispatchEvent(new CustomEvent("txplanchange", { detail: { mode: mode, motion: motion } }));
+    } catch (e) {}
   }
 
   function getModeFromUrl() {
@@ -554,16 +802,22 @@
   root.classList.toggle("tx-reduced", !motionOK);
   syncHeaderOffsets();
   applyMode(getModeFromUrl() || "signature", { announce: false, updateUrl: false });
+  window.requestAnimationFrame(function () { positionThumb(currentMode); });
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("load", function () {
     syncHeaderOffsets();
+    positionThumb(currentMode);
     updateScrollUI();
   });
   window.addEventListener("resize", function () {
     syncHeaderOffsets();
+    positionThumb(currentMode);
     updateScrollUI();
   });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { positionThumb(currentMode); }).catch(function () {});
+  }
   if (mq) {
     var onMqChange = function () {
       motionOK = !mq.matches;

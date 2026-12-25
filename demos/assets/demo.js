@@ -28,7 +28,8 @@
     realestate: "Hi Keynest Realty! I'd like to know about property options.",
     restaurant: "Hi Tadka House! I'd like to book a table or place an order.",
     salon: "Hi Glow Room! I'd like to book an appointment.",
-    travel: "Hi Wanderly! I'd like to know about trip packages."
+    travel: "Hi Wanderly! I'd like to know about trip packages.",
+    advocate: "Hi Niti Legal! I'd like to ask about a consultation."
   };
   if (!document.querySelector(".wa-float")) {
     var body = document.body;
@@ -113,7 +114,8 @@
       realestate: "Keynest Realty",
       restaurant: "Tadka House",
       salon: "Glow Room",
-      travel: "Wanderly"
+      travel: "Wanderly",
+      advocate: "Niti Legal"
     };
     var aiSlug = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
     var aiDemoName = AI_NAMES[aiSlug] || "this website";

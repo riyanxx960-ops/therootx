@@ -49,7 +49,7 @@ window.THEROOTX_CONFIG = {
       name: "Growth",
       price: "₹20,000",
       priceShort: "20k",
-      note: "For growing brands — up to 8 custom pages + animations & content polish",
+      note: "For growing brands — up to 8 custom pages, smooth spring animations, animated counters & content polish",
       timeline: "10–14 days"
     },
     signature: {
@@ -57,7 +57,7 @@ window.THEROOTX_CONFIG = {
       name: "Signature",
       price: "₹30,000",
       priceShort: "30k",
-      note: "Up to 12 pages, high-performance animated website + AI assistant included",
+      note: "Up to 12 premium pages, world-class cinematic animation (word-by-word titles, parallax, scroll progress) + AI assistant included",
       timeline: "14–18 days"
     },
     ecom: {
@@ -89,7 +89,7 @@ window.THEROOTX_CONFIG = {
       name: "Animation Pack",
       price: "₹7,999",
       priceShort: "8k",
-      note: "Premium scroll scenes, parallax, reveal FX and micro-interactions",
+      note: "Cinematic scroll scenes, word-by-word hero titles, parallax, scroll progress, reveals and micro-interactions",
       timeline: "3–5 days extra"
     },
     ai: {
@@ -215,6 +215,14 @@ window.THEROOTX_CONFIG = {
       label: "Coaching & Tuition",
       tagline: "Friendly coaching site with courses, results & demo-class form.",
       color: "#1f4fd8"
+    },
+    {
+      slug: "advocate",
+      name: "Niti Legal",
+      category: "business",
+      label: "Law Firm & Advocate",
+      tagline: "Refined chamber site with practice areas, process & consultation booking.",
+      color: "#14231e"
     }
   ]
 };
