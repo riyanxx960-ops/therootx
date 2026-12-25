@@ -802,9 +802,10 @@ html.tx-reduced .tx-progress { display: none !important; }
    MOTION TIERS
    Growth (₹20,000): smooth iOS-style spring reveals, gentle image
    settle, counters, press feedback, frosted nav + hover zoom.
-   Signature (₹30,000): world-class cinematic layer — dramatic
-   reveals, word-by-word hero titles, slow image zoom, desktop image
-   drift, progress bar, counters + AI Assistant.
+   Signature (₹30,000): world-class cinematic layer — focus-pull
+   reveals, word-by-word hero & section titles, slow image push-in,
+   floating hero accents, cursor + scroll depth, progress bar,
+   counters + AI Assistant.
    ============================================================ */
 
 /* Frosted-glass nav gains depth while scrolling (fixed/sticky headers) */
@@ -827,23 +828,36 @@ html.tx-motion {
   --tx-img-from: 1.035;
   --tx-img-dur: 0.9s;
   --tx-img-step: 65ms;
+  --tx-zoom-scale: 1.055;
+  --tx-zoom-dur: 0.8s;
 }
 
-/* Scroll reveals — Signature: dramatic cinematic rise + scale */
+/* Scroll reveals — Signature: dramatic cinematic rise + soft focus */
 html[data-plan="signature"].tx-motion {
   --tx-rv-dur: 1.05s;
-  --tx-rv-y: 40px;
-  --tx-rv-scale: 0.955;
+  --tx-rv-y: 42px;
+  --tx-rv-scale: 0.95;
+  --tx-rv-blur: 6px;
   --tx-step: 100ms;
   --tx-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --tx-img-from: 1.08;
-  --tx-img-dur: 1.5s;
+  --tx-img-from: 1.09;
+  --tx-img-dur: 1.65s;
+  --tx-img-blur: 11px;
   --tx-img-step: 100ms;
+  --tx-zoom-scale: 1.078;
+  --tx-zoom-dur: 1.05s;
 }
 
 @media (max-width: 760px) {
   html.tx-motion { --tx-rv-y: 16px; --tx-rv-dur: 0.62s; --tx-step: 55ms; }
-  html[data-plan="signature"].tx-motion { --tx-rv-y: 22px; --tx-rv-dur: 0.85s; --tx-step: 70ms; --tx-img-dur: 1.15s; }
+  html[data-plan="signature"].tx-motion {
+    --tx-rv-y: 22px;
+    --tx-rv-dur: 0.85s;
+    --tx-rv-blur: 3px;
+    --tx-step: 70ms;
+    --tx-img-dur: 1.2s;
+    --tx-img-blur: 5px;
+  }
 }
 
 html.tx-motion .tx-rv {
@@ -865,6 +879,16 @@ html.tx-motion .tx-rv.tx-in {
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
+/* Signature only: reveals pull focus while rising */
+html[data-plan="signature"].tx-motion .tx-rv.tx-in {
+  animation-name: txRevealCine !important;
+}
+
+@keyframes txRevealCine {
+  from { opacity: 0; translate: 0 var(--tx-rv-y); scale: var(--tx-rv-scale); filter: blur(var(--tx-rv-blur, 6px)); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+
 /* Slow image zoom-out on revealed media (both tiers, stronger in Signature) */
 html.tx-motion .tx-rv.tx-rv-media:not(.tx-in) img { scale: var(--tx-img-from); }
 
@@ -877,6 +901,17 @@ html.tx-motion .tx-rv.tx-rv-media.tx-in img {
   to { scale: 1; }
 }
 
+/* Signature only: large media gets a cinematic focus-pull push-in */
+html[data-plan="signature"].tx-motion .tx-rv.tx-rv-media.tx-cine-media.tx-in img {
+  animation-name: txImgCine !important;
+}
+
+@keyframes txImgCine {
+  0% { scale: var(--tx-img-from); filter: blur(var(--tx-img-blur, 11px)) brightness(1.07); }
+  58% { filter: blur(0) brightness(1); }
+  100% { scale: 1; filter: blur(0); }
+}
+
 /* Signature: word-by-word hero headline reveal */
 html[data-plan="signature"].tx-motion .tx-split .tx-word {
   display: inline-block;
@@ -884,25 +919,62 @@ html[data-plan="signature"].tx-motion .tx-split .tx-word {
 }
 
 html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word {
-  animation: txWord 0.95s var(--tx-ease) calc(var(--tx-wi, 0) * 42ms + 70ms) both;
+  animation: txWord 1.02s var(--tx-ease) calc(var(--tx-wi, 0) * 46ms + 70ms) both;
 }
 
 @keyframes txWord {
-  from { opacity: 0; translate: 0 0.55em; scale: 0.94; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from { opacity: 0; translate: 0 0.6em; scale: 0.93; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+
+/* Signature: section headings reveal word-by-word as they enter */
+html[data-plan="signature"].tx-motion .tx-split-h2.tx-words-in .tx-word {
+  animation: txWordH2 0.92s var(--tx-ease) calc(var(--tx-wi, 0) * 34ms + 40ms) both;
+}
+
+@keyframes txWordH2 {
+  from { opacity: 0; translate: 0 0.52em; filter: blur(7px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+/* Signature: gentle ambient drift on floating hero accents (does not touch inline transforms) */
+html[data-plan="signature"].tx-motion .tx-float {
+  animation: txFloat var(--tx-float-dur, 6.4s) ease-in-out var(--tx-float-delay, 0s) infinite !important;
+  will-change: translate, rotate;
+}
+
+@keyframes txFloat {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 calc(var(--tx-float-d, 9px) * -1); rotate: var(--tx-float-r, 0.7deg); }
 }
 
 @media (max-width: 760px) {
-  html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word { animation-duration: 0.7s; }
+  html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word { animation-duration: 0.72s; }
+  html[data-plan="signature"].tx-motion .tx-split-h2.tx-words-in .tx-word { animation-duration: 0.72s; }
+}
+
+/* Signature: per-demo cinema accents */
+html[data-demo="realestate"][data-plan="signature"].tx-motion .hero-bg img {
+  animation: txImgCine var(--tx-img-dur) var(--tx-ease) 60ms backwards !important;
+}
+
+html[data-demo="gym"][data-plan="signature"].tx-motion .hero-video {
+  animation: txVideoDrift 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes txVideoDrift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09) translateY(-1.2%); }
 }
 
 /* Hover zoom for clipped media cards that have no built-in hover zoom */
 @media (hover: hover) and (pointer: fine) {
   html.tx-motion .tx-zoom img {
-    transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: scale var(--tx-zoom-dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1);
   }
   html.tx-motion .tx-rv-media.tx-zoom:hover img,
-  html.tx-motion .tx-zoom:hover img { scale: 1.055; }
+  html.tx-motion .tx-zoom:hover img { scale: var(--tx-zoom-scale, 1.055); }
 }
 
 /* Reduced motion: instant state, no decorative transitions */

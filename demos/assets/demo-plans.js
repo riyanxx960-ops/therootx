@@ -3,9 +3,10 @@
    - Launch: simple landing page (fewer sections, no heavy animations)
    - Growth: full site with smooth iOS-style spring reveals, gentle image
      settle, counters, press feedback, frosted nav + hover zoom
-   - Signature (default): world-class cinematic layer — dramatic reveals,
-     word-by-word hero titles, slow image zoom, desktop hero parallax,
-     progress bar, counters + AI Assistant. */
+   - Signature (default): world-class cinematic layer — focus-pull
+     reveals, word-by-word hero & section titles, slow image push-in,
+     floating hero accents, cursor + scroll depth, progress bar,
+     counters + AI Assistant. */
 (function () {
   "use strict";
 
@@ -352,6 +353,8 @@
      ------------------------------------------------------------ */
   var rvEls = [];
   var heroEls = [];
+  var h2Els = [];
+  var floatEls = [];
   var rvObserver = null;
   var revealActive = false;
   var splitOriginals = [];
@@ -366,10 +369,11 @@
     return groups;
   }
 
-  /* Signature: split hero headline into word spans for a cinematic rise */
-  function splitTitle(el) {
+  /* Signature: split headlines into word spans for a cinematic rise */
+  function splitTitle(el, kind) {
     if (!el || el.getAttribute("data-tx-split") === "1") return;
     splitOriginals.push({ el: el, html: el.innerHTML });
+    var maxIdx = kind === "h2" ? 11 : 12;
     var wordIdx = 0;
     function addWordsToFragment(text) {
       var frag = document.createDocumentFragment();
@@ -379,7 +383,7 @@
         if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
         var w = document.createElement("span");
         w.className = "tx-word";
-        w.style.setProperty("--tx-wi", String(Math.min(wordIdx, 12)));
+        w.style.setProperty("--tx-wi", String(Math.min(wordIdx, maxIdx)));
         wordIdx++;
         w.textContent = part;
         frag.appendChild(w);
@@ -402,7 +406,7 @@
           if (atomic) {
             var w = document.createElement("span");
             w.className = "tx-word";
-            w.style.setProperty("--tx-wi", String(Math.min(wordIdx, 12)));
+            w.style.setProperty("--tx-wi", String(Math.min(wordIdx, maxIdx)));
             wordIdx++;
             var parent = child.parentNode;
             parent.insertBefore(w, child);
@@ -420,13 +424,14 @@
     }
     el.setAttribute("data-tx-split", "1");
     el.classList.add("tx-split");
+    if (kind === "h2") el.classList.add("tx-split-h2");
   }
 
   function restoreTitles() {
     splitOriginals.forEach(function (item) {
       try {
         item.el.innerHTML = item.html;
-        item.el.classList.remove("tx-split", "tx-words-in");
+        item.el.classList.remove("tx-split", "tx-split-h2", "tx-words-in");
         item.el.removeAttribute("data-tx-split");
       } catch (e) {}
     });
@@ -443,6 +448,16 @@
         if (el.closest(".tx-planbar, .tx-ai")) return;
         titleEls.push(el);
         splitTitle(el);
+      });
+    }
+    if (currentMode === "signature") {
+      /* Signature: section headings reveal word-by-word as they enter */
+      Array.prototype.forEach.call(document.querySelectorAll("h2"), function (el) {
+        if (el.closest(".tx-planbar, .tx-ai, #txAiPanel, .txp, .sr-only, [hidden]")) return;
+        if (el.classList.contains("tx-split") || el.hasAttribute("data-tx-split")) return;
+        if (el.querySelector("a, button, input, textarea, select")) return;
+        splitTitle(el, "h2");
+        if (el.classList.contains("tx-split-h2")) h2Els.push(el);
       });
     }
     var heroMatch = [];
@@ -502,9 +517,53 @@
         box.classList.add("tx-zoom");
       });
     });
+    if (currentMode === "signature") {
+      /* Signature: large media gets a cinematic focus-pull reveal */
+      Array.prototype.forEach.call(document.querySelectorAll(".tx-rv-media"), function (root) {
+        if (root.closest(".tx-planbar, .tx-ai, #txAiPanel")) return;
+        var imgs = root.querySelectorAll("img");
+        for (var i = 0; i < imgs.length; i++) {
+          var r = imgs[i].getBoundingClientRect();
+          if ((r.width >= 240 && r.height >= 140) || (r.height >= 220 && r.width >= 140)) {
+            root.classList.add("tx-cine-media");
+            break;
+          }
+        }
+      });
+      /* Signature: gentle ambient drift on floating hero accents */
+      var FLOAT_RE = /(float|tag|badge|sticker|seal|stamp|orb|live|pill|rating|hand|ha-card|price|name-card)/i;
+      var NO_FLOAT_RE = /(cap|caption|watermark|bg|shade|word|script|inset|slot|outline|small|deco|thumb|arrow|dot|icon|logo|avatar|face|photo|img)/i;
+      Array.prototype.forEach.call(document.querySelectorAll(".hero *"), function (el) {
+        if (el.closest(".tx-planbar, .tx-ai, #txAiPanel, .nav, header, nav, form")) return;
+        var cs = window.getComputedStyle(el);
+        if (!/absolute|fixed/.test(cs.position)) return;
+        if (cs.animationName && cs.animationName !== "none") return;
+        if (el.classList.contains("tx-rv")) return;
+        if (cs.display === "none" || cs.visibility === "hidden") return;
+        var r = el.getBoundingClientRect();
+        if (r.width < 24 || r.height < 20 || r.width > 560 || r.height > 560) return;
+        if (r.width > window.innerWidth * 0.6) return;
+        var tokens = (el.getAttribute("class") || "").split(/\s+/);
+        var hit = false, blocked = false;
+        tokens.forEach(function (t) {
+          if (!t) return;
+          if (FLOAT_RE.test(t)) hit = true;
+          if (NO_FLOAT_RE.test(t)) blocked = true;
+        });
+        if (!hit || blocked) return;
+        el.classList.add("tx-float");
+        var k = floatEls.length;
+        el.style.setProperty("--tx-float-dur", (6.2 + (k % 3) * 0.9).toFixed(1) + "s");
+        el.style.setProperty("--tx-float-delay", (-(k * 0.85)).toFixed(2) + "s");
+        el.style.setProperty("--tx-float-d", (7 + (k % 3) * 2) + "px");
+        el.style.setProperty("--tx-float-r", (k % 2 ? "-0.7deg" : "0.7deg"));
+        floatEls.push(el);
+      });
+    }
     if (!("IntersectionObserver" in window)) {
       rvEls.forEach(function (el) { el.classList.add("tx-in"); });
       titleEls.forEach(function (el) { el.classList.add("tx-words-in"); });
+      h2Els.forEach(function (el) { el.classList.add("tx-words-in"); });
       return;
     }
     rvObserver = new IntersectionObserver(function (entries) {
@@ -512,6 +571,10 @@
         if (!entry.isIntersecting) return;
         var el = entry.target;
         if (rvObserver) rvObserver.unobserve(el);
+        if (el.classList.contains("tx-split-h2")) {
+          el.classList.add("tx-words-in");
+          return;
+        }
         void el.offsetWidth;
         el.classList.add("tx-in");
       });
@@ -519,6 +582,7 @@
     rvEls.forEach(function (el) {
       if (heroEls.indexOf(el) === -1) rvObserver.observe(el);
     });
+    h2Els.forEach(function (el) { rvObserver.observe(el); });
     /* Hero entrance plays immediately on load (never waits for scroll) */
     window.requestAnimationFrame(function () {
       heroEls.forEach(function (el) {
@@ -534,14 +598,23 @@
     if (rvObserver) { rvObserver.disconnect(); rvObserver = null; }
     restoreTitles();
     rvEls.forEach(function (el) {
-      el.classList.remove("tx-rv", "tx-rv-media", "tx-in", "tx-zoom");
+      el.classList.remove("tx-rv", "tx-rv-media", "tx-in", "tx-zoom", "tx-cine-media");
       el.style.removeProperty("--tx-i");
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".tx-zoom"), function (el) {
-      el.classList.remove("tx-zoom");
+    Array.prototype.forEach.call(document.querySelectorAll(".tx-zoom, .tx-cine-media"), function (el) {
+      el.classList.remove("tx-zoom", "tx-cine-media");
+    });
+    floatEls.forEach(function (el) {
+      el.classList.remove("tx-float");
+      el.style.removeProperty("--tx-float-dur");
+      el.style.removeProperty("--tx-float-delay");
+      el.style.removeProperty("--tx-float-d");
+      el.style.removeProperty("--tx-float-r");
     });
     rvEls = [];
     heroEls = [];
+    h2Els = [];
+    floatEls = [];
     revealActive = false;
   }
 
@@ -639,16 +712,39 @@
   }
 
   /* ------------------------------------------------------------
-     Signature: scroll progress bar + desktop hero parallax
+     Signature: scroll progress bar, desktop hero parallax + cursor depth
      ------------------------------------------------------------ */
   var parallaxEls = cfg.parallax ? Array.prototype.slice.call(document.querySelectorAll(cfg.parallax)) : [];
   var scrollTicking = false;
   var parallaxOn = false;
+  var pointerX = 0;
+  var pointerY = 0;
+  var parallaxRaf = 0;
 
   function resetParallax() {
     if (!parallaxOn) return;
     parallaxEls.forEach(function (el) { el.style.transform = ""; });
     parallaxOn = false;
+  }
+
+  function parallaxReady() {
+    return currentMode === "signature" && motionOK && window.innerWidth >= 900 && parallaxEls.length > 0;
+  }
+
+  function applyParallax() {
+    if (!parallaxReady()) { resetParallax(); return; }
+    var y = window.scrollY || window.pageYOffset || 0;
+    var py = Math.min(y * 0.075, 44);
+    parallaxEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var fullBleed = r.width >= window.innerWidth * 0.85;
+      var tx = fullBleed ? 0 : pointerX * 8;
+      var ty = py + (fullBleed ? 0 : pointerY * 5);
+      el.style.transform = (Math.abs(tx) < 0.01 && Math.abs(ty) < 0.01)
+        ? ""
+        : "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0)";
+    });
+    parallaxOn = true;
   }
 
   function updateScrollUI() {
@@ -659,18 +755,34 @@
       var max = Math.max(0, doc.scrollHeight - window.innerHeight);
       var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
       progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
-      /* Desktop-only, capped parallax — phones stay light (no scroll-linked transforms) */
-      if (motionOK && window.innerWidth >= 900 && parallaxEls.length) {
-        var py = Math.min(y * 0.06, 34);
-        parallaxEls.forEach(function (el) { el.style.transform = "translate3d(0, " + py.toFixed(1) + "px, 0)"; });
-        parallaxOn = true;
-      } else {
-        resetParallax();
-      }
+      /* Desktop-only, capped depth — phones stay light (no scroll-linked transforms) */
+      applyParallax();
     } else {
       progress.style.transform = "scaleX(0)";
       resetParallax();
     }
+  }
+
+  function onPointerMove(e) {
+    if (!parallaxReady() || (e.pointerType && e.pointerType !== "mouse")) return;
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var r = hero.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    pointerX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+    pointerY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+    if (parallaxRaf) return;
+    parallaxRaf = window.requestAnimationFrame(function () {
+      parallaxRaf = 0;
+      applyParallax();
+    });
+  }
+
+  function onPointerLeave() {
+    if (!pointerX && !pointerY) return;
+    pointerX = 0;
+    pointerY = 0;
+    applyParallax();
   }
 
   function onScroll() {
@@ -766,7 +878,11 @@
       teardownCount();
       root.classList.remove("tx-motion");
     }
-    if (!(motion && mode === "signature")) resetParallax();
+    if (!(motion && mode === "signature")) {
+      pointerX = 0;
+      pointerY = 0;
+      resetParallax();
+    }
     updateScrollUI();
     if (opts.updateUrl) setUrlPlan(mode);
     if (opts.announce) showToast(mode);
@@ -805,6 +921,9 @@
   window.requestAnimationFrame(function () { positionThumb(currentMode); });
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  document.addEventListener("mouseleave", onPointerLeave);
+  window.addEventListener("blur", onPointerLeave);
   window.addEventListener("load", function () {
     syncHeaderOffsets();
     positionThumb(currentMode);

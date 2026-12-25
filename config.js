@@ -57,7 +57,7 @@ window.THEROOTX_CONFIG = {
       name: "Signature",
       price: "₹30,000",
       priceShort: "30k",
-      note: "Up to 12 premium pages, world-class cinematic animation (word-by-word titles, parallax, scroll progress) + AI assistant included",
+      note: "Up to 12 premium pages, world-class cinematic animation (word-by-word hero and section titles, focus-pull media, parallax, scroll progress) + AI assistant included",
       timeline: "14–18 days"
     },
     ecom: {
@@ -89,7 +89,7 @@ window.THEROOTX_CONFIG = {
       name: "Animation Pack",
       price: "₹7,999",
       priceShort: "8k",
-      note: "Cinematic scroll scenes, word-by-word hero titles, parallax, scroll progress, reveals and micro-interactions",
+      note: "Cinematic scroll scenes, word-by-word hero and section titles, focus-pull media, floating accents, parallax, scroll progress, reveals and micro-interactions",
       timeline: "3–5 days extra"
     },
     ai: {
