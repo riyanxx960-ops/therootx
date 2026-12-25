@@ -3074,6 +3074,13 @@ body.modal-open .wa-float {
   }
 }
 
+/* Tablet portrait: lift the "Open for projects" sticker above the floating chat orb */
+@media (min-width: 681px) and (max-width: 1024px) {
+  .sticker-open {
+    bottom: 60px;
+  }
+}
+
 @media (max-width: 760px) {
   .bento {
     grid-template-columns: 1fr;
