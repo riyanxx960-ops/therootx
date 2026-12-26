@@ -114,6 +114,13 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 
 **Pricing note:** `plans` in `config.js` (Launch ₹10,000, Growth ₹20,000, Signature ₹30,000, E-com Setup ₹6,999, Not sure yet) are used in the dashboard/brief. The landing page pricing grid has only **3 cards** — Launch, Growth, Signature; **E-com Setup (`₹6,999`) has its own separate A-to-Z section in `#ecom`** (no duplicate card in the pricing grid), and the E-com offer is also in JSON-LD, FAQ, chat, config and the dashboard plan selector. The landing page pricing cards, FAQ answers and WhatsApp plan text are written directly in `index.html`. If you change a price, **check both places** (`config.js` + `index.html` pricing/FAQ/ecom sections + JSON-LD).
 
+**Plan copy rules (keep everywhere — landing, terms, config, chat, all 13 demo cards):**
+- Launch delivery: **3 days after receiving content**.
+- Hosting: **free hosting setup on a free-tier plan (SSL included)** — always keep the “setup on a free-tier plan” qualifier so nobody reads it as lifetime free hosting. Domain is at actual cost.
+- Use **Premium** for Signature motion.
+- Signature includes: **payment gateway setup (UPI & cards; international cards subject to approval — gateway fees extra)**, **basic order & customer records in a Google Sheet**, **AI assistant setup included (usage charges, if any, billed monthly at actual cost)**, and **7 days of free bug fixes after delivery · optional maintenance ₹500–1,000/month**.
+- Signature-only **business alert**: `demos/assets/demo.js` auto-shows a per-demo business snapshot (what the business does, consultations/fees) when Signature opens; it is hidden in Launch/Growth, dismissible, auto-hides after 12s and opens the AI panel on “Ask AI Assistant”.
+
 ### WhatsApp + brief code + Formspree setup (optional)
 
 - WhatsApp: no setup needed — as long as the number in `config.js` is correct, the "Send on WhatsApp" button opens with a pre-filled message (order ID, demo, package, business name, brief all included).
@@ -300,8 +307,8 @@ None of these three can be activated without the owner's own accounts/domain; th
 7. **Handover:**
    - Transfer the GitHub repo/ownership (or collaborator access) and domain registrar login to the client; write a "handover note" with repo URL, hosting, domain, DNS and admin/contact details.
    - Remove the Therootx credit footer from the client's site if they want (optional).
-   - Mark the client's final WhatsApp/order status as `Delivered` in your records and offer the Care Plan (₹2,500/year, optional) — includes 1–2 small updates/month + priority WhatsApp support.
-8. **Later changes:** small updates under the Care Plan, or per-task quotes. Keep a new repo commit/backup for every change.
+   - Mark the client's final WhatsApp/order status as `Delivered` in your records and note the included **7 days of free bug fixes after delivery** (Signature). Offer optional maintenance at ₹500–1,000/month and/or the Care Plan (₹2,500/year, optional) — includes 1–2 small updates/month + priority WhatsApp support.
+8. **Later changes:** small updates under optional maintenance (₹500–1,000/month) or the Care Plan (₹2,500/year), or per-task quotes. Keep a new repo commit/backup for every change.
 
 ### What comes in a demo vs what to replace
 
@@ -320,7 +327,8 @@ None of these three can be activated without the owner's own accounts/domain; th
 ## 10. Why this site looks trustworthy
 
 - **Every demo has a different design** — not just a recolour: food, wellness, real estate, fashion, travel, events, portfolio, agency, coaching and law firm / advocate each have their own layout, typography and content tone.
-- **Every demo has 3 plan versions** — Launch (₹10k) / Growth (₹20k) / Signature (₹30k) via the top switcher or `?plan=launch|growth|signature`: Launch is a light static landing page, Growth adds smooth spring reveals, counters, hover zoom, frosted nav and static ticker strips, Signature adds the cinematic layer (focus-pull reveals & media, word-by-word hero & section titles, floating accents, left-to-right scrolling tickers on every demo, parallax + scroll progress) plus the AI Assistant. Demo previews always play the selected tier's motion even when the device has OS Reduce Motion enabled (Launch is the static tier; the landing site itself still respects `prefers-reduced-motion`).
+- **Every demo has 3 plan versions** — Launch (₹10k) / Growth (₹20k) / Signature (₹30k) via the top switcher or `?plan=launch|growth|signature`: Launch is a light static landing page, Growth adds smooth spring reveals, counters, hover zoom, frosted nav, static ticker strips and (gym + advocate) hero background video, Signature adds the cinematic layer (focus-pull reveals & media, word-by-word hero & section titles, floating accents, left-to-right scrolling tickers on every demo, parallax + scroll progress), the AI Assistant and a Signature-only auto alert with a short business profile (services, hours/location, consultations and sample fees). The alert is hidden in Launch/Growth, dismissible, auto-hides after ~12s and "Ask AI Assistant" opens the AI panel. Clinic, gym, advocate, restaurant, salon, real-estate and events alerts include structured profile facts; the gym alert and gym page highlight open/close hours (hero badge, contact card and footer). Demo previews always play the selected tier's motion even when the device has OS Reduce Motion enabled (Launch is the static tier; the landing site itself still respects `prefers-reduced-motion`).
+- **Advocate hero video:** `demos/advocate.html` uses `assets/video/advocate-hero.mp4` (Lady Justice statue, stock footage from Mixkit — free license) with a local poster `assets/img/advocate-hero-poster.jpg`; it plays in Growth + Signature and is hidden (static poster) in Launch.
 - **Landing hero has 4 themes** (mango → coral → mocha → matcha) that auto-change every 4.2 seconds, pause on hover, and lock when a dot is clicked.
 - **Demo gallery modal** has an iframe preview + "Open in new tab" + "Use this demo".
 - **Signup/login validation:** name, phone (10 digits), email, password (min 6), confirm password, terms checkbox; duplicate email/phone blocked; password stored as a salted SHA-256 hash — no plaintext password goes into localStorage.
@@ -365,6 +373,7 @@ None of these three can be activated without the owner's own accounts/domain; th
 ## 13. Credits & licenses
 
 - **Photos (for demo pages):** [Unsplash](https://unsplash.com) — free to use under the Unsplash License. These are for fictional demo businesses; use your/client's own photos on a real client site. The demo page footers credit "Unsplash photos".
+- **Stock video (advocate demo hero):** [Mixkit](https://mixkit.co) — free stock video license; “Lady of Justice at the Dublin Castle in Ireland” (clip 11041), trimmed/re-encoded for the web as `demos/assets/video/advocate-hero.mp4`.
 - **Fonts:** Google Fonts (Anton, Instrument Serif, Space Grotesk, Caveat, Playfair Display, Cormorant Garamond, Bebas Neue, Outfit, Fraunces, Manrope, DM Serif Display, Inter, Bodoni Moda, Archivo, Bricolage Grotesque, Plus Jakarta Sans, Marcellus, Mulish, Unbounded, Sora, Lora, and a few demo-specific ones) — all open-source (OFL).
 - **SHA-256:** `vendor/sha256.min.js` (js-sha256, MIT license).
 - **Code, design, copy:** built for Therootx Studio.

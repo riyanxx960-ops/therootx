@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css?v=20261226e" />
+  <link rel="stylesheet" href="assets/base.css?v=20261226f" />
   <style>
     :root {
       --ink: #13201c;
@@ -57,7 +57,10 @@
     .menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1.15rem; cursor: pointer; }
 
     /* ---------- HERO ---------- */
-    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(42px, 5.6vw, 84px) 0 clamp(64px, 7vw, 108px); background: radial-gradient(115% 95% at 90% 4%, rgba(201, 163, 91, .22) 0%, transparent 46%), linear-gradient(135deg, #12201c 0%, #1a2b26 56%, #271b1f 100%); color: var(--paper); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(42px, 5.6vw, 84px) 0 clamp(64px, 7vw, 108px); background: #101c18 url("assets/img/advocate-hero-poster.jpg") center / cover no-repeat; color: var(--paper); }
+    .hero-video { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; opacity: .64; filter: saturate(.78) contrast(1.05) brightness(.86); pointer-events: none; }
+    .hero-shade { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg, rgba(13, 24, 20, .96) 0%, rgba(16, 29, 24, .9) 38%, rgba(22, 35, 29, .58) 70%, rgba(28, 25, 24, .5) 100%), linear-gradient(180deg, rgba(11, 20, 17, .78) 0%, rgba(13, 23, 19, .2) 36%, rgba(13, 23, 19, .72) 100%); }
+    html[data-plan="launch"] .hero-video { display: none; }
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(248, 244, 235, .028) 1px, transparent 1px), linear-gradient(90deg, rgba(248, 244, 235, .028) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(90% 85% at 50% 35%, #000 25%, transparent 100%); mask-image: radial-gradient(90% 85% at 50% 35%, #000 25%, transparent 100%); pointer-events: none; }
     .hero-watermark { position: absolute; left: 50%; bottom: -3%; z-index: -1; transform: translateX(-50%); font-family: var(--f-head); font-weight: 600; font-size: clamp(5rem, 17vw, 14rem); line-height: .8; letter-spacing: .05em; color: transparent; -webkit-text-stroke: 1px rgba(248, 244, 235, .06); white-space: nowrap; pointer-events: none; user-select: none; }
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(30px, 5vw, 72px); align-items: center; }
@@ -376,6 +379,10 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
+      <video class="hero-video" id="advHeroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/advocate-hero-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/advocate-hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-watermark" aria-hidden="true">NITI LEGAL</div>
       <div class="wrap hero-grid">
         <div>
@@ -736,7 +743,7 @@
             <li>Mobile-first, fast-loading layout with no heavy animations</li>
             <li>Consultation-request form, click-to-call &amp; WhatsApp button</li>
             <li>Basic SEO + Google Search Console setup</li>
-            <li>2 revision rounds · delivery in 3 days</li>
+            <li>2 revision rounds · delivery in 3 days after receiving content</li>
           </ul>
           <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dlaunch%26demo%3Dadvocate" target="_top">Start with Launch <i aria-hidden="true">→</i></a>
         </article>
@@ -771,12 +778,16 @@
             <li>Speed tuning (90+ target) + technical SEO, schema &amp; local SEO</li>
             <li>Copywriting + content polish (final legal content approved by your chamber)</li>
             <li>4 revision rounds · priority delivery in 14–18 days</li>
+            <li>Payment gateway setup (UPI &amp; cards; international cards subject to approval) — gateway fees extra</li>
+            <li>Basic order &amp; customer records in a Google Sheet</li>
+            <li>AI assistant setup included — AI usage charges, if any, billed monthly at actual cost</li>
+            <li>7 days of free bug fixes after delivery · optional maintenance ₹500–1,000/month</li>
           </ul>
           <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dsignature%26demo%3Dadvocate" target="_top">Start with Signature <i aria-hidden="true">→</i></a>
         </article>
       </div>
       <div class="txp-foot">
-        <p><b>Every plan:</b> 50% advance to book, 50% before live · hosting + SSL setup free · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
+        <p><b>Every plan:</b> 50% advance to book, 50% before live · free hosting setup on a free-tier plan (SSL included) · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
         <a href="../index.html#pricing" target="_top">Compare full plans ↗</a>
       </div>
     </div>
@@ -824,14 +835,32 @@
     </div>
   </footer>
 
-  <script src="assets/demo.js?v=20261226e"></script>
+  <script src="assets/demo.js?v=20261226f"></script>
   <script>
     (function () {
       "use strict";
       var matter = document.getElementById("matter");
       var wa = document.getElementById("consultWa");
+      var heroVideo = document.getElementById("advHeroVideo");
       var number = "919876543210";
       var base = "https://wa.me/" + number + "?text=";
+
+      /* Hero background video: plays on Growth + Signature, static poster on Launch */
+      function syncVideo(mode) {
+        if (!heroVideo) return;
+        var allow = mode !== "launch";
+        if (allow) {
+          var p = heroVideo.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          try { heroVideo.pause(); } catch (e) {}
+        }
+      }
+      document.addEventListener("txplanchange", function (e) {
+        syncVideo((e.detail || {}).mode || document.documentElement.getAttribute("data-plan"));
+      });
+      syncVideo(document.documentElement.getAttribute("data-plan") || "signature");
+
       function syncWa() {
         if (!wa) return;
         var topic = matter && matter.value ? matter.value : "a legal matter";
@@ -854,6 +883,6 @@
       syncWa();
     })();
   </script>
-  <script src="assets/demo-plans.js?v=20261226e"></script>
+  <script src="assets/demo-plans.js?v=20261226f"></script>
 </body>
 </html>

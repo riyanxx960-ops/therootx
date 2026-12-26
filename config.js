@@ -42,7 +42,7 @@ window.THEROOTX_CONFIG = {
       price: "₹10,000",
       priceShort: "10k",
       note: "Basic website for new businesses & local shops",
-      timeline: "3 days"
+      timeline: "3 days after receiving content"
     },
     growth: {
       id: "growth",
@@ -57,7 +57,7 @@ window.THEROOTX_CONFIG = {
       name: "Signature",
       price: "₹30,000",
       priceShort: "30k",
-      note: "Up to 12 premium pages, world-class cinematic animation (word-by-word hero and section titles, focus-pull media, left-to-right scrolling tickers, parallax, scroll progress) + AI assistant included",
+      note: "Up to 12 premium pages, premium cinematic animation (word-by-word hero and section titles, focus-pull media, left-to-right scrolling tickers, parallax, scroll progress) + AI assistant included, payment gateway setup (gateway fees extra), Google Sheet order records, 7-day bug fixes + optional maintenance ₹500–1,000/month",
       timeline: "14–18 days"
     },
     ecom: {
@@ -97,7 +97,7 @@ window.THEROOTX_CONFIG = {
       name: "AI Assistant",
       price: "₹6,999",
       priceShort: "7k",
-      note: "24/7 AI chat widget + WhatsApp handoff, trained on your site content",
+      note: "24/7 AI chat widget + WhatsApp handoff, trained on your site content; setup included, AI usage charges, if any, billed monthly at actual cost",
       timeline: "2–4 days extra"
     }
   },

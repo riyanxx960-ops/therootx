@@ -559,25 +559,25 @@
       var has = function (re) { return re.test(t); };
 
       if (has(/\b(domain|url|website name|\.com|\.in|dns|hosting)\b/)) {
-        return "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nStatic hosting + SSL setup is <b>FREE</b> (GitHub Pages / Cloudflare Pages).";
+        return "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nWe set up <b>free hosting on a free-tier plan</b> (GitHub Pages / Cloudflare Pages) with SSL included. Paid hosting is only needed if your project requires a database, login system or similar backend, and is billed at actual cost in your name.";
       }
       if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
         return "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →");
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
-        return "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹30,000</b> plan. All 13 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "See pricing →");
+        return "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included in the <b>Signature ₹30,000</b> plan. Setup is included; third-party AI usage charges, if any, are billed monthly at actual cost. All 13 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "See pricing →");
       }
       if (has(/\b(animation|motion|scroll effect|scroll scene|parallax|add-?on|addon|extra)\b/)) {
         return "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, word-by-word hero and section titles, focus-pull media, floating accents, left-to-right scrolling tickers, parallax, scroll progress and micro-interactions on any plan. Signature already includes advanced animation and AI Assistant. Care Plan is optional at ₹2,500/year. " + link("#pricing", "See add-ons →");
       }
-      if (has(/\b(care|maintenance|support|update|backup|uptime)\b/)) {
-        return "<b>Care Plan — ₹2,500/year (optional)</b>\nAfter launch: 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "See pricing →");
+      if (has(/\b(care|maintenance|support|update|backup|uptime|bug|fix|fixes)\b/)) {
+        return "<b>Maintenance & support</b>\nSignature includes <b>7 days of free bug fixes after delivery</b> for issues in the delivered scope. After that, optional maintenance is <b>₹500–1,000/month</b> depending on update needs.\n<b>Care Plan — ₹2,500/year (optional):</b> 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "See pricing →");
       }
-      if (has(/\b(payment|advance|upi|bank|emi|instal?ment|refund|token)\b/)) {
-        return "<b>Payment</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Hosting + SSL setup is free; domain is at actual cost.";
+      if (has(/\b(payment|advance|upi|bank|emi|instal?ment|refund|token|gateway|google sheet|records?)\b/)) {
+        return "<b>Payment & records</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Free hosting setup on a free-tier plan (SSL included); domain is at actual cost.\nSignature also includes <b>payment gateway setup</b> (UPI &amp; cards; international cards subject to approval — gateway fees extra) and <b>basic order &amp; customer records in a Google Sheet</b>.";
       }
       if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
-        return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days · Growth 10–14 · Signature 14–18 · E-com 10–14. " + link("auth.html?mode=signup", "Register free →");
+        return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days after receiving content · Growth 10–14 days · Signature 14–18 days · E-com 10–14 days. " + link("auth.html?mode=signup", "Register free →");
       }
       if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
         return "Want to talk directly? Tap <b>Chat with us</b> below this chat — replies usually within a few hours.";
@@ -592,7 +592,7 @@
         return "Hello! How can I help with your website? Ask about pricing, e-com setup, domain or AI add-on.";
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
-        return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + smooth spring animations, animated counters & content polish)\n• Signature — ₹30,000 (up to 12 pages, world-class cinematic animations incl. left-to-right scrolling tickers + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
+        return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days after receiving content)\n• Growth — ₹20,000 (up to 8 custom pages + smooth spring animations, animated counters & content polish)\n• Signature — ₹30,000 (up to 12 pages, premium cinematic animations incl. left-to-right scrolling tickers + AI assistant included, payment gateway setup — gateway fees extra, basic Google Sheet order records, 7-day free bug fixes after delivery, optional maintenance ₹500–1,000/month)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nFree hosting setup on a free-tier plan (SSL included). Optional: Animation Pack ₹7,999 · AI Assistant ₹6,999 (AI usage charges, if any, billed monthly at actual cost) · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
       }
       return "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, tap <b>Chat with us</b> below this chat.";
     }

@@ -117,6 +117,96 @@
       travel: "Wanderly",
       advocate: "Niti Legal"
     };
+    /* Signature-only alert: a short business snapshot for each demo */
+    var AI_ALERTS = {
+      agency: {
+        title: "Pixelory — Design & development studio",
+        body: "Builds conversion-focused websites, e-commerce storefronts and UI/UX for D2C brands, startups and local businesses — strategy, design, development, speed & SEO. Projects from ₹25,000 (demo); book a discovery call."
+      },
+      advocate: {
+        title: "Niti Legal — Advocates & legal consultants, Patna",
+        body: "Adv. Ananya Verma's chamber handles civil, criminal, family, property, corporate and consumer matters. Paid consultations: 30-min session, sample fee ₹1,500 via WhatsApp; the advocate sets the final date and time.",
+        facts: [
+          { k: "Chamber hours", v: "Mon–Sat 10am–7pm · Sunday closed" },
+          { k: "Location", v: "Fraser Road, Patna" },
+          { k: "First consultation", v: "30 min · ₹1,500 sample fee" }
+        ]
+      },
+      cafe: {
+        title: "Brew & Co. — Specialty coffee & bakehouse, Patna",
+        body: "Coffee and cold brews, small bites and fresh bakes — Mango Boba Cooler ₹220, filter kaapi ₹110, butter croissant ₹140 (sample menu). Dine in, order online or book a table."
+      },
+      clinic: {
+        title: "CareWell Clinic — Family clinic & diagnostics, Patna",
+        body: "General medicine, paediatrics, women's health, basic diagnostics, diet & lifestyle care and health check-up packages. Online consultation sample fee ₹900 (regular ₹2,000); request a phone or video slot.",
+        facts: [
+          { k: "OPD hours", v: "Mon–Sat 9am–8pm · Sun 10am–1pm" },
+          { k: "Location", v: "Bailey Road, Patna" },
+          { k: "Online consult", v: "₹900 sample (regular ₹2,000)" }
+        ]
+      },
+      coaching: {
+        title: "BrightMinds — Concept-first coaching, Class 6–12",
+        body: "Small-batch CBSE/ICSE classes plus JEE & NEET foundation — concept classes, daily doubt clinic, weekly parent updates, tests and a free demo class."
+      },
+      events: {
+        title: "Shubh Events — Wedding & event planner, Patna & pan-India",
+        body: "Plans weddings, sangeet & haldi, birthdays and corporate events — decor, vendors, clear quotes and timeline. Event budgets from ₹1 lakh (demo); tell them about your occasion.",
+        facts: [
+          { k: "Based in", v: "Patna · destination events pan-India" },
+          { k: "Occasions", v: "Weddings, sangeet, haldi, corporate" },
+          { k: "Event budgets", v: "From ₹1 lakh (demo)" }
+        ]
+      },
+      fashion: {
+        title: "Threadly — Everyday fashion & new-season edit",
+        body: "Curated new arrivals, women's and men's edits, lookbooks and festive co-ords — linen shirts, wide-leg denim, statement knits. Powder Blue Trench ₹3,499 (sample); 7-day easy exchange."
+      },
+      gym: {
+        title: "IronPulse Gym — Strength, HIIT & personal training, Patna",
+        body: "Strength & powerlifting, HIIT & functional, 1-on-1 personal training and group classes. Plans: Starter ₹999/month, Pro ₹1,799/month, Elite ₹2,999/month (sample); free trial available.",
+        facts: [
+          { k: "Open hours", v: "Mon–Sat 5am–11pm · Sunday 6am–12pm", hl: true },
+          { k: "Location", v: "Boring Road, Patna" },
+          { k: "Trial & plans", v: "Free trial · from ₹999/month" }
+        ]
+      },
+      portfolio: {
+        title: "Aarav Mehta — Product & website designer, Patna / remote",
+        body: "Works with founders and small teams on product design (UI/UX), websites & landing pages, design systems and brand identity. Product design from ₹45,000; websites from ₹25,000 (demo); 7+ years experience."
+      },
+      realestate: {
+        title: "Keynest Realty — Verified homes, plots & commercial spaces",
+        body: "Verified properties in Patna and nearby — buy, rent or commercial, with clear titles, legal-check support and zero brokerage on new projects. Budgets from ₹50 lakh (demo); talk to an advisor for site visits.",
+        facts: [
+          { k: "Office hours", v: "Mon–Sat 10am–7pm · Sunday by appointment" },
+          { k: "Coverage", v: "Patna & nearby" },
+          { k: "Budgets", v: "From ₹50 lakh (demo)" }
+        ]
+      },
+      restaurant: {
+        title: "Tadka House — North-Indian family kitchen, Patna",
+        body: "Dhaba-style thalis, tandoori platters, live tandoor, family dining and home delivery. Special thali ₹249 (sample); book a table for lunch or dinner.",
+        facts: [
+          { k: "Open daily", v: "11am–11pm · last order 10:30pm" },
+          { k: "Location", v: "NH-30 Road, Patna" },
+          { k: "Sample price", v: "Special thali ₹249" }
+        ]
+      },
+      salon: {
+        title: "Glow Room — Unisex salon & makeup studio, Lucknow",
+        body: "Hair studio, bridal & makeup, skin and nails — haircuts, colour, keratin, facials, waxing and nails. Hair sessions from ₹599; bridal package ₹9,999 (sample); book an appointment in Hazratganj.",
+        facts: [
+          { k: "Studio timings", v: "Mon–Sun 10am–9pm · Tuesday closed" },
+          { k: "Location", v: "Hazratganj, Lucknow" },
+          { k: "Sample prices", v: "Hair from ₹599 · bridal ₹9,999" }
+        ]
+      },
+      travel: {
+        title: "Wanderly — Handcrafted holidays across India",
+        body: "Plans Goa, Kerala, Agra & Jaipur and Himachal trips — weekend breaks, family holidays and honeymoons with stays, sightseeing and on-trip WhatsApp support. 4–6 day trips from ₹12,999/person (sample); plan your getaway."
+      }
+    };
     var aiSlug = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
     var aiDemoName = AI_NAMES[aiSlug] || "this website";
     var AI_WA_NUMBER = "917828854123";
@@ -133,6 +223,20 @@
         '<span class="tx-ai-toggle-copy"><b>AI Assistant</b><small>Included in Signature</small></span>' +
         '<span class="tx-ai-tag">Included</span>' +
       "</button>" +
+      '<div class="tx-ai-alert" id="txAiAlert" role="status" hidden>' +
+        '<div class="tx-ai-alert-head">' +
+          '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
+          '<span class="tx-ai-alert-kicker"><b>AI Assistant</b><small>Signature alert · ₹30,000 plan</small></span>' +
+          '<button type="button" class="tx-ai-close" id="txAiAlertClose" aria-label="Dismiss Signature alert">✕</button>' +
+        "</div>" +
+        '<p class="tx-ai-alert-title" id="txAiAlertTitle"></p>' +
+        '<p class="tx-ai-alert-body" id="txAiAlertBody"></p>' +
+        '<div class="tx-ai-alert-facts" id="txAiAlertFacts" hidden></div>' +
+        '<div class="tx-ai-alert-foot">' +
+          '<span class="tx-ai-alert-meta">Business profile · sample details</span>' +
+          '<button type="button" class="tx-ai-alert-ask" id="txAiAlertAsk">Ask AI Assistant →</button>' +
+        "</div>" +
+      "</div>" +
       '<div class="tx-ai-panel" id="txAiPanel" role="dialog" aria-modal="false" aria-label="AI Assistant demo preview" hidden>' +
         '<div class="tx-ai-head">' +
           '<span class="tx-ai-spark" aria-hidden="true">✦</span>' +
@@ -168,12 +272,101 @@
     var aiInput = document.getElementById("txAiInput");
     var aiChips = document.getElementById("txAiChips");
     var aiWa = document.getElementById("txAiWa");
+    var aiAlert = document.getElementById("txAiAlert");
+    var aiAlertTitle = document.getElementById("txAiAlertTitle");
+    var aiAlertBody = document.getElementById("txAiAlertBody");
+    var aiAlertFacts = document.getElementById("txAiAlertFacts");
+    var aiAlertClose = document.getElementById("txAiAlertClose");
+    var aiAlertAsk = document.getElementById("txAiAlertAsk");
+    var aiAlertInfo = AI_ALERTS[aiSlug];
+    function renderAlertFacts(facts) {
+      if (!aiAlertFacts) return;
+      aiAlertFacts.innerHTML = "";
+      if (!facts || !facts.length) { aiAlertFacts.hidden = true; return; }
+      facts.forEach(function (f) {
+        var item = document.createElement("div");
+        item.className = "tx-ai-fact" + (f.hl ? " is-hl" : "");
+        var k = document.createElement("small");
+        k.textContent = f.k;
+        var v = document.createElement("b");
+        v.textContent = f.v;
+        item.appendChild(k);
+        item.appendChild(v);
+        aiAlertFacts.appendChild(item);
+      });
+      aiAlertFacts.hidden = false;
+    }
+    if (aiAlertInfo && aiAlertTitle && aiAlertBody) {
+      aiAlertTitle.textContent = aiAlertInfo.title;
+      aiAlertBody.textContent = aiAlertInfo.body;
+      renderAlertFacts(aiAlertInfo.facts);
+    }
     var aiGreeted = false;
     var aiBusy = false;
+    var alertTimer = 0;
+    var alertHideTimer = 0;
+    var alertEntry = 0;
+    var alertDismissed = false;
+    var lastPlanMode = null;
+    var ALERT_DELAY = 900;
+    var ALERT_VISIBLE_FOR = 12000;
 
     aiWa.href = "https://wa.me/" + AI_WA_NUMBER + "?text=" + encodeURIComponent(
       "Hi Therootx! I'd like to know more about the AI Assistant for a website like " + aiDemoName + " (included in Signature, or add-on " + AI_ADDON_PRICE + "). Please share the details."
     );
+
+    function hideAlert() {
+      window.clearTimeout(alertTimer);
+      window.clearTimeout(alertHideTimer);
+      if (aiAlert) aiAlert.hidden = true;
+      aiRoot.classList.remove("has-alert");
+    }
+
+    function armAlert(entry) {
+      window.clearTimeout(alertTimer);
+      window.clearTimeout(alertHideTimer);
+      if (!aiAlert || !aiAlertInfo) return;
+      alertTimer = window.setTimeout(function () {
+        if (entry !== alertEntry || alertDismissed) return;
+        if (document.documentElement.getAttribute("data-plan") !== "signature") return;
+        if (!aiPanel.hidden) return;
+        aiAlert.hidden = false;
+        aiRoot.classList.add("has-alert");
+        alertHideTimer = window.setTimeout(function () {
+          if (entry === alertEntry && aiAlert && !aiAlert.hidden) hideAlert();
+        }, ALERT_VISIBLE_FOR);
+      }, ALERT_DELAY);
+    }
+
+    /* Signature-only alert: appears when Signature opens, hides on Launch / Growth */
+    document.addEventListener("txplanchange", function (e) {
+      var mode = (e.detail || {}).mode;
+      if (mode === "signature") {
+        if (lastPlanMode !== "signature") {
+          alertEntry++;
+          alertDismissed = false;
+          hideAlert();
+          armAlert(alertEntry);
+        }
+      } else {
+        alertEntry++;
+        hideAlert();
+      }
+      lastPlanMode = mode;
+    });
+    if (aiAlertClose) {
+      aiAlertClose.addEventListener("click", function () {
+        alertDismissed = true;
+        hideAlert();
+      });
+    }
+    if (aiAlertAsk) {
+      aiAlertAsk.addEventListener("click", function () {
+        alertDismissed = true;
+        hideAlert();
+        aiOpen();
+      });
+    }
 
     function aiAnswer(raw) {
       var t = String(raw || "").toLowerCase();
@@ -236,6 +429,7 @@
     }
 
     function aiOpen() {
+      hideAlert();
       aiPanel.hidden = false;
       aiRoot.classList.add("is-open");
       aiToggle.setAttribute("aria-expanded", "true");
@@ -271,7 +465,9 @@
       aiAsk(map[b.getAttribute("data-tx-ai-q")] || b.textContent);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !aiPanel.hidden) aiCloseFn();
+      if (e.key !== "Escape") return;
+      if (!aiPanel.hidden) { aiCloseFn(); return; }
+      if (aiAlert && !aiAlert.hidden) { alertDismissed = true; hideAlert(); }
     });
 
     // Links with target="_top" open in the top window; route the widget CTA there too.

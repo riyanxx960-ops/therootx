@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css?v=20261226e" />
+  <link rel="stylesheet" href="assets/base.css?v=20261226f" />
   <style>
     :root {
       --bg: #0b0c0b;
@@ -54,6 +54,7 @@
     .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(26px, 4vw, 56px); align-items: center; }
     .tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 6px; border-radius: 6px; background: rgba(217, 255, 63, .1); border: 1px solid rgba(217, 255, 63, .35); color: var(--lime); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 22px; }
     .tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(217, 255, 63, .22); }
+    .tag .hours-hl { display: inline-block; padding: 4px 8px 3px; border-radius: 5px; background: var(--lime); color: #0b0c0b; font-weight: 800; letter-spacing: .1em; }
     .hero h1 { margin: 0; font-family: var(--f-disp); font-weight: 400; font-size: clamp(4.2rem, 9.2vw, 8.6rem); line-height: .84; letter-spacing: .012em; text-transform: uppercase; }
     .hero h1 .out { color: transparent; -webkit-text-stroke: 2px var(--lime); }
     .hero h1 .lime { color: var(--lime); }
@@ -205,6 +206,8 @@
     .join-info div { padding: 16px 18px; border-radius: 14px; background: rgba(246, 247, 242, .04); border: 1px solid var(--line); }
     .join-info small { display: block; font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); margin-bottom: 5px; }
     .join-info b { display: block; font-size: .94rem; font-weight: 600; line-height: 1.5; }
+    .join-info div.is-hours { background: linear-gradient(135deg, rgba(217, 255, 63, .17), rgba(217, 255, 63, .04)); border-color: rgba(217, 255, 63, .6); box-shadow: inset 3px 0 0 var(--lime); }
+    .join-info div.is-hours b { color: var(--lime); }
     .form-card { padding: clamp(24px, 3vw, 36px); border-radius: 26px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .9); }
     .form-card h3 { margin: 0 0 6px; font-family: var(--f-disp); font-weight: 400; font-size: 2.4rem; letter-spacing: .04em; line-height: .95; text-transform: uppercase; }
     .form-card h3 em { font-style: normal; color: var(--lime); }
@@ -227,6 +230,7 @@
     .foot-col h5 { margin: 0 0 13px; font-size: .64rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); }
     .foot-col a, .foot-col span { display: block; margin-bottom: 8px; font-size: .9rem; color: rgba(246, 247, 242, .76); }
     .foot-col a:hover { color: var(--lime); }
+    .foot-col.foot-hours span { color: var(--lime); font-weight: 600; }
     .foot-bot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; padding-top: 20px; font-size: .76rem; color: rgba(246, 247, 242, .44); }
 
     @media (max-width: 1060px) {
@@ -368,7 +372,7 @@
       <div class="hero-bg-text" aria-hidden="true">IRONPULSE</div>
       <div class="wrap hero-grid">
         <div>
-          <p class="tag">Patna's high-energy gym · Open 5am – 11pm</p>
+          <p class="tag">Patna's high-energy gym · <span class="hours-hl">Open 5am – 11pm</span></p>
           <h1>Train hard.<br /><span class="out">Get</span> <span class="lime">stronger.</span></h1>
           <p class="hero-sub">IronPulse is not just a room full of machines — <b>it's a community.</b> Certified coaches, science-backed programs and an environment where every day you beat yesterday's version of yourself.</p>
           <div class="hero-ctas">
@@ -553,7 +557,7 @@
           </div>
           <div class="join-info">
             <div><small>Location (demo)</small><b>2nd Floor, Pulse Plaza,<br />Boring Road, Patna — 800001</b></div>
-            <div><small>Open hours</small><b>Mon–Sat · 5am – 11pm<br />Sunday · 6am – 12pm</b></div>
+            <div class="is-hours"><small>Open hours</small><b>Mon–Sat · 5am – 11pm<br />Sunday · 6am – 12pm</b></div>
             <div><small>WhatsApp / Call</small><b>+91 98765 43210<br />(fictional demo number)</b></div>
             <div><small>Membership</small><b>No joining fee · Demo terms<br />Freeze or cancel anytime</b></div>
           </div>
@@ -644,7 +648,7 @@
               <li>Mobile-first, fast-loading layout with no heavy animations</li>
               <li>Free-trial enquiry form + WhatsApp button</li>
               <li>Basic SEO + Google Search Console setup</li>
-              <li>2 revision rounds · delivery in 3 days</li>
+              <li>2 revision rounds · delivery in 3 days after receiving content</li>
             </ul>
             <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dlaunch%26demo%3Dgym" target="_top">Start with Launch <i aria-hidden="true">→</i></a>
           </article>
@@ -679,12 +683,16 @@
               <li>Speed tuning (90+ target) + technical SEO, schema &amp; local SEO</li>
               <li>Copywriting + content polish for programs &amp; trainers</li>
               <li>4 revision rounds · priority delivery in 14–18 days</li>
+              <li>Payment gateway setup (UPI &amp; cards; international cards subject to approval) — gateway fees extra</li>
+              <li>Basic order &amp; customer records in a Google Sheet</li>
+              <li>AI assistant setup included — AI usage charges, if any, billed monthly at actual cost</li>
+              <li>7 days of free bug fixes after delivery · optional maintenance ₹500–1,000/month</li>
             </ul>
             <a class="txp-btn" href="../auth.html?mode=signup&amp;next=dashboard.html%3Fplan%3Dsignature%26demo%3Dgym" target="_top">Start with Signature <i aria-hidden="true">→</i></a>
           </article>
       </div>
       <div class="txp-foot">
-        <p><b>Every plan:</b> 50% advance to book, 50% before live · hosting + SSL setup free · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
+        <p><b>Every plan:</b> 50% advance to book, 50% before live · free hosting setup on a free-tier plan (SSL included) · domain at actual cost. Optional add-ons: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year.</p>
         <a href="../index.html#pricing" target="_top">Compare full plans ↗</a>
       </div>
     </div>
@@ -706,7 +714,7 @@
             <a href="#join">Free trial</a>
             <a href="#website-plans">Website plans</a>
           </div>
-          <div class="foot-col">
+          <div class="foot-col foot-hours">
             <h5>Timings</h5>
             <span>Mon–Sat · 5am – 11pm</span>
             <span>Sunday · 6am – 12pm</span>
@@ -973,7 +981,7 @@
       }
     })();
   </script>
-  <script src="assets/demo.js?v=20261226e"></script>
-  <script src="assets/demo-plans.js?v=20261226e"></script>
+  <script src="assets/demo.js?v=20261226f"></script>
+  <script src="assets/demo-plans.js?v=20261226f"></script>
 </body>
 </html>

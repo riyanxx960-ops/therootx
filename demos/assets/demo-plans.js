@@ -3,7 +3,7 @@
    - Launch: simple landing page (fewer sections, no heavy animations)
    - Growth: full site with smooth iOS-style spring reveals, gentle image
      settle, counters, press feedback, frosted nav + hover zoom
-   - Signature (default): world-class cinematic layer — focus-pull
+   - Signature (default): premium cinematic layer — focus-pull
      reveals, word-by-word hero & section titles, slow image push-in,
      floating hero accents, cursor + scroll depth, progress bar,
      counters + AI Assistant. */
@@ -34,8 +34,8 @@
     signature: {
       label: "Signature",
       price: "₹30k",
-      title: "Signature — world-class cinematic animations + AI Assistant (₹30,000)",
-      toast: "Signature view · cinematic scroll animations + AI Assistant"
+      title: "Signature — premium cinematic animations + AI Assistant (₹30,000)",
+      toast: "Signature view · cinematic scroll animations + AI Assistant + business alert"
     }
   };
 
