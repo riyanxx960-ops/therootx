@@ -565,13 +565,13 @@
           <article class="proc-card">
             <b>01</b>
             <h3>Share the matter</h3>
-            <p>Send a short summary through the form or WhatsApp. We'll confirm if the matter is one we handle and share the consultation fee.</p>
+            <p>Send a short summary through the form or WhatsApp. We'll confirm if the matter is one we handle and share the consultation fee before booking.</p>
             <small>Within 1 working day</small>
           </article>
           <article class="proc-card">
             <b>02</b>
-            <h3>Consultation</h3>
-            <p>A focused 30-minute meeting — in office, by phone or video. Bring notices, agreements and any court papers you have.</p>
+            <h3>Paid consultation</h3>
+            <p>A focused 30-minute meeting — in office, by phone or video. The fee is paid via WhatsApp, then the advocate sets the final date and time.</p>
             <small>30 minutes</small>
           </article>
           <article class="proc-card">
@@ -607,7 +607,7 @@
           </details>
           <details class="faq-item">
             <summary><span>How are your fees decided?</span><i aria-hidden="true"></i></summary>
-            <div class="faq-a"><p>After the first consultation, you receive a <b>written estimate</b> based on the nature of the matter, the forum involved and the work required. We never start chargeable work without your written approval.</p></div>
+            <div class="faq-a"><p>The first consultation is a <b>paid 30-minute session</b> — the sample fee is ₹1,500, shared and paid via WhatsApp before the slot is confirmed. After the consultation, you receive a <b>written estimate</b> based on the nature of the matter, the forum involved and the work required. We never start chargeable work without your written approval.</p></div>
           </details>
           <details class="faq-item">
             <summary><span>Do you take matters outside Patna?</span><i aria-hidden="true"></i></summary>
@@ -635,13 +635,14 @@
         <div class="consult-info">
           <p class="eyebrow">Book a consultation</p>
           <h2 class="h2">Tell us what happened. <em>We'll guide the next step.</em></h2>
-          <p class="lead">Share a short summary of the matter. The chamber team will review it, confirm whether we can help, and suggest the earliest available slot.</p>
+          <p class="lead">Share a short summary of the matter. The chamber reviews it and shares the consultation fee on WhatsApp. Once the fee is paid, the advocate confirms a convenient date and time for the meeting.</p>
           <div class="consult-fee">
             <b>₹1,500</b>
-            <span>30-minute first consultation (sample fee) · adjusted against the retainer if you choose to engage us.</span>
+            <span>Paid 30-minute first consultation (sample fee). Fee is paid via WhatsApp before the appointment is confirmed; adjusted against the retainer if you choose to engage us.</span>
           </div>
           <ul class="consult-points">
-            <li><i>✦</i> Confirmation and slot details on WhatsApp</li>
+            <li><i>✦</i> Paid consultation — fee paid via WhatsApp, then the slot is confirmed</li>
+            <li><i>✦</i> The advocate sets the final date and time (not an instant auto-booking)</li>
             <li><i>✦</i> Bring or upload relevant notices, agreements and orders</li>
             <li><i>✦</i> Meetings in office, by phone or video — your choice</li>
             <li><i>✦</i> Everything discussed stays strictly confidential</li>
@@ -654,8 +655,8 @@
         </div>
 
         <form class="form-card" id="consultForm" data-demo-form data-success="Consultation request received! On the real website, this brief would reach the chamber's WhatsApp or inbox. No data is saved in this demo.">
-          <h3>Request a consultation</h3>
-          <p>Fill in a few details and we'll get back with the next available slot. This demo form doesn't send or save data.</p>
+          <h3>Request a paid consultation</h3>
+          <p>Fill in a few details and the chamber will reply on WhatsApp with the fee payment details and available slots. Submitting this form does not confirm an appointment. This demo form doesn't send or save data.</p>
           <div class="frow">
             <div class="fld">
               <label for="c-name">Full name</label>
@@ -706,8 +707,8 @@
             </div>
           </div>
           <button type="submit" class="btn btn-wine">Request consultation →</button>
-          <p class="form-note">Demo form only · no data is saved or sent · sample fee ₹1,500</p>
-          <div class="wa-alt"><a id="consultWa" href="https://wa.me/919876543210?text=Hi%20Niti%20Legal!%20I%27d%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Or message the chamber on WhatsApp (demo) ↗</a></div>
+          <p class="form-note">Demo form only · no data is saved or sent · sample fee ₹1,500 · final slot set by the advocate on WhatsApp</p>
+          <div class="wa-alt"><a id="consultWa" href="https://wa.me/919876543210?text=Hi%20Niti%20Legal!%20I%27d%20like%20to%20book%20a%20paid%20consultation.%20Please%20share%20the%20fee%20and%20available%20slots." target="_blank" rel="noopener">Or message the chamber on WhatsApp (demo) ↗</a></div>
         </form>
       </div>
     </section>
@@ -834,7 +835,7 @@
       function syncWa() {
         if (!wa) return;
         var topic = matter && matter.value ? matter.value : "a legal matter";
-        wa.href = base + encodeURIComponent("Hi Niti Legal! I'd like to book a consultation about " + topic + ". Please share the next steps and fee details.");
+        wa.href = base + encodeURIComponent("Hi Niti Legal! I'd like to book a paid consultation about " + topic + ". Please share the fee and available slots.");
       }
       if (matter) {
         matter.addEventListener("change", syncWa);
