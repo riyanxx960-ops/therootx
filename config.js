@@ -41,7 +41,7 @@ window.THEROOTX_CONFIG = {
       name: "Launch",
       price: "₹10,000",
       priceShort: "10k",
-      note: "Basic website for new businesses & local shops",
+      note: "Basic website for new businesses & local shops — up to 5 basic pages, 1 team / expert profile",
       timeline: "3 days after receiving content"
     },
     growth: {
@@ -49,7 +49,7 @@ window.THEROOTX_CONFIG = {
       name: "Growth",
       price: "₹20,000",
       priceShort: "20k",
-      note: "For growing brands — up to 8 custom pages, smooth spring animations, animated counters & content polish",
+      note: "For growing brands — up to 8 custom pages, 3 team / expert profiles, smooth spring animations, animated counters & content polish",
       timeline: "10–14 days"
     },
     signature: {
@@ -57,7 +57,7 @@ window.THEROOTX_CONFIG = {
       name: "Signature",
       price: "₹30,000",
       priceShort: "30k",
-      note: "Up to 12 premium pages, premium cinematic animation (word-by-word hero and section titles, focus-pull media, left-to-right scrolling tickers, parallax, scroll progress) + AI assistant included, payment gateway setup (gateway fees extra), Google Sheet order records, 7-day bug fixes + optional maintenance ₹500–1,000/month",
+      note: "Up to 12 premium pages, 5 team / expert profiles, premium cinematic animation (word-by-word hero and section titles, focus-pull media, left-to-right scrolling tickers, parallax, scroll progress) + AI assistant included, payment gateway setup (gateway fees extra), Google Sheet order records, 7-day bug fixes + optional maintenance ₹500–1,000/month",
       timeline: "14–18 days"
     },
     ecom: {

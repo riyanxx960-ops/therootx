@@ -250,7 +250,7 @@
       '<div class="tx-planbar-tabs" role="group" aria-label="Choose a plan version">' +
         '<span class="tx-planbar-thumb" aria-hidden="true"></span>' + tabsHtml +
       "</div>" +
-      '<a class="tx-planbar-link" href="#website-plans">See plan prices ↓</a>' +
+      '<a class="tx-planbar-link" href="../index.html#pricing" target="_top">See plan prices ↗</a>' +
     "</div>";
   body.insertBefore(bar, body.firstChild);
 
@@ -360,9 +360,9 @@
     var groups = [];
     if (cfg.hero) groups.push(cfg.hero);
     (cfg.items || []).forEach(function (s) { groups.push(s); });
-    groups.push("#website-plans .txp-head");
-    groups.push("#website-plans .txp-grid > .txp-card");
-    groups.push("#website-plans .txp-foot");
+    groups.push(".tx-profiles .tx-prof-head > div");
+    groups.push(".tx-profiles .tx-prof-lede");
+    groups.push(".tx-profiles .tx-prof-grid > .tx-prof");
     return groups;
   }
 
@@ -795,7 +795,7 @@
      Press feedback: iOS-style spring press on buttons & CTAs
      (Web Animations API — does not clash with demo CSS transitions)
      ------------------------------------------------------------ */
-  var PRESS_SEL = ".btn, .txp-btn, .nav-cta, .btn-nav, .prog-btn, .prop-cta, .submit-btn, .hc-btn, .why-cta, .pill, .radio-pill, .prog-arrow, .prog-dot, button[type='submit']";
+  var PRESS_SEL = ".btn, .nav-cta, .btn-nav, .prog-btn, .prop-cta, .submit-btn, .hc-btn, .why-cta, .pill, .radio-pill, .prog-arrow, .prog-dot, button[type='submit']";
   var pressEl = null;
   var pressAnim = null;
 

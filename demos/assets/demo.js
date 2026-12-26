@@ -117,94 +117,215 @@
       travel: "Wanderly",
       advocate: "Niti Legal"
     };
-    /* Signature-only alert: a short business snapshot for each demo */
+    /* Signature-only alert: a short business + lead profile snapshot for each demo */
     var AI_ALERTS = {
       agency: {
         title: "Pixelory — Design & development studio",
-        body: "Builds conversion-focused websites, e-commerce storefronts and UI/UX for D2C brands, startups and local businesses — strategy, design, development, speed & SEO. Projects from ₹25,000 (demo); book a discovery call."
+        body: "Builds conversion-focused websites, e-commerce storefronts and UI/UX for D2C brands, startups and local businesses — strategy, design, development, speed & SEO. Projects from ₹25,000 (demo); book a discovery call.",
+        profile: {
+          initials: "AK",
+          name: "Aarav Khanna",
+          role: "Founder & Creative Director, Pixelory",
+          meta: "B.Des (NID) · 9+ years in brand, product & web design (sample profile)"
+        },
+        facts: [
+          { k: "Studio hours", v: "Mon–Sat 10am–7pm IST · remote-friendly" },
+          { k: "Base", v: "India · clients across India & beyond" },
+          { k: "Team", v: "5 designers, developers & strategists" },
+          { k: "Projects", v: "Websites from ₹25,000 (demo)" }
+        ]
       },
       advocate: {
         title: "Niti Legal — Advocates & legal consultants, Patna",
         body: "Adv. Ananya Verma's chamber handles civil, criminal, family, property, corporate and consumer matters. Paid consultations: 30-min session, sample fee ₹1,500 via WhatsApp; the advocate sets the final date and time.",
+        profile: {
+          initials: "AV",
+          name: "Adv. Ananya Verma",
+          role: "Founder & Managing Partner, Niti Legal",
+          meta: "LL.B., LL.M. · 13+ years at the bar · Civil, property & family law (sample profile)"
+        },
         facts: [
           { k: "Chamber hours", v: "Mon–Sat 10am–7pm · Sunday closed" },
           { k: "Location", v: "Fraser Road, Patna" },
-          { k: "First consultation", v: "30 min · ₹1,500 sample fee" }
+          { k: "First consultation", v: "30 min · ₹1,500 sample fee" },
+          { k: "Practice areas", v: "Civil, criminal, family, property, corporate & consumer" }
         ]
       },
       cafe: {
         title: "Brew & Co. — Specialty coffee & bakehouse, Patna",
-        body: "Coffee and cold brews, small bites and fresh bakes — Mango Boba Cooler ₹220, filter kaapi ₹110, butter croissant ₹140 (sample menu). Dine in, order online or book a table."
+        body: "Coffee and cold brews, small bites and fresh bakes — Mango Boba Cooler ₹220, filter kaapi ₹110, butter croissant ₹140 (sample menu). Dine in, order online or book a table.",
+        profile: {
+          initials: "IS",
+          name: "Ira Sharma",
+          role: "Founder & Head Barista, Brew & Co.",
+          meta: "SCA-certified barista · 8+ years in specialty coffee (sample profile)"
+        },
+        facts: [
+          { k: "Open hours", v: "Mon–Fri 8am–11pm · Sat 8am–11:30pm · Sun 9am–11pm" },
+          { k: "Location", v: "12, Boring Road, Patna" },
+          { k: "Sample menu", v: "Filter kaapi ₹110 · cold brew ₹190" },
+          { k: "Services", v: "Dine in, takeaway, online orders & table booking" }
+        ]
       },
       clinic: {
         title: "CareWell Clinic — Family clinic & diagnostics, Patna",
         body: "General medicine, paediatrics, women's health, basic diagnostics, diet & lifestyle care and health check-up packages. Online consultation sample fee ₹900 (regular ₹2,000); request a phone or video slot.",
+        profile: {
+          initials: "MS",
+          name: "Dr. Meera Sinha",
+          role: "Chief Consultant, Internal Medicine, CareWell Clinic",
+          meta: "MBBS, MD (Internal Medicine) · 15+ years of experience (sample profile)"
+        },
         facts: [
           { k: "OPD hours", v: "Mon–Sat 9am–8pm · Sun 10am–1pm" },
           { k: "Location", v: "Bailey Road, Patna" },
-          { k: "Online consult", v: "₹900 sample (regular ₹2,000)" }
+          { k: "Online consult", v: "₹900 sample (regular ₹2,000)" },
+          { k: "Serving Patna", v: "Caring for families since 2009" }
         ]
       },
       coaching: {
         title: "BrightMinds — Concept-first coaching, Class 6–12",
-        body: "Small-batch CBSE/ICSE classes plus JEE & NEET foundation — concept classes, daily doubt clinic, weekly parent updates, tests and a free demo class."
+        body: "Small-batch CBSE/ICSE classes plus JEE & NEET foundation — concept classes, daily doubt clinic, weekly parent updates, tests and a free demo class.",
+        profile: {
+          initials: "RS",
+          name: "Ritu Sharma",
+          role: "Founding Faculty, Physics, BrightMinds",
+          meta: "M.Sc. Physics · 11 years of teaching experience (sample profile)"
+        },
+        facts: [
+          { k: "Where", v: "Boring Road, Patna" },
+          { k: "Batches", v: "Class 6–12 · CBSE & ICSE" },
+          { k: "Hours", v: "Mon–Sat 10am–7pm" },
+          { k: "Trial", v: "Free demo class — book a slot" }
+        ]
       },
       events: {
         title: "Shubh Events — Wedding & event planner, Patna & pan-India",
         body: "Plans weddings, sangeet & haldi, birthdays and corporate events — decor, vendors, clear quotes and timeline. Event budgets from ₹1 lakh (demo); tell them about your occasion.",
+        profile: {
+          initials: "SV",
+          name: "Shubhangi Verma",
+          role: "Founder & Lead Wedding Planner, Shubh Events",
+          meta: "MBA (Event Management) · 11+ years · 500+ events planned (sample profile)"
+        },
         facts: [
           { k: "Based in", v: "Patna · destination events pan-India" },
           { k: "Occasions", v: "Weddings, sangeet, haldi, corporate" },
-          { k: "Event budgets", v: "From ₹1 lakh (demo)" }
+          { k: "Event budgets", v: "From ₹1 lakh (demo)" },
+          { k: "Planning", v: "Decor, vendors, timeline & on-day coordination" }
         ]
       },
       fashion: {
         title: "Threadly — Everyday fashion & new-season edit",
-        body: "Curated new arrivals, women's and men's edits, lookbooks and festive co-ords — linen shirts, wide-leg denim, statement knits. Powder Blue Trench ₹3,499 (sample); 7-day easy exchange."
+        body: "Curated new arrivals, women's and men's edits, lookbooks and festive co-ords — linen shirts, wide-leg denim, statement knits. Powder Blue Trench ₹3,499 (sample); 7-day easy exchange.",
+        profile: {
+          initials: "TM",
+          name: "Tara Malhotra",
+          role: "Founder & Creative Director, Threadly",
+          meta: "NIFT graduate · 9+ years in fashion design (sample profile)"
+        },
+        facts: [
+          { k: "New season", v: "Everyday edits for women & men" },
+          { k: "Shipping", v: "Free shipping above ₹1,499 (demo)" },
+          { k: "Exchange", v: "7-day easy exchange" },
+          { k: "Support", v: "Mon–Sat 10am–7pm · hello@threadly.in" }
+        ]
       },
       gym: {
         title: "IronPulse Gym — Strength, HIIT & personal training, Patna",
         body: "Strength & powerlifting, HIIT & functional, 1-on-1 personal training and group classes. Plans: Starter ₹999/month, Pro ₹1,799/month, Elite ₹2,999/month (sample); free trial available.",
+        profile: {
+          initials: "AR",
+          name: "Arjun Rathore",
+          role: "Founder & Head Coach, IronPulse Gym",
+          meta: "ACE-CPT · 12+ years in strength & conditioning (sample profile)"
+        },
         facts: [
           { k: "Open hours", v: "Mon–Sat 5am–11pm · Sunday 6am–12pm", hl: true },
           { k: "Location", v: "Boring Road, Patna" },
-          { k: "Trial & plans", v: "Free trial · from ₹999/month" }
+          { k: "Trial & plans", v: "Free trial · from ₹999/month" },
+          { k: "Programs", v: "Strength, HIIT, CrossFit, boxing, yoga & Zumba" }
         ]
       },
       portfolio: {
         title: "Aarav Mehta — Product & website designer, Patna / remote",
-        body: "Works with founders and small teams on product design (UI/UX), websites & landing pages, design systems and brand identity. Product design from ₹45,000; websites from ₹25,000 (demo); 7+ years experience."
+        body: "Works with founders and small teams on product design (UI/UX), websites & landing pages, design systems and brand identity. Product design from ₹45,000; websites from ₹25,000 (demo); 7+ years experience.",
+        profile: {
+          initials: "AM",
+          name: "Aarav Mehta",
+          role: "Product & Website Designer",
+          meta: "B.Des (IIT Guwahati) · 7+ years in product & web design (sample profile)"
+        },
+        facts: [
+          { k: "Based in", v: "Patna, India · remote worldwide" },
+          { k: "Hours", v: "Mon–Sat 10am–7pm IST" },
+          { k: "Experience", v: "7+ years · agency, fintech & freelance" },
+          { k: "Starts at", v: "Websites ₹25,000 · product design ₹45,000 (demo)" }
+        ]
       },
       realestate: {
         title: "Keynest Realty — Verified homes, plots & commercial spaces",
         body: "Verified properties in Patna and nearby — buy, rent or commercial, with clear titles, legal-check support and zero brokerage on new projects. Budgets from ₹50 lakh (demo); talk to an advisor for site visits.",
+        profile: {
+          initials: "VS",
+          name: "Vikram Sinha",
+          role: "Founder & Principal Advisor, Keynest Realty",
+          meta: "RERA-registered advisor · 14+ years in Patna real estate (sample profile)"
+        },
         facts: [
           { k: "Office hours", v: "Mon–Sat 10am–7pm · Sunday by appointment" },
           { k: "Coverage", v: "Patna & nearby" },
-          { k: "Budgets", v: "From ₹50 lakh (demo)" }
+          { k: "Budgets", v: "From ₹50 lakh (demo)" },
+          { k: "Advisory", v: "Legal checks, loan support & site visits" }
         ]
       },
       restaurant: {
         title: "Tadka House — North-Indian family kitchen, Patna",
         body: "Dhaba-style thalis, tandoori platters, live tandoor, family dining and home delivery. Special thali ₹249 (sample); book a table for lunch or dinner.",
+        profile: {
+          initials: "RP",
+          name: "Rameshwar Prasad",
+          role: "Founder, Tadka House",
+          meta: "25+ years in North-Indian kitchens · Patna (sample profile)"
+        },
         facts: [
           { k: "Open daily", v: "11am–11pm · last order 10:30pm" },
           { k: "Location", v: "NH-30 Road, Patna" },
-          { k: "Sample price", v: "Special thali ₹249" }
+          { k: "Sample price", v: "Special thali ₹249" },
+          { k: "Service", v: "Dine-in, takeaway, delivery & party orders" }
         ]
       },
       salon: {
         title: "Glow Room — Unisex salon & makeup studio, Lucknow",
         body: "Hair studio, bridal & makeup, skin and nails — haircuts, colour, keratin, facials, waxing and nails. Hair sessions from ₹599; bridal package ₹9,999 (sample); book an appointment in Hazratganj.",
+        profile: {
+          initials: "NB",
+          name: "Nandini Bose",
+          role: "Founder & Lead Stylist, Glow Room",
+          meta: "Advanced hair & bridal certification · 12+ years in hair & makeup (sample profile)"
+        },
         facts: [
           { k: "Studio timings", v: "Mon–Sun 10am–9pm · Tuesday closed" },
           { k: "Location", v: "Hazratganj, Lucknow" },
-          { k: "Sample prices", v: "Hair from ₹599 · bridal ₹9,999" }
+          { k: "Sample prices", v: "Hair from ₹599 · bridal ₹9,999" },
+          { k: "Services", v: "Hair, colour, keratin, facials, waxing, nails & bridal" }
         ]
       },
       travel: {
         title: "Wanderly — Handcrafted holidays across India",
-        body: "Plans Goa, Kerala, Agra & Jaipur and Himachal trips — weekend breaks, family holidays and honeymoons with stays, sightseeing and on-trip WhatsApp support. 4–6 day trips from ₹12,999/person (sample); plan your getaway."
+        body: "Plans Goa, Kerala, Agra & Jaipur and Himachal trips — weekend breaks, family holidays and honeymoons with stays, sightseeing and on-trip WhatsApp support. 4–6 day trips from ₹12,999/person (sample); plan your getaway.",
+        profile: {
+          initials: "IN",
+          name: "Ishita Nair",
+          role: "Founder & Trip Curator, Wanderly",
+          meta: "IATA-certified travel consultant · 10+ years in custom holidays (sample profile)"
+        },
+        facts: [
+          { k: "Trips", v: "Goa, Kerala, Agra & Jaipur, Himachal" },
+          { k: "Format", v: "4–6 day trips · stays, transfers & sightseeing" },
+          { k: "Support", v: "On-trip WhatsApp support" },
+          { k: "From", v: "₹12,999/person (sample)" }
+        ]
       }
     };
     var aiSlug = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
@@ -231,6 +352,14 @@
         "</div>" +
         '<p class="tx-ai-alert-title" id="txAiAlertTitle"></p>' +
         '<p class="tx-ai-alert-body" id="txAiAlertBody"></p>' +
+        '<div class="tx-ai-alert-profile" id="txAiAlertProfile" hidden>' +
+          '<span class="tx-ai-profile-av" id="txAiProfileAv" aria-hidden="true"></span>' +
+          '<span class="tx-ai-profile-copy">' +
+            '<b id="txAiProfileName"></b>' +
+            '<span id="txAiProfileRole"></span>' +
+            '<small id="txAiProfileMeta"></small>' +
+          '</span>' +
+        '</div>' +
         '<div class="tx-ai-alert-facts" id="txAiAlertFacts" hidden></div>' +
         '<div class="tx-ai-alert-foot">' +
           '<span class="tx-ai-alert-meta">Business profile · sample details</span>' +
@@ -276,9 +405,23 @@
     var aiAlertTitle = document.getElementById("txAiAlertTitle");
     var aiAlertBody = document.getElementById("txAiAlertBody");
     var aiAlertFacts = document.getElementById("txAiAlertFacts");
+    var aiAlertProfile = document.getElementById("txAiAlertProfile");
+    var aiProfileAv = document.getElementById("txAiProfileAv");
+    var aiProfileName = document.getElementById("txAiProfileName");
+    var aiProfileRole = document.getElementById("txAiProfileRole");
+    var aiProfileMeta = document.getElementById("txAiProfileMeta");
     var aiAlertClose = document.getElementById("txAiAlertClose");
     var aiAlertAsk = document.getElementById("txAiAlertAsk");
     var aiAlertInfo = AI_ALERTS[aiSlug];
+    function renderAlertProfile(p) {
+      if (!aiAlertProfile) return;
+      if (!p || !p.name) { aiAlertProfile.hidden = true; return; }
+      if (aiProfileAv) aiProfileAv.textContent = p.initials || "";
+      if (aiProfileName) aiProfileName.textContent = p.name;
+      if (aiProfileRole) aiProfileRole.textContent = p.role || "";
+      if (aiProfileMeta) aiProfileMeta.textContent = p.meta || "";
+      aiAlertProfile.hidden = false;
+    }
     function renderAlertFacts(facts) {
       if (!aiAlertFacts) return;
       aiAlertFacts.innerHTML = "";
@@ -299,6 +442,7 @@
     if (aiAlertInfo && aiAlertTitle && aiAlertBody) {
       aiAlertTitle.textContent = aiAlertInfo.title;
       aiAlertBody.textContent = aiAlertInfo.body;
+      renderAlertProfile(aiAlertInfo.profile);
       renderAlertFacts(aiAlertInfo.facts);
     }
     var aiGreeted = false;

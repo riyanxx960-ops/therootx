@@ -282,16 +282,16 @@ button { cursor: pointer; }
 .tx-ai .tx-ai-alert {
   position: absolute;
   right: 0;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 12px);
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: min(368px, calc(100vw - 24px));
-  max-height: calc(100vh - 150px);
-  padding: 12px 13px;
+  gap: 12px;
+  width: min(510px, calc(100vw - 36px));
+  max-height: calc(100vh - 152px);
+  padding: 18px 20px 16px;
   border: 1px solid rgba(217, 242, 75, 0.42);
-  border-radius: 22px;
+  border-radius: 26px;
   background: rgba(17, 16, 12, 0.97);
   color: #fbf8f1;
   box-shadow: 0 30px 70px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -301,17 +301,12 @@ button { cursor: pointer; }
   overflow-y: auto;
   overscroll-behavior: contain;
   isolation: isolate;
-  pointer-events: none;
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
   animation: txAlertIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Only the dismiss / Ask AI controls capture taps; the rest lets the page stay usable while the alert is showing */
-.tx-ai .tx-ai-alert .tx-ai-close,
-.tx-ai .tx-ai-alert .tx-ai-alert-ask { pointer-events: auto; }
-
-@media (max-height: 520px) {
-  .tx-ai .tx-ai-alert { pointer-events: auto; }
-}
+/* The alert is an interactive bubble: you can scroll its facts on short screens, select text or use the buttons; the rest of the page stays usable */
 
 .tx-ai .tx-ai-alert[hidden] { display: none !important; }
 
@@ -320,48 +315,82 @@ button { cursor: pointer; }
   to { opacity: 1; transform: none; }
 }
 
-.tx-ai .tx-ai-alert-head { display: flex; align-items: center; gap: 9px; }
-.tx-ai .tx-ai-alert .tx-ai-spark { width: 30px; height: 30px; font-size: 14px; }
+.tx-ai .tx-ai-alert-head { display: flex; align-items: center; gap: 12px; }
+.tx-ai .tx-ai-alert .tx-ai-spark { width: 40px; height: 40px; font-size: 18px; }
 
 .tx-ai .tx-ai-alert-kicker {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   min-width: 0;
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .tx-ai .tx-ai-alert-kicker b {
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #d9f24b;
 }
 
-.tx-ai .tx-ai-alert-kicker small { font-size: 0.62rem; color: rgba(251, 248, 241, 0.66); }
-.tx-ai .tx-ai-alert .tx-ai-close { width: 26px; height: 26px; font-size: 0.66rem; margin-left: auto; }
+.tx-ai .tx-ai-alert-kicker small { font-size: 0.74rem; color: rgba(251, 248, 241, 0.68); }
+.tx-ai .tx-ai-alert .tx-ai-close { width: 34px; height: 34px; font-size: 0.8rem; margin-left: auto; }
 
 .tx-ai .tx-ai-alert-title {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.36;
   color: #fbf8f1;
 }
 
 .tx-ai .tx-ai-alert-body {
-  margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.52;
-  color: rgba(241, 236, 223, 0.86);
+  margin: -4px 0 0;
+  font-size: 0.91rem;
+  line-height: 1.58;
+  color: rgba(241, 236, 223, 0.88);
 }
+
+/* Lead profile row (name, role, education / experience) */
+.tx-ai .tx-ai-alert-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(217, 242, 75, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(217, 242, 75, 0.13), rgba(255, 255, 255, 0.035));
+}
+
+.tx-ai .tx-ai-alert-profile[hidden] { display: none !important; }
+
+.tx-ai .tx-ai-profile-av {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #f4ffb0, #d9f24b 58%, #a7bd1c);
+  color: #15140f;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+.tx-ai .tx-ai-profile-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.32; }
+.tx-ai .tx-ai-profile-copy b { font-size: 0.96rem; font-weight: 700; color: #fbf8f1; }
+.tx-ai .tx-ai-profile-copy span { font-size: 0.8rem; font-weight: 600; color: #d9f24b; }
+.tx-ai .tx-ai-profile-copy small { font-size: 0.77rem; color: rgba(251, 248, 241, 0.74); }
 
 /* Business profile facts (hours, location, consultation / sample fees) */
 .tx-ai .tx-ai-alert-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 10px;
 }
 
 .tx-ai .tx-ai-alert-facts[hidden] { display: none !important; }
@@ -369,29 +398,29 @@ button { cursor: pointer; }
 .tx-ai .tx-ai-fact {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
-  padding: 7px 9px;
+  padding: 10px 13px;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 11px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.045);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 .tx-ai .tx-ai-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .tx-ai .tx-ai-fact small {
-  font-size: 0.53rem;
+  font-size: 0.61rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(251, 248, 241, 0.52);
+  color: rgba(251, 248, 241, 0.54);
 }
 
 .tx-ai .tx-ai-fact b {
-  font-size: 0.68rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.42;
   color: #fbf8f1;
   overflow-wrap: anywhere;
 }
@@ -409,26 +438,26 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  padding-top: 9px;
+  padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .tx-ai .tx-ai-alert-meta {
-  font-size: 0.6rem;
+  font-size: 0.67rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(251, 248, 241, 0.5);
+  color: rgba(251, 248, 241, 0.52);
 }
 
 .tx-ai .tx-ai-alert-ask {
-  padding: 7px 11px;
+  padding: 10px 16px;
   border: 0;
   border-radius: 999px;
   background: #d9f24b;
   color: #15140f;
-  font-size: 0.66rem;
+  font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
@@ -685,15 +714,190 @@ button { cursor: pointer; }
   .tx-ai .tx-ai-toggle { gap: 7px; padding: 5px 9px 5px 5px; }
   .tx-ai .tx-ai-toggle-copy small { display: none; }
   .tx-ai .tx-ai-panel { width: min(372px, calc(100vw - 20px)); max-height: min(72vh, 520px); border-radius: 20px; }
-  .tx-ai .tx-ai-alert { width: min(360px, calc(100vw - 20px)); padding: 11px; border-radius: 20px; }
-  .tx-ai .tx-ai-alert-body { font-size: 0.72rem; }
-  .tx-ai .tx-ai-fact b { font-size: 0.66rem; }
+  .tx-ai .tx-ai-alert { width: min(470px, calc(100vw - 20px)); gap: 10px; max-height: calc(100vh - 152px); padding: 14px 14px 13px; border-radius: 22px; }
+  .tx-ai .tx-ai-alert .tx-ai-spark { width: 34px; height: 34px; font-size: 16px; }
+  .tx-ai .tx-ai-alert-kicker b { font-size: 0.72rem; }
+  .tx-ai .tx-ai-alert-kicker small { font-size: 0.65rem; }
+  .tx-ai .tx-ai-alert .tx-ai-close { width: 30px; height: 30px; font-size: 0.72rem; }
+  .tx-ai .tx-ai-alert-title { font-size: 0.98rem; }
+  .tx-ai .tx-ai-alert-body { margin-top: -3px; font-size: 0.82rem; line-height: 1.5; }
+  .tx-ai .tx-ai-alert-profile { gap: 10px; padding: 10px 11px; border-radius: 14px; }
+  .tx-ai .tx-ai-profile-av { width: 44px; height: 44px; font-size: 0.82rem; }
+  .tx-ai .tx-ai-profile-copy b { font-size: 0.88rem; }
+  .tx-ai .tx-ai-profile-copy span { font-size: 0.73rem; }
+  .tx-ai .tx-ai-profile-copy small { font-size: 0.71rem; }
+  .tx-ai .tx-ai-alert-facts { gap: 7px; }
+  .tx-ai .tx-ai-fact { gap: 2px; padding: 9px 10px; border-radius: 12px; }
+  .tx-ai .tx-ai-fact small { font-size: 0.56rem; }
+  .tx-ai .tx-ai-fact b { font-size: 0.76rem; line-height: 1.4; }
+  .tx-ai .tx-ai-alert-foot { gap: 8px; padding-top: 9px; }
+  .tx-ai .tx-ai-alert-meta { font-size: 0.58rem; }
+  .tx-ai .tx-ai-alert-ask { padding: 9px 13px; font-size: 0.74rem; }
   .tx-ai .tx-ai-log { min-height: 84px; padding: 10px 10px 4px; }
   .tx-ai .tx-ai-bubble { font-size: 0.76rem; padding: 8px 11px; }
   .tx-ai .tx-ai-head { padding: 10px 11px; }
   .tx-ai .tx-ai-chips { padding: 6px 10px 7px; }
   .tx-ai .tx-ai-form { padding: 0 10px 9px; }
   .tx-ai .tx-ai-foot { padding: 9px 11px 11px; }
+}
+
+/* ============================================================
+   DEMO TEAM / EXPERT PROFILES — shown in every demo
+   Launch shows 1 profile, Growth 3, Signature 5 (plan preview)
+   ============================================================ */
+.tx-profiles {
+  position: relative;
+  padding: clamp(64px, 8.5vw, 108px) 0;
+  background: var(--prof-bg, #f5f1e8);
+  color: var(--prof-ink, #15140f);
+}
+
+.tx-profiles .eyebrow { color: var(--prof-role, #8a5a1f); }
+.tx-profiles .eyebrow::before { background: var(--prof-role, #8a5a1f); }
+
+.tx-profiles .tx-prof-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 46px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(28px, 4vw, 46px);
+}
+
+.tx-profiles .tx-prof-head > div { max-width: 700px; }
+.tx-profiles .tx-prof-head .h2 { margin: 0; color: var(--prof-ink, #15140f); }
+.tx-profiles .tx-prof-head .h2 em { color: var(--prof-role, #8a5a1f); }
+
+.tx-profiles .tx-prof-lede {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--prof-muted, rgba(21, 20, 15, 0.72));
+}
+
+.tx-profiles .tx-prof-lede b { color: var(--prof-ink, #15140f); font-weight: 700; }
+.tx-profiles .tx-prof-grid { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; }
+
+.tx-profiles .tx-prof {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 210px;
+  max-width: 360px;
+  min-width: 0;
+  padding: 20px 20px 18px;
+  border: 1px solid var(--prof-line, rgba(0, 0, 0, 0.13));
+  border-radius: 20px;
+  background: var(--prof-card, #ffffff);
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.55);
+}
+
+.tx-profiles .tx-prof-av {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 13px;
+  border-radius: 50%;
+  background: var(--prof-av-bg, #15140f);
+  color: var(--prof-av-ink, #ffffff);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.tx-profiles .tx-prof h3 {
+  margin: 0 0 3px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--prof-ink, #15140f);
+}
+
+.tx-profiles .tx-prof-role {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--prof-role, #8a5a1f);
+}
+
+.tx-profiles .tx-prof-line {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--prof-line, rgba(0, 0, 0, 0.12));
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.tx-profiles .tx-prof-line + .tx-prof-line { margin-top: 9px; }
+
+.tx-profiles .tx-prof-line small {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--prof-muted, rgba(21, 20, 15, 0.7));
+  opacity: 0.86;
+}
+
+.tx-profiles .tx-prof-line span { color: var(--prof-ink, #15140f); overflow-wrap: anywhere; }
+
+/* Upsell card in the profile grid: shown in Launch (1 profile) and Growth (3 profiles), hidden in Signature */
+.tx-profiles .tx-prof-more {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  max-width: 380px;
+  min-width: 0;
+  padding: 24px 22px;
+  border: 1.5px dashed var(--prof-line, rgba(0, 0, 0, 0.22));
+  border-radius: 20px;
+  color: var(--prof-muted, rgba(21, 20, 15, 0.72));
+}
+
+.tx-profiles .tx-prof-more b {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--prof-ink, #15140f);
+}
+
+.tx-profiles .tx-prof-more span {
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.tx-profiles .tx-prof-more em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--prof-role, #8a5a1f);
+}
+
+html[data-plan="launch"] .tx-profiles .tx-prof-more,
+html[data-plan="growth"] .tx-profiles .tx-prof-more { display: flex; }
+html[data-plan="signature"] .tx-profiles .tx-prof-more { display: none !important; }
+
+/* Plan preview: Launch = 1 profile, Growth = 3 profiles, Signature = 5 profiles */
+html[data-plan="launch"] .tx-profiles .tx-prof:nth-child(n + 2),
+html[data-plan="growth"] .tx-profiles .tx-prof:nth-child(n + 4) { display: none !important; }
+
+@media (max-width: 760px) {
+  .tx-profiles .tx-prof-head { align-items: flex-start; }
+  .tx-profiles .tx-prof-lede { max-width: none; }
+  .tx-profiles .tx-prof-grid { gap: 12px; }
+}
+
+@media (max-width: 640px) {
+  .tx-profiles .tx-prof,
+  .tx-profiles .tx-prof-more { flex: 1 1 100%; max-width: none; }
 }
 
 /* ============================================================
