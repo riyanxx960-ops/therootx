@@ -24,7 +24,7 @@ therootx/
 ├── store.js              # Accounts/orders store: Supabase cloud mode when keys are set, else localStorage
 ├── vendor/supabase.min.js # Supabase JS SDK v2 (MIT) — lazy-loaded only when cloud mode is enabled
 ├── supabase/schema.sql   # Database tables + RLS + signup trigger for cloud mode (run once in Supabase)
-├── SUPABASE_SETUP.md     # Step-by-step: turn on real multi-device login with a free Supabase project
+├── SUPABASE_SETUP.md     # Supabase project details + setup/owner guide (cloud login is ON)
 ├── portal.css            # Shared CSS for auth + dashboard + admin
 ├── analytics.js          # Optional GA4 / Plausible / Search Console hook (loads nothing by default)
 ├── auth.html / auth.js           # Login / Signup / Password reset
@@ -109,7 +109,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 | `email` | Optional. When filled, an email link appears in the footer. Leave blank to hide it. |
 | `instagram` | Optional. Enter the full URL (e.g. `https://instagram.com/therootx`). When filled, an Instagram link appears in the footer. |
 | `formEndpoint` | Optional. Formspree/Getform URL. When filled, brief details (with the brief code) are also emailed after submit. |
-| `supabase.url` / `supabase.anonKey` | Optional. Paste your free Supabase project URL + **anon/public** key to turn on **real multi-device login + brief sync** (see `SUPABASE_SETUP.md`). Both blank = local demo mode (accounts stay in this browser's localStorage). Never put the `service_role` key here. |
+| `supabase.url` / `supabase.anonKey` | **Currently filled** with Therootx's Supabase project (Mumbai, free tier): project URL + **publishable** key (`sb_publishable_...`, the new anon/public key) — real multi-device login + brief sync is **ON** (see `SUPABASE_SETUP.md`). Clear both strings to switch back to local demo mode (accounts stay in this browser's localStorage). Never put the secret / `service_role` key here. |
 | `googleSiteVerification` | Optional. The `content="..."` value from Google Search Console's "HTML tag" method. When filled, the verification meta tag is added to the landing page + terms page. |
 | `analytics.ga4` / `analytics.plausibleDomain` | Optional. GA4 measurement ID (`G-...`) or Plausible domain. Blank = no analytics script loads (privacy-friendly default). |
 | `adminPassHash` | SHA-256 hash of the admin passcode (see section 3 above). |
@@ -140,8 +140,8 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 
 1. The client views a demo on `index.html` → clicks **"Use this demo →"** → `auth.html?mode=signup&next=dashboard.html?demo=cafe` opens.
 2. On signup they fill in **name, WhatsApp number, email, password (confirm) and the terms checkbox**.
-   - **Cloud mode** (Supabase keys filled in `config.js`): login is by **email + password** on any device. If "Confirm email" is ON in Supabase, the client first gets a confirmation email (the site shows a "Check your inbox" banner and a **Resend link** button); the password reset email link lets them set a new password.
-   - **Local demo mode** (no keys): the account is saved in that browser's localStorage; login accepts email or WhatsApp number + password.
+   - **Cloud mode — currently ON** (`config.js` has the Therootx Supabase project keys): login is by **email + password** on any device. In this project "Confirm email" is OFF, so signup logs the client in immediately (no email needed); if you turn it ON in Supabase, the site shows a "Check your inbox" banner + **Resend link** button. Password reset uses an email link to set a new password.
+   - **Local demo mode** (only if both Supabase strings are cleared): the account is saved in that browser's localStorage; login accepts email or WhatsApp number + password.
 3. The dashboard opens with the chosen demo + plan pre-selected. In the brief form:
    - Demo (any of the 13), business name, category, city, deadline
    - Package (Launch / Growth / Signature / E-com Setup / Not sure yet)
@@ -165,9 +165,9 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 
 ## 6. Where data is saved — the complete truth
 
-The site runs in one of **two modes**, chosen by `config.js`:
+The site runs in one of **two modes**, chosen by `config.js`. **Right now it runs in Cloud mode (B)** — the Therootx Supabase project keys are filled in `config.js`. If both strings are cleared, it falls back to Local demo mode (A).
 
-### A) Local demo mode — default (Supabase keys blank)
+### A) Local demo mode (Supabase keys blank)
 
 - **Users, orders, session and admin session all live in the browser's `localStorage`** (keys: `therootx_users_v1`, `therootx_orders_v1`, `therootx_session_v1`, `therootx_admin_v1`).
 - A client's brief is saved **only in the browser/device** where they filled the form. It does **not** automatically appear in your laptop's browser.
@@ -176,16 +176,20 @@ The site runs in one of **two modes**, chosen by `config.js`:
 - **Password reset** works only in the same browser/device where the account was created, and both the registered email + WhatsApp number must match.
 - Passwords are stored as a salted SHA-256 hash in localStorage — no plaintext password.
 
-### B) Cloud mode — real multi-device login (Supabase keys filled)
+### B) Cloud mode — real multi-device login (currently ON)
 
-Setup: **`SUPABASE_SETUP.md`** (10 minutes, free tier). When `supabase.url` + `supabase.anonKey` are in `config.js`:
+Full setup + day-to-day notes: **`SUPABASE_SETUP.md`**. The Therootx project is already created and wired up:
 
-- **Accounts** are handled by **Supabase Auth** (email + password, passwords hashed by Supabase — never stored in the browser) and **profiles / briefs** (orders) live in your Supabase Postgres database with **Row Level Security**: a logged-in client can only read/create their own rows.
-- Log in on any phone/laptop → same account, same "My projects". Logout is per-device (other devices stay logged in).
+- **Project:** `therootx` — ref `eskosstfjjoezexuryyv`, South Asia (Mumbai) `ap-south-1`, free tier. Dashboard: https://supabase.com/dashboard/project/eskosstfjjoezexuryyv
+- **Config:** `config.js` → `supabase.url` = `https://eskosstfjjoezexuryyv.supabase.co`, `supabase.anonKey` = publishable key (`sb_publishable_...`). Safe in browser code because RLS is on; the secret / `service_role` key is **not** in the repo.
+- **Database:** `supabase/schema.sql` has been run — `profiles` + `orders` tables, Row Level Security (a client can only read/create their own rows; updates/deletes of orders are blocked for clients) and the signup trigger. **DB password** is in the Mac login Keychain (service `therootx-supabase-db-password`, account `postgres`).
+- **Auth URLs:** Site URL `https://riyanxx960-ops.github.io/therootx/`; Redirect URLs: `https://riyanxx960-ops.github.io/therootx/**`, `.../auth.html?mode=login`, `.../auth.html?mode=reset`, `http://localhost:8123/**`.
+- **Email confirmation:** OFF → signup logs the client in immediately on any device (password-reset emails still send; built-in sender is rate-limited, add custom SMTP later for heavy use).
+- **Accounts** are handled by **Supabase Auth** (email + password, hashed by Supabase — never stored in the browser) and **profiles / briefs** live in Supabase Postgres. Log in on any phone/laptop → same account, same "My projects". Logout is per-device.
 - **Password reset** = one-time email link (redirects to `auth.html?mode=reset`) → choose a new password.
-- **Email confirmation** is optional (Supabase setting); the UI handles both confirmed and immediate login.
-- **Owner view:** Supabase Dashboard → **Table Editor → orders / profiles** (all devices, newest first; edit `status` + `admin_notes` there — RLS blocks clients from updating/deleting orders). The local **admin.html** panel stays local-only (localStorage + brief codes).
-- Clearing browser data only clears the local cache/session — the account stays in Supabase (ask the owner to delete it from Supabase Dashboard → Authentication → Users; profile + orders cascade-delete).
+- **Owner view:** Supabase Dashboard → **Table Editor → orders / profiles** (all devices, newest first; edit `status` + `admin_notes` there). The local **admin.html** panel stays local-only (localStorage + brief codes).
+- Clearing browser data only clears the local cache/session — the account stays in Supabase (delete it from Supabase Dashboard → Authentication → Users; profile + orders cascade-delete).
+- **Verified 27 Dec 2026 (real project, no mocks):** signup → auto login → brief saved → reload → login in a second fresh browser context sees the same brief → logout → wrong password rejected → second account sees no projects; direct REST checks: publishable key alone returns no rows, cross-user reads return empty, forged insert for another user blocked by RLS (`42501`). Test rows were deleted afterwards.
 
 ### Always true in both modes
 
@@ -382,8 +386,8 @@ None of these three can be activated without the owner's own accounts/domain; th
 - [ ] `robots.txt` and `sitemap.xml` use your domain.
 - [ ] (Optional) `googleSiteVerification`, `analytics.ga4` / `analytics.plausibleDomain` filled in `config.js`, Search Console verified, sitemap submitted and analytics tested.
 - [ ] Sent a test brief from another device and tested **Import brief** (TXB1… code) in admin.
-- [ ] Tested signup → logout → **Forgot?** password reset → login with the new password (same browser in local mode; on two devices + email confirmation/reset link in cloud mode via `SUPABASE_SETUP.md`).
-- [ ] If cloud mode is on: `supabase/schema.sql` has been run, live URL is in Supabase **Site URL / Redirect URLs**, `vendor/supabase.min.js` is deployed, and the **service_role** key is NOT in `config.js`.
+- [x] Local mode tested: signup → logout → **Forgot?** password reset → login with the new password. Cloud mode tested on 27 Dec 2026: real signup/login/brief sync across two fresh browser contexts + RLS checks; test one **password-reset email link** once with a real inbox (built-in sender is rate-limited).
+- [x] Cloud mode is ON: Therootx Supabase project `eskosstfjjoezexuryyv` — `supabase/schema.sql` run, Site URL + Redirect URLs saved, `vendor/supabase.min.js` deployed, and only the **publishable** key (not secret/`service_role`) is in `config.js`.
 - [ ] Demo pages' sample phone numbers/testimonials remain labelled "(demo)" (to be replaced on client sites).
 - [ ] `.nojekyll` file is uploaded (GitHub Pages).
 - [ ] Opened the live URL on mobile (phone): gallery, modal, signup, dashboard form, admin passcode, 404 page all checked.

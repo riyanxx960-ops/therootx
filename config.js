@@ -21,15 +21,15 @@ window.THEROOTX_CONFIG = {
   instagram: "",
   formEndpoint: "",
 
-  // Real multi-device login + brief sync (optional, free Supabase tier).
-  // Paste the two values from Supabase → Project Settings → API:
-  //   url     -> "https://YOUR-PROJECT.supabase.co"
-  //   anonKey -> the "anon / public" key (safe for browser code when RLS is on)
-  // Leave both blank to keep the local "this device only" browser storage mode.
-  // Full setup steps + database SQL: SUPABASE_SETUP.md and supabase/schema.sql.
+  // Real multi-device login + brief sync — Therootx Supabase project
+  // (Mumbai / ap-south-1, free tier). The publishable key is safe for browser
+  // code ONLY because Row Level Security is enabled on every table
+  // (see supabase/schema.sql). NEVER put the secret / service_role key here.
+  // Leave both strings empty to fall back to the local "this device only"
+  // browser storage mode. Setup notes: SUPABASE_SETUP.md.
   supabase: {
-    url: "",
-    anonKey: ""
+    url: "https://eskosstfjjoezexuryyv.supabase.co",
+    anonKey: "sb_publishable_ybbC4MQeyKIZOH6ld4FGOw_vvLF97hz"
   },
 
   // Google Search Console verification (optional). Choose the
