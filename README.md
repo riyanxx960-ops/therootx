@@ -320,6 +320,7 @@ None of these three can be activated without the owner's own accounts/domain; th
 ## 10. Why this site looks trustworthy
 
 - **Every demo has a different design** — not just a recolour: food, wellness, real estate, fashion, travel, events, portfolio, agency, coaching and law firm / advocate each have their own layout, typography and content tone.
+- **Every demo has 3 plan versions** — Launch (₹10k) / Growth (₹20k) / Signature (₹30k) via the top switcher or `?plan=launch|growth|signature`: Launch is a light static landing page, Growth adds smooth spring reveals, counters, hover zoom, frosted nav and static ticker strips, Signature adds the cinematic layer (focus-pull reveals & media, word-by-word hero & section titles, floating accents, left-to-right scrolling tickers on every demo, parallax + scroll progress) plus the AI Assistant. `prefers-reduced-motion` gets the fully static version.
 - **Landing hero has 4 themes** (mango → coral → mocha → matcha) that auto-change every 4.2 seconds, pause on hover, and lock when a dot is clicked.
 - **Demo gallery modal** has an iframe preview + "Open in new tab" + "Use this demo".
 - **Signup/login validation:** name, phone (10 digits), email, password (min 6), confirm password, terms checkbox; duplicate email/phone blocked; password stored as a salted SHA-256 hash — no plaintext password goes into localStorage.

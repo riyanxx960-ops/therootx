@@ -568,7 +568,7 @@
         return "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included free in the <b>Signature ₹30,000</b> plan. All 13 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "See pricing →");
       }
       if (has(/\b(animation|motion|scroll effect|scroll scene|parallax|add-?on|addon|extra)\b/)) {
-        return "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, word-by-word hero and section titles, focus-pull media, floating accents, parallax, scroll progress and micro-interactions on any plan. Signature already includes advanced animation and AI Assistant. Care Plan is optional at ₹2,500/year. " + link("#pricing", "See add-ons →");
+        return "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, word-by-word hero and section titles, focus-pull media, floating accents, left-to-right scrolling tickers, parallax, scroll progress and micro-interactions on any plan. Signature already includes advanced animation and AI Assistant. Care Plan is optional at ₹2,500/year. " + link("#pricing", "See add-ons →");
       }
       if (has(/\b(care|maintenance|support|update|backup|uptime)\b/)) {
         return "<b>Care Plan — ₹2,500/year (optional)</b>\nAfter launch: 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "See pricing →");
@@ -592,7 +592,7 @@
         return "Hello! How can I help with your website? Ask about pricing, e-com setup, domain or AI add-on.";
       }
       if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
-        return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + smooth spring animations, animated counters & content polish)\n• Signature — ₹30,000 (up to 12 pages, world-class cinematic animations + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
+        return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, no heavy animations, delivery in 3 days)\n• Growth — ₹20,000 (up to 8 custom pages + smooth spring animations, animated counters & content polish)\n• Signature — ₹30,000 (up to 12 pages, world-class cinematic animations incl. left-to-right scrolling tickers + AI assistant included)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nOptional: Animation Pack ₹7,999 · AI Assistant ₹6,999 · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
       }
       return "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, tap <b>Chat with us</b> below this chat.";
     }

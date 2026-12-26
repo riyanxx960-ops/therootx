@@ -845,6 +845,26 @@
   window.addEventListener("blur", function () { releasePress(false); });
 
   /* ------------------------------------------------------------
+     Scrolling strips (tickers / marquees): expand every track from
+     2 to 6 identical groups so the Signature left → right loop
+     stays seamless and gap-free on wide screens.
+     ------------------------------------------------------------ */
+  function setupTickerTracks() {
+    var tracks = document.querySelectorAll(".ticker-track, .mq-track, .marquee-track, .bigtick-track, .strip-track");
+    Array.prototype.forEach.call(tracks, function (track) {
+      if (track.getAttribute("data-tx-strip") === "1") return;
+      var groups = Array.prototype.filter.call(track.children, function (el) { return el.nodeType === 1; });
+      if (groups.length !== 2) return;
+      function sig(el) {
+        return (el.className || "") + "|" + (el.textContent || "").replace(/\s+/g, " ").trim();
+      }
+      if (sig(groups[0]) !== sig(groups[1])) return;
+      for (var i = 0; i < 4; i++) track.appendChild(groups[i % 2].cloneNode(true));
+      track.setAttribute("data-tx-strip", "1");
+    });
+  }
+
+  /* ------------------------------------------------------------
      Mode switching
      ------------------------------------------------------------ */
   var currentMode = "signature";
@@ -916,6 +936,7 @@
      ------------------------------------------------------------ */
   root.classList.add("tx-has-planbar");
   root.classList.toggle("tx-reduced", !motionOK);
+  setupTickerTracks();
   syncHeaderOffsets();
   applyMode(getModeFromUrl() || "signature", { announce: false, updateUrl: false });
   window.requestAnimationFrame(function () { positionThumb(currentMode); });

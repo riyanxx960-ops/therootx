@@ -968,6 +968,48 @@ html[data-demo="gym"][data-plan="signature"].tx-motion .hero-video {
   to { transform: scale(1.09) translateY(-1.2%); }
 }
 
+/* ------------------------------------------------------------
+   Scrolling strips (tickers / marquees)
+   Launch: hidden via [data-launch-hide]
+   Growth: strip visible but static — keeps 20k calmer
+   Signature: smooth left → right scroll (tracks are expanded to 6
+   identical groups by demo-plans.js so the loop never shows a gap
+   and a one-group shift (-100% / 6) is seamless on wide screens)
+   ------------------------------------------------------------ */
+html[data-plan="signature"] .ticker-track,
+html[data-plan="signature"] .mq-track,
+html[data-plan="signature"] .marquee-track,
+html[data-plan="signature"] .bigtick-track,
+html[data-plan="signature"] .strip-track {
+  animation-name: txTickerRight;
+  animation-direction: normal;
+  animation-timing-function: linear;
+}
+
+@keyframes txTickerRight {
+  from { transform: translateX(-16.6667%); }
+  to { transform: translateX(0); }
+}
+
+/* Growth: static strips (Signature adds the left → right motion) */
+html[data-plan="growth"] .ticker-track,
+html[data-plan="growth"] .mq-track,
+html[data-plan="growth"] .marquee-track,
+html[data-plan="growth"] .bigtick-track,
+html[data-plan="growth"] .strip-track {
+  animation: none !important;
+  transform: none !important;
+}
+
+html.tx-reduced[data-plan="signature"] .ticker-track,
+html.tx-reduced[data-plan="signature"] .mq-track,
+html.tx-reduced[data-plan="signature"] .marquee-track,
+html.tx-reduced[data-plan="signature"] .bigtick-track,
+html.tx-reduced[data-plan="signature"] .strip-track {
+  animation: none !important;
+  transform: none !important;
+}
+
 /* Hover zoom for clipped media cards that have no built-in hover zoom */
 @media (hover: hover) and (pointer: fine) {
   html.tx-motion .tx-zoom img {
