@@ -123,6 +123,7 @@
         title: "Pixelory — Design & development studio",
         body: "Builds conversion-focused websites, e-commerce storefronts and UI/UX for D2C brands, startups and local businesses — strategy, design, development, speed & SEO. Projects from ₹25,000 (demo); book a discovery call.",
         profile: {
+          photo: "assets/img/profiles/agency-1.jpg",
           initials: "AK",
           name: "Aarav Khanna",
           role: "Founder & Creative Director, Pixelory",
@@ -139,6 +140,7 @@
         title: "Niti Legal — Advocates & legal consultants, Patna",
         body: "Adv. Ananya Verma's chamber handles civil, criminal, family, property, corporate and consumer matters. Paid consultations: 30-min session, sample fee ₹1,500 via WhatsApp; the advocate sets the final date and time.",
         profile: {
+          photo: "assets/img/profiles/advocate-1.jpg",
           initials: "AV",
           name: "Adv. Ananya Verma",
           role: "Founder & Managing Partner, Niti Legal",
@@ -155,6 +157,7 @@
         title: "Brew & Co. — Specialty coffee & bakehouse, Patna",
         body: "Coffee and cold brews, small bites and fresh bakes — Mango Boba Cooler ₹220, filter kaapi ₹110, butter croissant ₹140 (sample menu). Dine in, order online or book a table.",
         profile: {
+          photo: "assets/img/profiles/cafe-1.jpg",
           initials: "IS",
           name: "Ira Sharma",
           role: "Founder & Head Barista, Brew & Co.",
@@ -171,6 +174,7 @@
         title: "CareWell Clinic — Family clinic & diagnostics, Patna",
         body: "General medicine, paediatrics, women's health, basic diagnostics, diet & lifestyle care and health check-up packages. Online consultation sample fee ₹900 (regular ₹2,000); request a phone or video slot.",
         profile: {
+          photo: "assets/img/profiles/clinic-1.jpg",
           initials: "MS",
           name: "Dr. Meera Sinha",
           role: "Chief Consultant, Internal Medicine, CareWell Clinic",
@@ -187,6 +191,7 @@
         title: "BrightMinds — Concept-first coaching, Class 6–12",
         body: "Small-batch CBSE/ICSE classes plus JEE & NEET foundation — concept classes, daily doubt clinic, weekly parent updates, tests and a free demo class.",
         profile: {
+          photo: "assets/img/profiles/coaching-1.jpg",
           initials: "RS",
           name: "Ritu Sharma",
           role: "Founding Faculty, Physics, BrightMinds",
@@ -203,6 +208,7 @@
         title: "Shubh Events — Wedding & event planner, Patna & pan-India",
         body: "Plans weddings, sangeet & haldi, birthdays and corporate events — decor, vendors, clear quotes and timeline. Event budgets from ₹1 lakh (demo); tell them about your occasion.",
         profile: {
+          photo: "assets/img/profiles/events-1.jpg",
           initials: "SV",
           name: "Shubhangi Verma",
           role: "Founder & Lead Wedding Planner, Shubh Events",
@@ -219,6 +225,7 @@
         title: "Threadly — Everyday fashion & new-season edit",
         body: "Curated new arrivals, women's and men's edits, lookbooks and festive co-ords — linen shirts, wide-leg denim, statement knits. Powder Blue Trench ₹3,499 (sample); 7-day easy exchange.",
         profile: {
+          photo: "assets/img/profiles/fashion-1.jpg",
           initials: "TM",
           name: "Tara Malhotra",
           role: "Founder & Creative Director, Threadly",
@@ -235,6 +242,7 @@
         title: "IronPulse Gym — Strength, HIIT & personal training, Patna",
         body: "Strength & powerlifting, HIIT & functional, 1-on-1 personal training and group classes. Plans: Starter ₹999/month, Pro ₹1,799/month, Elite ₹2,999/month (sample); free trial available.",
         profile: {
+          photo: "assets/img/profiles/gym-1.jpg",
           initials: "AR",
           name: "Arjun Rathore",
           role: "Founder & Head Coach, IronPulse Gym",
@@ -251,6 +259,7 @@
         title: "Aarav Mehta — Product & website designer, Patna / remote",
         body: "Works with founders and small teams on product design (UI/UX), websites & landing pages, design systems and brand identity. Product design from ₹45,000; websites from ₹25,000 (demo); 7+ years experience.",
         profile: {
+          photo: "assets/img/profiles/portfolio-1.jpg",
           initials: "AM",
           name: "Aarav Mehta",
           role: "Product & Website Designer",
@@ -267,6 +276,7 @@
         title: "Keynest Realty — Verified homes, plots & commercial spaces",
         body: "Verified properties in Patna and nearby — buy, rent or commercial, with clear titles, legal-check support and zero brokerage on new projects. Budgets from ₹50 lakh (demo); talk to an advisor for site visits.",
         profile: {
+          photo: "assets/img/profiles/realestate-1.jpg",
           initials: "VS",
           name: "Vikram Sinha",
           role: "Founder & Principal Advisor, Keynest Realty",
@@ -283,6 +293,7 @@
         title: "Tadka House — North-Indian family kitchen, Patna",
         body: "Dhaba-style thalis, tandoori platters, live tandoor, family dining and home delivery. Special thali ₹249 (sample); book a table for lunch or dinner.",
         profile: {
+          photo: "assets/img/profiles/restaurant-1.jpg",
           initials: "RP",
           name: "Rameshwar Prasad",
           role: "Founder, Tadka House",
@@ -299,6 +310,7 @@
         title: "Glow Room — Unisex salon & makeup studio, Lucknow",
         body: "Hair studio, bridal & makeup, skin and nails — haircuts, colour, keratin, facials, waxing and nails. Hair sessions from ₹599; bridal package ₹9,999 (sample); book an appointment in Hazratganj.",
         profile: {
+          photo: "assets/img/profiles/salon-1.jpg",
           initials: "NB",
           name: "Nandini Bose",
           role: "Founder & Lead Stylist, Glow Room",
@@ -315,6 +327,7 @@
         title: "Wanderly — Handcrafted holidays across India",
         body: "Plans Goa, Kerala, Agra & Jaipur and Himachal trips — weekend breaks, family holidays and honeymoons with stays, sightseeing and on-trip WhatsApp support. 4–6 day trips from ₹12,999/person (sample); plan your getaway.",
         profile: {
+          photo: "assets/img/profiles/travel-1.jpg",
           initials: "IN",
           name: "Ishita Nair",
           role: "Founder & Trip Curator, Wanderly",
@@ -416,7 +429,23 @@
     function renderAlertProfile(p) {
       if (!aiAlertProfile) return;
       if (!p || !p.name) { aiAlertProfile.hidden = true; return; }
-      if (aiProfileAv) aiProfileAv.textContent = p.initials || "";
+      if (aiProfileAv) {
+        aiProfileAv.innerHTML = "";
+        if (p.photo) {
+          var pav = document.createElement("img");
+          pav.src = p.photo;
+          pav.alt = "";
+          pav.width = 52;
+          pav.height = 52;
+          pav.onerror = function () {
+            this.remove();
+            aiProfileAv.textContent = p.initials || "";
+          };
+          aiProfileAv.appendChild(pav);
+        } else {
+          aiProfileAv.textContent = p.initials || "";
+        }
+      }
       if (aiProfileName) aiProfileName.textContent = p.name;
       if (aiProfileRole) aiProfileRole.textContent = p.role || "";
       if (aiProfileMeta) aiProfileMeta.textContent = p.meta || "";

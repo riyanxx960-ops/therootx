@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Login or Register — Therootx Studio</title>
-  <meta name="description" content="Create a free account on Therootx Studio and send your website project brief. Use your email or WhatsApp number to log in." />
+  <meta name="description" content="Create a free account on Therootx Studio and send your website project brief. Log in to track your project on any device." />
   <meta name="theme-color" content="#15140f" />
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -90,8 +90,9 @@
           <p class="auth-sub">Log in to your account to send a project brief or check your website status.</p>
 
           <div class="field" id="fieldLoginId">
-            <label for="loginId">Email or WhatsApp number</label>
+            <label for="loginId" id="loginIdLabel">Email or WhatsApp number</label>
             <input class="input" type="text" id="loginId" name="identifier" autocomplete="username" placeholder="you@example.com or 98765 43210" />
+            <p class="field-hint" id="loginIdHint" hidden>Use the email you signed up with — your account works on every device.</p>
             <p class="field-error" id="errLoginId"></p>
           </div>
 
@@ -109,6 +110,8 @@
           <button type="submit" class="btn btn-ink auth-submit"><span>Log in &amp; open dashboard</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
+
+          <p class="auth-switch" id="resendRow" hidden><span id="resendText">Didn't get the confirmation email?</span> <button type="button" id="resendConfirmBtn">Resend link</button></p>
 
           <p class="auth-switch"><span>Need a new account?</span> <button type="button" data-mode-link="signup">Register free</button></p>
         </form>
@@ -173,11 +176,11 @@
 
         <!-- ============ PASSWORD RESET ============ -->
         <form id="resetForm" novalidate hidden>
-          <h2 class="auth-heading">Reset your password</h2>
-          <p class="auth-sub">Enter the email and WhatsApp number you signed up with, then choose a new password.</p>
+          <h2 class="auth-heading" id="resetHeading">Reset your password</h2>
+          <p class="auth-sub" id="resetSub">Enter the email and WhatsApp number you signed up with, then choose a new password.</p>
 
           <div class="field" id="fieldResetEmail">
-            <label for="resetEmail">Email (used at signup)</label>
+            <label for="resetEmail" id="resetEmailLabel">Email (used at signup)</label>
             <input class="input" type="email" id="resetEmail" name="resetEmail" autocomplete="email" placeholder="you@example.com" />
             <p class="field-error" id="errResetEmail"></p>
           </div>
@@ -192,7 +195,7 @@
           </div>
 
           <div class="field" id="fieldResetPass">
-            <label for="resetPass"><span>New password</span> <span>at least 6 characters</span></label>
+            <label for="resetPass"><span id="resetPassLabel">New password</span> <span>at least 6 characters</span></label>
             <div class="input-wrap">
               <input class="input" type="password" id="resetPass" name="resetPassword" autocomplete="new-password" placeholder="New password" />
               <button type="button" class="input-icon-btn" data-toggle-pass="resetPass" aria-label="Show password" aria-pressed="false">
@@ -208,7 +211,7 @@
             <p class="field-error" id="errResetConfirm"></p>
           </div>
 
-          <button type="submit" class="btn btn-ink auth-submit"><span>Update password</span>
+          <button type="submit" class="btn btn-ink auth-submit"><span id="resetSubmitText">Update password</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
 
@@ -217,7 +220,7 @@
 
         <p class="auth-trust">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-          <span>This is a static demo portal — your data is saved in this browser and the brief is also sent via WhatsApp.</span>
+          <span id="authTrustText">This is a static demo portal — your data is saved in this browser and the brief is also sent via WhatsApp.</span>
         </p>
       </div>
     </section>
@@ -227,10 +230,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261226g"></script>
+  <script src="config.js?v=20261227a"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js?v=20261225a"></script>
+  <script src="store.js?v=20261227a"></script>
   <script src="portal.js"></script>
-  <script src="auth.js?v=20261225a"></script>
+  <script src="auth.js?v=20261227a"></script>
 </body>
 </html>

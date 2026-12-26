@@ -10,6 +10,7 @@
       (generate a new hash with tools/passcode.html)
    6) analytics  -> optional GA4 / Plausible IDs (blank = no tracking)
    7) demos -> demo gallery data (cards are built from this)
+   8) supabase -> optional real multi-device login (see SUPABASE_SETUP.md)
    ============================================================ */
 
 window.THEROOTX_CONFIG = {
@@ -19,6 +20,17 @@ window.THEROOTX_CONFIG = {
   email: "",
   instagram: "",
   formEndpoint: "",
+
+  // Real multi-device login + brief sync (optional, free Supabase tier).
+  // Paste the two values from Supabase → Project Settings → API:
+  //   url     -> "https://YOUR-PROJECT.supabase.co"
+  //   anonKey -> the "anon / public" key (safe for browser code when RLS is on)
+  // Leave both blank to keep the local "this device only" browser storage mode.
+  // Full setup steps + database SQL: SUPABASE_SETUP.md and supabase/schema.sql.
+  supabase: {
+    url: "",
+    anonKey: ""
+  },
 
   // Google Search Console verification (optional). Choose the
   // "HTML tag" method in Search Console and paste the content="..." value here.

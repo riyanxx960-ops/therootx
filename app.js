@@ -30,18 +30,31 @@
         a.rel = "noopener";
       });
 
-      var user = Store.currentUser();
-      if (user) {
+      var ctaLinks = $$("[data-cta-link]").map(function (el) {
+        return { el: el, html: el.innerHTML, href: el.getAttribute("href") };
+      });
+      var applyAuthLinks = function () {
+        var user = null;
+        try { user = Store.currentUser(); } catch (e) {}
         $$("[data-account-link]").forEach(function (el) {
-          el.textContent = "My dashboard";
-          el.href = "dashboard.html";
+          el.textContent = user ? "My dashboard" : "Log in";
+          el.href = user ? "dashboard.html" : "auth.html";
         });
-        $$("[data-cta-link]").forEach(function (el) {
-          el.href = "dashboard.html";
-          if (el.classList.contains("nav-login")) return;
-          if (el.closest(".nav-mobile-actions")) el.textContent = "New project";
+        ctaLinks.forEach(function (item) {
+          var el = item.el;
+          if (user) {
+            el.href = "dashboard.html";
+            if (el.classList.contains("nav-login")) return;
+            if (el.closest(".nav-mobile-actions")) el.textContent = "New project";
+          } else {
+            el.href = item.href || "auth.html?mode=signup";
+            if (el.closest(".nav-mobile-actions") && item.html) el.innerHTML = item.html;
+          }
         });
-      }
+      };
+      applyAuthLinks();
+      window.addEventListener("therootx:auth", applyAuthLinks);
+      if (typeof Store.whenReady === "function") Store.whenReady().then(applyAuthLinks).catch(function () {});
     }
 
     if (cfg.email) {

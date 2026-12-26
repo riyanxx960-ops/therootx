@@ -21,7 +21,10 @@ therootx/
 ├── styles.css            # Landing page CSS
 ├── app.js                # Landing page JS (theme switch, gallery, modal, mobile nav)
 ├── config.js             # ⭐ Most important file — WhatsApp number, prices, demos, admin hash
-├── store.js              # localStorage store (users, orders, admin session, WhatsApp link, CSV)
+├── store.js              # Accounts/orders store: Supabase cloud mode when keys are set, else localStorage
+├── vendor/supabase.min.js # Supabase JS SDK v2 (MIT) — lazy-loaded only when cloud mode is enabled
+├── supabase/schema.sql   # Database tables + RLS + signup trigger for cloud mode (run once in Supabase)
+├── SUPABASE_SETUP.md     # Step-by-step: turn on real multi-device login with a free Supabase project
 ├── portal.css            # Shared CSS for auth + dashboard + admin
 ├── analytics.js          # Optional GA4 / Plausible / Search Console hook (loads nothing by default)
 ├── auth.html / auth.js           # Login / Signup / Password reset
@@ -37,7 +40,8 @@ therootx/
 │   ├── assets/
 │   │   ├── base.css      # Small shared CSS for demo pages (reset + floating demo badge)
 │   │   ├── demo.js       # Demo badge, fake demo form submit, mobile menu, year
-│   │   └── img/          # Demo photos (from Unsplash, for demo use)
+│   │   ├── img/          # Demo photos (Unsplash, for demo use)
+│   │   │   └── profiles/ # 65 stock profile placeholders ({slug}-{1..5}.jpg, Pexels, 400×400)
 │   ├── cafe.html         # Brew & Co. — Café (4 live themes)
 │   ├── restaurant.html   # Tadka House — Restaurant
 │   ├── salon.html        # Glow Room — Salon
@@ -105,6 +109,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 | `email` | Optional. When filled, an email link appears in the footer. Leave blank to hide it. |
 | `instagram` | Optional. Enter the full URL (e.g. `https://instagram.com/therootx`). When filled, an Instagram link appears in the footer. |
 | `formEndpoint` | Optional. Formspree/Getform URL. When filled, brief details (with the brief code) are also emailed after submit. |
+| `supabase.url` / `supabase.anonKey` | Optional. Paste your free Supabase project URL + **anon/public** key to turn on **real multi-device login + brief sync** (see `SUPABASE_SETUP.md`). Both blank = local demo mode (accounts stay in this browser's localStorage). Never put the `service_role` key here. |
 | `googleSiteVerification` | Optional. The `content="..."` value from Google Search Console's "HTML tag" method. When filled, the verification meta tag is added to the landing page + terms page. |
 | `analytics.ga4` / `analytics.plausibleDomain` | Optional. GA4 measurement ID (`G-...`) or Plausible domain. Blank = no analytics script loads (privacy-friendly default). |
 | `adminPassHash` | SHA-256 hash of the admin passcode (see section 3 above). |
@@ -120,7 +125,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 - Use **Premium** for Signature motion.
 - Team / expert **profiles**: Launch includes **1 profile**, Growth includes **3 profiles**, Signature includes **5 profiles** (a bio block/page for a team member or expert with name, role, qualification, experience and focus). Extra profiles are quoted separately. Demo pages preview this as 1 / 3 / 5 visible sample profile cards and do not carry their own plan-card section.
 - Signature includes: **payment gateway setup (UPI & cards; international cards subject to approval — gateway fees extra)**, **basic order & customer records in a Google Sheet**, **AI assistant setup included (usage charges, if any, billed monthly at actual cost)**, and **7 days of free bug fixes after delivery · optional maintenance ₹500–1,000/month**.
-- **Team / expert profiles on every demo**: all 13 demo pages include a `.tx-profiles#profiles` section with **5 sample profiles** (initials avatar, name, role, education, experience, focus) placed just before the footer, where the old demo `#website-plans` cards used to be. The plan switcher previews the plan limit: **Launch shows 1 profile, Growth 3, Signature 5** (`html[data-plan="launch"] .tx-prof:nth-child(n+2)` and `html[data-plan="growth"] .tx-prof:nth-child(n+4)` are hidden in `demos/assets/base.css`). Launch and Growth show a small “More profiles unlock as you grow” note card (`.tx-prof-more`) after the visible profiles; Signature hides it. Demo pages no longer repeat the `#website-plans` pricing cards — the demo planbar link “See plan prices ↗” goes to `../index.html#pricing` (main site plans). All profiles are fictional sample content and must not be presented as real people.
+- **Team / expert profiles on every demo**: all 13 demo pages include a `.tx-profiles#profiles` section with **5 sample profiles** (circular photo from `demos/assets/img/profiles/{slug}-{n}.jpg` with initials fallback, name, role, education, experience, focus) placed just before the footer, where the old demo `#website-plans` cards used to be. The plan switcher previews the plan limit: **Launch shows 1 profile, Growth 3, Signature 5** (`html[data-plan="launch"] .tx-prof:nth-child(n+2)` and `html[data-plan="growth"] .tx-prof:nth-child(n+4)` are hidden in `demos/assets/base.css`). Launch and Growth show a small “More profiles unlock as you grow” note card (`.tx-prof-more`) after the visible profiles; Signature hides it. Demo pages no longer repeat the `#website-plans` pricing cards — the demo planbar link “See plan prices ↗” goes to `../index.html#pricing` (main site plans). All profiles are fictional sample content, the photos are **stock placeholders from Pexels** (not real team members), and the lede says so (“Sample profiles (stock photos)…”). Never present them as real people.
 - Signature-only **business alert**: `demos/assets/demo.js` auto-shows a larger per-demo business snapshot when Signature opens — a **lead profile** (initials, name, role, qualification + experience, marked sample profile) plus **what the business does** and **4 profile facts** (hours, location, services, sample fees) on all 13 demos. It is hidden in Launch/Growth, dismissible, auto-hides after 12s and opens the AI panel on “Ask AI Assistant”. The gym alert and gym page highlight open/close hours.
 
 ### WhatsApp + brief code + Formspree setup (optional)
@@ -134,7 +139,9 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 ## 5. Client portal flow
 
 1. The client views a demo on `index.html` → clicks **"Use this demo →"** → `auth.html?mode=signup&next=dashboard.html?demo=cafe` opens.
-2. On signup they fill in **name, WhatsApp number, email, password (confirm) and the terms checkbox**. (After signup, login uses the same details — email or phone + password.)
+2. On signup they fill in **name, WhatsApp number, email, password (confirm) and the terms checkbox**.
+   - **Cloud mode** (Supabase keys filled in `config.js`): login is by **email + password** on any device. If "Confirm email" is ON in Supabase, the client first gets a confirmation email (the site shows a "Check your inbox" banner and a **Resend link** button); the password reset email link lets them set a new password.
+   - **Local demo mode** (no keys): the account is saved in that browser's localStorage; login accepts email or WhatsApp number + password.
 3. The dashboard opens with the chosen demo + plan pre-selected. In the brief form:
    - Demo (any of the 13), business name, category, city, deadline
    - Package (Launch / Growth / Signature / E-com Setup / Not sure yet)
@@ -147,7 +154,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
    - Copy the text with "Copy brief"
    - Send it by email (if Formspree is set — the payload also includes a `briefCode` field)
 5. In "My projects" the client can see all their orders and statuses. Logout/login works. If they forget their password, **Forgot?** on the login form → registered email + WhatsApp number + new password resets it on **that same device/browser** (a static site has no email OTP).
-6. You open **admin.html** in the same browser (same browser + same origin shares localStorage) to see the order, change status (`New → Review → In progress → Delivered`, or `Cancelled`), add a "Quick reply hint" or your own note and click "Save", then send the client a reply with the updated status/note via **"Send WhatsApp reply"**.
+6. **Local demo mode:** you open **admin.html** in the same browser (same browser + same origin shares localStorage) to see the order, change status (`New → Review → In progress → Delivered`, or `Cancelled`), add a "Quick reply hint" or your own note and click "Save", then send the client a reply with the updated status/note via **"Send WhatsApp reply"**. **Cloud mode:** briefs from every device land in your Supabase project (`Table Editor → orders`) where you can update `status` / `admin_notes`; the admin panel keeps reading localStorage + imported brief codes (it is not connected to Supabase on purpose, so no extra admin login is needed).
 7. **Brief from another device:** click **Import brief** in the admin panel → paste the client's WhatsApp message (or just the `TXB1.…` code) → **Import brief** (or paste from clipboard) → the brief loads into your device's admin panel + stats + clients. Pasting the same code again shows "duplicate skipped" and does not add it twice.
 8. Admin also has **Projects / Clients / Automation** tabs, search, status filter, "Copy brief", "Copy number", **CSV export** and "Clear all data" (double confirm).
 9. **Language:** the landing page, auth, dashboard and admin are all **English-only**.
@@ -158,23 +165,33 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 
 ## 6. Where data is saved — the complete truth
 
-This site is **front-end only**. There is no server/database. So:
+The site runs in one of **two modes**, chosen by `config.js`:
+
+### A) Local demo mode — default (Supabase keys blank)
 
 - **Users, orders, session and admin session all live in the browser's `localStorage`** (keys: `therootx_users_v1`, `therootx_orders_v1`, `therootx_session_v1`, `therootx_admin_v1`).
-- That means:
-  - A client's brief is saved **only in the browser/device** where they filled the form. It does **not** automatically appear in your laptop's browser.
-  - If you open admin.html in your browser, you only see orders created in that same browser (so run "Clear all data" after testing, to avoid mixing dummy entries with real clients).
-  - A private/incognito window, another browser, or "Clear site data" wipes the data.
-  - Admin data and client data stay separate across devices — this is **not a real multi-user backend**.
-- For real business use, **WhatsApp handoff is primary** (the client's brief comes straight to your WhatsApp). The `TXB1.…` **brief code** in the client's WhatsApp message can be loaded on any device with **Import brief** in admin — that bridges the cross-device gap without a server. **CSV export** is a backup of the orders in your browser. Also keep every order on WhatsApp/email.
-- **Brief code limits:** this code is plain text in the client's message (not encrypted), so share brief details only with Therootx. The code contains only brief fields — never passwords or payment details.
-- **Password reset limits:** a static site cannot send email/SMS OTP; reset works only in the same browser/device where the account was created, and both the registered email + WhatsApp number must match.
+- A client's brief is saved **only in the browser/device** where they filled the form. It does **not** automatically appear in your laptop's browser.
+- If you open admin.html in your browser, you only see orders created in that same browser (so run "Clear all data" after testing, to avoid mixing dummy entries with real clients).
+- A private/incognito window, another browser, or "Clear site data" wipes the data.
+- **Password reset** works only in the same browser/device where the account was created, and both the registered email + WhatsApp number must match.
+- Passwords are stored as a salted SHA-256 hash in localStorage — no plaintext password.
 
-### If you really need a multi-device portal (upgrade path)
+### B) Cloud mode — real multi-device login (Supabase keys filled)
 
-1. **Easiest:** keep Formspree/Getform + WhatsApp (zero backend, free). The client's brief arrives at your email + WhatsApp; the portal is just for filling the form.
-2. **Firebase (Firestore + Auth) or Supabase (Postgres + Auth):** real accounts + orders sync across devices on the free tier. Replace the `store.js` functions (`signup`, `login`, `createOrder`, `listOrders`, `updateOrder`) with API calls; the UI stays the same.
-3. **Google Sheets:** send briefs straight to a Google Sheet via Formspree/Google Apps Script webhook (that also gives a multi-device backup).
+Setup: **`SUPABASE_SETUP.md`** (10 minutes, free tier). When `supabase.url` + `supabase.anonKey` are in `config.js`:
+
+- **Accounts** are handled by **Supabase Auth** (email + password, passwords hashed by Supabase — never stored in the browser) and **profiles / briefs** (orders) live in your Supabase Postgres database with **Row Level Security**: a logged-in client can only read/create their own rows.
+- Log in on any phone/laptop → same account, same "My projects". Logout is per-device (other devices stay logged in).
+- **Password reset** = one-time email link (redirects to `auth.html?mode=reset`) → choose a new password.
+- **Email confirmation** is optional (Supabase setting); the UI handles both confirmed and immediate login.
+- **Owner view:** Supabase Dashboard → **Table Editor → orders / profiles** (all devices, newest first; edit `status` + `admin_notes` there — RLS blocks clients from updating/deleting orders). The local **admin.html** panel stays local-only (localStorage + brief codes).
+- Clearing browser data only clears the local cache/session — the account stays in Supabase (ask the owner to delete it from Supabase Dashboard → Authentication → Users; profile + orders cascade-delete).
+
+### Always true in both modes
+
+- **WhatsApp handoff is primary:** the client's pre-filled WhatsApp message (and optional Formspree email) includes a compact `TXB1.…` **brief code** that encodes the brief details — import it in admin on any device with **Import brief**. The code is plain text, not encrypted, and never contains passwords or payment details; share it only with Therootx.
+- **Brief code limits:** this code is plain text in the client's message (not encrypted), so share brief details only with Therootx.
+- **Admin panel** always reads from its own browser's localStorage (+ imported brief codes). It is not connected to Supabase.
 
 ---
 
@@ -190,8 +207,8 @@ GitHub Pages is free for static sites, HTTPS comes free too, and all links in `t
 2. Create a **New repository**, named e.g. `therootx`, set it to Public (free GitHub Pages is not available on private repos unless on a paid plan), and leave "Add a README" unchecked (blank).
 3. In the repository click **Add file → Upload files**.
 4. Drag **all files and folders inside** your local `therootx` folder:
-   - `index.html`, `styles.css`, `app.js`, `config.js`, `store.js`, `portal.css`, `analytics.js`, `auth.html`, `auth.js`, `dashboard.html`, `dashboard.js`, `admin.html`, `admin.js`, `favicon.svg`, `404.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `README.md`
-   - folders: `assets/`, `demos/`, `tools/`, `vendor/`
+   - `index.html`, `styles.css`, `app.js`, `config.js`, `store.js`, `portal.css`, `analytics.js`, `auth.html`, `auth.js`, `dashboard.html`, `dashboard.js`, `admin.html`, `admin.js`, `favicon.svg`, `404.html`, `terms.html`, `robots.txt`, `sitemap.xml`, `README.md`, `SUPABASE_SETUP.md`
+   - folders: `assets/`, `demos/`, `tools/`, `vendor/`, `supabase/`
    - also upload the **`.nojekyll`** file (it's hidden; in Finder press `Cmd + Shift + .` to see it). It lets GitHub Pages serve your files untouched.
    - **Do not upload the `therootx` folder itself** — upload its contents so `index.html` sits at the root.
 5. Click **Commit changes** at the bottom.
@@ -329,11 +346,11 @@ None of these three can be activated without the owner's own accounts/domain; th
 ## 10. Why this site looks trustworthy
 
 - **Every demo has a different design** — not just a recolour: food, wellness, real estate, fashion, travel, events, portfolio, agency, coaching and law firm / advocate each have their own layout, typography and content tone.
-- **Every demo has 3 plan versions** — Launch (₹10k) / Growth (₹20k) / Signature (₹30k) via the top switcher or `?plan=launch|growth|signature`: Launch is a light static landing page, Growth adds smooth spring reveals, counters, hover zoom, frosted nav, static ticker strips and (gym + advocate) hero background video, Signature adds the cinematic layer (focus-pull reveals & media, word-by-word hero & section titles, floating accents, left-to-right scrolling tickers on every demo, parallax + scroll progress), the AI Assistant and a Signature-only auto alert with a lead profile (name, role, education, experience) and business facts (services, hours/location, sample fees) on all 13 demos. Every demo also has a sample team / expert profiles section that previews the plan limit — Launch 1, Growth 3, Signature 5 visible profiles. The alert is hidden in Launch/Growth, dismissible, auto-hides after ~12s and "Ask AI Assistant" opens the AI panel. The gym alert and gym page highlight open/close hours (hero badge, contact card and footer). Demo previews always play the selected tier's motion even when the device has OS Reduce Motion enabled (Launch is the static tier; the landing site itself still respects `prefers-reduced-motion`).
+- **Every demo has 3 plan versions** — Launch (₹10k) / Growth (₹20k) / Signature (₹30k) via the top switcher or `?plan=launch|growth|signature`: Launch is a light static landing page, Growth adds smooth spring reveals, counters, hover zoom, frosted nav, static ticker strips and (gym + advocate) hero background video, Signature adds the cinematic layer (focus-pull reveals & media, word-by-word hero & section titles, floating accents, left-to-right scrolling tickers on every demo, parallax + scroll progress), the AI Assistant and a Signature-only auto alert with a lead profile (name, role, education, experience) and business facts (services, hours/location, sample fees) on all 13 demos. Every demo also has a sample team / expert profiles section that previews the plan limit — Launch 1, Growth 3, Signature 5 visible profiles. The alert lead avatar uses the matching profile photo (`profile.photo` in `AI_ALERTS`), falling back to initials if the image fails. The alert is hidden in Launch/Growth, dismissible, auto-hides after ~12s and "Ask AI Assistant" opens the AI panel. The gym alert and gym page highlight open/close hours (hero badge, contact card and footer). Demo previews always play the selected tier's motion even when the device has OS Reduce Motion enabled (Launch is the static tier; the landing site itself still respects `prefers-reduced-motion`).
 - **Advocate hero video:** `demos/advocate.html` uses `assets/video/advocate-hero.mp4` (Lady Justice statue, stock footage from Mixkit — free license) with a local poster `assets/img/advocate-hero-poster.jpg`; it plays in Growth + Signature and is hidden (static poster) in Launch.
 - **Landing hero has 4 themes** (mango → coral → mocha → matcha) that auto-change every 4.2 seconds, pause on hover, and lock when a dot is clicked.
 - **Demo gallery modal** has an iframe preview + "Open in new tab" + "Use this demo".
-- **Signup/login validation:** name, phone (10 digits), email, password (min 6), confirm password, terms checkbox; duplicate email/phone blocked; password stored as a salted SHA-256 hash — no plaintext password goes into localStorage.
+- **Signup/login validation:** name, phone (10 digits), email, password (min 6), confirm password, terms checkbox; duplicate email/phone blocked in local mode. Local mode stores a salted SHA-256 hash (no plaintext password in localStorage); cloud mode uses Supabase Auth.
 - **Session-aware navigation:** after login, "Log in" → "My dashboard".
 - **Admin:** search, status filter, order modal, quick reply hints, WhatsApp reply link, CSV export, double-confirm clear data.
 - **Accessibility:** skip link (landing), focus styles, `aria-label`s, `prefers-reduced-motion` support on the landing site (demo showcase pages keep their tier motion so buyers can preview the animations; Launch is the static tier), semantic HTML, alt text on images, 404 page.
@@ -365,7 +382,8 @@ None of these three can be activated without the owner's own accounts/domain; th
 - [ ] `robots.txt` and `sitemap.xml` use your domain.
 - [ ] (Optional) `googleSiteVerification`, `analytics.ga4` / `analytics.plausibleDomain` filled in `config.js`, Search Console verified, sitemap submitted and analytics tested.
 - [ ] Sent a test brief from another device and tested **Import brief** (TXB1… code) in admin.
-- [ ] Tested signup → logout → **Forgot?** password reset → login with the new password (same browser).
+- [ ] Tested signup → logout → **Forgot?** password reset → login with the new password (same browser in local mode; on two devices + email confirmation/reset link in cloud mode via `SUPABASE_SETUP.md`).
+- [ ] If cloud mode is on: `supabase/schema.sql` has been run, live URL is in Supabase **Site URL / Redirect URLs**, `vendor/supabase.min.js` is deployed, and the **service_role** key is NOT in `config.js`.
 - [ ] Demo pages' sample phone numbers/testimonials remain labelled "(demo)" (to be replaced on client sites).
 - [ ] `.nojekyll` file is uploaded (GitHub Pages).
 - [ ] Opened the live URL on mobile (phone): gallery, modal, signup, dashboard form, admin passcode, 404 page all checked.
@@ -375,9 +393,11 @@ None of these three can be activated without the owner's own accounts/domain; th
 ## 13. Credits & licenses
 
 - **Photos (for demo pages):** [Unsplash](https://unsplash.com) — free to use under the Unsplash License. These are for fictional demo businesses; use your/client's own photos on a real client site. The demo page footers credit "Unsplash photos".
+- **Profile photos (for demo profile cards + alert lead):** [Pexels](https://www.pexels.com) — free to use under the Pexels License, downloaded as 400×400 face-cropped stock placeholders into `demos/assets/img/profiles/` (the first two advocate photos and the portfolio founder photo are crops of existing demo images). They are stock placeholders, not real people; the profiles section says "Sample profiles (stock photos)" and the terms page explains this.
 - **Stock video (advocate demo hero):** [Mixkit](https://mixkit.co) — free stock video license; “Lady of Justice at the Dublin Castle in Ireland” (clip 11041), trimmed/re-encoded for the web as `demos/assets/video/advocate-hero.mp4`.
 - **Fonts:** Google Fonts (Anton, Instrument Serif, Space Grotesk, Caveat, Playfair Display, Cormorant Garamond, Bebas Neue, Outfit, Fraunces, Manrope, DM Serif Display, Inter, Bodoni Moda, Archivo, Bricolage Grotesque, Plus Jakarta Sans, Marcellus, Mulish, Unbounded, Sora, Lora, and a few demo-specific ones) — all open-source (OFL).
 - **SHA-256:** `vendor/sha256.min.js` (js-sha256, MIT license).
+- **Supabase JS SDK v2:** `vendor/supabase.min.js` (`@supabase/supabase-js`, MIT license; loaded only when cloud mode is configured).
 - **Code, design, copy:** built for Therootx Studio.
 
 ---
@@ -387,9 +407,10 @@ None of these three can be activated without the owner's own accounts/domain; th
 | Problem | Solution |
 |---|---|
 | Theme auto-cycle not showing | Even with "Reduce Motion" on, the cycle still runs (instant colour swap); the first change happens 4.2 seconds after page load. Clicking a dot locks it — refresh to resume auto. |
-| Data gone after signup | You cleared browser data or used another browser/incognito. Data lives in localStorage (see section 6). |
-| Client's order not showing in admin | The client probably sent the brief from their own device/browser — it's in their localStorage, not yours. Paste the `TXB1.…` brief code from their WhatsApp message into **Import brief** in admin (or take the brief via Formspree/email). |
-| Password reset not working | Reset works only in the same browser/device where the account was created, and both email + WhatsApp number must match the registration. Recreate the account on another device (or contact on WhatsApp). |
+| Data gone after signup | You cleared browser data or used another browser/incognito. In local mode data lives in localStorage (see section 6). In cloud mode the account is in Supabase — just log in again on the new device. |
+| Client's order not showing in admin | Admin reads this browser's localStorage only (+ imported brief codes). In cloud mode check **Supabase → Table Editor → orders** (all devices); in local mode paste the `TXB1.…` brief code from their WhatsApp message into **Import brief** (or use Formspree/email). |
+| Password reset not working | Local mode: reset works only in the same browser/device where the account was created, and both email + WhatsApp number must match. Cloud mode: the reset link must be opened on the same device/browser where it was requested, is single-use and expires in ~1 hour; check `SUPABASE_SETUP.md` section 9. |
+| Cloud login not working / "Cloud login script could not load" | Check `supabase.url` + `supabase.anonKey` in `config.js`, make sure `vendor/supabase.min.js` is deployed, `supabase/schema.sql` was run and the live URL is in Supabase Redirect URLs (`SUPABASE_SETUP.md`). |
 | Analytics/Search Console not verifying | The custom domain + HTTPS must be live first, then fill the ID/verification value in `config.js` and push; GA4/Plausible can take a few hours to show data. |
 | Fonts not loading with `python3 -m http.server` | Check your internet connection (Google Fonts loads online). Fallback fonts are already set for offline use. |
 | 404 on GitHub Pages | Check that `index.html` is at the repo root (not inside a folder), `.nojekyll` is uploaded, and branch + `/ (root)` are selected in Settings → Pages. |
@@ -397,4 +418,4 @@ None of these three can be activated without the owner's own accounts/domain; th
 
 ---
 
-If you want to change anything — colours, text, prices, add a new demo, or move to a real backend (Firebase/Supabase) — the structure is clear: HTML/CSS/JS are all in readable single-file form. Happy shipping! ✦
+If you want to change anything — colours, text, prices, add a new demo, or turn on the built-in Supabase cloud login — the structure is clear: HTML/CSS/JS are all in readable single-file form. Happy shipping! ✦

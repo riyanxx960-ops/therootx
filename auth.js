@@ -1,15 +1,24 @@
 /* ============================================================
    THEROOTX STUDIO — AUTH PAGE LOGIC
    Login / Signup / Password reset + safe "next" redirect
+   Works in two modes:
+   - Cloud (Supabase keys in config.js): real cross-device login,
+     email confirmation + email reset link.
+   - Local (no keys): accounts live in this browser's localStorage.
    ============================================================ */
 (function () {
   "use strict";
 
   var Store = window.TherootxStore;
+  if (!Store) return;
   var $ = function (sel) { return document.querySelector(sel); };
   var params = new URLSearchParams(window.location.search);
   var mode = params.get("mode") === "signup" ? "signup" : "login";
+  var cloud = !!Store.cloudEnabled;
   var resetOpen = false;
+  var recoveryMode = false;
+  var resetStep = cloud ? "request" : "local"; // cloud: "request" | "recover" ; local: "local"
+  var resendEmail = "";
   var next = sanitizeNext(params.get("next"));
 
   function sanitizeNext(raw) {
@@ -79,6 +88,27 @@
     var bad = form.querySelector(".field.has-error .input");
     if (bad) bad.focus();
   }
+  function isBusy(form) {
+    var btn = form.querySelector('button[type="submit"]');
+    return !!(btn && btn.disabled);
+  }
+  function setSubmitBusy(form, text) {
+    var btn = form.querySelector('button[type="submit"]');
+    if (!btn) return;
+    var label = btn.querySelector("span") || btn;
+    if (text) {
+      if (!btn.getAttribute("data-idle-label")) btn.setAttribute("data-idle-label", label.textContent);
+      btn.disabled = true;
+      label.textContent = text;
+    } else {
+      btn.disabled = false;
+      var idle = btn.getAttribute("data-idle-label");
+      if (idle) label.textContent = idle;
+    }
+  }
+  function errorText(err) {
+    return err && err.message ? err.message : "please try again.";
+  }
 
   /* ---------- Forms & tabs ---------- */
   var loginForm = $("#loginForm");
@@ -90,7 +120,7 @@
   function updateTitle() {
     var text;
     if (resetOpen) {
-      text = "Reset password — Therootx Studio";
+      text = (recoveryMode ? "Choose a new password" : "Reset password") + " — Therootx Studio";
     } else if (mode === "signup") {
       text = "Create free account — Therootx Studio";
     } else {
@@ -102,6 +132,8 @@
   function setMode(newMode, updateUrl) {
     mode = newMode === "signup" ? "signup" : "login";
     resetOpen = false;
+    recoveryMode = false;
+    resetStep = cloud ? "request" : "local";
     var isSignup = mode === "signup";
     tabLogin.classList.toggle("is-active", !isSignup);
     tabSignup.classList.toggle("is-active", isSignup);
@@ -110,6 +142,7 @@
     loginForm.hidden = isSignup;
     signupForm.hidden = !isSignup;
     resetForm.hidden = true;
+    hideResend();
     updateTitle();
     ["#loginForm", "#signupForm", "#resetForm"].forEach(function (s) { clearFormErrors($(s)); });
     if (updateUrl && window.history && history.replaceState) {
@@ -120,7 +153,40 @@
     }
   }
 
-  function openReset() {
+  function applyResetStep() {
+    var emailWrap = $("#fieldResetEmail");
+    var phoneWrap = $("#fieldResetPhone");
+    var passWrap = $("#fieldResetPass");
+    var confWrap = $("#fieldResetConfirm");
+    var isRequest = resetStep === "request";
+    var isRecover = resetStep === "recover";
+    if (emailWrap) emailWrap.hidden = isRecover;
+    if (phoneWrap) phoneWrap.hidden = cloud;
+    if (passWrap) passWrap.hidden = isRequest;
+    if (confWrap) confWrap.hidden = isRequest;
+    var h = $("#resetHeading");
+    var sub = $("#resetSub");
+    var submit = $("#resetSubmitText");
+    var emailLabel = $("#resetEmailLabel");
+    if (isRequest) {
+      if (h) h.textContent = "Reset your password";
+      if (sub) sub.textContent = "Enter your account email and we'll send you a secure link to choose a new password.";
+      if (emailLabel) emailLabel.textContent = "Account email";
+      if (submit) submit.textContent = "Send reset link";
+    } else if (isRecover) {
+      if (h) h.textContent = "Choose a new password";
+      if (sub) sub.textContent = "You opened a secure reset link. Pick a new password (at least 6 characters) for your account.";
+      if (submit) submit.textContent = "Update password";
+    } else {
+      if (h) h.textContent = "Reset your password";
+      if (sub) sub.textContent = "Enter the email and WhatsApp number you signed up with, then choose a new password.";
+      if (emailLabel) emailLabel.textContent = "Email (used at signup)";
+      if (submit) submit.textContent = "Update password";
+    }
+  }
+
+  function showResetForm(step) {
+    resetStep = step;
     resetOpen = true;
     loginForm.hidden = true;
     signupForm.hidden = true;
@@ -130,7 +196,13 @@
     tabLogin.setAttribute("aria-selected", "false");
     tabSignup.setAttribute("aria-selected", "false");
     ["#loginForm", "#signupForm", "#resetForm"].forEach(function (s) { clearFormErrors($(s)); });
+    applyResetStep();
     updateTitle();
+  }
+
+  function openReset() {
+    clearBanner();
+    showResetForm(cloud ? "request" : "local");
 
     // Pre-fill from whatever the user already typed as login identifier.
     var loginId = ($("#loginId").value || "").trim();
@@ -141,15 +213,75 @@
         if (d.length === 10) $("#resetPhone").value = d.slice(0, 5) + " " + d.slice(5);
       }
     }
-    var target = loginId && loginId.indexOf("@") === -1 && !$("#resetEmail").value ? $("#resetEmail") : ($("#resetEmail").value ? $("#resetPhone") : $("#resetEmail"));
+    var target;
+    if (resetStep === "request") target = $("#resetEmail");
+    else if (resetStep === "recover") target = $("#resetPass");
+    else {
+      target = loginId && loginId.indexOf("@") === -1 && !$("#resetEmail").value ? $("#resetEmail") : ($("#resetEmail").value ? $("#resetPhone") : $("#resetEmail"));
+    }
     if (target) target.focus();
   }
 
-  tabLogin.addEventListener("click", function () { setMode("login", true); });
-  tabSignup.addEventListener("click", function () { setMode("signup", true); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mode-link]"), function (btn) {
-    btn.addEventListener("click", function () { setMode(btn.getAttribute("data-mode-link"), true); });
+  function openRecovery() {
+    recoveryMode = true;
+    clearBanner();
+    showResetForm("recover");
+    var t = $("#resetPass");
+    if (t) t.focus();
+  }
+
+  tabLogin.addEventListener("click", function () {
+    if (recoveryMode) return;
+    setMode("login", true);
   });
+  tabSignup.addEventListener("click", function () {
+    if (recoveryMode) return;
+    setMode("signup", true);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode-link]"), function (btn) {
+    btn.addEventListener("click", function () {
+      if (recoveryMode) return;
+      setMode(btn.getAttribute("data-mode-link"), true);
+    });
+  });
+
+  /* ---------- Resend confirmation link (cloud mode) ---------- */
+  function showResend(email) {
+    resendEmail = email || "";
+    var row = $("#resendRow");
+    if (row) row.hidden = false;
+  }
+  function hideResend() {
+    resendEmail = "";
+    var row = $("#resendRow");
+    if (row) row.hidden = true;
+  }
+  var resendBtn = $("#resendConfirmBtn");
+  if (resendBtn) {
+    resendBtn.addEventListener("click", function () {
+      if (resendBtn.disabled) return;
+      resendBtn.disabled = true;
+      resendBtn.textContent = "Sending…";
+      var email = resendEmail || ($("#loginId").value || "").trim();
+      Promise.resolve().then(function () {
+        return Store.resendConfirmation(email);
+      }).then(function (res) {
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Resend link";
+        if (res && res.ok) {
+          clearBanner();
+          showBanner("Confirmation email sent to " + (res.email || email) + ". Check your inbox (and spam folder), then log in.");
+          toast("Confirmation email sent.");
+        } else {
+          showBanner((res && res.error) || "Could not resend the confirmation email. Please try again.");
+        }
+      }).catch(function (err) {
+        resendBtn.disabled = false;
+        resendBtn.textContent = "Resend link";
+        showBanner("Something went wrong: " + errorText(err));
+      });
+    });
+  }
 
   /* ---------- Next chip + logged-in banner ---------- */
   function refreshSessionUI() {
@@ -169,7 +301,7 @@
       }
     }
 
-    if (user) {
+    if (user && !recoveryMode) {
       var banner = $("#loggedBanner");
       var btext = $("#loggedBannerText");
       var cont = $("#loggedContinue");
@@ -184,9 +316,15 @@
           out.className = "link-quiet";
           out.style.whiteSpace = "nowrap";
           out.addEventListener("click", function () {
-            Store.logout();
-            banner.hidden = true;
-            toast("Logged out. You can log in with another account now.");
+            out.disabled = true;
+            Promise.resolve()
+              .then(function () { return Store.logout(); })
+              .then(function () {
+                out.disabled = false;
+                banner.hidden = true;
+                refreshSessionUI();
+                toast("Logged out. You can log in with another account now.");
+              });
           });
           banner.appendChild(out);
         }
@@ -194,6 +332,9 @@
         if (logoutBtn) logoutBtn.textContent = "Logout";
         banner.hidden = false;
       }
+    } else {
+      var lb = $("#loggedBanner");
+      if (lb) lb.hidden = true;
     }
   }
 
@@ -259,7 +400,7 @@
     var ok = true;
 
     if (!identifier) {
-      setError("fieldLoginId", "errLoginId", "Enter your email or WhatsApp number.");
+      setError("fieldLoginId", "errLoginId", cloud ? "Enter your email address." : "Enter your email or WhatsApp number.");
       ok = false;
     }
     if (!password) {
@@ -267,30 +408,46 @@
       ok = false;
     }
     if (!ok) return focusInvalid(loginForm);
+    if (isBusy(loginForm)) return;
 
-    var res;
-    try {
-      res = Store.login(identifier, password);
-    } catch (err) {
-      showBanner("Something went wrong: " + (err && err.message ? err.message : "please try again."));
-      return;
-    }
+    hideResend();
+    setSubmitBusy(loginForm, "Logging in…");
 
-    if (!res.ok) {
-      if (res.field === "identifier") setError("fieldLoginId", "errLoginId", res.error);
-      else if (res.field === "password") setError("fieldLoginPass", "errLoginPass", res.error);
-      else showBanner(res.error || "Could not log in.");
-      return focusInvalid(loginForm);
-    }
-
-    var btn = loginForm.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.textContent = "Logging in…"; }
-    try { sessionStorage.setItem("therootx_flash", "Welcome back, " + res.user.name.split(" ")[0] + "! 👋"); } catch (err2) {}
-    window.location.href = next;
+    Promise.resolve().then(function () {
+      return Store.login(identifier, password);
+    }).then(function (res) {
+      if (!res || !res.ok) {
+        setSubmitBusy(loginForm, null);
+        res = res || {};
+        if (res.field === "identifier" || res.field === "email") setError("fieldLoginId", "errLoginId", res.error || "Check your email address.");
+        else if (res.field === "password") setError("fieldLoginPass", "errLoginPass", res.error || "Check your password.");
+        else {
+          showBanner(res.error || "Could not log in.");
+          if (res.notConfirmed) showResend(res.email || identifier);
+        }
+        return focusInvalid(loginForm);
+      }
+      try { sessionStorage.setItem("therootx_flash", "Welcome back, " + res.user.name.split(" ")[0] + "! 👋"); } catch (err2) {}
+      window.location.href = next;
+    }).catch(function (err) {
+      setSubmitBusy(loginForm, null);
+      showBanner("Something went wrong: " + errorText(err));
+    });
   });
 
   $("#forgotBtn").addEventListener("click", openReset);
   $("#resetBack").addEventListener("click", function () {
+    if (recoveryMode) {
+      recoveryMode = false;
+      Promise.resolve()
+        .then(function () { return Store.logout(); })
+        .then(function () {
+          setMode("login", true);
+          var id = $("#loginId");
+          if (id) id.focus();
+        });
+      return;
+    }
     setMode("login", true);
     var id = $("#loginId");
     if (id) id.focus();
@@ -302,6 +459,77 @@
     clearFormErrors(resetForm);
     clearBanner();
 
+    /* --- Cloud mode, step 1: send reset link to email --- */
+    if (cloud && resetStep === "request") {
+      var reqEmail = $("#resetEmail").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(reqEmail)) {
+        setError("fieldResetEmail", "errResetEmail", reqEmail ? "Enter a valid email address." : "Enter your account email.");
+        return focusInvalid(resetForm);
+      }
+      if (isBusy(resetForm)) return;
+      setSubmitBusy(resetForm, "Sending link…");
+      Promise.resolve().then(function () {
+        return Store.requestPasswordReset(reqEmail);
+      }).then(function (res) {
+        setSubmitBusy(resetForm, null);
+        if (!res || !res.ok) {
+          res = res || {};
+          if (res.field === "email") setError("fieldResetEmail", "errResetEmail", res.error || "Check your email address.");
+          else showBanner(res.error || "Could not send the reset link.");
+          var badReq = resetForm.querySelector(".field.has-error .input");
+          if (badReq) badReq.focus();
+          return;
+        }
+        showBanner("If an account exists for " + reqEmail + ", a reset link is on its way. Open the link on this device to choose a new password.");
+        toast("Reset link sent — check your inbox.");
+      }).catch(function (err) {
+        setSubmitBusy(resetForm, null);
+        showBanner("Something went wrong: " + errorText(err));
+      });
+      return;
+    }
+
+    /* --- Cloud mode, step 2: choose new password from the emailed link --- */
+    if (cloud && resetStep === "recover") {
+      var newPass = $("#resetPass").value;
+      var newConfirm = $("#resetConfirm").value;
+      var passOk = true;
+      if (newPass.length < 6) {
+        setError("fieldResetPass", "errResetPass", "New password must be at least 6 characters.");
+        passOk = false;
+      }
+      if (newConfirm !== newPass || !newConfirm) {
+        setError("fieldResetConfirm", "errResetConfirm", "Both passwords do not match.");
+        passOk = false;
+      }
+      if (!passOk) return focusInvalid(resetForm);
+      if (isBusy(resetForm)) return;
+      setSubmitBusy(resetForm, "Updating password…");
+      Promise.resolve().then(function () {
+        return Store.completePasswordReset(newPass);
+      }).then(function (res) {
+        if (!res || !res.ok) {
+          setSubmitBusy(resetForm, null);
+          res = res || {};
+          if (res.field === "password") setError("fieldResetPass", "errResetPass", res.error || "Choose a stronger password.");
+          else showBanner(res.error || "Could not update the password.");
+          var badPass = resetForm.querySelector(".field.has-error .input");
+          if (badPass) badPass.focus();
+          return;
+        }
+        recoveryMode = false;
+        resetStep = "local";
+        resetForm.reset();
+        try { sessionStorage.setItem("therootx_flash", "Password updated! You're logged in. 🔐"); } catch (err4) {}
+        window.location.href = next;
+      }).catch(function (err) {
+        setSubmitBusy(resetForm, null);
+        showBanner("Something went wrong: " + errorText(err));
+      });
+      return;
+    }
+
+    /* --- Local mode: email + WhatsApp number + new password --- */
     var email = $("#resetEmail").value.trim();
     var phone = Store.normalizePhone($("#resetPhone").value);
     var pass = $("#resetPass").value;
@@ -329,31 +557,34 @@
       if (firstBad) firstBad.focus();
       return;
     }
+    if (isBusy(resetForm)) return;
+    setSubmitBusy(resetForm, "Updating password…");
 
-    var res;
-    try {
-      res = Store.resetPassword({ email: email, phone: phone, password: pass });
-    } catch (err) {
-      showBanner("Something went wrong: " + (err && err.message ? err.message : "please try again."));
-      return;
-    }
-
-    if (!res.ok) {
-      if (res.field === "email") setError("fieldResetEmail", "errResetEmail", res.error);
-      else if (res.field === "phone") setError("fieldResetPhone", "errResetPhone", res.error);
-      else if (res.field === "password") setError("fieldResetPass", "errResetPass", res.error);
-      else showBanner(res.error || "Could not reset the password.");
-      var bad = resetForm.querySelector(".field.has-error .input");
-      if (bad) bad.focus();
-      return;
-    }
-
-    resetForm.reset();
-    setMode("login", true);
-    $("#loginId").value = email;
-    $("#loginPass").value = "";
-    toast("Password updated — log in with your new password.");
-    $("#loginPass").focus();
+    Promise.resolve().then(function () {
+      return Store.resetPassword({ email: email, phone: phone, password: pass });
+    }).then(function (res) {
+      setSubmitBusy(resetForm, null);
+      if (!res || !res.ok) {
+        res = res || {};
+        if (res.field === "email") setError("fieldResetEmail", "errResetEmail", res.error);
+        else if (res.field === "phone") setError("fieldResetPhone", "errResetPhone", res.error);
+        else if (res.field === "password") setError("fieldResetPass", "errResetPass", res.error);
+        else showBanner(res.error || "Could not reset the password.");
+        var bad = resetForm.querySelector(".field.has-error .input");
+        if (bad) bad.focus();
+        return;
+      }
+      resetForm.reset();
+      setMode("login", true);
+      $("#loginId").value = email;
+      $("#loginPass").value = "";
+      refreshSessionUI();
+      toast("Password updated — log in with your new password.");
+      $("#loginPass").focus();
+    }).catch(function (err) {
+      setSubmitBusy(resetForm, null);
+      showBanner("Something went wrong: " + errorText(err));
+    });
   });
 
   /* ---------- Signup ---------- */
@@ -387,30 +618,45 @@
       if (bad) bad.focus(); else $("#suTerms").focus();
       return;
     }
+    if (isBusy(signupForm)) return;
 
-    var res;
-    try {
-      res = Store.signup({ name: name, phone: phone, email: email, password: pass });
-    } catch (err) {
-      showBanner("Something went wrong: " + (err && err.message ? err.message : "please try again."));
-      return;
-    }
+    setSubmitBusy(signupForm, "Creating account…");
 
-    if (!res.ok) {
-      if (res.field === "name") setError("fieldName", "errName", res.error);
-      else if (res.field === "phone") setError("fieldPhone", "errPhone", res.error);
-      else if (res.field === "email") setError("fieldEmail", "errEmail", res.error);
-      else if (res.field === "password") setError("fieldPass", "errPass", res.error);
-      else showBanner(res.error || "Could not create the account.");
-      return focusInvalid(signupForm);
-    }
-
-    var btn = signupForm.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = true; btn.textContent = "Creating account…"; }
-    try {
-      sessionStorage.setItem("therootx_flash", "Account created, " + res.user.name.split(" ")[0] + "! Now send your project brief. 🎉");
-    } catch (err3) {}
-    window.location.href = next;
+    Promise.resolve().then(function () {
+      return Store.signup({ name: name, phone: phone, email: email, password: pass });
+    }).then(function (res) {
+      if (!res || !res.ok) {
+        setSubmitBusy(signupForm, null);
+        res = res || {};
+        if (res.field === "name") setError("fieldName", "errName", res.error);
+        else if (res.field === "phone") setError("fieldPhone", "errPhone", res.error);
+        else if (res.field === "email") setError("fieldEmail", "errEmail", res.error);
+        else if (res.field === "password") setError("fieldPass", "errPass", res.error);
+        else showBanner(res.error || "Could not create the account.");
+        return focusInvalid(signupForm);
+      }
+      if (res.pending) {
+        // Cloud mode with email confirmation: ask the user to confirm, then log in.
+        setSubmitBusy(signupForm, null);
+        signupForm.reset();
+        updateMeter();
+        setMode("login", true);
+        $("#loginId").value = email;
+        $("#loginPass").value = "";
+        showBanner(res.message || "Account created! Check your inbox and click the confirmation link, then log in.");
+        toast("Check your email to confirm your account.");
+        var passInput = $("#loginPass");
+        if (passInput) passInput.focus();
+        return;
+      }
+      try {
+        sessionStorage.setItem("therootx_flash", "Account created, " + res.user.name.split(" ")[0] + "! Now send your project brief. 🎉");
+      } catch (err3) {}
+      window.location.href = next;
+    }).catch(function (err) {
+      setSubmitBusy(signupForm, null);
+      showBanner("Something went wrong: " + errorText(err));
+    });
   });
 
   /* ---------- Clear error on typing ---------- */
@@ -429,10 +675,46 @@
   });
   $("#suTerms").addEventListener("change", function () { $("#errTerms").textContent = ""; });
 
+  /* ---------- Mode-aware copy ---------- */
+  function applyModeCopy() {
+    var trust = $("#authTrustText");
+    if (cloud) {
+      var label = $("#loginIdLabel");
+      if (label) label.textContent = "Email address";
+      var idInput = $("#loginId");
+      if (idInput) idInput.placeholder = "you@example.com";
+      var hint = $("#loginIdHint");
+      if (hint) hint.hidden = false;
+      if (trust) trust.textContent = "Secure cloud account — log in from any phone or laptop. Your account and project briefs sync automatically across devices.";
+    } else if (trust) {
+      trust.textContent = "Demo portal: your account is saved in this browser only (this device). Your brief is also sent via WhatsApp.";
+    }
+  }
+
   /* ---------- Boot ---------- */
   var yearEl = $("#authYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  applyModeCopy();
   setMode(mode, false);
   refreshSessionUI();
+
+  if (cloud) {
+    window.addEventListener("therootx:auth", function () {
+      if (Store.isRecovery() && !recoveryMode) openRecovery();
+      refreshSessionUI();
+    });
+    Promise.resolve(Store.whenReady()).then(function () {
+      var recErr = Store.recoveryError ? Store.recoveryError() : "";
+      if (Store.isRecovery()) {
+        if (!recoveryMode) openRecovery();
+      } else if (recErr) {
+        setMode("login", false);
+        showResetForm("request");
+        showBanner("That reset link is invalid or has expired (" + recErr + "). Request a new link below.");
+      } else {
+        refreshSessionUI();
+      }
+    }).catch(function () {});
+  }
 })();

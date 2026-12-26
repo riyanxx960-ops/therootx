@@ -1,6 +1,6 @@
 /* ============================================================
    THEROOTX STUDIO — CLIENT DASHBOARD
-   Brief form -> order (localStorage) -> WhatsApp handoff
+   Brief form -> order (Supabase cloud or localStorage) -> WhatsApp handoff
    with cross-device brief code
    ============================================================ */
 (function () {
@@ -14,13 +14,9 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = Store.escapeHTML;
 
-  /* ---------- Auth guard ---------- */
+  /* ---------- Auth guard (waits for cloud session restore when enabled) ---------- */
   var user = Store.currentUser();
-  if (!user) {
-    var back = "dashboard.html" + (window.location.search || "");
-    window.location.replace("auth.html?mode=login&next=" + encodeURIComponent(back));
-    return;
-  }
+  var authReady = (typeof Store.whenReady === "function") ? Store.whenReady() : Promise.resolve(user);
 
   var urlParams = new URLSearchParams(window.location.search);
   var demos = Array.isArray(cfg.demos) ? cfg.demos : [];
@@ -80,13 +76,18 @@
   function initHeader() {
     $("#userName").textContent = user.name;
     $("#userAvatar").textContent = Store.initials(user.name);
-    $("#userPhone").textContent = "+91 " + user.phone;
+    $("#userPhone").textContent = user.phone ? "+91 " + user.phone : (user.email || "Client account");
     $("#year").textContent = String(new Date().getFullYear());
     refreshHeaderText();
 
     $("#logoutBtn").addEventListener("click", function () {
-      Store.logout();
-      window.location.href = "auth.html?mode=login";
+      var btn = $("#logoutBtn");
+      if (btn.disabled) return;
+      btn.disabled = true;
+      Promise.resolve()
+        .then(function () { return Store.logout(); })
+        .then(function () { window.location.href = "auth.html?mode=login"; })
+        .catch(function () { window.location.href = "auth.html?mode=login"; });
     });
   }
 
@@ -328,9 +329,16 @@
     }
 
     $("#successWa").href = Store.waLink(lastMessage);
-    $("#successFine").textContent = cfg.formEndpoint
-      ? "Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. The same brief code is also sent with the email form."
-      : "Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. (Email auto-send is currently off — WhatsApp is the primary channel.)";
+    if (Store.cloudEnabled) {
+      $("#successFine").textContent = "Your brief is saved to your account and syncs automatically on every device where you log in. The WhatsApp button opens a pre-filled message with a short brief code — press send so the team can get started."
+        + (cfg.formEndpoint
+          ? " A copy of the brief is also emailed automatically."
+          : " (Email auto-send is currently off — WhatsApp is the primary channel.)");
+    } else {
+      $("#successFine").textContent = cfg.formEndpoint
+        ? "Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. The same brief code is also sent with the email form."
+        : "Your brief is saved in this dashboard (this browser only). The WhatsApp button opens a pre-filled message that includes a short brief code — send it to Therootx so the team can load your brief on any device. (Email auto-send is currently off — WhatsApp is the primary channel.)";
+    }
     renderEndpointNote();
   }
 
@@ -392,27 +400,50 @@
     );
   }
 
+  var ordersReq = 0;
+  function listMessage(icon, title, body, retry) {
+    return (
+      '<div class="empty-state">' +
+        '<span class="empty-art" aria-hidden="true">' + icon + "</span>" +
+        "<b>" + esc(title) + "</b>" +
+        "<p>" + esc(body) + "</p>" +
+        (retry ? '<button type="button" class="btn btn-sm btn-ghost" data-retry-orders>Try again</button>' : "") +
+      "</div>"
+    );
+  }
+
   function renderOrders() {
-    var orders = Store.ordersForUser(user.id);
     var list = $("#ordersList");
-    $("#ordersCount").textContent = String(orders.length);
+    if (!list) return Promise.resolve();
+    var token = ++ordersReq;
+    list.classList.add("is-loading");
+    return Promise.resolve().then(function () {
+      return Store.listMyOrders();
+    }).then(function (orders) {
+      if (token !== ordersReq) return;
+      list.classList.remove("is-loading");
+      orders = Array.isArray(orders) ? orders : [];
+      $("#ordersCount").textContent = String(orders.length);
 
-    if (!orders.length) {
-      list.innerHTML =
-        '<div class="empty-state">' +
-          '<span class="empty-art" aria-hidden="true">📝</span>' +
-          "<b>" + "No projects yet" + "</b>" +
-          "<p>" + "Fill the brief form on the left and send your first project — it takes 2 minutes." + "</p>" +
-        "</div>";
-    } else {
-      list.innerHTML = orders.map(orderCardHTML).join("");
-    }
+      if (!orders.length) {
+        list.innerHTML = listMessage("📝", "No projects yet", "Fill the brief form on the left and send your first project — it takes 2 minutes.");
+      } else {
+        list.innerHTML = orders.map(orderCardHTML).join("");
+      }
 
-    var active = orders.filter(function (o) { return o.status === "review" || o.status === "progress"; }).length;
-    $("#statTotal").textContent = String(orders.length);
-    $("#statActive").textContent = String(active);
-    var latest = orders[0];
-    $("#statLatest").textContent = latest ? (latest.businessName || latest.demoName || latest.id) : "—";
+      var active = orders.filter(function (o) { return o.status === "review" || o.status === "progress"; }).length;
+      $("#statTotal").textContent = String(orders.length);
+      $("#statActive").textContent = String(active);
+      var latest = orders[0];
+      $("#statLatest").textContent = latest ? (latest.businessName || latest.demoName || latest.id) : "—";
+    }).catch(function (err) {
+      if (token !== ordersReq) return;
+      list.classList.remove("is-loading");
+      $("#ordersCount").textContent = "0";
+      list.innerHTML = listMessage("⚠️", "Could not load your projects", (err && err.message) || "Check your connection and try again.", true);
+      var retry = list.querySelector("[data-retry-orders]");
+      if (retry) retry.addEventListener("click", function () { renderOrders(); });
+    });
   }
 
   /* ---------- Form helpers ---------- */
@@ -493,7 +524,9 @@
       var planRadio = $('#planOptions input[name="plan"]:checked');
       var planId = planRadio ? planRadio.value : "launch";
 
-      var res = Store.createOrder({
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn && submitBtn.disabled) return;
+      var payload = {
         demo: demo.slug,
         demoName: demo.name,
         plan: planId,
@@ -506,16 +539,24 @@
         features: checkedValues("features"),
         deadline: $("#deadline").value,
         notes: $("#notes").value.trim()
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      Promise.resolve().then(function () {
+        return Store.createOrder(payload);
+      }).then(function (res) {
+        if (submitBtn) submitBtn.disabled = false;
+        if (!res || !res.ok) {
+          toast((res && res.error) || "Brief was not saved — please try again.");
+          return;
+        }
+        renderOrders();
+        showSuccess(res.order);
+        toast("Brief saved! 🎉");
+      }).catch(function () {
+        if (submitBtn) submitBtn.disabled = false;
+        toast("Brief was not saved — check your connection and try again.");
       });
-
-      if (!res || !res.ok) {
-        toast((res && res.error) || "Brief was not saved — please try again.");
-        return;
-      }
-
-      renderOrders();
-      showSuccess(res.order);
-      toast("Brief saved! 🎉");
     });
 
     $("#successCopy").addEventListener("click", function () {
@@ -542,18 +583,34 @@
   }
 
   /* ---------- Boot ---------- */
-  initHeader();
-  renderDemoPicker();
-  renderPlanOptions();
-  initDomainToggle();
-  initForm();
-  renderOrders();
-
-  try {
-    var flash = sessionStorage.getItem("therootx_flash");
-    if (flash) {
-      sessionStorage.removeItem("therootx_flash");
-      setTimeout(function () { toast(flash); }, 350);
+  authReady.then(function (u) {
+    if (!u) {
+      var back = "dashboard.html" + (window.location.search || "");
+      window.location.replace("auth.html?mode=login&next=" + encodeURIComponent(back));
+      return;
     }
-  } catch (e) {}
+    user = Store.currentUser() || user || u;
+
+    var main = $("#dashMain");
+    if (main) main.hidden = false;
+    if (window.TherootxPortal && window.TherootxPortal.refresh) window.TherootxPortal.refresh();
+
+    initHeader();
+    renderDemoPicker();
+    renderPlanOptions();
+    initDomainToggle();
+    initForm();
+    renderOrders();
+
+    try {
+      var flash = sessionStorage.getItem("therootx_flash");
+      if (flash) {
+        sessionStorage.removeItem("therootx_flash");
+        setTimeout(function () { toast(flash); }, 350);
+      }
+    } catch (e) {}
+  }).catch(function () {
+    var back = "dashboard.html" + (window.location.search || "");
+    window.location.replace("auth.html?mode=login&next=" + encodeURIComponent(back));
+  });
 })();
