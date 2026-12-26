@@ -201,13 +201,10 @@
   };
   var cfg = CONFIG[slug] || { items: [] };
 
-  /* Reduced motion: keep everything static and visible */
-  var mq = null;
+  /* Demo showcase: motion comes from the selected plan tier (Launch = static,
+     Growth = smooth, Signature = cinematic). The OS Reduce Motion setting does
+     not freeze demo previews, so the motion stays visible to every visitor. */
   var motionOK = true;
-  try {
-    mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    motionOK = !mq.matches;
-  } catch (e) {}
 
   /* ------------------------------------------------------------
      Launch: hide links that point to sections not in Launch
@@ -935,7 +932,6 @@
      Init
      ------------------------------------------------------------ */
   root.classList.add("tx-has-planbar");
-  root.classList.toggle("tx-reduced", !motionOK);
   setupTickerTracks();
   syncHeaderOffsets();
   applyMode(getModeFromUrl() || "signature", { announce: false, updateUrl: false });
@@ -957,14 +953,5 @@
   });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { positionThumb(currentMode); }).catch(function () {});
-  }
-  if (mq) {
-    var onMqChange = function () {
-      motionOK = !mq.matches;
-      root.classList.toggle("tx-reduced", !motionOK);
-      applyMode(currentMode, { announce: false, updateUrl: false });
-    };
-    if (mq.addEventListener) mq.addEventListener("change", onMqChange);
-    else if (mq.addListener) mq.addListener(onMqChange);
   }
 })();

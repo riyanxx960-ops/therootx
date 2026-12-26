@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css?v=20261226d" />
+  <link rel="stylesheet" href="assets/base.css?v=20261226e" />
   <style>
     :root {
       --bg: #0b0c0b;
@@ -49,7 +49,7 @@
     .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(52px, 6vw, 92px) 0 clamp(62px, 8vw, 108px); background: #0b0c0b url("assets/img/gym-hero-poster.jpg") center / cover no-repeat; }
     .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .64; filter: saturate(.82) contrast(1.06); pointer-events: none; }
     .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(11, 12, 11, .96) 0%, rgba(11, 12, 11, .88) 34%, rgba(11, 12, 11, .56) 68%, rgba(11, 12, 11, .44) 100%), linear-gradient(180deg, rgba(11, 12, 11, .84) 0%, rgba(11, 12, 11, 0) 26%, rgba(11, 12, 11, 0) 60%, #0b0c0b 100%); }
-    html[data-plan="launch"] .hero-video, html.tx-reduced .hero-video { display: none; }
+    html[data-plan="launch"] .hero-video { display: none; }
     .hero-bg-text { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-family: var(--f-disp); font-size: clamp(12rem, 34vw, 34rem); line-height: .8; letter-spacing: .02em; color: transparent; -webkit-text-stroke: 1px rgba(246, 247, 242, .07); pointer-events: none; user-select: none; white-space: nowrap; }
     .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(26px, 4vw, 56px); align-items: center; }
     .tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 6px; border-radius: 6px; background: rgba(217, 255, 63, .1); border: 1px solid rgba(217, 255, 63, .35); color: var(--lime); font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 22px; }
@@ -277,9 +277,6 @@
       .join-stamp { right: 6px; top: 14px; }
       .foot-grid, .foot-bot { flex-direction: column; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track, .hero-live i, .time-table li.is-today::after { animation: none !important; }
-    }
 
     /* ---------- WEBSITE PLANS (Therootx sample) ---------- */
     .txp a { text-decoration: none; }
@@ -340,10 +337,6 @@
       .txp-price { font-size: 2.5rem; }
       .txp-pop { right: 18px; }
       .txp-foot { padding: 16px 18px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .txp-card, .txp-btn, .txp-btn i { transition: none; }
-      .txp-card:hover, .txp-btn:hover, .txp-btn:hover i { transform: none; }
     }
   </style>
 </head>
@@ -742,7 +735,6 @@
       var programs = document.getElementById("programs");
       var grid = programs ? programs.querySelector(".prog-grid") : null;
       var heroVideo = document.getElementById("gymHeroVideo");
-      var reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       /* Today's classes: highlight matching rows + add a small Today pill */
       var today = new Date().getDay();
@@ -759,10 +751,10 @@
         }
       });
 
-      /* Hero background video: plays on Growth + Signature with motion, static poster on Launch / Reduce Motion */
+      /* Hero background video: plays on Growth + Signature, static poster on Launch */
       function syncVideo(mode) {
         if (!heroVideo) return;
-        var allow = mode !== "launch" && !reducedMq.matches;
+        var allow = mode !== "launch";
         if (allow) {
           var p = heroVideo.play();
           if (p && p.catch) p.catch(function () {});
@@ -981,7 +973,7 @@
       }
     })();
   </script>
-  <script src="assets/demo.js?v=20261226d"></script>
-  <script src="assets/demo-plans.js?v=20261226d"></script>
+  <script src="assets/demo.js?v=20261226e"></script>
+  <script src="assets/demo-plans.js?v=20261226e"></script>
 </body>
 </html>

@@ -160,11 +160,9 @@ button { cursor: pointer; }
   .wa-float-txt { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  .wa-float::before { animation: none !important; }
-}
+/* Demo showcase: motion comes from the plan switcher (Launch = static,
+   Growth = smooth, Signature = cinematic), not from the OS Reduce Motion
+   setting, so visitors always see the demo motion they are buying. */
 
 /* ============================================================
    AI ASSISTANT — DEMO PREVIEW + PAID ADD-ON UPSELL
@@ -537,14 +535,6 @@ button { cursor: pointer; }
   .tx-ai .tx-ai-foot { padding: 9px 11px 11px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tx-ai .tx-ai-toggle,
-  .tx-ai .tx-ai-btn,
-  .tx-ai .tx-ai-chips button { transition: none; }
-  .tx-ai .tx-ai-toggle:hover,
-  .tx-ai .tx-ai-btn:hover { transform: none; }
-}
-
 /* ============================================================
    PLAN VERSIONS — Launch / Growth / Signature
    One demo, three versions: simple landing (Launch), full site
@@ -796,7 +786,6 @@ html[data-plan="signature"] .tx-planbar .tx-planbar-thumb {
 }
 
 html[data-plan="signature"] .tx-progress { display: block; }
-html.tx-reduced .tx-progress { display: none !important; }
 
 /* ============================================================
    MOTION TIERS
@@ -1001,15 +990,6 @@ html[data-plan="growth"] .strip-track {
   transform: none !important;
 }
 
-html.tx-reduced[data-plan="signature"] .ticker-track,
-html.tx-reduced[data-plan="signature"] .mq-track,
-html.tx-reduced[data-plan="signature"] .marquee-track,
-html.tx-reduced[data-plan="signature"] .bigtick-track,
-html.tx-reduced[data-plan="signature"] .strip-track {
-  animation: none !important;
-  transform: none !important;
-}
-
 /* Hover zoom for clipped media cards that have no built-in hover zoom */
 @media (hover: hover) and (pointer: fine) {
   html.tx-motion .tx-zoom img {
@@ -1018,7 +998,3 @@ html.tx-reduced[data-plan="signature"] .strip-track {
   html.tx-motion .tx-rv-media.tx-zoom:hover img,
   html.tx-motion .tx-zoom:hover img { scale: var(--tx-zoom-scale, 1.055); }
 }
-
-/* Reduced motion: instant state, no decorative transitions */
-html.tx-reduced .tx-planbar .tx-planbar-thumb { transition: none !important; }
-html.tx-reduced .tx-glass-nav { box-shadow: none !important; }
