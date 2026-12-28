@@ -1,11 +1,12 @@
 # Therootx Studio — Website + 13 Live Demos + Client Portal
 
-This is a **100% static website** (HTML + CSS + JS, no build step). It contains 4 things in one place:
+This is a **100% static website** (HTML + CSS + JS, no build step). It contains 5 things in one place:
 
 1. **Landing page** (`index.html`) — a theme-switching hero, a gallery of 13 ready demos (filters + live preview modal), process, pricing, FAQ and a black "Open for your website project" CTA.
-2. **13 separate demo websites** (`demos/*.html`) — each demo has its own design, colours, fonts and content.
-3. **Brief form** (`dashboard.html`) — no account needed right now: pick a demo, fill the brief and send it on WhatsApp. (Client login/signup is OFF for now via `loginEnabled: false`; `auth.html` just redirects to the brief form.)
-4. **Admin panel** (`admin.html`) — opens with a passcode; view all briefs and clients, update status/notes and export CSV.
+2. **Alternate home page** (`home.html`) — a separate, simpler studio-style home page (hero, services, 6 selected samples, pricing + e-com, process, FAQ, CTA). Kept separate from `index.html`; links out to the full landing page, demos, brief form and terms.
+3. **13 separate demo websites** (`demos/*.html`) — each demo has its own design, colours, fonts and content.
+4. **Brief form** (`dashboard.html`) — no account needed right now: pick a demo, fill the brief and send it on WhatsApp. (Client login/signup is OFF for now via `loginEnabled: false`; `auth.html` just redirects to the brief form.)
+5. **Admin panel** (`admin.html`) — opens with a passcode; view all briefs and clients, update status/notes and export CSV.
 
 Everything lives inside the folder — copy `therootx/`, host it, done.
 
@@ -16,6 +17,9 @@ Everything lives inside the folder — copy `therootx/`, host it, done.
 ```
 therootx/
 ├── index.html            # Landing page
+├── home.html             # Alternate separate home page (studio front door — not linked from index.html)
+├── home.css              # Home page CSS (standalone, shares brand tokens/fonts)
+├── home.js               # Home page JS (WhatsApp links from config.js, mobile menu, FAQ, reveals)
 ├── 404.html              # Branded "page not found" page (GitHub Pages uses it automatically)
 ├── terms.html            # Terms, Privacy & Cancellation/Refund policy (footer link)
 ├── styles.css            # Landing page CSS
