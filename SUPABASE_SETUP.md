@@ -1,8 +1,10 @@
-# Supabase setup — real multi-device login
+# Supabase setup — real multi-device login (ready, currently switched OFF)
 
-Therootx now has **real cloud login turned ON** using a free Supabase project (set up on 27 Dec 2026). Accounts and briefs sync across devices; nothing is stored in a single browser anymore.
+Therootx has a free Supabase project fully set up for real multi-device cloud login (project created 27 Dec 2026, schema + RLS applied, keys filled). **Client login is switched OFF on the live site for now** — visitors go straight to the brief form (`dashboard.html`), briefs are saved in their browser + sent on WhatsApp.
 
-> **Status: LIVE / ON** — `config.js` already contains the project URL + publishable key. If you ever clear both strings in `config.js`, the site automatically falls back to the old **local mode** (accounts stored in that browser's `localStorage` only).
+> **Status: project READY / login OFF** — `config.js` has **`loginEnabled: false`** alongside the project URL + publishable key. While it is `false`: no login links appear, `auth.html` redirects to `dashboard.html`, and `vendor/supabase.min.js` is never loaded.
+>
+> **To turn login back ON:** set `loginEnabled: true` in `config.js`, commit + push. Everything below (schema, RLS, auth URLs, keys, email settings) is already in place. Set it back to `false` to return to today's no-login brief form.
 
 ## Therootx Supabase project (already configured)
 
@@ -12,7 +14,7 @@ Therootx now has **real cloud login turned ON** using a free Supabase project (s
 | Project name / ref | `therootx` / `eskosstfjjoezexuryyv` |
 | Region | South Asia (Mumbai) `ap-south-1` |
 | Project URL | `https://eskosstfjjoezexuryyv.supabase.co` |
-| Browser key (in `config.js`) | Publishable key `sb_publishable_...` (safe to be public — see security note) |
+| Browser key (in `config.js`) | Publishable key `sb_publishable_...` (safe to be public — see security note). Saved in `config.js` but **inactive while `loginEnabled: false`**. |
 | Database password | Saved in this Mac's **login Keychain**: service `therootx-supabase-db-password`, account `postgres` (open **Keychain Access** to view). Never commit it to the repo. |
 | Tables + RLS + trigger | Done (`supabase/schema.sql` already run) |
 | Site URL | `https://riyanxx960-ops.github.io/therootx/` |
@@ -20,13 +22,15 @@ Therootx now has **real cloud login turned ON** using a free Supabase project (s
 | Confirm email | **OFF** — signup logs the client in immediately (no email needed to start using the dashboard) |
 | Owner orders view | Supabase Dashboard → **Table Editor → `orders`** (and `profiles`) |
 
-**Everyday tasks**
+**Everyday tasks (when login is enabled — `loginEnabled: true`)**
 
 - **See new briefs (all devices):** Supabase Dashboard → **Table Editor → `orders`** (newest first). Edit `status` (`new → review → progress → delivered / cancelled`) and `admin_notes` right there; the client sees the change on their next dashboard load.
 - **Delete a client / their data:** **Authentication → Users** → delete the user. Their `profiles` row and `orders` cascade-delete automatically.
 - **Password reset emails:** work out of the box with Supabase's built-in email sender, but that sender is rate-limited (a few emails per hour, meant for testing). For regular client use, add your own free SMTP later in **Authentication → Emails / SMTP Settings** (Resend, Brevo, etc.).
 - **If a key is ever exposed:** Project Settings → **API Keys** → rotate the secret key in Supabase; the publishable key in `config.js` is meant to be public and safe because Row Level Security (RLS) is enabled on all tables. The **secret / `service_role` key must never be put in `config.js` or the repo**.
-- **Local development:** `http://localhost:8123/**` is already in Redirect URLs, so the local preview also runs in cloud mode with the same project.
+- **Local development:** `http://localhost:8123/**` is already in Redirect URLs, so the local preview can also run in cloud mode with the same project once `loginEnabled: true`.
+
+**Current status (login OFF):** the Supabase tables are empty (0 users / 0 profiles / 0 orders after test cleanup) and the public site does not call Supabase at all. Briefs submitted now stay in the visitor's browser + arrive via WhatsApp (see README section 6).
 
 ---
 
@@ -105,7 +109,7 @@ If you later connect a custom domain (e.g. `https://therootx.in/`), update **Sit
 
 | File | Change |
 |---|---|
-| `config.js` | `supabase: { url, anonKey }` — filled for the Therootx project (blank both = local mode). |
+| `config.js` | `loginEnabled` (currently `false`) + `supabase: { url, anonKey }` — filled for the Therootx project (login is active only when `loginEnabled: true`; blank keys + `loginEnabled: true` = local account mode). |
 | `vendor/supabase.min.js` | Supabase JS SDK v2 (MIT), loaded **only** when keys are filled. |
 | `store.js` | Cloud mode: `signup`, `login`, `logout`, `whenReady`, `listMyOrders`, `createOrder`, `requestPasswordReset`, `completePasswordReset`, `resendConfirmation`. Local mode functions untouched. |
 | `auth.js` / `auth.html` | Async handling, "check your inbox" signup flow, resend confirmation, cloud password reset (email link → new password). |

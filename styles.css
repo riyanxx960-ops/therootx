@@ -4579,6 +4579,10 @@ body.modal-open .wa-float {
   gap: 10px;
 }
 
+.ecom-grid .ecom-card-wide {
+  grid-column: 1 / -1;
+}
+
 .ecom-card {
   position: relative;
   padding: 16px 16px 17px;

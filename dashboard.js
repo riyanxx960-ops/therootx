@@ -14,8 +14,9 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = Store.escapeHTML;
 
-  /* ---------- Auth guard (waits for cloud session restore when enabled) ---------- */
-  var user = Store.currentUser();
+  /* ---------- Guest mode (login off) vs logged-in mode ---------- */
+  var loginEnabled = Store.loginEnabled === true;
+  var user = loginEnabled ? Store.currentUser() : null;
   var authReady = (typeof Store.whenReady === "function") ? Store.whenReady() : Promise.resolve(user);
 
   var urlParams = new URLSearchParams(window.location.search);
@@ -62,9 +63,16 @@
 
   /* ---------- User header ---------- */
   function refreshHeaderText() {
-    var first = user.name.split(/\s+/)[0] || user.name;
-    $("#helloName").textContent = first;
-    $("#helloLine").textContent = "Client dashboard · Member since " + Store.formatDate(user.createdAt);
+    if (!loginEnabled || !user) {
+      var hn = $("#helloName");
+      var hl = $("#helloLine");
+      if (hn) hn.textContent = "friend";
+      if (hl) hl.textContent = "Project brief · No account needed · Saved in this browser";
+    } else {
+      var first = user.name.split(/\s+/)[0] || user.name;
+      $("#helloName").textContent = first;
+      $("#helloLine").textContent = "Client dashboard · Member since " + Store.formatDate(user.createdAt);
+    }
 
     var waGeneral = Store.waLink("Hi Therootx! I'd like to talk about my website.");
     $("#promoWa").href = waGeneral;
@@ -74,10 +82,19 @@
   }
 
   function initHeader() {
+    $("#year").textContent = String(new Date().getFullYear());
+    if (!loginEnabled || !user) {
+      // Guest mode: no account chip, no logout button.
+      var chip = $("#userChip");
+      if (chip) { chip.hidden = true; chip.style.display = "none"; }
+      var lo = $("#logoutBtn");
+      if (lo) { lo.hidden = true; lo.style.display = "none"; }
+      refreshHeaderText();
+      return;
+    }
     $("#userName").textContent = user.name;
     $("#userAvatar").textContent = Store.initials(user.name);
     $("#userPhone").textContent = user.phone ? "+91 " + user.phone : (user.email || "Client account");
-    $("#year").textContent = String(new Date().getFullYear());
     refreshHeaderText();
 
     $("#logoutBtn").addEventListener("click", function () {
@@ -187,6 +204,9 @@
       ? "I already have a domain" + (order.domainName ? ": " + order.domainName : " (will share the name later)")
       : "I need a new domain (at actuals — register it in my name)";
     var code = Store.encodeBrief(order);
+    var contactName = order.userName || (user && user.name) || "";
+    var contactPhone = order.userPhone || (user && user.phone) || "";
+    var contactEmail = order.userEmail || (user && user.email) || "";
     var lines = [
       "Hi Therootx! 👋",
       "I'd like to get a website built. Here is my project brief:",
@@ -205,9 +225,9 @@
       "⏳ Timeline: " + deadlineText(order.deadline),
       "📝 Notes: " + (order.notes || "—"),
       "",
-      "👤 " + (order.userName || user.name),
-      "📱 +91 " + (order.userPhone || user.phone),
-      "✉️ " + (order.userEmail || user.email)
+      "👤 " + (contactName || "—"),
+      "📱 +91 " + (contactPhone || "—"),
+      "✉️ " + (contactEmail || "—")
     ];
     return lines.filter(function (l) { return l !== ""; }).join("\n");
   }
@@ -299,9 +319,12 @@
   function renderSuccess(order) {
     lastMessage = buildMessage(order);
     var plan = Store.planById(order.plan) || { name: order.plan, price: "" };
-    var first = user.name.split(/\s+/)[0] || user.name;
-
-    $("#successSub").textContent = first + ", your brief is saved in the dashboard. Now send it to Therootx using the WhatsApp button below — the message opens pre-filled, just press send.";
+    var first = user && user.name ? (user.name.split(/\s+/)[0] || user.name) : "";
+    if (!loginEnabled) {
+      $("#successSub").textContent = "Your brief is saved in this browser. Now send it to Therootx using the WhatsApp button below — the message opens pre-filled, just press send.";
+    } else {
+      $("#successSub").textContent = first + ", your brief is saved in the dashboard. Now send it to Therootx using the WhatsApp button below — the message opens pre-filled, just press send.";
+    }
 
     var domainVal = order.domainChoice === "have"
       ? "My domain" + (order.domainName ? ": " + order.domainName : " (later)")
@@ -454,6 +477,12 @@
   }
 
   function resetForm() {
+    // Guest mode: keep the contact details so the next brief is quicker to fill.
+    var keepContact = {
+      name: $("#contactName") ? $("#contactName").value : "",
+      phone: $("#contactPhone") ? $("#contactPhone").value : "",
+      email: $("#contactEmail") ? $("#contactEmail").value : ""
+    };
     form.reset();
     // defaults after reset
     $$('#demoPicker input[name="demo"]').forEach(function (r) { r.checked = false; });
@@ -463,6 +492,11 @@
     var needEl = $(need, form);
     if (needEl) needEl.checked = true;
     $("#existingDomainWrap").classList.add("hidden");
+    if (!loginEnabled) {
+      if ($("#contactName")) $("#contactName").value = keepContact.name;
+      if ($("#contactPhone")) $("#contactPhone").value = keepContact.phone;
+      if ($("#contactEmail")) $("#contactEmail").value = keepContact.email;
+    }
     clearErrors();
     updateDemoMeta();
   }
@@ -474,7 +508,14 @@
     $("#pagesGroup").addEventListener("change", function () {
       $("#errPages").textContent = "";
     });
-    ["businessName", "city"].forEach(function (id) {
+    // Contact fields are only used in guest mode (login off).
+    if (loginEnabled) {
+      ["fieldContactName", "fieldContactPhone", "fieldContactEmail"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.hidden = true; el.style.display = "none"; }
+      });
+    }
+    ["contactName", "contactPhone", "contactEmail", "businessName", "city"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener("input", function () { el.closest(".field").classList.remove("has-error"); });
     });
@@ -492,6 +533,24 @@
       var city = $("#city").value.trim();
       var pages = checkedValues("pages");
       var firstBad = null;
+      var contactName = loginEnabled ? "" : ($("#contactName").value.trim());
+      var contactPhone = loginEnabled ? "" : Store.normalizePhone($("#contactPhone").value);
+      var contactEmail = loginEnabled ? "" : Store.normalizeEmail($("#contactEmail").value);
+
+      if (!loginEnabled) {
+        if (contactName.length < 2) {
+          setFieldError("fieldContactName", "errContactName", "Enter your name (at least 2 letters).");
+          firstBad = firstBad || $("#contactName");
+        }
+        if (!/^[6-9]\d{9}$/.test(contactPhone)) {
+          setFieldError("fieldContactPhone", "errContactPhone", "Enter a valid 10-digit WhatsApp number.");
+          firstBad = firstBad || $("#contactPhone");
+        }
+        if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactEmail)) {
+          setFieldError("fieldContactEmail", "errContactEmail", "Enter a valid email address (or leave it blank).");
+          firstBad = firstBad || $("#contactEmail");
+        }
+      }
 
       if (!demo) {
         $("#errDemo").textContent = "Pick a style reference sample first (or message us on WhatsApp for a custom style).";
@@ -527,6 +586,9 @@
       var submitBtn = form.querySelector('button[type="submit"]');
       if (submitBtn && submitBtn.disabled) return;
       var payload = {
+        userName: contactName,
+        userPhone: contactPhone,
+        userEmail: contactEmail,
         demo: demo.slug,
         demoName: demo.name,
         plan: planId,
@@ -583,13 +645,17 @@
   }
 
   /* ---------- Boot ---------- */
-  authReady.then(function (u) {
-    if (!u) {
-      var back = "dashboard.html" + (window.location.search || "");
-      window.location.replace("auth.html?mode=login&next=" + encodeURIComponent(back));
-      return;
+  function boot(u) {
+    if (loginEnabled) {
+      if (!u) {
+        var back = "dashboard.html" + (window.location.search || "");
+        window.location.replace("auth.html?mode=login&next=" + encodeURIComponent(back));
+        return;
+      }
+      user = Store.currentUser() || user || u;
+    } else {
+      user = null;
     }
-    user = Store.currentUser() || user || u;
 
     var main = $("#dashMain");
     if (main) main.hidden = false;
@@ -609,7 +675,15 @@
         setTimeout(function () { toast(flash); }, 350);
       }
     } catch (e) {}
+  }
+
+  authReady.then(function (u) {
+    boot(u);
   }).catch(function () {
+    if (!loginEnabled) {
+      boot(null);
+      return;
+    }
     var back = "dashboard.html" + (window.location.search || "");
     window.location.replace("auth.html?mode=login&next=" + encodeURIComponent(back));
   });

@@ -11,6 +11,8 @@
 
   var Store = window.TherootxStore;
   if (!Store) return;
+  // loginEnabled false: auth.html's head script already forwards to the brief form.
+  if (!Store.loginEnabled) return;
   var $ = function (sel) { return document.querySelector(sel); };
   var params = new URLSearchParams(window.location.search);
   var mode = params.get("mode") === "signup" ? "signup" : "login";

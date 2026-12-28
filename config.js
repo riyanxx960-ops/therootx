@@ -10,7 +10,8 @@
       (generate a new hash with tools/passcode.html)
    6) analytics  -> optional GA4 / Plausible IDs (blank = no tracking)
    7) demos -> demo gallery data (cards are built from this)
-   8) supabase -> optional real multi-device login (see SUPABASE_SETUP.md)
+   8) loginEnabled -> client login/signup switch (OFF for now)
+   9) supabase -> optional real multi-device login (see SUPABASE_SETUP.md)
    ============================================================ */
 
 window.THEROOTX_CONFIG = {
@@ -21,12 +22,19 @@ window.THEROOTX_CONFIG = {
   instagram: "",
   formEndpoint: "",
 
+  // Client login / signup (OFF for now).
+  // false = no login needed: visitors go straight to the brief form
+  //         (dashboard.html), briefs are saved in this browser + sent on
+  //         WhatsApp. auth.html redirects to dashboard.html and the Supabase
+  //         SDK is never loaded.
+  // true  = bring back login/signup using the Supabase project below.
+  loginEnabled: false,
+
   // Real multi-device login + brief sync — Therootx Supabase project
-  // (Mumbai / ap-south-1, free tier). The publishable key is safe for browser
-  // code ONLY because Row Level Security is enabled on every table
-  // (see supabase/schema.sql). NEVER put the secret / service_role key here.
-  // Leave both strings empty to fall back to the local "this device only"
-  // browser storage mode. Setup notes: SUPABASE_SETUP.md.
+  // (Mumbai / ap-south-1, free tier). Only used when loginEnabled is true.
+  // The publishable key is safe for browser code ONLY because Row Level
+  // Security is enabled on every table (see supabase/schema.sql). NEVER put
+  // the secret / service_role key here. Setup notes: SUPABASE_SETUP.md.
   supabase: {
     url: "https://eskosstfjjoezexuryyv.supabase.co",
     anonKey: "sb_publishable_ybbC4MQeyKIZOH6ld4FGOw_vvLF97hz"
@@ -77,7 +85,7 @@ window.THEROOTX_CONFIG = {
       name: "E-com Setup",
       price: "₹6,999",
       priceShort: "7k",
-      note: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails",
+      note: "Complete e-commerce setup: store, delivery & orders, listings, logo & thumbnails + Amazon, Flipkart & Meesho seller setup",
       timeline: "10–14 days"
     },
     custom: {

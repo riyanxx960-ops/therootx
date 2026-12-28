@@ -6,6 +6,7 @@
 
   var cfg = window.THEROOTX_CONFIG || {};
   var Store = window.TherootxStore || null;
+  var loginEnabled = cfg.loginEnabled === true;
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var reduceMotion = false;
@@ -33,12 +34,34 @@
       var ctaLinks = $$("[data-cta-link]").map(function (el) {
         return { el: el, html: el.innerHTML, href: el.getAttribute("href") };
       });
+      // Links that open the brief form directly in the HTML.
+      var dashLinks = loginEnabled ? $$('a[href^="dashboard.html"]').map(function (el) {
+        return { el: el, href: el.getAttribute("href") };
+      }) : [];
       var applyAuthLinks = function () {
+        // Login is OFF for now: hide every account link and keep all CTAs
+        // pointing straight at the brief form (dashboard.html).
+        if (!loginEnabled) {
+          $$("[data-account-link]").forEach(function (el) {
+            el.hidden = true;
+            el.style.display = "none";
+          });
+          ctaLinks.forEach(function (item) {
+            if (item.href) item.el.href = item.href;
+            if (item.el.closest(".nav-mobile-actions") && item.html) item.el.innerHTML = item.html;
+          });
+          return;
+        }
         var user = null;
         try { user = Store.currentUser(); } catch (e) {}
         $$("[data-account-link]").forEach(function (el) {
+          el.hidden = false;
+          el.style.display = "";
           el.textContent = user ? "My dashboard" : "Log in";
           el.href = user ? "dashboard.html" : "auth.html";
+        });
+        dashLinks.forEach(function (item) {
+          item.el.href = user ? item.href : "auth.html?mode=signup&next=" + encodeURIComponent(item.href);
         });
         ctaLinks.forEach(function (item) {
           var el = item.el;
@@ -47,7 +70,7 @@
             if (el.classList.contains("nav-login")) return;
             if (el.closest(".nav-mobile-actions")) el.textContent = "New project";
           } else {
-            el.href = item.href || "auth.html?mode=signup";
+            el.href = "auth.html?mode=signup";
             if (el.closest(".nav-mobile-actions") && item.html) el.innerHTML = item.html;
           }
         });
@@ -313,6 +336,7 @@
     if (params.demo) q.push("demo=" + encodeURIComponent(params.demo));
     if (params.plan) q.push("plan=" + encodeURIComponent(params.plan));
     var next = "dashboard.html" + (q.length ? "?" + q.join("&") : "");
+    if (!loginEnabled) return next;
     return "auth.html?mode=signup&next=" + encodeURIComponent(next);
   }
 
@@ -574,8 +598,8 @@
       if (has(/\b(domain|url|website name|\.com|\.in|dns|hosting)\b/)) {
         return "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nWe set up <b>free hosting on a free-tier plan</b> (GitHub Pages / Cloudflare Pages) with SSL included. Paid hosting is only needed if your project requires a database, login system or similar backend, and is billed at actual cost in your name.";
       }
-      if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
-        return "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Marketplace listing guidance (Amazon / Flipkart)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →");
+      if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|meesho|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
+        return "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Seller account setup on Amazon, Flipkart & Meesho (platform fees, if any, at actuals)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →");
       }
       if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
         return "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. Included in the <b>Signature ₹30,000</b> plan. Setup is included; third-party AI usage charges, if any, are billed monthly at actual cost. All 13 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "See pricing →");
@@ -590,7 +614,8 @@
         return "<b>Payment & records</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Free hosting setup on a free-tier plan (SSL included); domain is at actual cost.\nSignature also includes <b>payment gateway setup</b> (UPI &amp; cards; international cards subject to approval — gateway fees extra) and <b>basic order &amp; customer records in a Google Sheet</b>.";
       }
       if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
-        return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n2. Register free & send your brief (5 min)\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days after receiving content · Growth 10–14 days · Signature 14–18 days · E-com 10–14 days. " + link("auth.html?mode=signup", "Register free →");
+        var step2 = loginEnabled ? "2. Register free & send your brief (5 min)" : "2. Send your brief — no account needed (2 min)";
+        return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n" + step2 + "\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days after receiving content · Growth 10–14 days · Signature 14–18 days · E-com 10–14 days. " + (loginEnabled ? link("auth.html?mode=signup", "Register free →") : link("dashboard.html", "Send your brief →"));
       }
       if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
         return "Want to talk directly? Tap <b>Chat with us</b> below this chat — replies usually within a few hours.";

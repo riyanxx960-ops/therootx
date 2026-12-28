@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>My Dashboard — Therootx Studio</title>
-  <meta name="description" content="Send your website project brief and track your projects with Therootx." />
+  <title>Send your brief — Therootx Studio</title>
+  <meta name="description" content="Send your website project brief to Therootx — no account needed. Saved in this browser and sent on WhatsApp." />
   <meta name="theme-color" content="#f4eee2" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -39,9 +39,9 @@
     <!-- ============ HEAD ============ -->
     <div class="dash-head" data-reveal>
       <div>
-        <p class="dash-hello" id="helloLine">Client dashboard</p>
+        <p class="dash-hello" id="helloLine">Project brief · No account needed</p>
         <h1 class="h-display"><span>Hello</span>, <em id="helloName">friend</em>.</h1>
-        <p class="dash-sub">Send your website project brief from here and track the status of all your projects. If anything is unclear, the WhatsApp button is always ready.</p>
+        <p class="dash-sub">Send your website project brief from here — no account needed. Your briefs stay saved in this browser, and the WhatsApp button sends them straight to us. If anything is unclear, message us anytime.</p>
       </div>
       <span class="dash-head-art">A 2-min job, promise ✦</span>
     </div>
@@ -93,11 +93,29 @@
             <div class="form-section">
               <div class="form-section-head">
                 <span class="num">02</span>
-                <h3>About your business</h3>
-                <p>Just the basics — details later on WhatsApp</p>
+                <h3>Your details &amp; business</h3>
+                <p>Just the basics — no account needed; details later on WhatsApp</p>
               </div>
 
               <div class="form-grid">
+                <div class="field" id="fieldContactName">
+                  <label for="contactName"><span>Your name</span> <span style="color:#b3261a">*</span></label>
+                  <input class="input" type="text" id="contactName" name="contactName" placeholder="e.g. Riya Sharma" maxlength="80" autocomplete="name" />
+                  <p class="field-error" id="errContactName"></p>
+                </div>
+
+                <div class="field" id="fieldContactPhone">
+                  <label for="contactPhone"><span>WhatsApp number</span> <span style="color:#b3261a">*</span></label>
+                  <input class="input" type="tel" id="contactPhone" name="contactPhone" placeholder="e.g. 98765 43210" maxlength="16" inputmode="tel" autocomplete="tel-national" />
+                  <p class="field-error" id="errContactPhone"></p>
+                </div>
+
+                <div class="field span-2" id="fieldContactEmail">
+                  <label for="contactEmail"><span>Email</span> <span>optional — for project updates</span></label>
+                  <input class="input" type="email" id="contactEmail" name="contactEmail" placeholder="you@example.com" maxlength="120" autocomplete="email" />
+                  <p class="field-error" id="errContactEmail"></p>
+                </div>
+
                 <div class="field" id="fieldBusinessName">
                   <label for="businessName"><span>Business / brand name</span> <span style="color:#b3261a">*</span></label>
                   <input class="input" type="text" id="businessName" name="businessName" placeholder="e.g. Sharma Ji Tea Stall" maxlength="80" autocomplete="organization" />
@@ -261,7 +279,7 @@
 
       <!-- ============ RIGHT: MY PROJECTS + PROMO ============ -->
       <aside class="side-stack">
-        <section class="panel" data-reveal aria-labelledby="ordersTitle">
+        <section class="panel" id="myProjects" data-reveal aria-labelledby="ordersTitle">
           <div class="panel-head">
             <h2 class="panel-title" id="ordersTitle"><b>▤</b> <span>My projects</span> <small id="ordersCount">0</small></h2>
           </div>
@@ -294,10 +312,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261227b"></script>
+  <script src="config.js?v=20261228a"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js?v=20261227a"></script>
+  <script src="store.js?v=20261228a"></script>
   <script src="portal.js"></script>
-  <script src="dashboard.js?v=20261227a"></script>
+  <script src="dashboard.js?v=20261228a"></script>
 </body>
 </html>

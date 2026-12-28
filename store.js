@@ -60,9 +60,14 @@
      without keys nothing extra loads and everything stays local (localStorage),
      exactly like before. Setup: SUPABASE_SETUP.md */
   var CLOUD_SDK_ERROR = "Cloud login script could not load. Check your internet connection and reload this page.";
+  // Client login/signup is opt-in via config.js `loginEnabled: true`.
+  // While it is false/absent the site runs in guest mode: no login needed,
+  // no Supabase SDK loads, and briefs are saved in this browser only.
+  var loginEnabled = cfg().loginEnabled === true;
   var cloud = { client: null, user: null, recovery: false, recoveryError: "", ready: null, started: false };
   var cloudSdkPromise = null;
   var cloudCfg = (function () {
+    if (!loginEnabled) return null;
     var c = cfg().supabase || {};
     var url = String(c.url || "").trim().replace(/\/+$/, "");
     var key = String(c.anonKey || "").trim();
@@ -256,6 +261,11 @@
   }
 
   function whenReady(cb) {
+    if (!loginEnabled) {
+      var guestReady = Promise.resolve(null);
+      if (typeof cb === "function") guestReady.then(cb);
+      return guestReady;
+    }
     var p = cloudConfigured() ? initCloud() : Promise.resolve(null);
     p = p.then(function () { return currentUser(); });
     if (typeof cb === "function") p.then(cb);
@@ -568,6 +578,8 @@
         });
       });
     }
+    // Guest mode (login off): every brief saved in this browser is shown.
+    if (!loginEnabled) return Promise.resolve(listOrders());
     var lu = currentUser();
     return Promise.resolve(lu ? ordersForUser(lu.id) : []);
   }
@@ -1049,10 +1061,12 @@
   function createOrder(data) {
     if (cloudConfigured()) return cloudCreateOrder(data);
     var orders = rawOrders();
-    var user = currentUser();
+    // Guest mode ignores any stale local account session so the contact
+    // details typed in the brief form are always the ones saved.
+    var user = loginEnabled ? currentUser() : null;
     var order = {
       id: newOrderId(orders),
-      userId: (user && user.id) || data.userId || "",
+      userId: (user && user.id) || data.userId || (loginEnabled ? "" : "guest"),
       userName: (user && user.name) || data.userName || "",
       userPhone: (user && user.phone) || data.userPhone || "",
       userEmail: (user && user.email) || data.userEmail || "",
@@ -1162,6 +1176,7 @@
     waLink: waLink,
     demoBySlug: demoBySlug,
     planById: planById,
+    loginEnabled: loginEnabled,
     cloudEnabled: cloudConfigured(),
     whenReady: whenReady,
     signup: signup,
