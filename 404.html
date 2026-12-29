@@ -124,7 +124,7 @@
       <div class="ctas">
         <a href="index.html" class="btn btn-ink" data-bw-link="index.html">Back to home →</a>
         <a href="index.html#demos" class="btn btn-cream" data-bw-link="index.html#demos">See 13 samples</a>
-        <a href="https://wa.me/917828854123?text=Hi%20Therootx!%20I%20want%20to%20get%20a%20website%20built." class="btn btn-wa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a href="#" class="btn btn-wa js-wa" data-wa-text="Hi Therootx! I want to get a website built." target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
 
       <div class="quick">
@@ -139,7 +139,7 @@
   </main>
 
   <footer>
-    <span>© <span id="yr">2026</span> Therootx — websites that sell.</span>
+    <span>© <span id="yr">2026</span> Therootx — websites that sell. · <a href="terms.html" data-bw-link="terms.html">Terms &amp; Privacy</a></span>
     <span>Website by Therootx ✦ therootx</span>
   </footer>
 
@@ -160,6 +160,22 @@
       for (var i = 0; i < links.length; i++) {
         links[i].setAttribute("href", base + links[i].getAttribute("data-bw-link"));
       }
+
+      // WhatsApp link is built from config.js (loaded from the site base, so deep 404 URLs still work).
+      var cfgScript = document.createElement("script");
+      cfgScript.src = base + "config.js?v=20261229b";
+      cfgScript.onload = function () {
+        var cfg = window.THEROOTX_CONFIG || {};
+        var num = String(cfg.whatsapp || "").replace(/\D/g, "");
+        if (!num) return;
+        var waLinks = document.querySelectorAll("a.js-wa");
+        for (var w = 0; w < waLinks.length; w++) {
+          var text = waLinks[w].getAttribute("data-wa-text") || "Hi Therootx! I want to get a website built.";
+          waLinks[w].setAttribute("href", "https://wa.me/" + num + "?text=" + encodeURIComponent(text));
+        }
+      };
+      document.head.appendChild(cfgScript);
+
       var yr = document.getElementById("yr");
       if (yr) yr.textContent = String(new Date().getFullYear());
     })();

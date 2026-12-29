@@ -103,14 +103,6 @@ window.THEROOTX_CONFIG = {
       priceShort: "8k",
       note: "Cinematic scroll scenes, word-by-word hero and section titles, focus-pull media, floating accents, left-to-right scrolling tickers, parallax, scroll progress, reveals and micro-interactions",
       timeline: "3–5 days extra"
-    },
-    ai: {
-      id: "ai",
-      name: "AI Assistant",
-      price: "₹6,999",
-      priceShort: "7k",
-      note: "24/7 AI chat widget + WhatsApp handoff, trained on your site content; setup included, AI usage charges, if any, billed monthly at actual cost",
-      timeline: "2–4 days extra"
     }
   },
 

@@ -542,178 +542,6 @@
   }
   window.TherootxToast = showToast;
 
-  /* ---------- Rootx AI chat (free site assistant, rule-based; no network) ---------- */
-  function initChat() {
-    var root = $("#aiChat");
-    var toggle = $("#aiChatToggle");
-    var panel = $("#aiChatPanel");
-    var log = $("#aiChatLog");
-    var form = $("#aiChatForm");
-    var input = $("#aiChatInput");
-    var closeBtn = $("#aiChatClose");
-    if (!root || !toggle || !panel || !log || !form || !input) return;
-
-    var greeted = false;
-    var busy = false;
-    var greetEl = null;
-    var replyTimer = null;
-
-    function esc(t) {
-      return String(t).replace(/[&<>"']/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-      });
-    }
-
-    function greetingHTML() {
-      return "Hi! I'm <b>Rootx AI</b> — ask me about pricing, demos, process, e-commerce setup, domain, AI Assistant or add-ons.<br>Try a quick chip below, or type your question.";
-    }
-
-    function addMsg(html, who, extraClass) {
-      var el = document.createElement("div");
-      el.className = "ai-msg " + (who === "user" ? "is-user" : "is-bot") + (extraClass ? " " + extraClass : "");
-      if (who === "user") el.textContent = html; else el.innerHTML = html;
-      log.appendChild(el);
-      log.scrollTop = log.scrollHeight;
-      return el;
-    }
-
-    function setTyping() {
-      var el = document.createElement("div");
-      el.className = "ai-msg is-bot is-typing";
-      el.setAttribute("aria-label", "Typing…");
-      el.innerHTML = "<i></i><i></i><i></i>";
-      log.appendChild(el);
-      log.scrollTop = log.scrollHeight;
-      return el;
-    }
-
-    function link(href, label) {
-      return '<a href="' + href + '">' + label + "</a>";
-    }
-
-    function answerFor(raw) {
-      var t = String(raw || "").toLowerCase();
-      var has = function (re) { return re.test(t); };
-
-      if (has(/\b(domain|url|website name|\.com|\.in|dns|hosting)\b/)) {
-        return "<b>Domain & hosting</b>\nDomain is booked in your name at <b>actual / market cost</b> — no fixed domain price is shown on the site. Already have a domain? Connecting it is free.\nWe set up <b>free hosting on a free-tier plan</b> (GitHub Pages / Cloudflare Pages) with SSL included. Paid hosting is only needed if your project requires a database, login system or similar backend, and is billed at actual cost in your name.";
-      }
-      if (has(/\b(e-?com|ecommerce|online store|store setup|amazon|flipkart|meesho|product listing|product thumbnail|marketplace|seller|shopify)\b/)) {
-        return "<b>Complete E-commerce Setup — ₹6,999</b>\n• Complete store setup + delivery & order settings\n• Up to 30 product listings\n• Logo + brand kit, 3 product thumbnails\n• Payment / UPI + WhatsApp order flow\n• Seller account setup on Amazon, Flipkart & Meesho (platform fees, if any, at actuals)\nTimeline: 10–14 days. " + link("#ecom", "See E-com section →");
-      }
-      if (has(/\b(ai|chatbot|chat bot|chat assistant|assistant|automation|auto update|whatsapp update)\b/)) {
-        return "<b>AI Assistant (paid add-on) — ₹6,999</b>\nA 24/7 AI chat widget on your own website: answers customer questions, captures leads and hands over to WhatsApp. It can be added to any plan. Setup is included; third-party AI usage charges, if any, are billed monthly at actual cost. All 13 demos have an AI preview option.\nThis chat on Therootx is free — for your site it's a paid add-on. " + link("#pricing", "See pricing →");
-      }
-      if (has(/\b(animation|motion|scroll effect|scroll scene|parallax|add-?on|addon|extra)\b/)) {
-        return "<b>Animation Pack (paid add-on) — ₹7,999</b>\nPremium cinematic scroll scenes, word-by-word hero and section titles, focus-pull media, floating accents, left-to-right scrolling tickers, parallax, scroll progress and micro-interactions on any plan. Care Plan is optional at ₹2,500/year. " + link("#pricing", "See add-ons →");
-      }
-      if (has(/\b(care|maintenance|support|update|backup|uptime|bug|fix|fixes)\b/)) {
-        return "<b>Maintenance & support</b>\nOptional maintenance is <b>₹500–1,000/month</b> depending on update needs.\n<b>Care Plan — ₹2,500/year (optional):</b> 1–2 small updates every month, backup + uptime check, domain renewal reminders and hosting/SSL fixes. " + link("#pricing", "See pricing →");
-      }
-      if (has(/\b(payment|advance|upi|bank|emi|instal?ment|refund|token|gateway|google sheet|records?)\b/)) {
-        return "<b>Payment & records</b>\nNo payment to send a brief. Once scope is confirmed: <b>50% advance</b> to start, <b>50% before going live</b> via UPI / bank transfer. Free hosting setup on a free-tier plan (SSL included); domain is at actual cost.\nNeed a <b>payment gateway setup</b> (UPI &amp; cards; international cards subject to approval — gateway fees extra) or <b>basic order &amp; customer records in a Google Sheet</b>? Ask us for a separate quote.";
-      }
-      if (has(/\b(process|how it works|how does|step|register|sign ?up|start|kaise shuru|order|timeline|days|kitne din|delivery|time)\b/)) {
-        var step2 = loginEnabled ? "2. Register free & send your brief (5 min)" : "2. Send your brief — no account needed (2 min)";
-        return "<b>How it works — 4 steps</b>\n1. Share your idea — no demo needed (2 min)\n" + step2 + "\n3. We design & build it custom, you review (as per plan)\n4. Site goes live + full handover\nLaunch 3 days after receiving content · Growth 10–14 days · E-com 10–14 days. " + (loginEnabled ? link("auth.html?mode=signup", "Register free →") : link("dashboard.html", "Send your brief →"));
-      }
-      if (has(/\b(whatsapp|contact|human|talk|call|phone|baat|agent|owner)\b/)) {
-        return "Want to talk directly? Tap <b>Chat with us</b> below this chat — replies usually within a few hours.";
-      }
-      if (has(/\b(demo|demos|sample|portfolio|design|template|example)\b/)) {
-        return "There are <b>13 sample websites</b> — café, restaurant, salon, gym, clinic, real estate, fashion, travel, events, portfolio, agency, coaching and law firm (advocate). They are only examples of our work — no demo or template is delivered in any plan; your website is custom-built from scratch with your logo, colours and content. " + link("#demos", "See samples →");
-      }
-      if (has(/\b(seo|google|ranking|search console|business profile|listing)\b/)) {
-        return "<b>SEO & Google</b>\nBasic on-page SEO + Search Console setup is included in Launch. Growth adds Google Business Profile setup. Need technical SEO, schema or local SEO? Ask us for a separate quote. " + link("#pricing", "See plans →");
-      }
-      if (has(/\b(profiles?|bios?|team|faculty|trainers?|stylists?|doctors?)\b/)) {
-        return "<b>Team / expert profiles</b>\nProfiles show a team member or expert with name, role, qualification, experience and focus details. Launch <b>₹10,000 — 1 profile</b>, Growth <b>₹20,000 — 3 profiles</b>. All 13 demos preview sample profiles by plan; extra profiles are quoted separately. " + link("#pricing", "See plans →");
-      }
-      if (has(/\b(hi|hello|hey|namaste|namaskar|hola|salaam)\b/) && t.split(/\s+/).length <= 5) {
-        return "Hello! How can I help with your website? Ask about pricing, e-com setup, domain or AI add-on.";
-      }
-      if (has(/\b(prices?|pricing|costs?|plans?|packages?|budget|charges?|fees?|kitna|kitne|kharcha|rates?)\b/)) {
-        return "<b>Plans</b>\n• Launch — ₹10,000 (up to 5 basic pages, 1 profile, no heavy animations, delivery in 3 days after receiving content)\n• Growth — ₹20,000 (up to 8 custom pages, 3 profiles + smooth spring animations, animated counters & content polish)\n• E-com Setup — ₹6,999 (complete store setup, delivery & order settings, up to 30 listings, logo, brand kit, 3 thumbnails)\n\nProfiles: Launch 1 · Growth 3. Free hosting setup on a free-tier plan (SSL included). Optional: Animation Pack ₹7,999 · AI Assistant ₹6,999 (AI usage charges, if any, billed monthly at actual cost) · Care Plan ₹2,500/year. Domain is separate at actual cost. " + link("#pricing", "See full pricing →");
-      }
-      return "I didn't quite catch that. I can answer questions about <b>pricing, plans, e-com setup, domain, AI Assistant, animations, process and payments</b>. Type a keyword or pick a chip. For anything else, tap <b>Chat with us</b> below this chat.";
-    }
-
-    function ensureGreeting() {
-      if (greeted) return;
-      greeted = true;
-      greetEl = addMsg(greetingHTML(), "bot");
-    }
-
-    function ask(text) {
-      var q = String(text || "").trim();
-      if (!q || busy) return;
-      ensureGreeting();
-      addMsg(q, "user");
-      input.value = "";
-      busy = true;
-      var typing = setTyping();
-      var delay = reduceMotion ? 220 : 420;
-      replyTimer = setTimeout(function () {
-        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
-        addMsg(answerFor(q), "bot");
-        busy = false;
-      }, delay);
-    }
-
-    function openChat() {
-      panel.hidden = false;
-      root.classList.add("is-open");
-      toggle.setAttribute("aria-expanded", "true");
-      ensureGreeting();
-      window.setTimeout(function () {
-        try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
-      }, 60);
-    }
-
-    function closeChat() {
-      panel.hidden = true;
-      root.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-      if (toggle.focus) toggle.focus({ preventScroll: true });
-    }
-
-    toggle.addEventListener("click", function () {
-      if (panel.hidden) openChat(); else closeChat();
-    });
-    if (closeBtn) closeBtn.addEventListener("click", closeChat);
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      ask(input.value);
-    });
-
-    var chips = $("#aiChatChips");
-    if (chips) {
-      chips.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-chat-q]");
-        if (!b) return;
-        var map = {
-          pricing: "What are your plans and prices?",
-          ecom: "Tell me about e-commerce setup.",
-          ai: "Tell me about the AI add-on.",
-          domain: "What about domain and hosting?",
-          process: "How does the process work?"
-        };
-        ask(map[b.getAttribute("data-chat-q")] || b.textContent);
-      });
-    }
-
-    log.addEventListener("click", function (e) {
-      if (e.target.closest("a")) closeChat();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !panel.hidden) closeChat();
-    });
-
-    window.TherootxChat = { open: openChat, close: closeChat, ask: ask };
-  }
-
   /* ---------- Smooth scroll (Lenis) + scroll-driven FX ---------- */
   // On phone/touch this whole block is skipped: native touch scroll + static layout
   // (the CSS phone block puts scenes back into normal flow).
@@ -970,7 +798,7 @@
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" && e.key !== "Home" && e.key !== "End") return;
       var t = e.target;
-      if (t && t.closest && t.closest("input, textarea, select, [contenteditable='true'], .ai-chat, #demoModal, #siteNav")) return;
+      if (t && t.closest && t.closest("input, textarea, select, [contenteditable='true'], #demoModal, #siteNav")) return;
       var modal = $("#demoModal");
       if (modal && modal.classList.contains("is-open")) return;
       var r = section.getBoundingClientRect();
@@ -1043,7 +871,6 @@
     initGallery();
     initModal();
     initFaq();
-    initChat();
   }
 
   if (document.readyState === "loading") {

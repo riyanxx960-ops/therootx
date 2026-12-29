@@ -760,7 +760,7 @@
     if (saveBtn) saveBtn.addEventListener("click", function () {
       var num = Store.digitsOnly((numEl && numEl.value) || "") || Store.digitsOnly(cfg.whatsapp || "");
       if (num.length < 10 || num.length > 15) {
-        toast("Enter a valid owner WhatsApp number — with country code, without + (e.g. 917828854123).");
+        toast("Enter a valid owner WhatsApp number — with country code, without + (e.g. 919876543210).");
         if (numEl) numEl.focus();
         return;
       }

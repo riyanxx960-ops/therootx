@@ -291,7 +291,7 @@
     var els = document.querySelectorAll("header, nav, .nav, .head, .feature-card, .enq-info");
     var navH = 0;
     Array.prototype.forEach.call(els, function (el) {
-      if (el.closest(".tx-planbar") || el.closest("#txAi") || el.closest(".tx-ai")) return;
+      if (el.closest(".tx-planbar")) return;
       var cs = window.getComputedStyle(el);
       var pos = cs.position;
       var isHeader = el.matches("header, nav, .nav, .head");
@@ -348,7 +348,7 @@
       var els = document.querySelectorAll(sel);
       Array.prototype.forEach.call(els, function (el, i) {
         if (!el || el.nodeType !== 1 || seen.indexOf(el) !== -1) return;
-        if (el.closest(".tx-planbar, .tx-ai")) return;
+        if (el.closest(".tx-planbar")) return;
         seen.push(el);
         el.classList.add("tx-rv");
         if (i > 0) el.style.setProperty("--tx-i", String(Math.min(i, 5)));
@@ -375,7 +375,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".tx-rv-media"), function (root) {
       var imgs = Array.prototype.slice.call(root.querySelectorAll("img"));
       Array.prototype.forEach.call(imgs, function (img) {
-        if (img.closest(".tx-planbar, .tx-ai")) return;
+        if (img.closest(".tx-planbar")) return;
         if (imgHasHoverTransition(img)) return;
         /* Nearest clipped ancestor inside the revealed media group */
         var box = img.parentElement;
@@ -541,7 +541,7 @@
     if (!motionOK || currentMode === "launch") return null;
     if (e.pointerType === "mouse" && e.button !== 0) return null;
     var t = e.target && e.target.closest ? e.target.closest(PRESS_SEL) : null;
-    if (!t || t.closest(".tx-planbar, .tx-ai") || t.disabled) return null;
+    if (!t || t.closest(".tx-planbar") || t.disabled) return null;
     if (!/^(A|BUTTON|LABEL)$/.test(t.tagName) && t.getAttribute("role") !== "button") return null;
     return t;
   }
