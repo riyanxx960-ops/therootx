@@ -72,14 +72,6 @@ window.THEROOTX_CONFIG = {
       note: "For growing brands — up to 8 custom pages, 3 team / expert profiles, smooth spring animations, animated counters & content polish",
       timeline: "10–14 days"
     },
-    signature: {
-      id: "signature",
-      name: "Signature",
-      price: "₹30,000",
-      priceShort: "30k",
-      note: "Up to 12 premium pages, 5 team / expert profiles, premium cinematic animation (word-by-word hero and section titles, focus-pull media, left-to-right scrolling tickers, parallax, scroll progress) + AI assistant included, payment gateway setup (gateway fees extra), Google Sheet order records, 7-day bug fixes + optional maintenance ₹500–1,000/month",
-      timeline: "14–18 days"
-    },
     ecom: {
       id: "ecom",
       name: "E-com Setup",

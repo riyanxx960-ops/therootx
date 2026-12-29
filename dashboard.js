@@ -22,7 +22,10 @@
   var urlParams = new URLSearchParams(window.location.search);
   var demos = Array.isArray(cfg.demos) ? cfg.demos : [];
   var plans = cfg.plans || {};
-  var planOrder = ["launch", "growth", "signature", "ecom", "custom"].filter(function (id) { return plans[id]; });
+  var planOrder = ["launch", "growth", "ecom", "custom"].filter(function (id) { return plans[id]; });
+  function planFor(id) {
+    return Store.planById(id) || { name: "Custom plan", price: "" };
+  }
 
   function validDemo(slug) {
     return demos.some(function (d) { return d.slug === slug; }) ? slug : "";
@@ -198,7 +201,7 @@
 
   /* ---------- WhatsApp brief message (includes TXB1 brief code) ---------- */
   function buildMessage(order) {
-    var plan = Store.planById(order.plan) || { name: order.plan, price: "" };
+    var plan = planFor(order.plan);
     var demoLink = order.demo ? new URL("demos/" + order.demo + ".html", window.location.href).href : "";
     var domainLine = order.domainChoice === "have"
       ? "I already have a domain" + (order.domainName ? ": " + order.domainName : " (will share the name later)")
@@ -280,7 +283,7 @@
     endpointState = "sending";
     renderEndpointNote();
 
-    var plan = Store.planById(order.plan) || {};
+    var plan = planFor(order.plan);
     fetch(cfg.formEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -318,7 +321,7 @@
 
   function renderSuccess(order) {
     lastMessage = buildMessage(order);
-    var plan = Store.planById(order.plan) || { name: order.plan, price: "" };
+    var plan = planFor(order.plan);
     var first = user && user.name ? (user.name.split(/\s+/)[0] || user.name) : "";
     if (!loginEnabled) {
       $("#successSub").textContent = "Your brief is saved in this browser. Now send it to Therootx using the WhatsApp button below — the message opens pre-filled, just press send.";
@@ -393,7 +396,7 @@
 
   /* ---------- Orders list + stats ---------- */
   function orderCardHTML(o) {
-    var plan = Store.planById(o.plan) || { name: o.plan, price: "" };
+    var plan = planFor(o.plan);
     var demo = Store.demoBySlug(o.demo);
     var wa = Store.waLink(buildMessage(o));
     var domainTxt = o.domainChoice === "have"

@@ -161,8 +161,8 @@ button { cursor: pointer; }
 }
 
 /* Demo showcase: motion comes from the plan switcher (Launch = static,
-   Growth = smooth, Signature = cinematic), not from the OS Reduce Motion
-   setting, so visitors always see the demo motion they are buying. */
+   Growth = smooth), not from the OS Reduce Motion setting, so visitors
+   always see the demo motion they are buying. */
 
 /* ============================================================
    AI ASSISTANT — DEMO PREVIEW + PAID ADD-ON UPSELL
@@ -277,204 +277,6 @@ button { cursor: pointer; }
 }
 
 .tx-ai .tx-ai-panel[hidden] { display: none !important; }
-
-/* Signature-only business alert (auto-shows when Signature opens) */
-.tx-ai .tx-ai-alert {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 12px);
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: min(510px, calc(100vw - 36px));
-  max-height: calc(100vh - 152px);
-  padding: 18px 20px 16px;
-  border: 1px solid rgba(217, 242, 75, 0.42);
-  border-radius: 26px;
-  background: rgba(17, 16, 12, 0.97);
-  color: #fbf8f1;
-  box-shadow: 0 30px 70px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  isolation: isolate;
-  pointer-events: auto;
-  -webkit-overflow-scrolling: touch;
-  animation: txAlertIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-/* The alert is an interactive bubble: you can scroll its facts on short screens, select text or use the buttons; the rest of the page stays usable */
-
-.tx-ai .tx-ai-alert[hidden] { display: none !important; }
-
-@keyframes txAlertIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: none; }
-}
-
-.tx-ai .tx-ai-alert-head { display: flex; align-items: center; gap: 12px; }
-.tx-ai .tx-ai-alert .tx-ai-spark { width: 40px; height: 40px; font-size: 18px; }
-
-.tx-ai .tx-ai-alert-kicker {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  line-height: 1.22;
-}
-
-.tx-ai .tx-ai-alert-kicker b {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #d9f24b;
-}
-
-.tx-ai .tx-ai-alert-kicker small { font-size: 0.74rem; color: rgba(251, 248, 241, 0.68); }
-.tx-ai .tx-ai-alert .tx-ai-close { width: 34px; height: 34px; font-size: 0.8rem; margin-left: auto; }
-
-.tx-ai .tx-ai-alert-title {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.36;
-  color: #fbf8f1;
-}
-
-.tx-ai .tx-ai-alert-body {
-  margin: -4px 0 0;
-  font-size: 0.91rem;
-  line-height: 1.58;
-  color: rgba(241, 236, 223, 0.88);
-}
-
-/* Lead profile row (name, role, education / experience) */
-.tx-ai .tx-ai-alert-profile {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-  border: 1px solid rgba(217, 242, 75, 0.3);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(217, 242, 75, 0.13), rgba(255, 255, 255, 0.035));
-}
-
-.tx-ai .tx-ai-alert-profile[hidden] { display: none !important; }
-
-.tx-ai .tx-ai-profile-av {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #f4ffb0, #d9f24b 58%, #a7bd1c);
-  color: #15140f;
-  font-size: 0.98rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75);
-}
-
-.tx-ai .tx-ai-profile-av img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tx-ai .tx-ai-profile-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.32; }
-.tx-ai .tx-ai-profile-copy b { font-size: 0.96rem; font-weight: 700; color: #fbf8f1; }
-.tx-ai .tx-ai-profile-copy span { font-size: 0.8rem; font-weight: 600; color: #d9f24b; }
-.tx-ai .tx-ai-profile-copy small { font-size: 0.77rem; color: rgba(251, 248, 241, 0.74); }
-
-/* Business profile facts (hours, location, consultation / sample fees) */
-.tx-ai .tx-ai-alert-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.tx-ai .tx-ai-alert-facts[hidden] { display: none !important; }
-
-.tx-ai .tx-ai-fact {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  padding: 10px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.045);
-  line-height: 1.35;
-}
-
-.tx-ai .tx-ai-fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-.tx-ai .tx-ai-fact small {
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: rgba(251, 248, 241, 0.54);
-}
-
-.tx-ai .tx-ai-fact b {
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.42;
-  color: #fbf8f1;
-  overflow-wrap: anywhere;
-}
-
-.tx-ai .tx-ai-fact.is-hl {
-  grid-column: 1 / -1;
-  border-color: rgba(217, 242, 75, 0.55);
-  background: linear-gradient(135deg, rgba(217, 242, 75, 0.22), rgba(217, 242, 75, 0.07));
-}
-
-.tx-ai .tx-ai-fact.is-hl small { color: #d9f24b; }
-.tx-ai .tx-ai-fact.is-hl b { color: #e9ff7a; font-weight: 700; }
-
-.tx-ai .tx-ai-alert-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.tx-ai .tx-ai-alert-meta {
-  font-size: 0.67rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: rgba(251, 248, 241, 0.52);
-}
-
-.tx-ai .tx-ai-alert-ask {
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: #d9f24b;
-  color: #15140f;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.tx-ai .tx-ai-alert-ask:hover { background: #e6fb6c; }
 
 .tx-ai .tx-ai-head {
   display: flex;
@@ -725,25 +527,6 @@ button { cursor: pointer; }
   .tx-ai .tx-ai-toggle { gap: 7px; padding: 5px 9px 5px 5px; }
   .tx-ai .tx-ai-toggle-copy small { display: none; }
   .tx-ai .tx-ai-panel { width: min(372px, calc(100vw - 20px)); max-height: min(72vh, 520px); border-radius: 20px; }
-  .tx-ai .tx-ai-alert { width: min(470px, calc(100vw - 20px)); gap: 10px; max-height: calc(100vh - 152px); padding: 14px 14px 13px; border-radius: 22px; }
-  .tx-ai .tx-ai-alert .tx-ai-spark { width: 34px; height: 34px; font-size: 16px; }
-  .tx-ai .tx-ai-alert-kicker b { font-size: 0.72rem; }
-  .tx-ai .tx-ai-alert-kicker small { font-size: 0.65rem; }
-  .tx-ai .tx-ai-alert .tx-ai-close { width: 30px; height: 30px; font-size: 0.72rem; }
-  .tx-ai .tx-ai-alert-title { font-size: 0.98rem; }
-  .tx-ai .tx-ai-alert-body { margin-top: -3px; font-size: 0.82rem; line-height: 1.5; }
-  .tx-ai .tx-ai-alert-profile { gap: 10px; padding: 10px 11px; border-radius: 14px; }
-  .tx-ai .tx-ai-profile-av { width: 44px; height: 44px; font-size: 0.82rem; }
-  .tx-ai .tx-ai-profile-copy b { font-size: 0.88rem; }
-  .tx-ai .tx-ai-profile-copy span { font-size: 0.73rem; }
-  .tx-ai .tx-ai-profile-copy small { font-size: 0.71rem; }
-  .tx-ai .tx-ai-alert-facts { gap: 7px; }
-  .tx-ai .tx-ai-fact { gap: 2px; padding: 9px 10px; border-radius: 12px; }
-  .tx-ai .tx-ai-fact small { font-size: 0.56rem; }
-  .tx-ai .tx-ai-fact b { font-size: 0.76rem; line-height: 1.4; }
-  .tx-ai .tx-ai-alert-foot { gap: 8px; padding-top: 9px; }
-  .tx-ai .tx-ai-alert-meta { font-size: 0.58rem; }
-  .tx-ai .tx-ai-alert-ask { padding: 9px 13px; font-size: 0.74rem; }
   .tx-ai .tx-ai-log { min-height: 84px; padding: 10px 10px 4px; }
   .tx-ai .tx-ai-bubble { font-size: 0.76rem; padding: 8px 11px; }
   .tx-ai .tx-ai-head { padding: 10px 11px; }
@@ -754,7 +537,7 @@ button { cursor: pointer; }
 
 /* ============================================================
    DEMO TEAM / EXPERT PROFILES — shown in every demo
-   Launch shows 1 profile, Growth 3, Signature 5 (plan preview)
+   Launch shows 1 profile, Growth shows 3 (plan preview)
    ============================================================ */
 .tx-profiles {
   position: relative;
@@ -871,9 +654,9 @@ button { cursor: pointer; }
 
 .tx-profiles .tx-prof-line span { color: var(--prof-ink, #15140f); overflow-wrap: anywhere; }
 
-/* Upsell card in the profile grid: shown in Launch (1 profile) and Growth (3 profiles), hidden in Signature */
+/* More-profiles card in the profile grid: shown in Launch (1 profile) and Growth (3 profiles) */
 .tx-profiles .tx-prof-more {
-  display: none;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 8px;
@@ -904,13 +687,8 @@ button { cursor: pointer; }
   color: var(--prof-role, #8a5a1f);
 }
 
-html[data-plan="launch"] .tx-profiles .tx-prof-more,
-html[data-plan="growth"] .tx-profiles .tx-prof-more { display: flex; }
-html[data-plan="signature"] .tx-profiles .tx-prof-more { display: none !important; }
-
-/* Plan preview: Launch = 1 profile, Growth = 3 profiles, Signature = 5 profiles */
-html[data-plan="launch"] .tx-profiles .tx-prof:nth-child(n + 2),
-html[data-plan="growth"] .tx-profiles .tx-prof:nth-child(n + 4) { display: none !important; }
+/* Plan preview: Launch = 1 profile, Growth = 3 profiles */
+html[data-plan="launch"] .tx-profiles .tx-prof:nth-child(n + 2) { display: none !important; }
 
 @media (max-width: 760px) {
   .tx-profiles .tx-prof-head { align-items: flex-start; }
@@ -924,10 +702,10 @@ html[data-plan="growth"] .tx-profiles .tx-prof:nth-child(n + 4) { display: none 
 }
 
 /* ============================================================
-   PLAN VERSIONS — Launch / Growth / Signature
-   One demo, three versions: simple landing (Launch), full site
-   with smooth animations (Growth), cinematic + AI (Signature).
-   (assets/demo-plans.js injects .tx-planbar, .tx-plan-toast, .tx-progress)
+   PLAN VERSIONS — Launch / Growth
+   One demo, two versions: simple landing (Launch) and full site
+   with smooth animations (Growth).
+   (assets/demo-plans.js injects .tx-planbar and .tx-plan-toast)
    ============================================================ */
 :root { --tx-bar-h: calc(44px + env(safe-area-inset-top, 0px)); }
 
@@ -936,7 +714,7 @@ html.tx-has-planbar body { padding-top: var(--tx-bar-h); }
 /* Realestate hero runs edge-to-edge in navy — keep the strip under the bar seamless */
 html.tx-has-planbar[data-demo="realestate"] body { background-color: #101c2c !important; }
 
-/* Launch: sections that only exist in Growth / Signature */
+/* Launch: sections that only exist in Growth */
 html[data-plan="launch"] [data-launch-hide] { display: none !important; }
 html[data-plan="launch"] .tx-lh { display: none !important; }
 
@@ -952,9 +730,8 @@ html[data-plan="launch"] *::after {
   scroll-behavior: auto !important;
 }
 
-/* AI Assistant is included in Signature only */
-html[data-plan="launch"] .tx-ai,
-html[data-plan="growth"] .tx-ai { display: none !important; }
+/* AI Assistant preview is available on both Launch and Growth versions
+   (the real AI Assistant is a paid add-on). */
 
 /* Fixed top switcher bar */
 .tx-planbar {
@@ -1050,10 +827,6 @@ html[data-plan="growth"] .tx-ai { display: none !important; }
   transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), width 0.42s cubic-bezier(0.32, 0.72, 0, 1), background 0.3s ease;
 }
 
-html[data-plan="signature"] .tx-planbar .tx-planbar-thumb {
-  background: linear-gradient(135deg, #f7e77e 0%, #d9f24b 72%);
-}
-
 .tx-planbar button {
   position: relative;
   z-index: 1;
@@ -1089,7 +862,6 @@ html[data-plan="signature"] .tx-planbar .tx-planbar-thumb {
 
 .tx-planbar button:focus-visible { outline: 2px solid #fbf8f1; outline-offset: 2px; }
 
-.tx-planbar .tx-planbar-star { font-size: 0.7rem; line-height: 1; }
 .tx-planbar .tx-planbar-p { font-weight: 500; font-size: 0.68rem; opacity: 0.68; }
 .tx-planbar button[aria-pressed="true"] .tx-planbar-p { opacity: 0.75; }
 
@@ -1158,31 +930,11 @@ html[data-plan="signature"] .tx-planbar .tx-planbar-thumb {
   .tx-plan-toast { top: calc(var(--tx-bar-h) + 10px); padding: 9px 13px; border-radius: 16px; font-size: 0.7rem; }
 }
 
-/* Signature scroll progress bar */
-.tx-progress {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 3px;
-  z-index: 1006;
-  display: none;
-  background: linear-gradient(90deg, #d9f24b 0%, #f7e77e 55%, #d9f24b 100%);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  pointer-events: none;
-}
-
-html[data-plan="signature"] .tx-progress { display: block; }
-
 /* ============================================================
    MOTION TIERS
+   Launch (₹10,000): static, fast-loading landing page.
    Growth (₹20,000): smooth iOS-style spring reveals, gentle image
    settle, counters, press feedback, frosted nav + hover zoom.
-   Signature (₹30,000): premium cinematic layer — focus-pull
-   reveals, word-by-word hero & section titles, slow image push-in,
-   floating hero accents, cursor + scroll depth, progress bar,
-   counters + AI Assistant.
    ============================================================ */
 
 /* Frosted-glass nav gains depth while scrolling (fixed/sticky headers) */
@@ -1209,32 +961,9 @@ html.tx-motion {
   --tx-zoom-dur: 0.8s;
 }
 
-/* Scroll reveals — Signature: dramatic cinematic rise + soft focus */
-html[data-plan="signature"].tx-motion {
-  --tx-rv-dur: 1.05s;
-  --tx-rv-y: 42px;
-  --tx-rv-scale: 0.95;
-  --tx-rv-blur: 6px;
-  --tx-step: 100ms;
-  --tx-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --tx-img-from: 1.09;
-  --tx-img-dur: 1.65s;
-  --tx-img-blur: 11px;
-  --tx-img-step: 100ms;
-  --tx-zoom-scale: 1.078;
-  --tx-zoom-dur: 1.05s;
-}
 
 @media (max-width: 760px) {
   html.tx-motion { --tx-rv-y: 16px; --tx-rv-dur: 0.62s; --tx-step: 55ms; }
-  html[data-plan="signature"].tx-motion {
-    --tx-rv-y: 22px;
-    --tx-rv-dur: 0.85s;
-    --tx-rv-blur: 3px;
-    --tx-step: 70ms;
-    --tx-img-dur: 1.2s;
-    --tx-img-blur: 5px;
-  }
 }
 
 html.tx-motion .tx-rv {
@@ -1256,17 +985,7 @@ html.tx-motion .tx-rv.tx-in {
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
-/* Signature only: reveals pull focus while rising */
-html[data-plan="signature"].tx-motion .tx-rv.tx-in {
-  animation-name: txRevealCine !important;
-}
-
-@keyframes txRevealCine {
-  from { opacity: 0; translate: 0 var(--tx-rv-y); scale: var(--tx-rv-scale); filter: blur(var(--tx-rv-blur, 6px)); }
-  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
-}
-
-/* Slow image zoom-out on revealed media (both tiers, stronger in Signature) */
+/* Slow image zoom-out on revealed media */
 html.tx-motion .tx-rv.tx-rv-media:not(.tx-in) img { scale: var(--tx-img-from); }
 
 html.tx-motion .tx-rv.tx-rv-media.tx-in img {
@@ -1278,97 +997,12 @@ html.tx-motion .tx-rv.tx-rv-media.tx-in img {
   to { scale: 1; }
 }
 
-/* Signature only: large media gets a cinematic focus-pull push-in */
-html[data-plan="signature"].tx-motion .tx-rv.tx-rv-media.tx-cine-media.tx-in img {
-  animation-name: txImgCine !important;
-}
-
-@keyframes txImgCine {
-  0% { scale: var(--tx-img-from); filter: blur(var(--tx-img-blur, 11px)) brightness(1.07); }
-  58% { filter: blur(0) brightness(1); }
-  100% { scale: 1; filter: blur(0); }
-}
-
-/* Signature: word-by-word hero headline reveal */
-html[data-plan="signature"].tx-motion .tx-split .tx-word {
-  display: inline-block;
-  opacity: 0;
-}
-
-html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word {
-  animation: txWord 1.02s var(--tx-ease) calc(var(--tx-wi, 0) * 46ms + 70ms) both;
-}
-
-@keyframes txWord {
-  from { opacity: 0; translate: 0 0.6em; scale: 0.93; filter: blur(10px); }
-  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
-}
-
-/* Signature: section headings reveal word-by-word as they enter */
-html[data-plan="signature"].tx-motion .tx-split-h2.tx-words-in .tx-word {
-  animation: txWordH2 0.92s var(--tx-ease) calc(var(--tx-wi, 0) * 34ms + 40ms) both;
-}
-
-@keyframes txWordH2 {
-  from { opacity: 0; translate: 0 0.52em; filter: blur(7px); }
-  to { opacity: 1; translate: 0 0; filter: blur(0); }
-}
-
-/* Signature: gentle ambient drift on floating hero accents (does not touch inline transforms) */
-html[data-plan="signature"].tx-motion .tx-float {
-  animation: txFloat var(--tx-float-dur, 6.4s) ease-in-out var(--tx-float-delay, 0s) infinite !important;
-  will-change: translate, rotate;
-}
-
-@keyframes txFloat {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  50% { translate: 0 calc(var(--tx-float-d, 9px) * -1); rotate: var(--tx-float-r, 0.7deg); }
-}
-
-@media (max-width: 760px) {
-  html[data-plan="signature"].tx-motion .tx-split.tx-words-in .tx-word { animation-duration: 0.72s; }
-  html[data-plan="signature"].tx-motion .tx-split-h2.tx-words-in .tx-word { animation-duration: 0.72s; }
-}
-
-/* Signature: per-demo cinema accents */
-html[data-demo="realestate"][data-plan="signature"].tx-motion .hero-bg img {
-  animation: txImgCine var(--tx-img-dur) var(--tx-ease) 60ms backwards !important;
-}
-
-html[data-demo="gym"][data-plan="signature"].tx-motion .hero-video {
-  animation: txVideoDrift 22s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-@keyframes txVideoDrift {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.09) translateY(-1.2%); }
-}
-
 /* ------------------------------------------------------------
    Scrolling strips (tickers / marquees)
    Launch: hidden via [data-launch-hide]
    Growth: strip visible but static — keeps 20k calmer
-   Signature: smooth left → right scroll (tracks are expanded to 6
-   identical groups by demo-plans.js so the loop never shows a gap
-   and a one-group shift (-100% / 6) is seamless on wide screens)
    ------------------------------------------------------------ */
-html[data-plan="signature"] .ticker-track,
-html[data-plan="signature"] .mq-track,
-html[data-plan="signature"] .marquee-track,
-html[data-plan="signature"] .bigtick-track,
-html[data-plan="signature"] .strip-track {
-  animation-name: txTickerRight;
-  animation-direction: normal;
-  animation-timing-function: linear;
-}
-
-@keyframes txTickerRight {
-  from { transform: translateX(-16.6667%); }
-  to { transform: translateX(0); }
-}
-
-/* Growth: static strips (Signature adds the left → right motion) */
+/* Growth: static strips */
 html[data-plan="growth"] .ticker-track,
 html[data-plan="growth"] .mq-track,
 html[data-plan="growth"] .marquee-track,

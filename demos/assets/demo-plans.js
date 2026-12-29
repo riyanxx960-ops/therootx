@@ -1,12 +1,8 @@
-/* Therootx demo plan versions — Launch / Growth / Signature.
-   One demo, three versions:
+/* Therootx demo plan versions — Launch / Growth.
+   One demo, two versions:
    - Launch: simple landing page (fewer sections, no heavy animations)
-   - Growth: full site with smooth iOS-style spring reveals, gentle image
-     settle, counters, press feedback, frosted nav + hover zoom
-   - Signature (default): premium cinematic layer — focus-pull
-     reveals, word-by-word hero & section titles, slow image push-in,
-     floating hero accents, cursor + scroll depth, progress bar,
-     counters + AI Assistant. */
+   - Growth (default): full site with smooth iOS-style spring reveals,
+     gentle image settle, counters, press feedback, frosted nav + hover zoom */
 (function () {
   "use strict";
 
@@ -17,7 +13,7 @@
 
   var slug = (location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
   root.setAttribute("data-demo", slug);
-  var MODES = ["launch", "growth", "signature"];
+  var MODES = ["launch", "growth"];
   var INFO = {
     launch: {
       label: "Launch",
@@ -30,12 +26,6 @@
       price: "₹20k",
       title: "Growth — full site with smooth spring animations & polished UI (₹20,000)",
       toast: "Growth view · smooth spring animations, polished UI & counters"
-    },
-    signature: {
-      label: "Signature",
-      price: "₹30k",
-      title: "Signature — premium cinematic animations + AI Assistant (₹30,000)",
-      toast: "Signature view · cinematic scroll animations + AI Assistant + business alert"
     }
   };
 
@@ -44,7 +34,6 @@
     agency: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".hero-stats b",
       items: [
         "#services .sec-head", "#services .bento > *", "#services .bento-cta",
@@ -56,7 +45,6 @@
     },
     cafe: {
       hero: ".hero-inner > .hero-kicker, .hero-inner > .stage, .hero-inner > .hero-card",
-      parallax: ".hero .stage",
       items: [
         "#menu .section-head", "#menu .menu-layout > *",
         "#story .story-art", "#story .story-copy",
@@ -66,7 +54,6 @@
     clinic: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       items: [
         ".quick .quick-item",
         "#services .sec-head", "#services .svc-grid > *",
@@ -79,7 +66,6 @@
     coaching: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".stats .stat b",
       items: [
         ".stats .stat",
@@ -93,7 +79,6 @@
     events: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".hero-meta b",
       items: [
         "#services .sec-head", "#services .svc-grid > *",
@@ -105,7 +90,6 @@
     fashion: {
       hero: ".hero .hero-copy > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       items: [
         "#new .sec-head", "#new .filters", "#new .prod-grid > *", "#new .wrap > p",
         "#look .look-media", "#look .look-copy",
@@ -116,7 +100,6 @@
     gym: {
       hero: ".hero .hero-grid > div:first-child > *, .hero-art > *",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".hero-stats b",
       items: [
         "#programs .sec-head", "#programs .prog-shell",
@@ -129,7 +112,6 @@
     portfolio: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".hero-meta b",
       items: [
         "#work .sec-head", "#work .work-grid > *",
@@ -141,7 +123,6 @@
     realestate: {
       hero: ".hero .hero-in > *",
       title: ".hero h1",
-      parallax: ".hero .hero-bg",
       count: ".stats .stat b",
       items: [
         ".stats .stat",
@@ -153,7 +134,6 @@
     restaurant: {
       hero: ".hero .hero-copy > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".hero-meta b",
       items: [
         "#menu .sec-head", "#menu .tabs", "#menu .menu-grid > *",
@@ -165,7 +145,6 @@
     salon: {
       hero: ".hero .hero-copy > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       items: [
         "#services .sec-head", "#services .svc-grid > *",
         "#gallery .sec-head", "#gallery .gal-grid > *",
@@ -176,7 +155,6 @@
     travel: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       items: [
         "#destinations .sec-head", "#destinations .dest-grid > *",
         "#why .why-grid > *",
@@ -187,7 +165,6 @@
     advocate: {
       hero: ".hero .hero-grid > div:first-child > *, .hero .hero-art",
       title: ".hero h1",
-      parallax: ".hero .hero-art",
       count: ".hero-stats b",
       items: [
         ".trust .trust-item",
@@ -202,8 +179,8 @@
   var cfg = CONFIG[slug] || { items: [] };
 
   /* Demo showcase: motion comes from the selected plan tier (Launch = static,
-     Growth = smooth, Signature = cinematic). The OS Reduce Motion setting does
-     not freeze demo previews, so the motion stays visible to every visitor. */
+     Growth = smooth). The OS Reduce Motion setting does not freeze demo
+     previews, so the motion stays visible to every visitor. */
   var motionOK = true;
 
   /* ------------------------------------------------------------
@@ -229,7 +206,7 @@
   });
 
   /* ------------------------------------------------------------
-     Build the fixed top switcher, toast and scroll progress bar
+     Build the fixed top switcher and toast
      ------------------------------------------------------------ */
   var bar = document.createElement("div");
   bar.className = "tx-planbar";
@@ -239,14 +216,13 @@
   var tabsHtml = MODES.map(function (m) {
     var inf = INFO[m];
     return '<button type="button" data-plan-btn="' + m + '" aria-pressed="false" title="' + inf.title + '">' +
-      (m === "signature" ? '<span class="tx-planbar-star" aria-hidden="true">✦</span>' : "") +
       '<span class="tx-planbar-name">' + inf.label + '</span>' +
       '<span class="tx-planbar-p">' + inf.price + '</span>' +
       "</button>";
   }).join("");
   bar.innerHTML =
     '<div class="tx-planbar-in">' +
-      '<span class="tx-planbar-label"><i aria-hidden="true"></i>Therootx demo · 3 versions</span>' +
+      '<span class="tx-planbar-label"><i aria-hidden="true"></i>Therootx demo · 2 versions</span>' +
       '<div class="tx-planbar-tabs" role="group" aria-label="Choose a plan version">' +
         '<span class="tx-planbar-thumb" aria-hidden="true"></span>' + tabsHtml +
       "</div>" +
@@ -309,11 +285,6 @@
     toastTimer = window.setTimeout(function () { toast.hidden = true; }, 3000);
   }
 
-  var progress = document.createElement("div");
-  progress.className = "tx-progress";
-  progress.setAttribute("aria-hidden", "true");
-  body.appendChild(progress);
-
   /* Keep fixed / sticky / absolute headers below the fixed switcher bar,
      and offset in-page anchor scrolling by the header height. */
   function syncHeaderOffsets() {
@@ -346,15 +317,12 @@
   }
 
   /* ------------------------------------------------------------
-     Reveal animations (Growth + Signature, motion allowed)
+     Reveal animations (Growth, motion allowed)
      ------------------------------------------------------------ */
   var rvEls = [];
   var heroEls = [];
-  var h2Els = [];
-  var floatEls = [];
   var rvObserver = null;
   var revealActive = false;
-  var splitOriginals = [];
 
   function revealGroupSelectors() {
     var groups = [];
@@ -366,97 +334,10 @@
     return groups;
   }
 
-  /* Signature: split headlines into word spans for a cinematic rise */
-  function splitTitle(el, kind) {
-    if (!el || el.getAttribute("data-tx-split") === "1") return;
-    splitOriginals.push({ el: el, html: el.innerHTML });
-    var maxIdx = kind === "h2" ? 11 : 12;
-    var wordIdx = 0;
-    function addWordsToFragment(text) {
-      var frag = document.createDocumentFragment();
-      var parts = String(text || "").split(/(\s+)/);
-      parts.forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        var w = document.createElement("span");
-        w.className = "tx-word";
-        w.style.setProperty("--tx-wi", String(Math.min(wordIdx, maxIdx)));
-        wordIdx++;
-        w.textContent = part;
-        frag.appendChild(w);
-      });
-      return frag;
-    }
-    function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-        if (child.nodeType === 3) {
-          if (!/\S/.test(child.nodeValue || "")) return;
-          node.replaceChild(addWordsToFragment(child.nodeValue), child);
-        } else if (child.nodeType === 1) {
-          var tag = child.tagName;
-          if (tag === "BR" || tag === "SVG" || tag === "SCRIPT" || tag === "STYLE") return;
-          var cs = window.getComputedStyle(child);
-          var bg = cs.backgroundColor || "";
-          var atomic = cs.backgroundImage !== "none" ||
-            cs.backgroundClip === "text" || cs.webkitBackgroundClip === "text" ||
-            (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent");
-          if (atomic) {
-            var w = document.createElement("span");
-            w.className = "tx-word";
-            w.style.setProperty("--tx-wi", String(Math.min(wordIdx, maxIdx)));
-            wordIdx++;
-            var parent = child.parentNode;
-            parent.insertBefore(w, child);
-            w.appendChild(child);
-          } else {
-            walk(child);
-          }
-        }
-      });
-    }
-    walk(el);
-    if (!wordIdx) {
-      splitOriginals.pop();
-      return;
-    }
-    el.setAttribute("data-tx-split", "1");
-    el.classList.add("tx-split");
-    if (kind === "h2") el.classList.add("tx-split-h2");
-  }
-
-  function restoreTitles() {
-    splitOriginals.forEach(function (item) {
-      try {
-        item.el.innerHTML = item.html;
-        item.el.classList.remove("tx-split", "tx-split-h2", "tx-words-in");
-        item.el.removeAttribute("data-tx-split");
-      } catch (e) {}
-    });
-    splitOriginals = [];
-  }
-
   function setupReveals() {
     if (revealActive) return;
     revealActive = true;
     var seen = [];
-    var titleEls = [];
-    if (currentMode === "signature" && cfg.title) {
-      Array.prototype.forEach.call(document.querySelectorAll(cfg.title), function (el) {
-        if (el.closest(".tx-planbar, .tx-ai")) return;
-        titleEls.push(el);
-        splitTitle(el);
-      });
-    }
-    if (currentMode === "signature") {
-      /* Signature: section headings reveal word-by-word as they enter */
-      Array.prototype.forEach.call(document.querySelectorAll("h2"), function (el) {
-        if (el.closest(".tx-planbar, .tx-ai, #txAiPanel, .txp, .sr-only, [hidden]")) return;
-        if (el.classList.contains("tx-split") || el.hasAttribute("data-tx-split")) return;
-        if (el.querySelector("a, button, input, textarea, select")) return;
-        splitTitle(el, "h2");
-        if (el.classList.contains("tx-split-h2")) h2Els.push(el);
-      });
-    }
     var heroMatch = [];
     if (cfg.hero) {
       Array.prototype.forEach.call(document.querySelectorAll(cfg.hero), function (el) {
@@ -468,8 +349,6 @@
       Array.prototype.forEach.call(els, function (el, i) {
         if (!el || el.nodeType !== 1 || seen.indexOf(el) !== -1) return;
         if (el.closest(".tx-planbar, .tx-ai")) return;
-        /* Signature titles are animated word-by-word instead of as one block */
-        if (titleEls.indexOf(el) !== -1) return;
         seen.push(el);
         el.classList.add("tx-rv");
         if (i > 0) el.style.setProperty("--tx-i", String(Math.min(i, 5)));
@@ -480,7 +359,7 @@
     rvEls.forEach(function (el) {
       if (el.tagName !== "IMG" && el.querySelector("img") && !el.hasAttribute("data-tx-plain")) el.classList.add("tx-rv-media");
     });
-    /* Clipped media without a built-in hover zoom gets a soft Growth/Signature zoom */
+    /* Clipped media without a built-in hover zoom gets a soft Growth zoom */
     function imgHasHoverTransition(img) {
       var cs = window.getComputedStyle(img);
       var props = (cs.transitionProperty || "all").split(",");
@@ -514,53 +393,8 @@
         box.classList.add("tx-zoom");
       });
     });
-    if (currentMode === "signature") {
-      /* Signature: large media gets a cinematic focus-pull reveal */
-      Array.prototype.forEach.call(document.querySelectorAll(".tx-rv-media"), function (root) {
-        if (root.closest(".tx-planbar, .tx-ai, #txAiPanel")) return;
-        var imgs = root.querySelectorAll("img");
-        for (var i = 0; i < imgs.length; i++) {
-          var r = imgs[i].getBoundingClientRect();
-          if ((r.width >= 240 && r.height >= 140) || (r.height >= 220 && r.width >= 140)) {
-            root.classList.add("tx-cine-media");
-            break;
-          }
-        }
-      });
-      /* Signature: gentle ambient drift on floating hero accents */
-      var FLOAT_RE = /(float|tag|badge|sticker|seal|stamp|orb|live|pill|rating|hand|ha-card|price|name-card)/i;
-      var NO_FLOAT_RE = /(cap|caption|watermark|bg|shade|word|script|inset|slot|outline|small|deco|thumb|arrow|dot|icon|logo|avatar|face|photo|img)/i;
-      Array.prototype.forEach.call(document.querySelectorAll(".hero *"), function (el) {
-        if (el.closest(".tx-planbar, .tx-ai, #txAiPanel, .nav, header, nav, form")) return;
-        var cs = window.getComputedStyle(el);
-        if (!/absolute|fixed/.test(cs.position)) return;
-        if (cs.animationName && cs.animationName !== "none") return;
-        if (el.classList.contains("tx-rv")) return;
-        if (cs.display === "none" || cs.visibility === "hidden") return;
-        var r = el.getBoundingClientRect();
-        if (r.width < 24 || r.height < 20 || r.width > 560 || r.height > 560) return;
-        if (r.width > window.innerWidth * 0.6) return;
-        var tokens = (el.getAttribute("class") || "").split(/\s+/);
-        var hit = false, blocked = false;
-        tokens.forEach(function (t) {
-          if (!t) return;
-          if (FLOAT_RE.test(t)) hit = true;
-          if (NO_FLOAT_RE.test(t)) blocked = true;
-        });
-        if (!hit || blocked) return;
-        el.classList.add("tx-float");
-        var k = floatEls.length;
-        el.style.setProperty("--tx-float-dur", (6.2 + (k % 3) * 0.9).toFixed(1) + "s");
-        el.style.setProperty("--tx-float-delay", (-(k * 0.85)).toFixed(2) + "s");
-        el.style.setProperty("--tx-float-d", (7 + (k % 3) * 2) + "px");
-        el.style.setProperty("--tx-float-r", (k % 2 ? "-0.7deg" : "0.7deg"));
-        floatEls.push(el);
-      });
-    }
     if (!("IntersectionObserver" in window)) {
       rvEls.forEach(function (el) { el.classList.add("tx-in"); });
-      titleEls.forEach(function (el) { el.classList.add("tx-words-in"); });
-      h2Els.forEach(function (el) { el.classList.add("tx-words-in"); });
       return;
     }
     rvObserver = new IntersectionObserver(function (entries) {
@@ -568,10 +402,6 @@
         if (!entry.isIntersecting) return;
         var el = entry.target;
         if (rvObserver) rvObserver.unobserve(el);
-        if (el.classList.contains("tx-split-h2")) {
-          el.classList.add("tx-words-in");
-          return;
-        }
         void el.offsetWidth;
         el.classList.add("tx-in");
       });
@@ -579,44 +409,30 @@
     rvEls.forEach(function (el) {
       if (heroEls.indexOf(el) === -1) rvObserver.observe(el);
     });
-    h2Els.forEach(function (el) { rvObserver.observe(el); });
     /* Hero entrance plays immediately on load (never waits for scroll) */
     window.requestAnimationFrame(function () {
       heroEls.forEach(function (el) {
         if (el.classList.contains("tx-rv")) el.classList.add("tx-in");
-      });
-      titleEls.forEach(function (el) {
-        if (el.classList.contains("tx-split")) el.classList.add("tx-words-in");
       });
     });
   }
 
   function teardownReveals() {
     if (rvObserver) { rvObserver.disconnect(); rvObserver = null; }
-    restoreTitles();
     rvEls.forEach(function (el) {
-      el.classList.remove("tx-rv", "tx-rv-media", "tx-in", "tx-zoom", "tx-cine-media");
+      el.classList.remove("tx-rv", "tx-rv-media", "tx-in", "tx-zoom");
       el.style.removeProperty("--tx-i");
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".tx-zoom, .tx-cine-media"), function (el) {
-      el.classList.remove("tx-zoom", "tx-cine-media");
-    });
-    floatEls.forEach(function (el) {
-      el.classList.remove("tx-float");
-      el.style.removeProperty("--tx-float-dur");
-      el.style.removeProperty("--tx-float-delay");
-      el.style.removeProperty("--tx-float-d");
-      el.style.removeProperty("--tx-float-r");
+    Array.prototype.forEach.call(document.querySelectorAll(".tx-zoom"), function (el) {
+      el.classList.remove("tx-zoom");
     });
     rvEls = [];
     heroEls = [];
-    h2Els = [];
-    floatEls = [];
     revealActive = false;
   }
 
   /* ------------------------------------------------------------
-     Animated number counters (Growth + Signature)
+     Animated number counters (Growth)
      ------------------------------------------------------------ */
   var countRecords = [];
   var countObserver = null;
@@ -684,7 +500,7 @@
     if (rec.done) return;
     rec.done = true;
     var start = 0;
-    var dur = currentMode === "signature" ? 1200 : 750;
+    var dur = 750;
     function step(ts) {
       if (!start) start = ts;
       var t = Math.min(1, (ts - start) / dur);
@@ -708,87 +524,9 @@
     countRecords = [];
   }
 
-  /* ------------------------------------------------------------
-     Signature: scroll progress bar, desktop hero parallax + cursor depth
-     ------------------------------------------------------------ */
-  var parallaxEls = cfg.parallax ? Array.prototype.slice.call(document.querySelectorAll(cfg.parallax)) : [];
-  var scrollTicking = false;
-  var parallaxOn = false;
-  var pointerX = 0;
-  var pointerY = 0;
-  var parallaxRaf = 0;
-
-  function resetParallax() {
-    if (!parallaxOn) return;
-    parallaxEls.forEach(function (el) { el.style.transform = ""; });
-    parallaxOn = false;
-  }
-
-  function parallaxReady() {
-    return currentMode === "signature" && motionOK && window.innerWidth >= 900 && parallaxEls.length > 0;
-  }
-
-  function applyParallax() {
-    if (!parallaxReady()) { resetParallax(); return; }
-    var y = window.scrollY || window.pageYOffset || 0;
-    var py = Math.min(y * 0.075, 44);
-    parallaxEls.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      var fullBleed = r.width >= window.innerWidth * 0.85;
-      var tx = fullBleed ? 0 : pointerX * 8;
-      var ty = py + (fullBleed ? 0 : pointerY * 5);
-      el.style.transform = (Math.abs(tx) < 0.01 && Math.abs(ty) < 0.01)
-        ? ""
-        : "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0)";
-    });
-    parallaxOn = true;
-  }
-
   function updateScrollUI() {
     var y = window.scrollY || window.pageYOffset || 0;
     root.classList.toggle("tx-scrolled", y > 28);
-    if (currentMode === "signature") {
-      var doc = document.documentElement;
-      var max = Math.max(0, doc.scrollHeight - window.innerHeight);
-      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-      progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
-      /* Desktop-only, capped depth — phones stay light (no scroll-linked transforms) */
-      applyParallax();
-    } else {
-      progress.style.transform = "scaleX(0)";
-      resetParallax();
-    }
-  }
-
-  function onPointerMove(e) {
-    if (!parallaxReady() || (e.pointerType && e.pointerType !== "mouse")) return;
-    var hero = document.querySelector(".hero");
-    if (!hero) return;
-    var r = hero.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2) return;
-    pointerX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
-    pointerY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
-    if (parallaxRaf) return;
-    parallaxRaf = window.requestAnimationFrame(function () {
-      parallaxRaf = 0;
-      applyParallax();
-    });
-  }
-
-  function onPointerLeave() {
-    if (!pointerX && !pointerY) return;
-    pointerX = 0;
-    pointerY = 0;
-    applyParallax();
-  }
-
-  function onScroll() {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    window.requestAnimationFrame(function () {
-      scrollTicking = false;
-      updateScrollUI();
-    });
   }
 
   /* ------------------------------------------------------------
@@ -843,8 +581,8 @@
 
   /* ------------------------------------------------------------
      Scrolling strips (tickers / marquees): expand every track from
-     2 to 6 identical groups so the Signature left → right loop
-     stays seamless and gap-free on wide screens.
+     2 to 6 identical groups so the scrolling loop stays seamless
+     and gap-free on wide screens.
      ------------------------------------------------------------ */
   function setupTickerTracks() {
     var tracks = document.querySelectorAll(".ticker-track, .mq-track, .marquee-track, .bigtick-track, .strip-track");
@@ -864,22 +602,19 @@
   /* ------------------------------------------------------------
      Mode switching
      ------------------------------------------------------------ */
-  var currentMode = "signature";
-  var panelEl = document.getElementById("txAiPanel");
-  var aiCloseBtn = document.getElementById("txAiClose");
+  var currentMode = "growth";
 
   function applyMode(mode, opts) {
-    if (MODES.indexOf(mode) === -1) mode = "signature";
+    if (MODES.indexOf(mode) === -1) mode = "growth";
     opts = opts || {};
     currentMode = mode;
     root.setAttribute("data-plan", mode);
-    body.classList.remove("plan-launch", "plan-growth", "plan-signature");
+    body.classList.remove("plan-launch", "plan-growth");
     body.classList.add("plan-" + mode);
     Array.prototype.forEach.call(buttons, function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-plan-btn") === mode ? "true" : "false");
     });
     positionThumb(mode);
-    if (mode !== "signature" && panelEl && !panelEl.hidden && aiCloseBtn) aiCloseBtn.click();
     var hideLinks = mode === "launch";
     launchHiddenLinks.forEach(function (el) { el.classList.toggle("tx-lh", hideLinks); });
     var motion = motionOK && mode !== "launch";
@@ -894,11 +629,6 @@
       teardownReveals();
       teardownCount();
       root.classList.remove("tx-motion");
-    }
-    if (!(motion && mode === "signature")) {
-      pointerX = 0;
-      pointerY = 0;
-      resetParallax();
     }
     updateScrollUI();
     if (opts.updateUrl) setUrlPlan(mode);
@@ -934,13 +664,10 @@
   root.classList.add("tx-has-planbar");
   setupTickerTracks();
   syncHeaderOffsets();
-  applyMode(getModeFromUrl() || "signature", { announce: false, updateUrl: false });
+  applyMode(getModeFromUrl() || "growth", { announce: false, updateUrl: false });
   window.requestAnimationFrame(function () { positionThumb(currentMode); });
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
-  document.addEventListener("mouseleave", onPointerLeave);
-  window.addEventListener("blur", onPointerLeave);
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
   window.addEventListener("load", function () {
     syncHeaderOffsets();
     positionThumb(currentMode);

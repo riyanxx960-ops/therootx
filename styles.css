@@ -2230,9 +2230,11 @@ body.modal-open .wa-float {
 
 .price-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 26px);
   align-items: stretch;
+  max-width: 900px;
+  margin-inline: auto;
   padding-top: 12px;
 }
 
@@ -4251,12 +4253,12 @@ body.modal-open .wa-float {
   box-shadow: 0 0 0 3px rgba(31, 138, 76, 0.18);
 }
 
-/* ---------- Pricing: 3 plans + paid add-ons + domain (no price) ---------- */
+/* ---------- Pricing: 2 plans + paid add-ons + domain (no price) ---------- */
 .pricing.cine-glass .price-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 1.6vw, 22px);
-  max-width: none;
-  margin: 0;
+  max-width: 900px;
+  margin-inline: auto;
   padding-top: 12px;
   align-items: stretch;
 }
@@ -4321,24 +4323,6 @@ body.modal-open .wa-float {
   background: linear-gradient(160deg, rgba(241, 236, 255, 0.86), rgba(230, 221, 255, 0.62));
   box-shadow: 0 0 0 2px rgba(143, 107, 255, 0.55), 0 26px 54px -32px rgba(80, 50, 170, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
-
-.pricing.cine-glass .price-card.is-signature {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: linear-gradient(160deg, rgba(36, 33, 52, 0.95), rgba(21, 20, 15, 0.93));
-  color: var(--cream);
-  box-shadow: 0 0 0 2px rgba(217, 242, 75, 0.58), 0 28px 56px -28px rgba(21, 20, 15, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-.pricing.cine-glass .price-card.is-signature .price-flag { opacity: 0.66; }
-.pricing.cine-glass .price-card.is-signature .price-note { opacity: 0.84; }
-.pricing.cine-glass .price-card.is-signature .price-amount {
-  color: var(--lime);
-  border-color: rgba(255, 255, 255, 0.16);
-}
-.pricing.cine-glass .price-card.is-signature .price-amount span { opacity: 0.68; }
-.pricing.cine-glass .price-card.is-signature .price-list li::before { border-color: rgba(255, 255, 255, 0.35); }
-.pricing.cine-glass .price-card.is-signature .price-cta-note { opacity: 0.64; }
-.pricing.cine-glass .price-card.is-signature .btn-lime { color: var(--ink); }
 
 .addons-head {
   display: flex;

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/base.css?v=20261227a" />
+  <link rel="stylesheet" href="assets/base.css?v=20261229a" />
   <style>
     :root {
       --ink: #13201c;
@@ -729,7 +729,7 @@
           <p class="eyebrow">Team profiles</p>
           <h2 class="h2" id="profTitle">Meet the advocates behind <em>Niti Legal</em></h2>
         </div>
-        <p class="tx-prof-lede">Sample profiles (stock photos) with role, education, experience and focus. Switch plans above to see the profiles included in each plan: <b>Launch 1 · Growth 3 · Signature 5</b>.</p>
+        <p class="tx-prof-lede">Sample profiles (stock photos) with role, education, experience and focus. Switch plans above to see the profiles included in each plan: <b>Launch 1 · Growth 3</b>.</p>
       </div>
       <div class="tx-prof-grid">
         <article class="tx-prof">
@@ -756,25 +756,9 @@
           <p class="tx-prof-line"><small>Experience</small><span>7+ years in family &amp; consumer matters</span></p>
           <p class="tx-prof-line"><small>Focus</small><span>Family, matrimonial &amp; consumer cases</span></p>
         </article>
-        <article class="tx-prof">
-          <span class="tx-prof-av" aria-hidden="true"><img src="assets/img/profiles/advocate-4.jpg" alt="" width="400" height="400" loading="lazy" onerror="this.remove()" />SR</span>
-          <h3>Adv. Siddharth Ranjan</h3>
-          <p class="tx-prof-role">Associate</p>
-          <p class="tx-prof-line"><small>Education</small><span>LL.B.</span></p>
-          <p class="tx-prof-line"><small>Experience</small><span>6+ years in civil &amp; property practice</span></p>
-          <p class="tx-prof-line"><small>Focus</small><span>Civil drafting, property &amp; title checks</span></p>
-        </article>
-        <article class="tx-prof">
-          <span class="tx-prof-av" aria-hidden="true"><img src="assets/img/profiles/advocate-5.jpg" alt="" width="400" height="400" loading="lazy" onerror="this.remove()" />FK</span>
-          <h3>Adv. Farah Khan</h3>
-          <p class="tx-prof-role">Of Counsel</p>
-          <p class="tx-prof-line"><small>Education</small><span>LL.B., LL.M. (Corporate Law)</span></p>
-          <p class="tx-prof-line"><small>Experience</small><span>11+ years in corporate advisory</span></p>
-          <p class="tx-prof-line"><small>Focus</small><span>Corporate advisory &amp; commercial contracts</span></p>
-        </article>
-        <aside class="tx-prof-more" aria-label="More profiles in higher plans">
-          <b>More profiles unlock as you grow</b>
-          <span>Growth shows <em>3 profiles</em> in this section and Signature shows <em>5 profiles</em>, so every team member or expert gets their own space.</span>
+        <aside class="tx-prof-more" aria-label="More profiles on request">
+          <b>Need more profiles?</b>
+          <span>Growth shows <em>3 profiles</em> in this section. Extra team or expert profiles are quoted separately.</span>
         </aside>
       </div>
     </div>
@@ -822,7 +806,7 @@
     </div>
   </footer>
 
-  <script src="assets/demo.js?v=20261227a"></script>
+  <script src="assets/demo.js?v=20261229a"></script>
   <script>
     (function () {
       "use strict";
@@ -832,7 +816,7 @@
       var number = "919876543210";
       var base = "https://wa.me/" + number + "?text=";
 
-      /* Hero background video: plays on Growth + Signature, static poster on Launch */
+      /* Hero background video: plays on Growth, static poster on Launch */
       function syncVideo(mode) {
         if (!heroVideo) return;
         var allow = mode !== "launch";
@@ -846,7 +830,7 @@
       document.addEventListener("txplanchange", function (e) {
         syncVideo((e.detail || {}).mode || document.documentElement.getAttribute("data-plan"));
       });
-      syncVideo(document.documentElement.getAttribute("data-plan") || "signature");
+      syncVideo(document.documentElement.getAttribute("data-plan") || "growth");
 
       function syncWa() {
         if (!wa) return;
@@ -870,6 +854,6 @@
       syncWa();
     })();
   </script>
-  <script src="assets/demo-plans.js?v=20261226g"></script>
+  <script src="assets/demo-plans.js?v=20261229a"></script>
 </body>
 </html>
