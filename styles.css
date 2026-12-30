@@ -4926,6 +4926,12 @@ body.modal-open .wa-float {
   }
 }
 
+@media (max-width: 1100px) {
+  .features.cine-glass .b-auto {
+    grid-column: span 6;
+  }
+}
+
 @media (max-width: 760px) {
   .features.cine-glass .b-auto {
     grid-column: auto;

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
-# After connecting a custom domain, update the line below (see the "Domain" section in README.md).
+# After buying a custom domain, run: python3 tools/set-domain.py yourdomain.in
+# (it updates this Sitemap line, sitemap.xml, canonical/og URLs and CNAME — see README.md section 8).
 Sitemap: https://riyanxx960-ops.github.io/therootx/sitemap.xml

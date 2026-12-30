@@ -21,7 +21,7 @@ therootx/
 ├── home.css              # Home page CSS (standalone, shares brand tokens/fonts)
 ├── home.js               # Home page JS (WhatsApp links from config.js, mobile menu, FAQ, reveals)
 ├── 404.html              # Branded "page not found" page (GitHub Pages uses it automatically)
-├── terms.html            # Terms, Privacy & Cancellation/Refund policy (footer link)
+├── terms.html            # Terms & Conditions + Privacy Policy + Cancellation/Refund (one legal page, linked in every footer)
 ├── styles.css            # Landing page CSS
 ├── app.js                # Landing page JS (theme switch, gallery, modal, mobile nav)
 ├── config.js             # ⭐ Most important file — WhatsApp number, prices, demos, admin hash
@@ -37,6 +37,7 @@ therootx/
 ├── favicon.svg
 ├── vendor/sha256.min.js  # SHA-256 library (for the admin passcode hash)
 ├── tools/passcode.html   # Tool to generate a new admin passcode hash
+├── tools/set-domain.py   # One-command custom-domain switch (URLs + CNAME; see section 8)
 ├── assets/
 │   ├── og-image.jpg      # Social share image (shown when the link is shared on WhatsApp)
 │   └── shots/            # 13 demo thumbnails ({slug}.jpg)
@@ -59,8 +60,8 @@ therootx/
 │   ├── agency.html       # Pixelory — Digital Agency
 │   ├── coaching.html     # BrightMinds — Coaching / Tuition
 │   └── advocate.html     # Niti Legal — Law Firm / Advocate (fictional demo)
-├── robots.txt            # (Update the sitemap URL after connecting a custom domain)
-├── sitemap.xml           # (Update the URLs after connecting a custom domain)
+├── robots.txt            # Sitemap URL (auto-updated by tools/set-domain.py)
+├── sitemap.xml           # All public URLs (auto-updated by tools/set-domain.py)
 ├── .nojekyll             # For GitHub Pages — do not delete
 └── README.md
 ```
@@ -83,7 +84,7 @@ Then open in your browser: **http://localhost:8000**
 
 If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 
-> **Live URL (GitHub Pages):** `https://riyanxx960-ops.github.io/therootx/` — the repo is public and the site is already live. A custom domain can be connected later.
+> **Live URL (GitHub Pages):** `https://riyanxx960-ops.github.io/therootx/` — the repo is public and the site is already live. When you buy a custom domain, run `python3 tools/set-domain.py yourdomain.in` to switch every URL and write `CNAME` (section 8).
 
 ---
 
@@ -122,17 +123,17 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 | `plans` | Plan names / prices / notes — used in the dashboard and WhatsApp ticket. |
 | `categories`, `demos` | Gallery filters and 13 demo cards. To add a new demo, add an entry here, add an `assets/shots/{slug}.jpg` thumbnail, and create `demos/{slug}.html`. |
 
-**Pricing note:** `plans` in `config.js` (Launch ₹10,000, Growth ₹20,000, E-com Setup ₹6,999, Not sure yet) are used in the dashboard/brief. The landing page pricing grid has only **2 cards** — Launch and Growth; **E-com Setup (`₹6,999`) has its own separate section in `#ecom`** (no duplicate card in the pricing grid), and the E-com offer is also in JSON-LD, FAQ, chat, config and the dashboard plan selector. The landing page pricing cards, FAQ answers and WhatsApp plan text are written directly in `index.html`. If you change a price, **check both places** (`config.js` + `index.html` pricing/FAQ/ecom sections + JSON-LD).
+**Pricing note:** `plans` in `config.js` (Launch ₹10,000, Growth ₹20,000, E-com Setup ₹6,999, Not sure yet) are used in the dashboard/brief. The landing page pricing grid has only **2 cards** — Launch and Growth; **E-com Setup (`₹6,999`) has its own separate section in `#ecom`** (no duplicate card in the pricing grid), and the E-com offer is also in JSON-LD, FAQ, config and the dashboard plan selector. The landing page pricing cards, FAQ answers and WhatsApp plan text are written directly in `index.html`. If you change a price, **check both places** (`config.js` + `index.html` pricing/FAQ/ecom sections + JSON-LD).
 
-**Plan copy rules (keep everywhere — landing, terms, config, chat, all 13 demo pages):**
+**Plan copy rules (keep everywhere — landing, terms, config, all 13 demo pages):**
 - Launch delivery: **3 days after receiving content**.
 - Hosting: **free hosting setup on a free-tier plan (SSL included)** — always keep the “setup on a free-tier plan” qualifier so nobody reads it as lifetime free hosting. Domain is at actual cost.
 - Team / expert **profiles**: Launch includes **1 profile** and Growth includes **3 profiles** (a bio block/page for a team member or expert with name, role, qualification, experience and focus). Extra profiles are quoted separately. Demo pages preview this as 1 / 3 visible sample profile cards and do not carry their own plan-card section.
-- **Add-ons (all optional, charged extra):** Animation Pack ₹7,999, AI Assistant ₹6,999 (setup included; third-party AI usage charges, if any, billed monthly at actual cost) and Care Plan ₹2,500/year. Optional maintenance is ₹500–1,000/month.
+- **Add-ons (all optional, charged extra):** Animation Pack ₹7,999 and Care Plan ₹2,500/year. Optional maintenance is ₹500–1,000/month.
 - **Quoted separately on request (not part of Launch, Growth or E-com Setup):** payment gateway setup (UPI & cards; international cards subject to approval — gateway fees extra), basic order & customer records in a Google Sheet, and technical / local SEO.
-- **E-com Setup (`₹6,999`)**: store setup, delivery & order settings, up to 30 product listings, logo + brand kit, 3 product thumbnails, payment / UPI + WhatsApp order flow, and **seller account setup on Amazon, Flipkart & Meesho** (platform fees/commissions, if any, at actual cost). Keep those three marketplace names in the `#ecom` section, FAQ, JSON-LD, chat reply, terms table and `config.js` plan note. Do **not** use the "A to Z" heading claim.
+- **E-com Setup (`₹6,999`)**: store setup, delivery & order settings, up to 30 product listings, logo + brand kit, 3 product thumbnails, payment / UPI + WhatsApp order flow, and **seller account setup on Amazon, Flipkart & Meesho** (platform fees/commissions, if any, at actual cost). Keep those three marketplace names in the `#ecom` section, FAQ, JSON-LD, terms table and `config.js` plan note. Do **not** use the "A to Z" heading claim.
 - **Team / expert profiles on every demo**: all 13 demo pages include a `.tx-profiles#profiles` section with **3 sample profiles** (circular photo from `demos/assets/img/profiles/{slug}-{n}.jpg` with initials fallback, name, role, education, experience, focus) placed just before the footer, where the old demo `#website-plans` cards used to be. The plan switcher previews the plan limit: **Launch shows 1 profile, Growth 3** (`html[data-plan="launch"] .tx-prof:nth-child(n+2)` is hidden in `demos/assets/base.css`). Both versions show a small “Need more profiles?” note card (`.tx-prof-more`) after the visible profiles with extra profiles quoted separately. Demo pages no longer repeat the `#website-plans` pricing cards — the demo planbar link “See plan prices ↗” goes to `../index.html#pricing` (main site plans). All profiles are fictional sample content, the photos are **stock placeholders from Pexels** (not real team members), and the lede says so (“Sample profiles (stock photos)…”). Never present them as real people.
-- **AI Assistant preview on every demo**: `demos/assets/demo.js` adds the floating AI preview (`.tx-ai`) on all 13 demos in both Launch and Growth. It is a free rule-based preview labelled “Paid add-on ₹6,999” — the real AI Assistant is an optional paid add-on, never presented as included in a plan.
+- **No AI Assistant add-on / chat widget (Dec 2026):** the AI Assistant add-on (₹6,999), the “Rootx AI” chat widget on the landing page and the AI preview on all 13 demos were removed sitewide (landing, home, terms, `config.js`, demo JS/CSS). Do not add AI chat markup, CSS or pricing copy back unless the offer is actually reintroduced consistently everywhere.
 
 ### WhatsApp + brief code + Formspree setup (optional)
 
@@ -190,7 +191,7 @@ Full setup + day-to-day notes: **`SUPABASE_SETUP.md`**. The Therootx project is 
 - **Project:** `therootx` — ref `eskosstfjjoezexuryyv`, South Asia (Mumbai) `ap-south-1`, free tier. Dashboard: https://supabase.com/dashboard/project/eskosstfjjoezexuryyv
 - **Config:** `config.js` → `loginEnabled: true` switches login on; `supabase.url` = `https://eskosstfjjoezexuryyv.supabase.co`, `supabase.anonKey` = publishable key (`sb_publishable_...`). Safe in browser code because RLS is on; the secret / `service_role` key is **not** in the repo.
 - **Database:** `supabase/schema.sql` has been run — `profiles` + `orders` tables, Row Level Security (a client can only read/create their own rows; updates/deletes of orders are blocked for clients) and the signup trigger. **DB password** is in the Mac login Keychain (service `therootx-supabase-db-password`, account `postgres`).
-- **Auth URLs:** Site URL `https://riyanxx960-ops.github.io/therootx/`; Redirect URLs: `https://riyanxx960-ops.github.io/therootx/**`, `.../auth.html?mode=login`, `.../auth.html?mode=reset`, `http://localhost:8123/**`.
+- **Auth URLs:** Site URL `https://riyanxx960-ops.github.io/therootx/`; Redirect URLs: `https://riyanxx960-ops.github.io/therootx/**`, `.../auth.html?mode=login`, `.../auth.html?mode=reset`, `http://localhost:8123/**`. After connecting a custom domain, update these in the Supabase dashboard too — `tools/set-domain.py` prints the exact new URLs.
 - **Email confirmation:** OFF → signup logs the client in immediately on any device (password-reset emails still send; built-in sender is rate-limited, add custom SMTP later for heavy use).
 - **Accounts** are handled by **Supabase Auth** (email + password, hashed by Supabase — never stored in the browser) and **profiles / briefs** live in Supabase Postgres. Log in on any phone/laptop → same account, same "My projects". Logout is per-device.
 - **Password reset** = one-time email link (redirects to `auth.html?mode=reset`) → choose a new password.
@@ -253,18 +254,33 @@ Then select branch `main` / root in Settings → Pages.
 2. Name the project `therootx`, upload all files from the `therootx` folder (build command blank, output directory `/` or `.`).
 3. The free plan includes a custom domain + HTTPS; static file size limits are more generous than GitHub's.
 
-### After connecting a custom domain, update these files
+### After buying a custom domain: one command
 
-Currently `index.html`'s `og:image`, `robots.txt` and `sitemap.xml` point to the live GitHub Pages URL (`https://riyanxx960-ops.github.io/therootx/`). Once the custom domain is connected:
+Every absolute URL in the site (canonical, `og:url`, `og:image`, Twitter image, JSON-LD, `robots.txt`, `sitemap.xml`) currently starts with the GitHub Pages base `https://riyanxx960-ops.github.io/therootx/`. Once you know your domain (for example `therootx.in`), run from the repo root:
 
-| File | What to change |
+```bash
+python3 tools/set-domain.py therootx.in --dry-run   # preview what changes (writes nothing)
+python3 tools/set-domain.py therootx.in             # apply URLs + write CNAME
+python3 tools/set-domain.py therootx.in --check     # verify every URL + CNAME matches
+```
+
+| File | What the script updates |
 |---|---|
-| `index.html` | `og:image`: `https://your-domain.com/assets/og-image.jpg` (preview image on WhatsApp/Facebook). Also update canonical/og/Twitter URLs if present. |
-| `robots.txt` | `Sitemap: https://your-domain.com/sitemap.xml` |
-| `sitemap.xml` | Replace every `https://riyanxx960-ops.github.io/therootx/` with `https://your-domain.com/`. |
-| `404.html` | Automatically adjusts its base path for a custom domain/renamed repo besides the project-site subfolder; nothing manual. |
+| `index.html` | `rel=canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `@id` / `url` / `image` / `logo` / `publisher` |
+| `home.html` | `rel=canonical`, `og:url`, `og:image`, JSON-LD URLs |
+| `terms.html` | `rel=canonical`, `og:url`, `og:image` |
+| `robots.txt` | `Sitemap: https://<domain>/sitemap.xml` |
+| `sitemap.xml` | all 16 `<loc>` URLs (home, alternate home, terms + 13 demos) |
+| `README.md`, `SUPABASE_SETUP.md` | site URLs in the docs (GitHub repo links are untouched) |
+| `CNAME` (repo root) | your domain on a single line, e.g. `therootx.in` (use `--no-cname` if GitHub Pages already created it) |
+| `404.html` | nothing manual — it already switches its base path automatically on a custom domain |
 
-> There is no `VITE`/build step. Save the file, upload/commit to the repo, and it's live in 1–2 minutes.
+- Pass the exact host you want as canonical (`therootx.in` **or** `www.therootx.in` — GitHub redirects the other one automatically). Never pass a `.github.io` address or a path.
+- To change domains again later, run the script with the new domain — it auto-detects the current base from `index.html` and replaces it everywhere.
+- `--check` exits non-zero if any canonical / `og:url` / sitemap / robots / CNAME value is out of sync and is safe to run in CI or before every push.
+- There is no build step. Commit + push after running the script; GitHub Pages serves the update in 1–2 minutes.
+
+> Run the script **and** complete the DNS + GitHub Pages steps in section 8. The script does not touch your registrar or GitHub settings.
 
 ---
 
@@ -279,6 +295,7 @@ Currently `index.html`'s `og:image`, `robots.txt` and `sitemap.xml` point to the
 
 ### How to connect it to GitHub Pages
 
+0. **Switch the site URLs and push first:** from the repo root run `python3 tools/set-domain.py yourdomain.in` (updates canonical / `og:url` / `og:image` / JSON-LD / sitemap / robots + writes the `CNAME` file), then commit and push: `git add -A && git commit -m "Connect custom domain" && git push`. Use the same canonical host in the GitHub Pages setting below (`therootx.in` or `www.therootx.in`).
 1. After buying the domain, open the registrar's **DNS settings**.
 2. For the **apex domain (therootx.in / therootx.com — without www)** create 4 `A` records:
    | Type | Name | Value |
@@ -290,36 +307,37 @@ Currently `index.html`'s `og:image`, `robots.txt` and `sitemap.xml` point to the
    And 1 `CNAME` record for `www`:
    | Type | Name | Value |
    |---|---|---|
-   | CNAME | `www` | `<username>.github.io` |
-3. On GitHub: repo → **Settings → Pages → Custom domain**, enter your domain (`therootx.in` or `www.therootx.in`) → **Save**.
+   | CNAME | `www` | `<username>.github.io` (for this repo: `riyanxx960-ops.github.io`) |
+3. On GitHub: repo → **Settings → Pages → Custom domain**, enter your domain (`therootx.in` or `www.therootx.in`) → **Save** (the `CNAME` file is already in the repo, so GitHub keeps it).
 4. After GitHub verifies the domain, tick **Enforce HTTPS** (it can take 5–30 minutes while the SSL certificate is issued).
 5. DNS propagation can take 15 minutes to 24–48 hours. To check, run in a terminal:
    ```bash
    dig +short therootx.in A
    dig +short www.therootx.in CNAME
+   curl -sI https://therootx.in/ | head -5
    ```
-   (The output should show the 4 GitHub IPs above and `<username>.github.io`.)
-6. If you are using **Cloudflare Pages**, adding the domain there is easiest — point the nameservers to Cloudflare, then click Pages → Custom domain and the records are created automatically (proxy ON = orange cloud, SSL mode Full).
+   (The output should show the 4 GitHub IPs above, `riyanxx960-ops.github.io`, and an HTTP 200/301 over HTTPS.)
+6. If you are using **Cloudflare Pages**, adding the domain there is easiest — point the nameservers to Cloudflare, then click Pages → Custom domain and the records are created automatically (proxy ON = orange cloud, SSL mode Full). `CNAME` is harmless there; the script's URLs still apply.
+7. Run `python3 tools/set-domain.py yourdomain.in --check` once more to confirm every URL + `CNAME` matches.
 
-> After the domain is connected, submit `sitemap.xml` in Google Search Console and switch `index.html`'s `og:image` to the full URL. Until the custom domain exists, the GitHub Pages URL keeps working too — both serve together.
+> After the domain is connected, verify the property in Google Search Console and submit `sitemap.xml`. The old GitHub Pages URL redirects to your custom domain once GitHub Pages verifies it. If you use Cloudflare DNS, keep the A/CNAME records **DNS-only (grey cloud)** until GitHub Pages verifies the domain and issues HTTPS, then you may enable proxying if you want.
 
 ### Custom domain, Search Console and Analytics — owner account steps
 
 None of these three can be activated without the owner's own accounts/domain; the hooks are already ready in code:
 
 1. **Custom domain (GitHub Pages):**
-   - Set the DNS records above → repo **Settings → Pages → Custom domain**, enter the domain → Save → tick **Enforce HTTPS**.
-   - GitHub automatically creates a `CNAME` file at the repo root (or create a `CNAME` file yourself containing just `therootx.in`). Do not delete it.
-   - Update `index.html`'s `og:image` to the full URL, the sitemap URL in `robots.txt`, and the URLs in `sitemap.xml` to the new domain (see the table above).
+   - Run `python3 tools/set-domain.py yourdomain.in` (updates every canonical / OG / sitemap / robots URL and writes the `CNAME` file — see section 7 above), then commit + push.
+   - Set the DNS records above → repo **Settings → Pages → Custom domain**, enter the same domain → Save → tick **Enforce HTTPS**. Do not delete the `CNAME` file.
 2. **Google Search Console verification:**
    - [search.google.com/search-console](https://search.google.com/search-console) → **Add property** → add your domain or URL-prefix property.
    - Choose the **HTML tag** method → copy the `content` value from the `<meta name="google-site-verification" content="...">` tag you get and put it in `config.js` as `googleSiteVerification: "..."`. After pushing, this meta tag is added automatically to the landing/terms page (analytics.js).
    - Once verified, submit `sitemap.xml` under **Sitemaps** and use **URL Inspection** to request indexing of the homepage.
 3. **Analytics (GA4 or Plausible — pick one):**
    - **GA4:** [analytics.google.com](https://analytics.google.com) → Admin → Create property → Data stream (Web) → copy the Measurement ID (`G-XXXXXXXXXX`) into `analytics.ga4` in `config.js`.
-   - **Plausible (privacy-friendly, paid):** add the site at [plausible.io](https://plausible.io) and put the domain (`therootx.in`) into `analytics.plausibleDomain` in `config.js`.
-   - Leaving it blank loads no analytics script. Analytics loads only on the landing page + terms; not on auth/dashboard/admin. The privacy note is already in section 06 of the terms page.
-4. **Terms:** the cancellation/refund wording now uses a clear stage-wise table, but having a lawyer review it once before high-value projects is still best practice (the page carries this honest note too).
+   - **Plausible (privacy-friendly, paid):** add the site at [plausible.io](https://plausible.io) and put the domain (`therootx.in`, without `www`) into `analytics.plausibleDomain` in `config.js`.
+   - Leaving it blank loads no analytics script. Analytics loads only on the landing page + terms; not on auth/dashboard/admin. The privacy policy (with cookies, localStorage, analytics and data-rights details) is section 07 of `terms.html`.
+4. **Terms & Conditions + Privacy Policy (`terms.html`):** one combined legal page covering plans/pricing, payment, revisions, demos & custom work, domain & Care Plan, terms of use, privacy policy (data collected, localStorage briefs, WhatsApp handoff, optional Formspree/Supabase/analytics, cookies, retention, security, user rights, children), stage-wise cancellation/refund table and contact/grievances. It is linked from the footer of `index.html`, `home.html`, `dashboard.html`, `404.html` and from the `auth.html` signup checkbox. Having a lawyer review it once before high-value projects is still best practice (the page carries this honest note too).
 
 ---
 
@@ -358,7 +376,7 @@ None of these three can be activated without the owner's own accounts/domain; th
 ## 10. Why this site looks trustworthy
 
 - **Every demo has a different design** — not just a recolour: food, wellness, real estate, fashion, travel, events, portfolio, agency, coaching and law firm / advocate each have their own layout, typography and content tone.
-- **Every demo has 2 plan versions** — Launch (₹10k) / Growth (₹20k) via the top switcher or `?plan=launch|growth` (any other value falls back to Growth): Launch is a light static landing page; Growth adds smooth spring reveals, counters, hover zoom, frosted nav, static ticker strips and (gym + advocate) hero background video. Both versions show the sample team / expert profiles section previewing the plan limit — Launch 1 profile, Growth 3 profiles — plus the floating AI Assistant preview (paid add-on ₹6,999). Demo previews always play the selected tier's motion even when the device has OS Reduce Motion enabled (Launch is the static tier; the landing site itself still respects `prefers-reduced-motion`).
+- **Every demo has 2 plan versions** — Launch (₹10k) / Growth (₹20k) via the top switcher or `?plan=launch|growth` (any other value falls back to Growth): Launch is a light static landing page; Growth adds smooth spring reveals, counters, hover zoom, frosted nav, static ticker strips and (gym + advocate) hero background video. Both versions show the sample team / expert profiles section previewing the plan limit — Launch 1 profile, Growth 3 profiles. (The old floating AI Assistant preview was removed in Dec 2026.) Demo previews always play the selected tier's motion even when the device has OS Reduce Motion enabled (Launch is the static tier; the landing site itself still respects `prefers-reduced-motion`).
 - **Advocate hero video:** `demos/advocate.html` uses `assets/video/advocate-hero.mp4` (Lady Justice statue, stock footage from Mixkit — free license) with a local poster `assets/img/advocate-hero-poster.jpg`; it plays in Growth and is hidden (static poster) in Launch. The same applies to `demos/gym.html`.
 - **Landing hero has 4 themes** (mango → coral → mocha → matcha) that auto-change every 4.2 seconds, pause on hover, and lock when a dot is clicked.
 - **Demo gallery modal** has an iframe preview + "Open in new tab" + "Build like this →" (opens the brief form with that demo pre-selected; no login needed while `loginEnabled` is `false`).
@@ -381,7 +399,7 @@ None of these three can be activated without the owner's own accounts/domain; th
   3. Add an entry to the `demos` array in `config.js`: `{ slug: "my-demo", name, category, label, tagline, color }` (category must be an id from `categories`).
   4. The landing page automatically shows the new card + filter count.
 - **Changing a plan / price:** update `plans` in `config.js` + the landing pricing section, CTA text and FAQ answers in `index.html` (all three places).
-- **Changing the WhatsApp number:** change only `whatsapp` in `config.js`. `admin.html`/`dashboard.js`/`index.html` all pull from it. The WhatsApp link in `404.html` and `terms.html` is hardcoded — find and update it too (`wa.me/917828854123`). The number stays behind “Chat with us” / “Chat on WhatsApp” buttons; it is not printed as text on the site.
+- **Changing the WhatsApp number:** change only `whatsapp` in `config.js` (country code, digits only). Every public page pulls from it — `index.html` (`app.js`), `home.html` (`home.js`), `terms.html` (inline script), `dashboard.html`/`admin.html`, and `404.html` (which loads `config.js` dynamically from the site base, so deep 404 URLs still work). No real number is hardcoded anywhere else; demo pages use the fictional `919876543210`. The number stays behind “Chat with us” / “Chat on WhatsApp” buttons — never printed as visible text.
 - **Formspree:** fill `formEndpoint` in `config.js`. The endpoint must be live before you test it in local preview.
 
 ---
@@ -391,8 +409,10 @@ None of these three can be activated without the owner's own accounts/domain; th
 - [ ] WhatsApp number and (optional) email/instagram/formEndpoint are correct in `config.js`.
 - [ ] Admin passcode has been changed (`tools/passcode.html` → hash → `config.js`), and the new passcode is noted somewhere safe.
 - [ ] **Clear all data** has been run in admin after testing (no dummy clients/orders left).
-- [ ] `index.html`'s `og:image` is a full URL.
-- [ ] `robots.txt` and `sitemap.xml` use your domain.
+- [ ] Custom domain wired: `python3 tools/set-domain.py yourdomain.in --check` passes (canonical, `og:url`, `og:image`, `robots.txt`, `sitemap.xml` and `CNAME` all use the live domain; the check reads `CNAME` automatically).
+- [ ] `terms.html` (Terms & Conditions + Privacy Policy) is linked in the footer and opens correctly on mobile.
+- [ ] No AI Assistant / Rootx AI chat widget appears on the landing page, home page, terms page or any of the 13 demos.
+- [ ] `config.js` has only the publishable Supabase key (`sb_publishable_...`), never a secret / `service_role` key, and `loginEnabled` is still `false` if login should stay off.
 - [ ] (Optional) `googleSiteVerification`, `analytics.ga4` / `analytics.plausibleDomain` filled in `config.js`, Search Console verified, sitemap submitted and analytics tested.
 - [ ] Sent a test brief from another device and tested **Import brief** (TXB1… code) in admin.
 - [x] Guest brief flow tested (28 Dec 2026): landing CTA/plan/demo buttons open `dashboard.html` with demo + plan pre-selected, brief saves on this browser and survives reload, WhatsApp message + brief code include the typed name/number, `auth.html` redirects to the brief form, and no Supabase SDK loads.
@@ -428,6 +448,7 @@ None of these three can be activated without the owner's own accounts/domain; th
 | Fonts not loading with `python3 -m http.server` | Check your internet connection (Google Fonts loads online). Fallback fonts are already set for offline use. |
 | 404 on GitHub Pages | Check that `index.html` is at the repo root (not inside a folder), `.nojekyll` is uploaded, and branch + `/ (root)` are selected in Settings → Pages. |
 | Custom domain says "not found" | Check the DNS records and the custom domain spelling in GitHub Pages settings; wait up to 24 hours; uncheck Enforce HTTPS and open the page to check. |
+| Moving to a different domain later | Run `python3 tools/set-domain.py newdomain.com`, update DNS + **Settings → Pages → Custom domain** + Search Console + Supabase Redirect URLs (if login is on), commit and push, then run `--check`. |
 
 ---
 
