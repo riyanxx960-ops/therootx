@@ -160,6 +160,7 @@
     $("#aDelivered").textContent = String(count("delivered"));
     $("#tabOrdersCount").textContent = String(orders.length);
     $("#tabUsersCount").textContent = String(users.length);
+    renderRatings();
     updateAutoTabCount();
   }
 
@@ -260,9 +261,75 @@
     $("#usersFoot").textContent = list.length + " of " + all.length + " clients shown";
   }
 
+  /* ---------- Ratings inbox (local submissions only — never auto-published) ---------- */
+  function ratingStars(n) {
+    var v = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    var out = "";
+    for (var i = 1; i <= 5; i++) out += '<span class="' + (i <= v ? "is-on" : "") + '" aria-hidden="true">★</span>';
+    return '<span class="rating-stars" role="img" aria-label="' + v + ' out of 5 stars">' + out + "</span>";
+  }
+
+  function ratingSnippet(r) {
+    var datePart = String(r.createdAt || "").slice(0, 10);
+    var obj = { name: String(r.name || "").trim() };
+    if (String(r.business || "").trim()) obj.business = String(r.business).trim();
+    if (String(r.city || "").trim()) obj.city = String(r.city).trim();
+    obj.rating = Math.max(1, Math.min(5, Math.round(Number(r.rating) || 5)));
+    if (String(r.project || "").trim()) obj.project = String(r.project).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) obj.date = datePart;
+    obj.text = String(r.text || "").replace(/\s+/g, " ").trim();
+    var parts = Object.keys(obj).map(function (k) { return k + ": " + JSON.stringify(obj[k]); });
+    return "{ " + parts.join(", ") + " }";
+  }
+
+  function ratingRowHTML(r) {
+    var who = [r.business, r.city].filter(Boolean).join(" · ");
+    var created = r.createdAt ? Store.formatDate(r.createdAt) : "—";
+    return (
+      "<tr>" +
+        '<td class="col-rating"><span class="rating-score">' + ratingStars(r.rating) + "<b>" + esc(String(r.rating || "–")) + "/5</b></span></td>" +
+        '<td class="col-client"><b>' + esc(r.name || "—") + "</b>" + (who ? '<span class="col-sub">' + esc(who) + "</span>" : "") + "</td>" +
+        '<td class="col-review"><p>' + esc(r.text || "") + "</p>" +
+          (r.project ? '<span class="rating-chip">' + esc(r.project) + "</span>" : "") + "</td>" +
+        "<td>" + esc(created) + "</td>" +
+        '<td class="col-actions">' +
+          '<span class="row-actions">' +
+            '<button type="button" class="btn btn-sm btn-ink" data-copy-rating="' + esc(r.id) + '">Copy for config</button>' +
+            '<button type="button" class="btn btn-sm btn-ghost" data-del-rating="' + esc(r.id) + '">Delete</button>' +
+          "</span>" +
+        "</td>" +
+      "</tr>"
+    );
+  }
+
+  function renderRatings() {
+    var body = $("#ratingsBody");
+    if (!body) return;
+    var list = Store.listRatings();
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="5" class="table-empty">' +
+        "No ratings on this device yet. When a client submits the rating form on this browser, it lands here for verification — it is never published automatically." +
+        "</td></tr>";
+    } else {
+      body.innerHTML = list.map(ratingRowHTML).join("");
+    }
+    var foot = $("#ratingsFoot");
+    if (foot) foot.textContent = list.length + " rating" + (list.length === 1 ? "" : "s") + " on this device";
+    var count = $("#tabRatingsCount");
+    if (count) count.textContent = String(list.length);
+    var pub = $("#ratingsPublished");
+    if (pub) {
+      var published = Array.isArray(cfg.reviews) ? cfg.reviews.filter(function (r) {
+        var n = Number(r && r.rating);
+        return r && typeof r === "object" && r.name && n >= 1 && n <= 5;
+      }).length : 0;
+      pub.textContent = published + " published on site";
+    }
+  }
+
   /* ---------- Tabs ---------- */
   function setTab(name) {
-    state.tab = name === "users" ? "users" : name === "automation" ? "automation" : "orders";
+    state.tab = name === "users" ? "users" : name === "automation" ? "automation" : name === "ratings" ? "ratings" : "orders";
     $$(".admin-tab").forEach(function (b) {
       var on = b.getAttribute("data-tab") === state.tab;
       b.classList.toggle("is-active", on);
@@ -272,10 +339,13 @@
     $("#usersView").hidden = state.tab !== "users";
     var autoView = $("#automationView");
     if (autoView) autoView.hidden = state.tab !== "automation";
+    var ratingsView = $("#ratingsView");
+    if (ratingsView) ratingsView.hidden = state.tab !== "ratings";
     if (state.tab === "automation") {
       fillAutoOrderSelect();
       renderAutoPreview();
     }
+    if (state.tab === "ratings") renderRatings();
     if (window.TherootxPortal && window.TherootxPortal.refresh) {
       window.setTimeout(window.TherootxPortal.refresh, 30);
     }
@@ -1133,6 +1203,37 @@
     });
   });
 
+  var ratingsBody = $("#ratingsBody");
+  if (ratingsBody) {
+    ratingsBody.addEventListener("click", function (e) {
+      var copyBtn = e.target.closest("[data-copy-rating]");
+      if (copyBtn) {
+        var id = copyBtn.getAttribute("data-copy-rating");
+        var rec = Store.listRatings().filter(function (r) { return r.id === id; })[0];
+        if (!rec) return;
+        copyText(ratingSnippet(rec)).then(function (ok) {
+          toast(ok ? "Review line copied — paste it inside reviews: [ … ] in config.js ✓" : "Copy failed.");
+        });
+        return;
+      }
+      var delBtn = e.target.closest("[data-del-rating]");
+      if (!delBtn) return;
+      var did = delBtn.getAttribute("data-del-rating");
+      if (!window.confirm("Delete this rating from this device? This cannot be undone.")) return;
+      Store.deleteRating(did);
+      renderRatings();
+      toast("Rating deleted from this device.");
+    });
+  }
+
+  var ratingsRefresh = $("#ratingsRefresh");
+  if (ratingsRefresh) {
+    ratingsRefresh.addEventListener("click", function () {
+      renderRatings();
+      toast("Ratings refreshed.");
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
   });
@@ -1178,7 +1279,8 @@
   $("#clearData").addEventListener("click", function () {
     var orders = Store.listOrders().length;
     var users = Store.listUsers().length;
-    var sure = window.confirm("Clear all data?\n\n" + orders + " projects and " + users + " registered clients will be permanently deleted from this browser. Export a CSV first!\n\nContinue?");
+    var ratings = Store.listRatings().length;
+    var sure = window.confirm("Clear all data?\n\n" + orders + " projects, " + users + " registered clients and " + ratings + " local ratings will be permanently deleted from this browser. Export a CSV first!\n\nContinue?");
     if (!sure) return;
     var really = window.confirm("Asking one last time — are you sure you want to delete everything?");
     if (!really) return;
@@ -1186,6 +1288,7 @@
       localStorage.removeItem(Store.KEYS.orders);
       localStorage.removeItem(Store.KEYS.users);
       localStorage.removeItem(Store.KEYS.session);
+      localStorage.removeItem(Store.KEYS.ratings);
     } catch (e) {}
     autoState.pending = null;
     autoState.lastKnownTopOrderId = "";

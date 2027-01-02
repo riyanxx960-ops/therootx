@@ -12,6 +12,7 @@
    7) demos -> demo gallery data (cards are built from this)
    8) loginEnabled -> client login/signup switch (OFF for now)
    9) supabase -> optional real multi-device login (see SUPABASE_SETUP.md)
+   10) reviews -> real, verified client ratings shown on the site
    ============================================================ */
 
 window.THEROOTX_CONFIG = {
@@ -113,6 +114,14 @@ window.THEROOTX_CONFIG = {
     period: "/ year",
     note: "Updates, backups, uptime checks and priority support after your website goes live"
   },
+
+  // Client ratings & reviews shown in the "Client ratings" section on index.html
+  // and home.html. Add ONLY real, verified reviews from real clients, with
+  // their permission — never write fake reviews. One review looks like:
+  // { name: "Client name", business: "Business / role", city: "City", rating: 5, project: "Growth", date: "2027-01-02", text: "Review text…" }
+  // rating must be a whole number from 1 to 5. An empty list shows the honest
+  // "no ratings yet" state + the rating form. See README for the full workflow.
+  reviews: [],
 
   categories: [
     { id: "all", label: "All demos" },

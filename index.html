@@ -51,6 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=20261229b" />
+  <link rel="stylesheet" href="reviews.css?v=20270102a" />
 </head>
 <body class="landing">
   <a class="skip-link" href="#demos">Skip to demos</a>
@@ -66,6 +67,7 @@
         <a href="#process">How it works</a>
         <a href="#pricing">Pricing</a>
         <a href="#ecom">E-com</a>
+        <a href="#reviews">Reviews</a>
         <a href="#faq">FAQ</a>
         <div class="nav-mobile-actions">
           <a href="auth.html" class="btn btn-ghost" data-account-link hidden style="display:none">Log in</a>
@@ -545,6 +547,21 @@
       </div>
     </section>
 
+    <!-- ================= CLIENT RATINGS ================= -->
+    <section class="section reviews cine-glass" id="reviews" data-cine="reviews">
+      <div class="container">
+        <div class="txr-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">07</span> Client ratings</p>
+            <h2 class="h2">Real clients. <em>Real ratings.</em></h2>
+          </div>
+          <p class="txr-head-lede">Honest star ratings from clients we've worked with. Every review is checked before it goes live — no fake reviews, no bought stars.</p>
+        </div>
+        <div class="txr-app" id="txReviews" data-txr data-reveal></div>
+        <noscript><p class="txr-head-lede">Enable JavaScript to read and submit client ratings, or <a href="dashboard.html">send your feedback here</a>.</p></noscript>
+      </div>
+    </section>
+
     <!-- ================= PROJECT CTA (sticker style) ================= -->
     <section class="project-cta" id="contact">
       <div class="cta-doodles" aria-hidden="true">
@@ -607,7 +624,7 @@
     <section class="section faq cine-glass" id="faq" data-cine="faq">
       <div class="container faq-grid">
         <div class="faq-left" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-num">07</span> FAQ</p>
+          <p class="eyebrow"><span class="eyebrow-num">08</span> FAQ</p>
           <h2 class="h2">Questions? <em>Answers.</em></h2>
           <p class="faq-left-copy">Something else? Message us on WhatsApp — we explain in simple language, no jargon.</p>
           <a class="btn btn-ink js-wa" data-wa-text="Hi Therootx! I have a question about getting a website." target="_blank" rel="noopener">
@@ -681,6 +698,7 @@
           <li><a href="#process">How it works</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#ecom">E-commerce setup</a></li>
+          <li><a href="#reviews">Client ratings</a></li>
           <li><a href="home.html">New home page ↗</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -747,11 +765,12 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261229b"></script>
+  <script src="config.js?v=20270102a"></script>
   <script src="analytics.js?v=20261225a"></script>
   <script src="vendor/sha256.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="store.js?v=20261228a"></script>
+  <script src="store.js?v=20270102a"></script>
+  <script src="reviews.js?v=20270102a"></script>
   <script src="app.js?v=20261229b"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portal.css?v=20261225a" />
+  <link rel="stylesheet" href="portal.css?v=20270102a" />
 </head>
 <body class="portal-body">
 
@@ -101,6 +101,7 @@
         <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-tab="orders"><span>Projects</span> <b id="tabOrdersCount">0</b></button>
         <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="users"><span>Clients</span> <b id="tabUsersCount">0</b></button>
         <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="automation"><span>Automation</span> <b id="tabAutomationCount">0</b></button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="ratings"><span>Ratings</span> <b id="tabRatingsCount">0</b></button>
       </div>
 
       <!-- ORDERS VIEW -->
@@ -252,6 +253,39 @@
         </div>
       </section>
 
+      <!-- RATINGS VIEW -->
+      <section id="ratingsView" role="tabpanel" aria-label="Client ratings" hidden>
+        <div class="ratings-intro">
+          <div>
+            <h2>Client ratings inbox</h2>
+            <p>Ratings submitted on this device appear here first. They are <strong>not public</strong> until you verify the client and add the review to <code>reviews</code> in <code>config.js</code>. Publish only real, verified reviews — never fake ones.</p>
+          </div>
+          <div class="ratings-intro-actions">
+            <span class="ratings-published" id="ratingsPublished">0 published on site</span>
+            <button type="button" class="btn btn-sm btn-ghost" id="ratingsRefresh">Refresh</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table ratings-table">
+            <thead>
+              <tr>
+                <th>Rating</th>
+                <th>Client</th>
+                <th>Review</th>
+                <th>Submitted</th>
+                <th style="text-align:right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ratingsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="ratingsFoot">0 ratings on this device</span>
+          <span>Tip: <strong>Copy for config</strong> copies a ready-to-paste review line for <code>config.js</code>.</span>
+        </div>
+        <p class="ratings-how"><b>How a rating reaches you:</b> the client submits the form on <code>index.html</code> or <code>home.html</code> → it opens a pre-filled WhatsApp message (and optional Formspree email if <code>formEndpoint</code> is set). After you verify the project, use <b>Copy for config</b> → paste into <code>reviews</code> in <code>config.js</code> → push. Ratings submitted on another device do not appear here automatically.</p>
+      </section>
+
       <p class="portal-foot" style="text-align:left;padding-bottom:0">
         ⚠️ This admin panel stores data in this browser's <strong>localStorage</strong> (this device only). A brief sent from another device arrives on WhatsApp with a TXB1… code — paste it into <strong>Import brief</strong> to load it here. For automatic cloud sync, see the setup in <a href="README.md">README</a>.
       </p>
@@ -280,10 +314,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=20261229b"></script>
+  <script src="config.js?v=20270102a"></script>
   <script src="vendor/sha256.min.js"></script>
-  <script src="store.js?v=20261228a"></script>
+  <script src="store.js?v=20270102a"></script>
   <script src="portal.js"></script>
-  <script src="admin.js?v=20261225a"></script>
+  <script src="admin.js?v=20270102a"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@
     users: "therootx_users_v1",
     session: "therootx_session_v1",
     orders: "therootx_orders_v1",
+    ratings: "therootx_ratings_v1",
     admin: "therootx_admin_v1",
     automation: "therootx_automation_v1",
     cloudUser: "therootx_cloud_user_v1"
@@ -1123,6 +1124,18 @@
     return map[status] || status || "New";
   }
 
+  /* ---------- Client ratings (submitted with reviews.js, saved on this device) ---------- */
+  function listRatings() {
+    var list = read(KEYS.ratings, []);
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (item) { return item && typeof item === "object"; });
+  }
+
+  function deleteRating(id) {
+    var list = listRatings().filter(function (item) { return item.id !== id; });
+    write(KEYS.ratings, list);
+  }
+
   /* ---------- CSV download ---------- */
   function csvCell(v) {
     var s = Array.isArray(v) ? v.join("; ") : v == null ? "" : String(v);
@@ -1200,6 +1213,8 @@
     updateOrder: updateOrder,
     deleteOrder: deleteOrder,
     orderStatusLabel: orderStatusLabel,
+    listRatings: listRatings,
+    deleteRating: deleteRating,
     downloadCSV: downloadCSV,
     adminUnlocked: adminUnlocked,
     adminLogin: adminLogin,

@@ -1,12 +1,13 @@
 # Therootx Studio — Website + 13 Live Demos + Client Portal
 
-This is a **100% static website** (HTML + CSS + JS, no build step). It contains 5 things in one place:
+This is a **100% static website** (HTML + CSS + JS, no build step). It contains 6 things in one place:
 
-1. **Landing page** (`index.html`) — a theme-switching hero, a gallery of 13 ready demos (filters + live preview modal), process, pricing, FAQ and a black "Open for your website project" CTA.
-2. **Alternate home page** (`home.html`) — a separate, simpler studio-style home page (hero, services, 6 selected samples, pricing + e-com, process, FAQ, CTA). Kept separate from `index.html` and linked from the landing page footer ("New home page ↗"); its nav has "Home" to return to `index.html` (front page), plus links to demos, brief form and terms.
+1. **Landing page** (`index.html`) — a theme-switching hero, a gallery of 13 ready demos (filters + live preview modal), process, pricing, e-com setup, a client ratings & reviews section, FAQ and a black "Open for your website project" CTA.
+2. **Alternate home page** (`home.html`) — a separate, simpler studio-style home page (hero, services, 6 selected samples, pricing + e-com, process, client ratings, FAQ, CTA). Kept separate from `index.html` and linked from the landing page footer ("New home page ↗"); its nav has "Home" to return to `index.html` (front page), plus links to demos, brief form and terms.
 3. **13 separate demo websites** (`demos/*.html`) — each demo has its own design, colours, fonts and content.
 4. **Brief form** (`dashboard.html`) — no account needed right now: pick a demo, fill the brief and send it on WhatsApp. (Client login/signup is OFF for now via `loginEnabled: false`; `auth.html` just redirects to the brief form.)
-5. **Admin panel** (`admin.html`) — opens with a passcode; view all briefs and clients, update status/notes and export CSV.
+5. **Client ratings & reviews** (`#reviews` on `index.html` and `home.html`, powered by `reviews.js` + `reviews.css`) — real, owner-verified reviews from `config.js` → `reviews`, plus a star-rating form for clients. New ratings are **never auto-published**; they reach Therootx on WhatsApp (and optional email) for verification.
+6. **Admin panel** (`admin.html`) — opens with a passcode; view all briefs and clients, update status/notes, export CSV, and see local rating submissions (with a **Copy for config** helper) in the **Ratings** tab.
 
 Everything lives inside the folder — copy `therootx/`, host it, done.
 
@@ -21,10 +22,12 @@ therootx/
 ├── home.css              # Home page CSS (standalone, shares brand tokens/fonts)
 ├── home.js               # Home page JS (WhatsApp links from config.js, mobile menu, FAQ, reveals)
 ├── 404.html              # Branded "page not found" page (GitHub Pages uses it automatically)
-├── terms.html            # Terms & Conditions + Privacy Policy + Cancellation/Refund (one legal page, linked in every footer)
+├── terms.html            # Terms & Conditions + Privacy Policy + Cancellation/Refund + Client ratings rules (one legal page, v5, linked in every footer)
 ├── styles.css            # Landing page CSS
 ├── app.js                # Landing page JS (theme switch, gallery, modal, mobile nav)
-├── config.js             # ⭐ Most important file — WhatsApp number, prices, demos, admin hash
+├── reviews.css           # Shared CSS for the Client ratings & reviews section (index.html + home.html)
+├── reviews.js            # Shared JS for ratings: published reviews from config.js, star form, validation, WhatsApp/email handoff
+├── config.js             # ⭐ Most important file — WhatsApp number, prices, demos, published reviews, admin hash
 ├── store.js              # Shared store: guest briefs in localStorage; Supabase cloud login only when loginEnabled: true
 ├── vendor/supabase.min.js # Supabase JS SDK v2 (MIT) — lazy-loaded only when login is enabled
 ├── supabase/schema.sql   # Database tables + RLS + signup trigger for cloud mode (already run in Supabase)
@@ -121,6 +124,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 | `adminPassHash` | SHA-256 hash of the admin passcode (see section 3 above). |
 | `domainAddon` | Domain pricing note (default `"At actuals"` — no fixed domain price is shown on the site). |
 | `plans` | Plan names / prices / notes — used in the dashboard and WhatsApp ticket. |
+| `reviews` | Real, verified client reviews shown in the **Client ratings** section on `index.html` and `home.html`. Default is `[]` (honest “No published reviews yet” state + the rating form). Add only reviews you have verified with the client's consent — never fake reviews. Format and workflow are below. |
 | `categories`, `demos` | Gallery filters and 13 demo cards. To add a new demo, add an entry here, add an `assets/shots/{slug}.jpg` thumbnail, and create `demos/{slug}.html`. |
 
 **Pricing note:** `plans` in `config.js` (Launch ₹10,000, Growth ₹20,000, E-com Setup ₹6,999, Not sure yet) are used in the dashboard/brief. The landing page pricing grid has only **2 cards** — Launch and Growth; **E-com Setup (`₹6,999`) has its own separate section in `#ecom`** (no duplicate card in the pricing grid), and the E-com offer is also in JSON-LD, FAQ, config and the dashboard plan selector. The landing page pricing cards, FAQ answers and WhatsApp plan text are written directly in `index.html`. If you change a price, **check both places** (`config.js` + `index.html` pricing/FAQ/ecom sections + JSON-LD).
@@ -134,6 +138,39 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 - **E-com Setup (`₹6,999`)**: store setup, delivery & order settings, up to 30 product listings, logo + brand kit, 3 product thumbnails, payment / UPI + WhatsApp order flow, and **seller account setup on Amazon, Flipkart & Meesho** (platform fees/commissions, if any, at actual cost). Keep those three marketplace names in the `#ecom` section, FAQ, JSON-LD, terms table and `config.js` plan note. Do **not** use the "A to Z" heading claim.
 - **Team / expert profiles on every demo**: all 13 demo pages include a `.tx-profiles#profiles` section with **3 sample profiles** (large full-width square photo from `demos/assets/img/profiles/{slug}-{n}.jpg` with initials fallback, name, role, education, experience, focus) placed just before the footer, where the old demo `#website-plans` cards used to be. The plan switcher previews the plan limit: **Launch shows 1 profile, Growth 3** (`html[data-plan="launch"] .tx-prof:nth-child(n+2)` is hidden in `demos/assets/base.css`). Both versions show a small “Need more profiles?” note card (`.tx-prof-more`) after the visible profiles with extra profiles quoted separately. Demo pages no longer repeat the `#website-plans` pricing cards — the demo planbar link “See plan prices ↗” goes to `../index.html#pricing` (main site plans). All profiles are fictional sample content, the photos are **stock placeholders from Pexels** (not real team members), and the lede says so (“Sample profiles (stock photos)…”). Never present them as real people.
 - **No AI Assistant add-on / chat widget (Dec 2026):** the AI Assistant add-on (₹6,999), the “Rootx AI” chat widget on the landing page and the AI preview on all 13 demos were removed sitewide (landing, home, terms, `config.js`, demo JS/CSS). Do not add AI chat markup, CSS or pricing copy back unless the offer is actually reintroduced consistently everywhere.
+
+### Client ratings & reviews — honest by design (added 2 Jan 2027)
+
+**Where it shows:** the `#reviews` section on `index.html` (between E-com and the black project CTA, eyebrow `07`; FAQ becomes `08`) and on `home.html` (between Process and FAQ, kicker `05`; FAQ becomes `06`, CTA `07`). Both share `reviews.js` + `reviews.css`; the `Reviews` link is in both navs and footers.
+
+**How it works:**
+1. **Published reviews come only from `config.js` → `reviews`.** The page never invents reviews, never adds placeholder stars, and does not output `aggregateRating` JSON-LD. With the default `reviews: []`, the summary card shows an honest **NEW / No published reviews yet** state, and the rating form is still available.
+2. **Rating form (clients):** 1–5 star picker (keyboard accessible), name, optional business/role, city, service and review text (15–600 characters), plus a consent checkbox. Validation is inline. On submit it is saved in the visitor's browser (`localStorage` key `therootx_ratings_v1`, max 50 records), a success panel opens, and a **Send on WhatsApp** button opens a pre-filled message to the number in `config.js` (`whatsapp`). If `formEndpoint` is set, a copy is also POSTed as JSON (`type: "client-rating"`) to Formspree/Getform.
+3. **Nothing is auto-published.** A submitted rating appears on the public site **only** after the owner verifies the client/project and manually adds it to `config.js`.
+4. **Owner workflow:** ask the client to submit the rating on the same browser/device (or ask them to send their star rating + review on WhatsApp) → open `admin.html` → **Ratings** tab → check the details → **Copy for config** (copies a ready one-line object) → paste it inside `reviews: [ … ]` in `config.js` → commit + push. The average score, star count and breakdown bars are computed in the browser from the valid published reviews only.
+5. **Admin Ratings tab limits:** like briefs, the admin panel reads only this browser's `localStorage`. Ratings submitted on another device do **not** appear there automatically — they arrive through the WhatsApp message and/or Formspree email. The tab also has **Delete** (removes the local row) and never publishes anything by itself.
+
+**`reviews` entry format (all fields except `name`, `rating`, `text` are optional):**
+
+```js
+reviews: [
+  {
+    name: "Client name",
+    business: "Business / role",
+    city: "City",
+    rating: 5,                 // whole number 1–5 only
+    project: "Growth",         // e.g. Launch, Growth, E-com Setup, Animation Pack, Care Plan
+    date: "2027-01-02",        // YYYY-MM-DD, shown as "2 Jan 2027"
+    text: "Their honest review in their own words."
+  }
+]
+```
+
+Invalid entries (rating not 1–5, missing name, text shorter than 5 characters) are skipped silently; all text is HTML-escaped when rendered. **Never write a review yourself, never buy ratings, never edit a client's star value.** Ask permission before posting, and remove a review if the client asks. The rules clients agree to are in `terms.html` section `07 Client ratings & reviews` (v5, 2 January 2027).
+
+### Client agreement (outside this repo)
+
+A printable client agreement lives next to this project in `../therootx-legal/Client-Agreement.html` (+ PDF). Use one signed copy per project, filled with that project's scope, price, timeline and revision rounds; it mirrors `terms.html` v5 and the plan prices in `config.js`. Keep it outside the public website repo.
 
 ### WhatsApp + brief code + Formspree setup (optional)
 
@@ -178,6 +215,7 @@ If port 8000 is busy, use `8080` or `3000` instead of `8000`.
 ### Current: guest mode (login off)
 
 - **No accounts, no passwords, no session.** Every brief is saved in the browser's `localStorage` (`therootx_orders_v1`) with the name / WhatsApp number / email typed in the brief form. The admin session lives in `therootx_admin_v1`.
+- **Ratings** submitted through the rating form are saved in that browser's `localStorage` (`therootx_ratings_v1`, max 50) and show up in the admin **Ratings** tab on the same browser only. They reach Therootx through the pre-filled WhatsApp message (and optional Formspree email, if `formEndpoint` is set) — the public page does not change until the owner adds a verified review to `config.js` → `reviews`.
 - A brief is saved **only in the browser/device** where it was filled. It does **not** automatically appear in your laptop's browser or on another phone.
 - If you open admin.html in your browser, you only see briefs saved in that same browser (so run "Clear all data" after testing). Briefs from other devices reach you on WhatsApp — paste the message/code into **Import brief** to load them into your admin panel.
 - A private/incognito window, another browser, or "Clear site data" wipes the data. Returning visitors see their earlier briefs in "My projects" on the same browser.
@@ -345,18 +383,19 @@ None of these three can be activated without the owner's own accounts/domain; th
 
 1. **Show a demo:** send the client the gallery link `https://your-domain.com/`, or a specific demo link on WhatsApp (`/demos/fashion.html`). The modal preview also opens full screen via "Live preview".
 2. **Take the brief:** tell the client to open the demo, click "Build like this →" and send the brief (no account is needed while login is off — or fill the form yourself and confirm the order on WhatsApp). The brief includes name, WhatsApp number, demo, business name, city, pages, features, domain choice and more.
-3. **Advance & ticket:** take the 50% advance (UPI/bank), note the order ID (`BW-XXXX-XX`) in your records. Set the status to `In progress` in admin.
+3. **Agreement + advance & ticket:** confirm scope, price, timeline and revision rounds in writing — fill and sign the client agreement in `../therootx-legal/Client-Agreement.html` (plus WhatsApp/email confirmation) — then take the 50% advance (UPI/bank), note the order ID (`BW-XXXX-XX`) in your records. Set the status to `In progress` in admin.
 4. **Build the client's custom site (do not deliver the demo as-is):**
    - The demo is only a style/quality reference — **no demo or template is delivered in any plan**. Build the client's site fresh and custom (new file/repo, e.g. `client-site`), with your design system and the client's content.
    - Build brand name, logo, colours, photos (client's own), menu/services, WhatsApp number, address, timings, testimonials (real, with permission) and forms around the client.
    - The demo's floating badge comes from `demos/assets/demo.js` — do not use the demo script/badge on the client site. Leave no "demo" wording or fake `+91 98765 43210` number on the client site.
    - All demo content (photos, testimonials, stats, prices) is sample — use only the client's real content and permissions.
-5. **Share a preview:** show a draft via a separate GitHub repo/branch or a Cloudflare Pages preview URL. Complete 2 revision rounds (as per plan).
+5. **Share a preview:** show a draft via a separate GitHub repo/branch or a Cloudflare Pages preview URL. Complete the plan's included revision rounds (Launch: 2, Growth: 3).
 6. **Domain + live:** buy the custom domain in the client's name, connect DNS, turn on Enforce HTTPS. Collect the remaining 50% before going live.
 7. **Handover:**
    - Transfer the GitHub repo/ownership (or collaborator access) and domain registrar login to the client; write a "handover note" with repo URL, hosting, domain, DNS and admin/contact details.
    - Remove the Therootx credit footer from the client's site if they want (optional).
    - Mark the client's final WhatsApp/order status as `Delivered` in your records. Offer optional maintenance at ₹500–1,000/month and/or the Care Plan (₹2,500/year, optional) — includes 1–2 small updates/month + priority WhatsApp support.
+   - **Ask for an honest rating (optional, never pushy):** send the client the site link `…/#reviews` or ask them to share their star rating and review on WhatsApp. Verify it and publish it in `config.js` → `reviews` only with their consent (see “Client ratings & reviews” above). Never offer money or discounts in exchange for a review.
 8. **Later changes:** small updates under optional maintenance (₹500–1,000/month) or the Care Plan (₹2,500/year), or per-task quotes. Keep a new repo commit/backup for every change.
 
 ### What comes in a demo vs what to replace
@@ -383,7 +422,8 @@ None of these three can be activated without the owner's own accounts/domain; th
 - **Brief form:** asks for name, WhatsApp number (10 digits) and optional email, plus demo, business details, plan, pages, features and notes; saved in this browser with a WhatsApp handoff + brief code.
 - **Login/signup validation (only when `loginEnabled: true`):** name, phone (10 digits), email, password (min 6), confirm password, terms checkbox; duplicate email/phone blocked in local mode. Local mode stores a salted SHA-256 hash (no plaintext password in localStorage); cloud mode uses Supabase Auth.
 - **Session-aware navigation (only when `loginEnabled: true`):** after login, "Log in" → "My dashboard".
-- **Admin:** search, status filter, order modal, quick reply hints, WhatsApp reply link, CSV export, double-confirm clear data.
+- **Admin:** search, status filter, order modal, quick reply hints, WhatsApp reply link, CSV export, double-confirm clear data, and a **Ratings** tab (local submitted ratings + **Copy for config** + delete).
+- **Client ratings & reviews:** only real, verified reviews from `config.js` → `reviews` are shown — with an honest “No published reviews yet” state until you add some; no fake reviews, placeholder stars or bought ratings; average + breakdown computed only from published reviews. New ratings need consent, are validated, are saved locally and are verified by the owner before publishing (full flow above).
 - **Accessibility:** skip link (landing), focus styles, `aria-label`s, `prefers-reduced-motion` support on the landing site (demo showcase pages keep their tier motion so buyers can preview the animations; Launch is the static tier), semantic HTML, alt text on images, 404 page.
 - **Responsive:** tested from 390px mobile up to 1440px+ desktop — mobile menus, 1-col grids and forms all work.
 
@@ -410,7 +450,9 @@ None of these three can be activated without the owner's own accounts/domain; th
 - [ ] Admin passcode has been changed (`tools/passcode.html` → hash → `config.js`), and the new passcode is noted somewhere safe.
 - [ ] **Clear all data** has been run in admin after testing (no dummy clients/orders left).
 - [ ] Custom domain wired: `python3 tools/set-domain.py yourdomain.in --check` passes (canonical, `og:url`, `og:image`, `robots.txt`, `sitemap.xml` and `CNAME` all use the live domain; the check reads `CNAME` automatically).
-- [ ] `terms.html` (Terms & Conditions + Privacy Policy) is linked in the footer and opens correctly on mobile.
+- [ ] `terms.html` (v5, 2 January 2027 — Terms & Conditions + Privacy Policy + Client ratings rules) is linked in the footer and opens correctly on mobile.
+- [ ] `config.js` → `reviews` contains only real, verified client reviews (with consent) — or stays `[]`; no fake reviews or invented names. Tested the rating form at `#reviews` and the admin **Ratings** tab.
+- [ ] Filled and signed client agreement (`../therootx-legal/Client-Agreement.html`) ready before taking the next advance.
 - [ ] No AI Assistant / Rootx AI chat widget appears on the landing page, home page, terms page or any of the 13 demos.
 - [ ] `config.js` has only the publishable Supabase key (`sb_publishable_...`), never a secret / `service_role` key, and `loginEnabled` is still `false` if login should stay off.
 - [ ] (Optional) `googleSiteVerification`, `analytics.ga4` / `analytics.plausibleDomain` filled in `config.js`, Search Console verified, sitemap submitted and analytics tested.
@@ -441,6 +483,9 @@ None of these three can be activated without the owner's own accounts/domain; th
 |---|---|
 | Theme auto-cycle not showing | Even with "Reduce Motion" on, the cycle still runs (instant colour swap); the first change happens 4.2 seconds after page load. Clicking a dot locks it — refresh to resume auto. |
 | Briefs missing on another device | Login is OFF for now, so briefs live only in this browser's localStorage (see section 6) — on another device they arrive through WhatsApp/email; paste the `TXB1.…` brief code into admin **Import brief**. (If cloud login is enabled later, log in on the new device to see them.) |
+| Rating doesn't show on the website | By design — submissions are never auto-published. Verify the client, then add the review to `reviews` in `config.js` (admin **Ratings** tab → **Copy for config**) and push. |
+| Rating missing from admin **Ratings** tab | The tab reads this browser's localStorage only. Ratings from other devices reach you on WhatsApp (and Formspree email if `formEndpoint` is set); copy the review from there into `config.js` → `reviews`. |
+| Reviews section shows "No published reviews yet" | `reviews` in `config.js` is empty (or has invalid entries — each needs `name`, whole-number `rating` 1–5, and `text` of 5+ characters). |
 | Client's order not showing in admin | Admin reads this browser's localStorage only (+ imported brief codes). In cloud mode check **Supabase → Table Editor → orders** (all devices); in local mode paste the `TXB1.…` brief code from their WhatsApp message into **Import brief** (or use Formspree/email). |
 | Password reset not working | Login is OFF for now (`loginEnabled: false`), so there is no password to reset — `auth.html` sends visitors to the brief form. If you re-enable login later: local account mode needs the same browser + matching email & WhatsApp number; cloud mode reset links are single-use, expire in ~1 hour, and are rate-limited on the built-in SMTP (add custom SMTP for real use). |
 | Cloud login not working / "Cloud login script could not load" | Check `supabase.url` + `supabase.anonKey` in `config.js`, make sure `vendor/supabase.min.js` is deployed, `supabase/schema.sql` was run and the live URL is in Supabase Redirect URLs (`SUPABASE_SETUP.md`). |

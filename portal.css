@@ -4117,3 +4117,162 @@ body.auth-page.portal-body {
 .portal-body .success-panel .success-fine {
   color: rgba(251, 248, 241, 0.56);
 }
+
+/* ============================================================
+   ADMIN — CLIENT RATINGS INBOX
+   Local submissions from reviews.js; publish manually in config.js
+   ============================================================ */
+.ratings-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-bottom: 14px;
+}
+
+.ratings-intro > div:first-child {
+  max-width: 640px;
+  min-width: 0;
+}
+
+.ratings-intro h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.ratings-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.ratings-intro code,
+.ratings-how code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(21, 20, 15, 0.07);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+
+.ratings-intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ratings-published {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid rgba(21, 20, 15, 0.18);
+  border-radius: 999px;
+  background: rgba(217, 242, 75, 0.55);
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ratings-table td {
+  vertical-align: top;
+}
+
+.ratings-table .col-rating {
+  white-space: nowrap;
+}
+
+.rating-score {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rating-score b {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.rating-stars span {
+  color: rgba(21, 20, 15, 0.18);
+}
+
+.rating-stars span.is-on {
+  color: #f2a900;
+}
+
+.ratings-table .col-review {
+  min-width: 220px;
+  max-width: 420px;
+}
+
+.ratings-table .col-review p {
+  margin: 0 0 7px;
+  color: #35322b;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.rating-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border: 1px solid rgba(21, 20, 15, 0.18);
+  border-radius: 999px;
+  background: var(--paper, #f4efe6);
+  color: #4d493f;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ratings-how {
+  margin: 14px 0 0;
+  padding: 13px 15px;
+  border: 1px dashed rgba(21, 20, 15, 0.24);
+  border-radius: 16px;
+  background: rgba(255, 253, 249, 0.5);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.ratings-how b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .ratings-table .col-review {
+    min-width: 180px;
+  }
+
+  .ratings-table .row-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
