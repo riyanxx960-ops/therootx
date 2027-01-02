@@ -63,6 +63,7 @@ therootx/
 │   ├── agency.html       # Pixelory — Digital Agency
 │   ├── coaching.html     # BrightMinds — Coaching / Tuition
 │   └── advocate.html     # Niti Legal — Law Firm / Advocate (fictional demo)
+├── business-card/        # Print-ready business card (front + back, 90×54 mm, 3 mm bleed, 300 DPI, QR)
 ├── robots.txt            # Sitemap URL (auto-updated by tools/set-domain.py)
 ├── sitemap.xml           # All public URLs (auto-updated by tools/set-domain.py)
 ├── .nojekyll             # For GitHub Pages — do not delete
@@ -171,6 +172,16 @@ Invalid entries (rating not 1–5, missing name, text shorter than 5 characters)
 ### Client agreement (outside this repo)
 
 A printable client agreement lives next to this project in `../therootx-legal/Client-Agreement.html` (+ `Client-Agreement.pdf`). Use one signed copy per project, filled with that project's scope, price, timeline and revision rounds; it mirrors `terms.html` v5 and the plan prices in `config.js`. A simple handwritten or digital signature — or a written “I agree” on WhatsApp/email — is enough; no stamp paper or notarisation is needed for typical projects. Keep it outside the public website repo. The older summary for advocate review (`../therootx-legal/Terms-Privacy-Short-Form.html` + PDF) was also refreshed to v1.1 (2 Jan 2027) so it matches Terms v5.
+
+### Business card (print-ready)
+
+A two-sided business card lives in `business-card/` — dark ink front with the lime **X** mark and bold “WEBSITES that sell.”, lime back with **LET'S BUILD yours.**, services, WhatsApp number, website, and a QR code pointing to the live site.
+
+- **Size:** 90 × 54 mm trim (standard Indian visiting card), 3 mm bleed (96 × 60 mm print file), 300 DPI.
+- **Give to the printer:** `business-card/business-card-print.pdf` (2 pages: front + back, with bleed) or `business-card/business-card-front-print.png` + `business-card-back-print.png`.
+- **For preview / WhatsApp:** `business-card/business-card-preview.png` (both sides), `business-card-front.png`, `business-card-back.png`.
+- **QR code:** `business-card/qr-site.svg` → `https://riyanxx960-ops.github.io/therootx/`. After switching to a custom domain, regenerate the QR and the printed URL in the two HTML files.
+- **Re-render after edits:** open `business-card-front.html` / `business-card-back.html` in Chrome (canvas is 1134 × 709 px) and export; full notes are in `business-card/README.md`.
 
 ### WhatsApp + brief code + Formspree setup (optional)
 

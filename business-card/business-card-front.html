@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1134, initial-scale=1" />
+<title>Therootx — business card (front)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="business-card.css" />
+<style>
+  .brand { position: absolute; left: 82px; top: 74px; font-size: 36px; }
+  .tag { position: absolute; right: 82px; top: 76px; }
+
+  .headline { position: absolute; left: 78px; top: 150px; }
+  .h1 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 176px;
+    line-height: 0.88;
+    letter-spacing: -0.004em;
+    margin: 0;
+    color: var(--cream);
+  }
+  .h2 {
+    display: flex;
+    align-items: baseline;
+    margin-top: -8px;
+    line-height: 0.84;
+    white-space: nowrap;
+  }
+  .h2 .that {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 140px;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    margin-right: 10px;
+    color: var(--cream);
+  }
+  .h2 .sell {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 176px;
+    line-height: 0.9;
+    letter-spacing: 0.004em;
+    color: var(--lime);
+  }
+
+  .bigx {
+    position: absolute;
+    right: 78px;
+    top: 140px;
+    width: 336px;
+    height: 358px;
+    color: var(--lime);
+  }
+  .bigx svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bigx path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 11;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .spark {
+    position: absolute;
+    right: 96px;
+    top: 512px;
+    width: 26px;
+    height: 26px;
+    color: var(--cream);
+  }
+  .spark svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+
+  .rule {
+    position: absolute;
+    left: 82px;
+    right: 82px;
+    bottom: 170px;
+    height: 1.5px;
+    background: rgba(251, 248, 241, 0.18);
+  }
+
+  .foot { position: absolute; left: 82px; bottom: 82px; }
+  .foot h4 {
+    margin: 0;
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+  }
+  .foot p {
+    margin: 8px 0 0;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: rgba(251, 248, 241, 0.72);
+  }
+
+  .price-pill {
+    position: absolute;
+    right: 82px;
+    bottom: 82px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    background: var(--lime);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 15px 24px 14px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .price-pill span { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .price-pill b { font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
+</style>
+</head>
+<body>
+<div class="card ink">
+  <div class="brand wordmark on-dark">theroot<svg class="x" viewBox="0 0 60 64" aria-hidden="true"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg></div>
+
+  <div class="tag pill ghost"><span class="dot"></span>Web design studio · India</div>
+
+  <div class="headline">
+    <h1 class="h1">WEBSITES</h1>
+    <div class="h2">
+      <span class="that">that</span><span class="sell">sell.</span>
+    </div>
+  </div>
+
+  <div class="bigx" aria-hidden="true">
+    <svg viewBox="0 0 60 64"><path d="M9 9C17 22 27 36 43 57"/><path d="M51 9C44 21 34 33 22 44C16 49 12 53 10 58"/></svg>
+  </div>
+  <span class="spark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12C7.2 11.2 11.2 7.2 12 0z"/></svg></span>
+
+  <div class="rule"></div>
+  <div class="foot">
+    <h4>Custom websites for Indian businesses.</h4>
+    <p>Launch in 3 working days after content · 13 live samples</p>
+  </div>
+  <div class="price-pill"><span>Websites from</span><b>₹10,000</b></div>
+</div>
+</body>
+</html>

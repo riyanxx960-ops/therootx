@@ -1,0 +1,159 @@
+/* ============================================================
+   Therootx — business card (print-ready)
+   Canvas: 1134 × 709 px = 96 × 60 mm @ 300 DPI
+   Trim:   1064 × 639 px = 90 × 54 mm (3 mm bleed on every side)
+   Safe:   ~82 px from the canvas edge (~4 mm inside the trim)
+   Palette + type match the website.
+   ============================================================ */
+:root {
+  --ink: #15140f;
+  --ink-deep: #13120e;
+  --ink-soft: #2b2922;
+  --paper: #f4eee2;
+  --cream: #fbf8f1;
+  --muted: #6d685c;
+  --lime: #d9f24b;
+  --coral: #ff7a59;
+  --sun: #ffcf4a;
+  --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --f-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-hand: "Caveat", "Comic Sans MS", cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 1134px;
+  height: 709px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+body {
+  font-family: var(--f-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.card {
+  position: relative;
+  width: 1134px;
+  height: 709px;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+/* dark front */
+.card.ink {
+  background:
+    radial-gradient(95% 95% at 86% 10%, rgba(217, 242, 75, 0.14) 0%, rgba(217, 242, 75, 0) 56%),
+    radial-gradient(rgba(251, 248, 241, 0.085) 1px, transparent 1.25px) 0 0 / 22px 22px,
+    #13120e;
+  color: var(--cream);
+}
+
+/* lime back */
+.card.lime {
+  background: linear-gradient(135deg, #e6fa72 0%, #d9f24b 52%, #cbe73c 100%);
+  color: var(--ink);
+}
+
+/* faint print grain */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- wordmark (same mark as the site) ---------- */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--f-body);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.wordmark .x {
+  width: 1.2em;
+  height: 1.42em;
+  margin-left: 0.005em;
+  flex: 0 0 auto;
+  overflow: visible;
+  color: var(--lime);
+  filter: drop-shadow(0.032em 0.038em 0 var(--ink));
+  transform: translateY(-0.03em);
+}
+
+.wordmark .x path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wordmark.on-dark { color: var(--cream); }
+.wordmark.on-dark .x { color: var(--lime); filter: drop-shadow(0.032em 0.038em 0 rgba(0, 0, 0, 0.55)); }
+
+.wordmark.on-lime .x { color: var(--ink); filter: drop-shadow(0.032em 0.038em 0 rgba(251, 248, 241, 0.92)); }
+
+/* ---------- pills ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  border-radius: 999px;
+  font-family: var(--f-body);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pill .dot {
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.pill.ghost {
+  border: 1.5px solid rgba(251, 248, 241, 0.42);
+  color: var(--cream);
+  font-size: 16px;
+  padding: 12px 19px 12px 16px;
+}
+.pill.ghost .dot { background: var(--lime); }
+
+.pill.solid {
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  color: var(--cream);
+  font-size: 16px;
+  padding: 12px 19px 12px 16px;
+}
+.pill.solid .dot { background: var(--lime); }
