@@ -220,17 +220,17 @@ button { cursor: pointer; }
   overflow: hidden;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 14px;
-  border-radius: 50%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 16px;
+  border-radius: 16px;
   background: var(--prof-av-bg, #15140f);
   color: var(--prof-av-ink, #ffffff);
-  font-size: 0.95rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1;
-  box-shadow: 0 0 0 3px var(--prof-card, #ffffff), 0 0 0 4px var(--prof-line, rgba(0, 0, 0, 0.14));
+  box-shadow: 0 0 0 1px var(--prof-line, rgba(0, 0, 0, 0.14));
 }
 
 .tx-profiles .tx-prof-av img {
