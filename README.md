@@ -170,7 +170,7 @@ Invalid entries (rating not 1–5, missing name, text shorter than 5 characters)
 
 ### Client agreement (outside this repo)
 
-A printable client agreement lives next to this project in `../therootx-legal/Client-Agreement.html` (+ PDF). Use one signed copy per project, filled with that project's scope, price, timeline and revision rounds; it mirrors `terms.html` v5 and the plan prices in `config.js`. Keep it outside the public website repo.
+A printable client agreement lives next to this project in `../therootx-legal/Client-Agreement.html` (+ `Client-Agreement.pdf`). Use one signed copy per project, filled with that project's scope, price, timeline and revision rounds; it mirrors `terms.html` v5 and the plan prices in `config.js`. A simple handwritten or digital signature — or a written “I agree” on WhatsApp/email — is enough; no stamp paper or notarisation is needed for typical projects. Keep it outside the public website repo. The older summary for advocate review (`../therootx-legal/Terms-Privacy-Short-Form.html` + PDF) was also refreshed to v1.1 (2 Jan 2027) so it matches Terms v5.
 
 ### WhatsApp + brief code + Formspree setup (optional)
 
